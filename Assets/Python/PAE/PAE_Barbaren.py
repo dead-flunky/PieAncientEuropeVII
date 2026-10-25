@@ -561,8 +561,8 @@ def doOnUnitMove(pUnit, pPlot, pOldPlot):
 						iAnzJungle = 0
 						iAnzWhatever = 0
 						lPlayers = []
-						for x in range(-iRange, iRange):
-								for y in range(-iRange, iRange):
+						for x in range(-iRange, iRange + 1):
+								for y in range(-iRange, iRange + 1):
 										loopPlot = plotXY(iX, iY, x, y)
 										if not loopPlot.isNone() and not loopPlot.isWater() and not loopPlot.isPeak():
 
@@ -591,10 +591,11 @@ def doOnUnitMove(pUnit, pPlot, pOldPlot):
 def checkNearbyUnits(pPlot, iRange):
 		iX = pPlot.getX()
 		iY = pPlot.getY()
-		for x in range(-iRange, iRange):
-				for y in range(-iRange, iRange):
+		# 7.19.1: +1 (Ost- und Nordreihe fehlten) und Kartenrand pruefen
+		for x in range(-iRange, iRange + 1):
+				for y in range(-iRange, iRange + 1):
 						loopPlot = plotXY(iX, iY, x, y)
-						if not loopPlot.isWater() and loopPlot.getNumUnits() > 0:
+						if not loopPlot.isNone() and not loopPlot.isWater() and loopPlot.getNumUnits() > 0:
 								return True
 		return False
 

@@ -1686,6 +1686,112 @@ class CvGameUtils:
 																pUnit.finishMoves()
 																return True
 
+								# 7.19.1: Jaeger bleibt befestigt neben einer Stadt (3x3). Wilde Tiere greifen ihn an,
+								# die Beute bringt Nahrung in die Stadt (PAE_Unit.huntingResult). Kein Kundschaften, je Stadt ein Jaeger.
+								if iOwner != iBarbarianPlayer and pUnit.getGroup().getNumUnits() == 1:
+										iX = pUnit.getX()
+										iY = pUnit.getY()
+										iArea = pPlot.getArea()
+										pTargetCity = None
+										pNearestCity = None
+										iBestDist = -1
+										iNearestDist = -1
+										for loopCity in CvUtil.getCities(pOwner):
+												if loopCity.plot().getArea() != iArea:
+														continue
+												iDist = plotDistance(iX, iY, loopCity.getX(), loopCity.getY())
+												if iNearestDist == -1 or iDist < iNearestDist:
+														iNearestDist = iDist
+														pNearestCity = loopCity
+												# steht bei dieser Stadt schon ein anderer Jaeger?
+												bOtherHunter = False
+												for i in range(-1, 2):
+														for j in range(-1, 2):
+																loopPlot = plotXY(loopCity.getX(), loopCity.getY(), i, j)
+																if loopPlot is not None and not loopPlot.isNone():
+																		for k in range(loopPlot.getNumUnits()):
+																				loopUnit = loopPlot.getUnit(k)
+																				if loopUnit.getOwner() == iOwner and loopUnit.getUnitType() == iUnitType and loopUnit.getID() != pUnit.getID():
+																						bOtherHunter = True
+																						break
+																if bOtherHunter:
+																		break
+														if bOtherHunter:
+																break
+												if not bOtherHunter and (iBestDist == -1 or iDist < iBestDist):
+														iBestDist = iDist
+														pTargetCity = loopCity
+										# alle Staedte haben schon einen Jaeger: zur naechsten
+										if pTargetCity is None:
+												pTargetCity = pNearestCity
+
+										if pTargetCity is not None:
+												# 7.19.1: Jagd - wildes Tier im Jagdradius der Stadt (PAE_Unit.getHuntingDistance, 4 bzw. 8 Felder) angreifen,
+												# wenn die Chancen gut sind (Jaeger mind. 30 % staerker, hoechstens 30 % beschaedigt). Danach kehrt er von selbst zum Standfeld zurueck.
+												# Bei mehreren Tieren das naechste, bei gleicher Entfernung das schwaechste.
+												if pUnit.getDamage() < 30 and pUnit.canAttack():
+														iHunterStr = pUnit.baseCombatStr() * 100 * pUnit.currHitPoints() / max(1, pUnit.maxHitPoints())
+														iHuntRange = PAE_Unit.getHuntingDistance()
+														pPrey = None
+														iPreyStr = -1
+														iPreyDist = -1
+														for i in range(-iHuntRange, iHuntRange + 1):
+																for j in range(-iHuntRange, iHuntRange + 1):
+																		loopPlot = plotXY(pTargetCity.getX(), pTargetCity.getY(), i, j)
+																		if loopPlot is None or loopPlot.isNone() or loopPlot.isCity() or loopPlot.isWater():
+																				continue
+																		if loopPlot.getNumUnits() == 0 or loopPlot.getArea() != iArea:
+																				continue
+																		# nur Felder, auf denen ausschliesslich Tiere stehen; das staerkste zaehlt
+																		iStr = 0
+																		for k in range(loopPlot.getNumUnits()):
+																				loopUnit = loopPlot.getUnit(k)
+																				if not loopUnit.isAnimal():
+																						iStr = -1
+																						break
+																				iStr = max(iStr, loopUnit.currCombatStr(loopPlot, pUnit))
+																		if iStr > 0 and iHunterStr * 10 >= iStr * 13:
+																				iDist = plotDistance(iX, iY, loopPlot.getX(), loopPlot.getY())
+																				if pPrey is None or iDist < iPreyDist or (iDist == iPreyDist and iStr < iPreyStr):
+																						pPrey = loopPlot
+																						iPreyStr = iStr
+																						iPreyDist = iDist
+														if pPrey is not None:
+																pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pPrey.getX(), pPrey.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pPrey, pUnit)
+																if not pUnit.isDead():
+																		pUnit.finishMoves()
+																return True
+
+												# Standfeld: eigenes Landfeld neben der Stadt, Wald und Huegel bevorzugt, nicht unnoetig umziehen
+												pBestPlot = None
+												iBestValue = -1
+												for i in range(-1, 2):
+														for j in range(-1, 2):
+																loopPlot = plotXY(pTargetCity.getX(), pTargetCity.getY(), i, j)
+																if loopPlot is None or loopPlot.isNone():
+																		continue
+																if loopPlot.isCity() or loopPlot.isWater() or loopPlot.isPeak() or loopPlot.getOwner() != iOwner:
+																		continue
+																iValue = 10
+																if loopPlot.getFeatureType() in L.LForests:
+																		iValue += 5
+																if loopPlot.isHills():
+																		iValue += 3
+																if loopPlot.getX() == iX and loopPlot.getY() == iY:
+																		iValue += 4
+																if iValue > iBestValue:
+																		iBestValue = iValue
+																		pBestPlot = loopPlot
+
+												if pBestPlot is not None:
+														if pBestPlot.getX() == iX and pBestPlot.getY() == iY:
+																pUnit.getGroup().pushMission(MissionTypes.MISSION_FORTIFY, 0, 0, 0, False, False, MissionAITypes.NO_MISSIONAI, pPlot, pUnit)
+														else:
+																pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pBestPlot.getX(), pBestPlot.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pBestPlot, pUnit)
+														# Zuege immer verbrauchen (auch wenn kein Weg gefunden wurde), sonst ruft die DLL AI_update erneut auf
+														pUnit.finishMoves()
+														return True
+
 						# Worker (771): Schürflager
 						#if iUnitType == gc.getInfoTypeForString("UNIT_WORKER"):
 						#		if not pTeam.isHasTech(gc.getInfoTypeForString("TECH_MINING")):
@@ -1956,6 +2062,51 @@ class CvGameUtils:
 												pCity.changeFood(PAE_Unit.getUnitSupplyFood())
 												pUnit.kill(True, -1)
 										return True
+
+						# 7.19.1: Praetorianer / Cohortes Urbanae bauen im Frieden ein Latifundium auf einer passenden Ressource im Stadtradius
+						# (wie beim Menschen: Einheit wird verbraucht, kostet Gold; KI behaelt 100 Gold Reserve)
+						iBuildLati = gc.getInfoTypeForString("BUILD_LATIFUNDIUM")
+						if gc.getUnitInfo(iUnitType).getBuilds(iBuildLati) and pTeam.isHasTech(gc.getInfoTypeForString("TECH_RESERVISTEN")):
+								iLatiCost = gc.getBuildInfo(iBuildLati).getCost()
+								if pTeam.getAtWarCount(True) == 0 and pOwner.getGold() >= iLatiCost + 100 and pUnit.getGroup().getNumUnits() == 1:
+										eLati = gc.getBuildInfo(iBuildLati).getImprovement()
+										pTarget = None
+										iBestDist = -1
+										for loopCity in CvUtil.getCities(pOwner):
+												if loopCity.plot().getArea() != pPlot.getArea():
+														continue
+												for iI in range(gc.getNUM_CITY_PLOTS()):
+														loopPlot = loopCity.getCityIndexPlot(iI)
+														if loopPlot is None or loopPlot.isNone() or loopPlot.isCity() or loopPlot.getOwner() != iOwner:
+																continue
+														eBonus = loopPlot.getBonusType(pOwner.getTeam())
+														if eBonus == -1:
+																continue
+														iImp = loopPlot.getImprovementType()
+														if iImp != -1 and "LATIFUNDIUM" in gc.getImprovementInfo(iImp).getType():
+																continue
+														# die Ressource muss angeschlossen bleiben
+														if not gc.getImprovementInfo(eLati).isImprovementBonusTrade(eBonus):
+																continue
+														if not loopPlot.canBuild(iBuildLati, iOwner, False):
+																continue
+														iDist = plotDistance(pUnit.getX(), pUnit.getY(), loopPlot.getX(), loopPlot.getY())
+														if iBestDist == -1 or iDist < iBestDist:
+																iBestDist = iDist
+																pTarget = loopPlot
+
+										if pTarget is not None:
+												if pUnit.atPlot(pTarget):
+														if pTarget.getFeatureType() != -1 and gc.getBuildInfo(iBuildLati).isFeatureRemove(pTarget.getFeatureType()):
+																pTarget.setFeatureType(-1, 0)
+														pTarget.setImprovementType(eLati)
+														pOwner.changeGold(-iLatiCost)
+														pUnit.kill(True, -1)
+														return True
+												pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pTarget.getX(), pTarget.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pTarget, pUnit)
+												# Zuege immer verbrauchen (auch ohne Weg), sonst ruft die DLL AI_update erneut auf
+												pUnit.finishMoves()
+												return True
 
 						iCivType = pUnit.getCivilizationType()
 

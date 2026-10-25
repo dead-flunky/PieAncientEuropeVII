@@ -1292,13 +1292,18 @@ def doMoveBonus(BonusPlots):
 								pNewPlot = lPlots[CvUtil.myRandom(len(lPlots), "picking plot of moving wild animal bonus")]
 								pNewPlot.setBonusType(eBonus)
 								pPlot.setBonusType(-1)
+								# Meldung an Besitzer des Zielplots und an Besitzer der Nachbarplots des Ausgangsplots
+								# (der Ausgangsplot selbst ist immer neutral)
+								lOwners = [pNewPlot.getOwner()]
+								for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
+										loopPlot = plotDirection(iX, iY, DirectionTypes(iI))
+										if loopPlot is not None and not loopPlot.isNone() and loopPlot.getOwner() != -1:
+												lOwners.append(loopPlot.getOwner())
 								iRange = gc.getMAX_PLAYERS()
 								for iPlayer in range(iRange):
 										pPlayer = gc.getPlayer(iPlayer)
 										if pPlayer is not None and not pPlayer.isNone() and pPlayer.isAlive():
-												iTeam = pPlayer.getTeam()
-												#if gc.getPlayer(iPlayer).isHuman() and (pPlot.isRevealed(iTeam, False) or pNewPlot.isRevealed(iTeam, False)):
-												if gc.getPlayer(iPlayer).isHuman() and pPlot.getOwner() == iPlayer:
+												if pPlayer.isHuman() and iPlayer in lOwners:
 														if eBonus == gc.getInfoTypeForString("BONUS_FISH"):
 																text = "TXT_KEY_INFO_MOVE_ANIMAL_BONUS_FISH"
 														else:

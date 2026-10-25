@@ -1174,11 +1174,12 @@ bool CvUnit::doDefensiveRangedStrike(bool bQuick)
 	// Schaden setzen, Lebensbalken aber erst nach der Animation aktualisieren (wie BTS rangeStrike)
 	setDamage(iUnitDamage, pRanged->getOwnerINLINE(), false);
 
+	// 7.19.1: Orange statt Rot/Gruen, damit der Abwehrschuss im Log von Nah- und Fernangriffen zu unterscheiden ist
 	CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ARE_ATTACKED_BY_AIR", getNameKey(), pRanged->getNameKey(), -iPercent);
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, pRanged->getButton(), (ColorTypes)20, pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, pRanged->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_PLAYER_ORANGE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR", pRanged->getNameKey(), getNameKey(), -iPercent);
-	gDLL->getInterfaceIFace()->addMessage(pRanged->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)19, getX_INLINE(), getY_INLINE(), true, true);
+	gDLL->getInterfaceIFace()->addMessage(pRanged->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_PLAYER_LIGHT_ORANGE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 
 	// Anzeige (nur Grafik, beeinflusst den Spielzustand nicht):
 	// Schuetze als sichtbare Einheit des Feldes merken und Kamera zum Kampf. Die Schuss-Animation startet in updateCombat (Pause-Takt 10).

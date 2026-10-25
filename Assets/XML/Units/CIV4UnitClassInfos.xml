@@ -394,6 +394,16 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_ASSUR_RANG3</DefaultUnit>
 		</UnitClassInfo>
+		<!-- 7.19.1: Rangeinheit Aegypten/Nubien (Heeresschreiber) -->
+		<UnitClassInfo>
+			<Type>UNITCLASS_EGYPT_RANG_OFFICER</Type>
+			<Description>TXT_KEY_UNIT_EGYPT_RANG_OFFICER</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_EGYPT_RANG_OFFICER</DefaultUnit>
+		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_ELITE_SUMER</Type>
 			<Description>TXT_KEY_UNIT_ELITE_SUMER</Description>

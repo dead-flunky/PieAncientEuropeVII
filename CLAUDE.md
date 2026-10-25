@@ -1,14 +1,25 @@
-# PAE – Übergabe an Claude Code (Stand 7.19.1p) => wird als öffentlicher Patch dann zu 7.19.1
+# PAE – (Stand 7.19.1r) => alle Kommentare mit 7.19.1 bezeichnen
 
+Ziel: Bestes Spielerlebnis, verbesserte KI, optimierte Codes, Erweiterungen nach Pierres (Pie) Ideen
+
+## github (online)
 Repo: github.com/dead-flunky/PieAncientEuropeVII
-Ziel: Bestes Spielerlebnis, verbesserte KI, optimierte Codes.
+
+Ablauf bei jeder Änderung (Änderungen voher von Pierre bestätigen lassen):
+1. Im Mod-Ordner bzw. SDK ändern.
+2. Geänderte Datei mit gleichem Unterpfad in den Patch-Ordner und den GitHub-Ordner kopieren.
+3. DLL nach dem Build: CvGameCoreDLL.dll nach Mod\Assets, Patch\Assets und GitHub\Assets kopieren.
+4. Nicht committen, nicht pushen.
+
 
 ## Arbeitsweise
 - Civ IV BTS: Python 2.4 (Ganzzahl-Division!), C++ DLL, XML.
-- Einrückung mit Tabs.
+- Einrückung mit Tabs. Ausnahme: Die Datei oder die Stelle (Funktion) ist hauptsächlich mit Leerzeichen eingerückt, dann Leerzeichen.
+- Neue TXT_KEYs: immer vorher fragen, in welche Text-XML sie kommen.
 - Code inline im bestehenden Stil, möglichst wenige neue `def`-Funktionen.
 - Antworten auf Deutsch, mit genauer Datei- und Zeilenangabe.
-- Änderungen nicht selbst einbauen, nicht committen, nicht pushen. Dateien im Repo nur lesen.
+- Repo nicht committen, nicht pushen.
+- Nur Claude online: Änderungen nicht selbst einbauen, nicht committen, nicht pushen. Dateien im Repo nur lesen.
 - Jede Änderung im Chat so angeben: Datei, Zeile, Funktion, darunter „Alt:“ und „Neu:“ als Codeblock.
   Mehrere Stellen in einer Datei von unten nach oben (höchste Zeilennummer zuerst).
 - Multiplayer: Spielzustand nur in `onModNetMessage` ändern (über `sendModNetMessage`), kein `getActivePlayer` in Spiellogik, kein Python-Zustand außerhalb des Spielstands, globale Listen/Dicts aus `PAE_Lists` vor Änderung kopieren.
@@ -45,6 +56,7 @@ Ziel: Bestes Spielerlebnis, verbesserte KI, optimierte Codes.
    - Rundenzeit: `CvPlayerAI::AI_updateFoundValues` läuft jede Runde für jeden Spieler über alle aufgedeckten Felder → seltener (alle N Runden, nur mit Siedlern, Barbaren seltener). `AI_getPlotDanger` ohne Cache (BBAI-Danger-Cache übernehmen). Python-Aufrufe ohne Schalter, die immer False/0 liefern: `doGrowth`, `doCulture`, `doPlotCulture`, `doProduction`, `doReligion`, `doGreatPeople` (pro Stadt), `doGold`, `doResearch`, `doCombat`, `getExtraCost` (bei jeder Kostenberechnung) → entfernen oder per GlobalDefine schaltbar. `AI_unitUpdate` auch für Tiere/Treibgut → in der DLL vorfiltern. Messen mit `PAE_TIME_CHECK`.
    - Geprüft, unauffällig: `GET_PLAYER(Feld->getOwner())` (abgesichert), `getActivePlayer` in Spiellogik (nur Anzeige), kein Sync-Zufall in Anzeige-Dateien.
    - Offen: Abgleich mit Unofficial Patch 1.61 (nur teilweise drin), ggf. BBAI/K-Mod-Teile übernehmen.
+2. Texte noch offen (7.19.1, Furor schadensabhängig): `TXT_KEY_PROMOTION_FUROR1/2/3_HELP` (Todeschance = 30/20/10% des Schadens) online geändert, Export abwarten. `TXT_KEY_MESSAGE_UNIT_FUROR_SUICIDE_ENEMY` direkt in `PAEVII.xml` eingefügt (beim Export auf Doppel prüfen).
 
 
 Optional:
@@ -58,7 +70,7 @@ Optional:
   7. Zähler für Callbacks (`AI_unitUpdate`, `cannotTrain`, `cannotConstruct`, `AI_chooseProduction`), da `bPAETimeCheck` sie nicht erfasst.
 - Fallen: restliche `isHasBuilding` vor `setNumRealBuilding(…, 0)` auf `getNumRealBuilding` umstellen (Eroberung, Versklaven, Olympionike, Trait-Gebäude, Reliquie/Martyrion). Neue Handler prüfen ihre Kernbedingung selbst noch einmal (nicht nur der Knopf).
 - Ideen: KI-Piraten-Anzahl nach Kartengröße, Piraten jagen fremde Handelsschiffe; Feuerkatapult-Ziel in `AI_conquerCity` eher niederbrennen.
-- Beobachten/feinjustieren: KI-Lagerbonus `iValue += 150` (`CvCityAI::AI_bestPlotBuild`), Armee-Richtwert vor Forschung (`CvCityAI::AI_chooseProduction`, PAE-Block Research), Mindestverteidiger über `iBarbarianDefenders` (`AI_minDefenders`).
+- Beobachten/feinjustieren: KI-Lagerbonus `iValue += 300` (`CvCityAI::AI_bestPlotBuild`, 7.19.1 von 150 erhöht), KI-Goldreserve mind. 100 (`CvPlayerAI::AI_goldTarget`, 7.19.1), `PAE_UNWORKED_PLOT_REMOVE_CHANCE` 33 = ca. 3 % (7.19.1, vorher 20), Armee-Richtwert vor Forschung (`CvCityAI::AI_chooseProduction`, PAE-Block Research), Mindestverteidiger über `iBarbarianDefenders` (`AI_minDefenders`).
 - Beobachten/feinjustieren: KI-Stadtangriff ab 80 % Stapelstaerke (`CvUnitAI::AI_stackAttackCity`, Untergrenze `iPowerThreshold`, BTS 110). Bei hohen Verlusten auf 90 erhoehen.
 - Beobachten: Feuerkatapult-Schwelle (kleiner Raze-Wert ab 50, `CvGameUtils.AI_unitUpdate`), Terraforming-KI ab 3 Feldern.
 
@@ -143,7 +155,8 @@ Jeder Sklave außerhalb einer passenden Stadt scannt alle Kartenfelder – bei j
 
 | Aktion | Code | Einschätzung |
 |---|---|---|
-| Handelsposten errichten | 736 | relevant: Kultur/Gebietsanspruch |
+| Handelsposten errichten | 736 | ✅ KI ab 7.19.1 (Händler ohne Route, `PAE_Unit.getHandelspostenPlot_AI`) |
+| Latifundium bauen (Prätorianer, Cohortes Urbanae) | BUILD_LATIFUNDIUM | ✅ KI ab 7.19.1 (`AI_unitUpdate`, nur im Frieden, Ressource im Stadtradius, Gold ≥ Kosten + 100) |
 | Statthalter ernennen | 757 | relevant: `doStatthalterTurn_AI` ist auskommentiert |
 | Elefantenstall/-zucht | 721 | relevant für Elefanten-Völker: KI-Zweig auskommentiert |
 | Heldendenkmal | 758 | gering |

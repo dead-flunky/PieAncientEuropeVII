@@ -15,7 +15,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Javelin/jav_minoa/javelineer.nif</NIF>
-			<KFM>Art/Units/Javelin/anim_jav/javelineer_2.kfm</KFM>
+			<KFM>Art/Units/Javelin/anim_jav/hunter.kfm</KFM>
 			<SHADERNIF>Art/Units/Javelin/jav_minoa/javelineer_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -3947,9 +3947,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Horseman_light/GriechischerLeichterReiterHut/GreekHorsemanWideBrimedHat.nif</NIF>
+			<NIF>Art/Units/Horseman_Light/GriechischerLeichterReiterHut/GreekHorsemanWideBrimedHat.nif</NIF>
 			<KFM>Art/Units/Unique/Persia/Immortal/PersianImmortal.kfm</KFM>
-			<SHADERNIF>Art/Units/Horseman_light/GriechischerLeichterReiterHut/GreekHorsemanWideBrimedHat.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Horseman_Light/GriechischerLeichterReiterHut/GreekHorsemanWideBrimedHat.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -4833,9 +4833,9 @@
 			<fInterfaceScale>0.9</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Units/Horseman_light/MHypaspist_Sword/mhypaspist_sword.nif</NIF>
+			<NIF>Art/Units/Horseman_Light/MHypaspist_Sword/mhypaspist_sword.nif</NIF>
 			<KFM>Art/Units/Scenario/Companion_Cavalry/Companion_Cavalry.kfm</KFM>
-			<SHADERNIF>Art/Units/Horseman_light/MHypaspist_Sword/mhypaspist_sword_fx.nif</SHADERNIF>
+			<SHADERNIF>Art/Units/Horseman_Light/MHypaspist_Sword/mhypaspist_sword_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
 				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
@@ -16486,7 +16486,7 @@
 			<SHADERNIF>Art/Units/Animals/Deer/deer.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/BearShadow.nif</ShadowNIF>
-				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
 				<fShadowScale>0.3</fShadowScale>
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
@@ -16530,7 +16530,8 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/animals/stier/cow.nif</NIF>
-			<KFM>Art/Units/Charlemagne_SupplyTrain/SupplyTrain.kfm</KFM>
+			<!-- 7.19.1: eigene KFM mit Kampfanimation (Kopfstoss rechts/links) -->
+			<KFM>Art/Units/animals/stier/ur.kfm</KFM>
 			<SHADERNIF>Art/Units/animals/stier/cow_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/PantherShadow.nif</ShadowNIF>

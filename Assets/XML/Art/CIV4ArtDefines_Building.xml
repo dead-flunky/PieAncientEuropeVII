@@ -32,7 +32,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Civics/Despotism.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,5,1</Button>
 		</BuildingArtInfo>
@@ -42,7 +42,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_colonia.dds</Button>
 		</BuildingArtInfo>
@@ -52,7 +52,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_bund.dds</Button>
 		</BuildingArtInfo>
@@ -62,7 +62,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_bund_arabia.dds</Button>
 		</BuildingArtInfo>
@@ -72,7 +72,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_taubenschlag.dds</Button>
 		</BuildingArtInfo>
@@ -82,7 +82,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_taubenpost.dds</Button>
 		</BuildingArtInfo>
@@ -92,7 +92,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_city_d.dds</Button>
 		</BuildingArtInfo>
@@ -102,7 +102,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_city_a.dds</Button>
 		</BuildingArtInfo>
@@ -112,7 +112,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_hills.dds</Button>
 		</BuildingArtInfo>
@@ -122,7 +122,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_pillage.dds</Button>
 		</BuildingArtInfo>
@@ -132,7 +132,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_jungle.dds</Button>
 		</BuildingArtInfo>
@@ -142,7 +142,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_swamp.dds</Button>
 		</BuildingArtInfo>
@@ -152,7 +152,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_forest.dds</Button>
 		</BuildingArtInfo>
@@ -162,7 +162,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_desert.dds</Button>
 		</BuildingArtInfo>
@@ -172,7 +172,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_promo_navi.dds</Button>
 		</BuildingArtInfo>
@@ -182,7 +182,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_pferdezucht.dds</Button>
 		</BuildingArtInfo>
@@ -192,7 +192,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_hundezucht.dds</Button>
 		</BuildingArtInfo>
@@ -222,7 +222,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_hadrianswall.dds</Button>
 		</BuildingArtInfo>
@@ -232,7 +232,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_limes.dds</Button>
 		</BuildingArtInfo>
@@ -252,7 +252,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_thing.dds</Button>
 		</BuildingArtInfo>
@@ -262,7 +262,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_thing2.dds</Button>
 		</BuildingArtInfo>
@@ -272,7 +272,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_schlangensaeule.dds</Button>
 		</BuildingArtInfo>
@@ -282,7 +282,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Structures/Buildings/Riverdock/Riverdockbutton.dds</Button>
 		</BuildingArtInfo>
@@ -292,7 +292,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_werft.dds</Button>
 		</BuildingArtInfo>
@@ -302,7 +302,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_trockendock.dds</Button>
 		</BuildingArtInfo>
@@ -312,7 +312,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_messinghuette.dds</Button>
 		</BuildingArtInfo>
@@ -322,7 +322,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_braustaette.dds</Button>
 		</BuildingArtInfo>
@@ -372,7 +372,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_X.dds</Button>
 		</BuildingArtInfo>
@@ -382,7 +382,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_feuerwehr.dds</Button>
 		</BuildingArtInfo>
@@ -402,7 +402,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_werkstatt.dds</Button>
 		</BuildingArtInfo>
@@ -412,7 +412,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_steinmetz.dds</Button>
 		</BuildingArtInfo>
@@ -422,7 +422,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_marmor.dds</Button>
 		</BuildingArtInfo>
@@ -432,7 +432,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_bildhauer.dds</Button>
 		</BuildingArtInfo>
@@ -442,7 +442,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_glashuette.dds</Button>
 		</BuildingArtInfo>
@@ -532,7 +532,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_camel_stable.dds</Button>
 		</BuildingArtInfo>
@@ -562,7 +562,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_sklavenquartiere.dds</Button>
 		</BuildingArtInfo>
@@ -572,7 +572,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_wegzoll.dds</Button>
 		</BuildingArtInfo>
@@ -582,7 +582,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_wegzoll.dds</Button>
 		</BuildingArtInfo>
@@ -592,7 +592,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_reliabgabe.dds</Button>
 		</BuildingArtInfo>
@@ -602,7 +602,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_taverne.dds</Button>
 		</BuildingArtInfo>
@@ -612,7 +612,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Techs/button_tech_teich.dds</Button>
 		</BuildingArtInfo>
@@ -622,7 +622,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_cistern.dds</Button>
 		</BuildingArtInfo>
@@ -712,7 +712,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_agoge.dds</Button>
 		</BuildingArtInfo>
@@ -722,7 +722,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_glueckspielhaus.dds</Button>
 		</BuildingArtInfo>
@@ -732,7 +732,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_necropolis.dds</Button>
 		</BuildingArtInfo>
@@ -762,7 +762,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_I.dds</Button>
 		</BuildingArtInfo>
@@ -772,7 +772,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_II.dds</Button>
 		</BuildingArtInfo>
@@ -782,7 +782,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_III.dds</Button>
 		</BuildingArtInfo>
@@ -792,7 +792,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_IV.dds</Button>
 		</BuildingArtInfo>
@@ -802,7 +802,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_V.dds</Button>
 		</BuildingArtInfo>
@@ -812,7 +812,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_VI.dds</Button>
 		</BuildingArtInfo>
@@ -822,7 +822,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_VII.dds</Button>
 		</BuildingArtInfo>
@@ -832,7 +832,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_VIII.dds</Button>
 		</BuildingArtInfo>
@@ -842,7 +842,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_IX.dds</Button>
 		</BuildingArtInfo>
@@ -852,7 +852,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Actions/button_X.dds</Button>
 		</BuildingArtInfo>
@@ -862,7 +862,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_warft.dds</Button>
 		</BuildingArtInfo>
@@ -882,7 +882,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_troglodyten.dds</Button>
 		</BuildingArtInfo>
@@ -892,7 +892,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_undergroud_city.dds</Button>
 		</BuildingArtInfo>
@@ -902,7 +902,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_nuraghe.dds</Button>
 		</BuildingArtInfo>
@@ -912,7 +912,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_city_siedlung.dds</Button>
 		</BuildingArtInfo>
@@ -922,7 +922,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_city_kolonie.dds</Button>
 		</BuildingArtInfo>
@@ -932,7 +932,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_city_stadt.dds</Button>
 		</BuildingArtInfo>
@@ -942,7 +942,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_city_provinz.dds</Button>
 		</BuildingArtInfo>
@@ -952,7 +952,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_city_metropole.dds</Button>
 		</BuildingArtInfo>
@@ -962,7 +962,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_statthalter.dds</Button>
 		</BuildingArtInfo>
@@ -982,7 +982,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Techs/tech_dioecesis.dds</Button>
 		</BuildingArtInfo>
@@ -1012,7 +1012,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_irrigation_canal.dds</Button>
 		</BuildingArtInfo>
@@ -1022,7 +1022,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Techs/tech_deichbau.dds</Button>
 		</BuildingArtInfo>
@@ -1052,7 +1052,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_piratennest.dds</Button>
 		</BuildingArtInfo>
@@ -1202,7 +1202,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_sauna.dds</Button>
 		</BuildingArtInfo>
@@ -1212,7 +1212,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_dampfbad.dds</Button>
 		</BuildingArtInfo>
@@ -1222,7 +1222,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_tradepost.dds</Button>
 		</BuildingArtInfo>
@@ -1242,7 +1242,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_curinghut.dds</Button>
 		</BuildingArtInfo>
@@ -1252,7 +1252,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_dolmen.dds</Button>
 		</BuildingArtInfo>
@@ -1262,7 +1262,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_tholos.dds</Button>
 		</BuildingArtInfo>
@@ -1272,7 +1272,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_felsengrab.dds</Button>
 		</BuildingArtInfo>
@@ -1282,7 +1282,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_felsengrab2.dds</Button>
 		</BuildingArtInfo>
@@ -1292,7 +1292,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_urnenfelder.dds</Button>
 		</BuildingArtInfo>
@@ -1302,7 +1302,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_cairn.dds</Button>
 		</BuildingArtInfo>
@@ -1312,7 +1312,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_kurgane.dds</Button>
 		</BuildingArtInfo>
@@ -1322,7 +1322,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_koenigsgrab.dds</Button>
 		</BuildingArtInfo>
@@ -1332,7 +1332,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_steinkreis.dds</Button>
 		</BuildingArtInfo>
@@ -1372,7 +1372,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_fences.dds</Button>
 		</BuildingArtInfo>
@@ -1382,7 +1382,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_fences2.dds</Button>
 		</BuildingArtInfo>
@@ -1532,7 +1532,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_steinbecken.dds</Button>
 		</BuildingArtInfo>
@@ -1542,7 +1542,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_nymphaion.dds</Button>
 		</BuildingArtInfo>
@@ -1552,7 +1552,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_nymphaeum.dds</Button>
 		</BuildingArtInfo>
@@ -1652,7 +1652,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_pearl_of_hellas.dds</Button>
 		</BuildingArtInfo>
@@ -1672,7 +1672,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_harem.dds</Button>
 		</BuildingArtInfo>
@@ -1702,7 +1702,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Builds/button_sanitation.dds</Button>
 		</BuildingArtInfo>
@@ -1782,7 +1782,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp1.dds</Button>
 		</BuildingArtInfo>
@@ -1792,7 +1792,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp2.dds</Button>
 		</BuildingArtInfo>
@@ -1802,7 +1802,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp3.dds</Button>
 		</BuildingArtInfo>
@@ -1812,7 +1812,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp4.dds</Button>
 		</BuildingArtInfo>
@@ -1822,7 +1822,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp5.dds</Button>
 		</BuildingArtInfo>
@@ -1832,7 +1832,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp6.dds</Button>
 		</BuildingArtInfo>
@@ -1842,7 +1842,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Techs/button_hellenismus.dds</Button>
 		</BuildingArtInfo>
@@ -1852,7 +1852,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp9.dds</Button>
 		</BuildingArtInfo>
@@ -1873,7 +1873,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_manufaktur.dds</Button>
 		</BuildingArtInfo>
@@ -1893,7 +1893,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp6.dds</Button>
 		</BuildingArtInfo>
@@ -1903,7 +1903,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Corporations/button_corp7.dds</Button>
 		</BuildingArtInfo>
@@ -2063,7 +2063,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/TechTree/Pottery.dds,Art/Interface/Buttons/TechTree_Atlas.dds,8,6</Button>
 		</BuildingArtInfo>
@@ -2093,7 +2093,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_lager.dds</Button>
 		</BuildingArtInfo>
@@ -2103,7 +2103,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_magazin.dds</Button>
 		</BuildingArtInfo>
@@ -2113,7 +2113,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_manufaktur_brot.dds</Button>
 		</BuildingArtInfo>
@@ -2123,7 +2123,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_garum.dds</Button>
 		</BuildingArtInfo>
@@ -2184,7 +2184,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_furrier.dds</Button>
 		</BuildingArtInfo>
@@ -2194,7 +2194,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_gerberei.dds</Button>
 		</BuildingArtInfo>
@@ -2204,7 +2204,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_werkstatt.dds</Button>
 		</BuildingArtInfo>
@@ -2214,7 +2214,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_schmelzofen.dds</Button>
 		</BuildingArtInfo>
@@ -2224,7 +2224,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_windofen_national.dds</Button>
 		</BuildingArtInfo>
@@ -2234,7 +2234,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_blastfurnace.dds</Button>
 		</BuildingArtInfo>
@@ -2244,7 +2244,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_smelting.dds</Button>
 		</BuildingArtInfo>
@@ -2275,7 +2275,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Techs/button_tech_armor.dds</Button>
 		</BuildingArtInfo>
@@ -2285,7 +2285,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_lager_islam.dds</Button>
 		</BuildingArtInfo>
@@ -2315,7 +2315,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_guss_blei.dds</Button>
 		</BuildingArtInfo>
@@ -2325,7 +2325,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_guss_kupfer.dds</Button>
 		</BuildingArtInfo>
@@ -2335,7 +2335,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_guss_zinn.dds</Button>
 		</BuildingArtInfo>
@@ -2345,7 +2345,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_guss_zink.dds</Button>
 		</BuildingArtInfo>
@@ -2355,7 +2355,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_guss_iron.dds</Button>
 		</BuildingArtInfo>
@@ -2375,7 +2375,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_goldschmiede.dds</Button>
 		</BuildingArtInfo>
@@ -2385,7 +2385,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_juwelier.dds</Button>
 		</BuildingArtInfo>
@@ -2395,7 +2395,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_craft_center.dds</Button>
 		</BuildingArtInfo>
@@ -2405,7 +2405,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_archery.dds</Button>
 		</BuildingArtInfo>
@@ -2415,7 +2415,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_bogen.dds</Button>
 		</BuildingArtInfo>
@@ -2425,7 +2425,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_waffenmanu_sword.dds</Button>
 		</BuildingArtInfo>
@@ -2435,7 +2435,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_waffenmanu_speer.dds</Button>
 		</BuildingArtInfo>
@@ -2445,7 +2445,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_waffenmanu_axt.dds</Button>
 		</BuildingArtInfo>
@@ -2455,7 +2455,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_waffenmanu_bogen.dds</Button>
 		</BuildingArtInfo>
@@ -2465,7 +2465,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_waffenmanu_siege.dds</Button>
 		</BuildingArtInfo>
@@ -2475,7 +2475,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_waffenmanu_horse.dds</Button>
 		</BuildingArtInfo>
@@ -2495,7 +2495,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_mintpress.dds</Button>
 		</BuildingArtInfo>
@@ -2646,7 +2646,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/building_palastbib.dds</Button>
 		</BuildingArtInfo>
@@ -2696,7 +2696,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Techs/button_tech_parkanlagen.dds</Button>
 		</BuildingArtInfo>
@@ -2736,7 +2736,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_vivarium.dds</Button>
 		</BuildingArtInfo>
@@ -2866,7 +2866,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_ivorymarket.dds</Button>
 		</BuildingArtInfo>
@@ -2886,7 +2886,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_markthalle.dds</Button>
 		</BuildingArtInfo>
@@ -2946,7 +2946,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_herbary.dds</Button>
 		</BuildingArtInfo>
@@ -2956,7 +2956,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_herbgarden.dds</Button>
 		</BuildingArtInfo>
@@ -2966,7 +2966,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_valetudinarium.dds</Button>
 		</BuildingArtInfo>
@@ -2976,7 +2976,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_hospital.dds</Button>
 		</BuildingArtInfo>
@@ -2986,7 +2986,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_latrine.dds</Button>
 		</BuildingArtInfo>
@@ -2996,7 +2996,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_versammlung.dds</Button>
 		</BuildingArtInfo>
@@ -3006,7 +3006,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_versammlung_meso.dds</Button>
 		</BuildingArtInfo>
@@ -3016,7 +3016,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_versammlung_greek.dds</Button>
 		</BuildingArtInfo>
@@ -3026,7 +3026,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_versammlung_rome.dds</Button>
 		</BuildingArtInfo>
@@ -3036,7 +3036,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_versammlung_arabia.dds</Button>
 		</BuildingArtInfo>
@@ -3046,7 +3046,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>,Art/Interface/Buttons/Buildings/Courthouse.dds,Art/Interface/Buttons/Buildings_Atlas.dds,4,2</Button>
 		</BuildingArtInfo>
@@ -3066,7 +3066,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_bischofsgericht.dds</Button>
 		</BuildingArtInfo>
@@ -3076,7 +3076,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_courthouse_juden.dds</Button>
 		</BuildingArtInfo>
@@ -3086,7 +3086,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_courthouse_islam.dds</Button>
 		</BuildingArtInfo>
@@ -3096,7 +3096,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0.0</fScale>
 			<fInterfaceScale>0.0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_atheneum.dds</Button>
 		</BuildingArtInfo>
@@ -3166,7 +3166,7 @@
 			<bAnimated>0</bAnimated>
 			<fScale>0</fScale>
 			<fInterfaceScale>0</fInterfaceScale>
-			<NIF/>
+			<NIF>Art/empty.nif</NIF>
 			<KFM/>
 			<Button>Art/Interface/Buttons/Buildings/button_building_schule_buddha.dds</Button>
 		</BuildingArtInfo>

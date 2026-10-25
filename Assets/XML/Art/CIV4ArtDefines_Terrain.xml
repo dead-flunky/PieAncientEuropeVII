@@ -226,7 +226,7 @@
 			<Type>ART_DEF_TERRAIN_PEAK</Type>
 			<Path>Art/Terrain/Textures/PeakBlend.dds</Path>
 			<Grid>Art/Terrain/Textures/PeakGrids.dds</Grid>
-			<Detail>Art/Terrain/Textures/IceDetail.dds</Detail>
+			<Detail>Art/Terrain/Textures/PeakDetail.dds</Detail>
 			<Button>,Art/Interface/Buttons/BaseTerrain/Peak.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,7,1</Button>
 			<LayerOrder>80</LayerOrder>
 			<AlphaShader>0</AlphaShader>

@@ -23,7 +23,7 @@
 	<Define>
 		<!-- PAE chance of removing unworked improvements 1:x (CvPlot.cpp) -->
 		<DefineName>PAE_UNWORKED_PLOT_REMOVE_CHANCE</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<iDefineIntVal>33</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- PAE chance of removing city ruins 1:x (CvCity.cpp) -->

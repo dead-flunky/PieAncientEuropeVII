@@ -1889,6 +1889,14 @@ Scuola di retorica
 		<Spanish>&#161;La unidad enemiga %s1 escap&#243; por poco (contra %s2)!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_UNIT_FUROR_SUICIDE_ENEMY</Tag>
+		<English>The enemy %s1 won the fight but succumbed to his injuries!</English>
+		<French>L'unit&#233; ennemie %s1 a remport&#233; le combat mais a succomb&#233; &#224; ses blessures !</French>
+		<German>Die feindliche Einheit %s1 hat den Kampf zwar gewonnen, erlag aber ihren Verletzungen!</German>
+		<Italian>L'unit&#224; nemica %s1 ha vinto il combattimento ma &#232; morta per le ferite!</Italian>
+		<Spanish>&#161;La unidad enemiga %s1 gan&#243; el combate pero sucumbi&#243; a sus heridas!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_USURPATOR_INSIDE</Tag>
 		<English>After an important general fell for you, the zealous provincial governor of %s1 rises up as a usurper and tries to seize your empire.</English>
 		<French>Apr&#232;s qu'un g&#233;n&#233;ral important soit tomb&#233; amoureux de vous, le z&#233;l&#233; gouverneur provincial de %s1 se l&#232;ve comme usurpateur et tente de s'emparer de votre empire.</French>
@@ -3103,5 +3111,21 @@ Scuola di retorica
 		<German>nach</German>
 		<Italian>a</Italian>
 		<Spanish>a</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_RANG_OFFICER</Tag>
+		<English>Sesh-Mesha</English>
+		<French>Sesh-Mesha</French>
+		<German>Sesch-Mescha</German>
+		<Italian>Sesh-Mesha</Italian>
+		<Spanish>Sesh-Mesha</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_RANG_OFFICER_PEDIA</Tag>
+		<English>The Sesh-Mesha (zs ms, army scribe) was the first officer rank above the overseer of 500. He kept the muster rolls and the supplies of the troops and could rise to overseer of troops, overseer of fortresses and finally to vizier (Tjati).[NEWLINE][NEWLINE]Egyptian and Nubian Khopesh warriors become Sesh-Mesha at rank 5. They keep fighting and can earn the ranks up to Sab-Tjati in battle. At rank 10 they become chariot commanders (Tjati).</English>
+		<French>Le Sesh-Mesha (zs ms, scribe de l'arm&#233;e) &#233;tait le premier grade d'officier au-dessus du chef des 500. Il tenait les registres et le ravitaillement des troupes et pouvait devenir chef des troupes, chef des forteresses et enfin vizir (Tjati).[NEWLINE][NEWLINE]Les guerriers Khopesh &#233;gyptiens et nubiens deviennent Sesh-Mesha au rang 5. Ils continuent &#224; combattre et peuvent gagner les rangs jusqu'au Sab-Tjati au combat. Au rang 10, ils deviennent commandants de chars (Tjati).</French>
+		<German>Der Sesch-Mescha (zs ms, Heeresschreiber) war der erste Offiziersrang &#252;ber dem Vorsteher der 500. Er f&#252;hrte die Musterungslisten und die Versorgung der Truppen und konnte zum Vorsteher der Truppen, Vorsteher der Festungen und schlie&#223;lich zum Wesir (Tjati) aufsteigen.[NEWLINE][NEWLINE]&#196;gyptische und nubische Chepesch-K&#228;mpfer werden mit Rang 5 zum Sesch-Mescha. Sie k&#228;mpfen weiter und k&#246;nnen sich die R&#228;nge bis zum Sab-Tjati im Kampf verdienen. Mit Rang 10 werden sie zum Streitwagenkommandanten (Tjati).</German>
+		<Italian>Il Sesh-Mesha (zs ms, scriba dell'esercito) era il primo grado di ufficiale sopra il capo dei 500. Teneva i ruoli e i rifornimenti delle truppe e poteva salire a capo delle truppe, capo delle fortezze e infine a visir (Tjati).[NEWLINE][NEWLINE]I guerrieri Khopesh egiziani e nubiani diventano Sesh-Mesha al rango 5. Continuano a combattere e possono guadagnare in battaglia i ranghi fino al Sab-Tjati. Al rango 10 diventano comandanti di carri (Tjati).</Italian>
+		<Spanish>El Sesh-Mesha (zs ms, escriba del ej&#233;rcito) era el primer rango de oficial por encima del supervisor de 500. Llevaba los registros y el abastecimiento de las tropas y pod&#237;a ascender a supervisor de tropas, supervisor de fortalezas y finalmente a visir (Tjati).[NEWLINE][NEWLINE]Los guerreros Khopesh egipcios y nubios se convierten en Sesh-Mesha con el rango 5. Siguen combatiendo y pueden ganar en batalla los rangos hasta Sab-Tjati. Con el rango 10 se convierten en comandantes de carros (Tjati).</Spanish>
 	</TEXT>
 </Civ4GameText>

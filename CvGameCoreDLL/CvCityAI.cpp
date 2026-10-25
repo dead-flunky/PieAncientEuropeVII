@@ -7850,7 +7850,9 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 					{
 						eBuild = ((BuildTypes)iJ);
 
-						if (GC.getBuildInfo(eBuild).getImprovement() == eImprovement)
+						// 7.19.1: keine Bauauftraege, bei denen die Einheit verbraucht wird (Jaeger-Lager, Auswanderer-Huette usw.).
+						// Die kann kein Arbeiter ausfuehren, sonst bleibt das Feld unbebaut (sie sind schneller und wuerden den normalen Auftrag verdraengen).
+						if (GC.getBuildInfo(eBuild).getImprovement() == eImprovement && !GC.getBuildInfo(eBuild).isKill())
 						{
 							if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild, false))
 							{
@@ -8106,7 +8108,7 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 					{
 						if (eFinalImprovement == eCamp || eFinalImprovement == eLumberCamp)
 						{
-							iValue += 150;
+							iValue += 300; // 7.19.1: 150 -> 300
 						}
 					}
 

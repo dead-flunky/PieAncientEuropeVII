@@ -725,8 +725,9 @@ def doKonzile(iPlayer):
 			iY = pCity.getY()
 			iDarkIce = gc.getInfoTypeForString("FEATURE_DARK_ICE")
 			lPlots = []
-			for x in range(-iRange, iRange):
-				for y in range(-iRange, iRange):
+			# 7.19.1: +1, sonst nur 4 statt 9 Felder (Rebellen immer auf derselben Seite)
+			for x in range(-iRange, iRange + 1):
+				for y in range(-iRange, iRange + 1):
 					loopPlot = plotXY(iX, iY, x, y)
 					if not loopPlot.isNone() and not loopPlot.isWater() and loopPlot.getNumUnits() == 0 and loopPlot.getFeatureType() != iDarkIce:
 						lPlots.append(loopPlot)

@@ -978,7 +978,7 @@ def doUpgradeRang(iPlayer, iUnit):
 
 				# Egypt, Nubia
 				elif iCivType == gc.getInfoTypeForString("CIVILIZATION_EGYPT") or iCivType == gc.getInfoTypeForString("CIVILIZATION_NUBIA"):
-						if iUnitType == gc.getInfoTypeForString("UNIT_STATTHALTER_EGYPT"):
+						if iUnitType == gc.getInfoTypeForString("UNIT_EGYPT_RANG_OFFICER"):
 								if pPlayer.hasBonus(gc.getInfoTypeForString("BONUS_HORSE")):
 										if not gc.getTeam(pPlayer.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_THE_WHEEL3")):
 												iInfoTech = gc.getInfoTypeForString("TECH_THE_WHEEL3")
@@ -4257,8 +4257,9 @@ def huntingCity(pUnit):
 		iCityDist = 0
 		pPlot = None
 		iDistance = getHuntingDistance()
-		for x in range(-iDistance,iDistance):
-				for y in range(-iDistance,iDistance):
+		# 7.19.1: +1, sonst fehlte nach Osten/Norden das aeusserste Feld (-4..3 statt -4..4)
+		for x in range(-iDistance, iDistance + 1):
+				for y in range(-iDistance, iDistance + 1):
 						loopPlot = gc.getMap().plot(iX+x, iY+y)
 						if loopPlot is not None and not loopPlot.isNone():
 								if loopPlot.isCity() and loopPlot.getOwner() in lTeamPlayer:

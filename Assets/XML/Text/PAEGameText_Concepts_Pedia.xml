@@ -6644,7 +6644,7 @@ Further information:
 [H2]Fallow land[\H2]
 Nature reclaims everything!
 
-[ICON_BULLET]An improvement in a city radius that is not worked by any citizen falls into disrepair over time: each turn with a chance of 5%.
+[ICON_BULLET]An improvement in a city radius that is not worked by any citizen falls into disrepair over time: each turn with a chance of 3%.
 [ICON_BULLET]Only improvements that have existed for more than 10 turns are affected.
 [ICON_BULLET]Plots with a resource are excluded, as well as cottages and their upgrades, towers, forts, limes, castella, trading posts, latifundia and colonates.
 [ICON_BULLET]Tip: Only improve as many plots as your cities can work.</English>
@@ -6714,7 +6714,7 @@ Informations compl&#233;mentaires :
 [H2]Terres en friche[\H2]
 La nature reprend tout !
 
-[ICON_BULLET]Un am&#233;nagement dans le rayon d'une ville qui n'est exploit&#233; par aucun citoyen tombe en ruine avec le temps : chaque tour avec une probabilit&#233; de 5%.
+[ICON_BULLET]Un am&#233;nagement dans le rayon d'une ville qui n'est exploit&#233; par aucun citoyen tombe en ruine avec le temps : chaque tour avec une probabilit&#233; de 3%.
 [ICON_BULLET]Seuls les am&#233;nagements existant depuis plus de 10 tours sont concern&#233;s.
 [ICON_BULLET]Les cases avec une ressource sont exclues, ainsi que les cottages et leurs &#233;volutions, les tours, les forteresses, le limes, les castella, les comptoirs, les latifundia et les colonats.
 [ICON_BULLET]Conseil : n'am&#233;nagez que les cases que vos villes peuvent exploiter.
@@ -6785,7 +6785,7 @@ Weitere Informationen:
 [H2]Brachland[\H2]
 Die Natur holt sich alles zur&#252;ck!
 
-[ICON_BULLET]Eine Modernisierung im Stadtradius, die von keinem B&#252;rger bewirtschaftet wird, verf&#228;llt mit der Zeit: jede Runde mit einer Chance von 5%.
+[ICON_BULLET]Eine Modernisierung im Stadtradius, die von keinem B&#252;rger bewirtschaftet wird, verf&#228;llt mit der Zeit: jede Runde mit einer Chance von 3%.
 [ICON_BULLET]Betroffen sind nur Modernisierungen, die schon l&#228;nger als 10 Runden bestehen.
 [ICON_BULLET]Ausgenommen sind Felder mit einer Ressource sowie H&#252;tten und ihre Ausbaustufen, T&#252;rme, Festungen, Limes, Kastelle, Handelsposten, Latifundien und Kolonate.
 [ICON_BULLET]Tipp: Modernisiere nur so viele Felder, wie deine St&#228;dte bewirtschaften k&#246;nnen.
@@ -6854,7 +6854,7 @@ Per maggiori informazioni :
 [H2]Terreni incolti[\H2]
 La natura si riprende tutto!
 
-[ICON_BULLET]Un miglioramento nel raggio di una citt&#224; che non viene lavorato da nessun cittadino va in rovina col tempo: ogni turno con una probabilit&#224; del 5%.
+[ICON_BULLET]Un miglioramento nel raggio di una citt&#224; che non viene lavorato da nessun cittadino va in rovina col tempo: ogni turno con una probabilit&#224; del 3%.
 [ICON_BULLET]Sono interessati solo i miglioramenti che esistono da pi&#249; di 10 turni.
 [ICON_BULLET]Sono esclusi i riquadri con una risorsa, i cottage e i loro sviluppi, le torri, i forti, il limes, i castella, le stazioni commerciali, i latifondi e i colonati.
 [ICON_BULLET]Consiglio: migliora solo i riquadri che le tue citt&#224; possono lavorare.
@@ -6923,7 +6923,7 @@ Informaci&#243;n &#250;til:
 [H2]Tierras en barbecho[\H2]
 &#161;La naturaleza lo recupera todo!
 
-[ICON_BULLET]Una mejora en el radio de una ciudad que no es trabajada por ning&#250;n ciudadano se deteriora con el tiempo: cada turno con una probabilidad del 5%.
+[ICON_BULLET]Una mejora en el radio de una ciudad que no es trabajada por ning&#250;n ciudadano se deteriora con el tiempo: cada turno con una probabilidad del 3%.
 [ICON_BULLET]Solo afecta a las mejoras que existen desde hace m&#225;s de 10 turnos.
 [ICON_BULLET]Quedan excluidas las casillas con un recurso, as&#237; como las caba&#241;as y sus mejoras, las torres, los fuertes, el limes, los castella, los puestos comerciales, los latifundios y los colonatos.
 [ICON_BULLET]Consejo: mejora solo las casillas que tus ciudades puedan trabajar.
@@ -15362,7 +15362,7 @@ Chance: 50%
 3. Greatest of 50 (n djw)
 4. Standart bearer (Tjah-Serut)
 5. Overseer of 500 (Heru Pa-Djet)
--- Nomarch --
+-- Sesh-Mesha --
 6. Military writer (zs ms)
 7. Overseer of troops (mr ms)
 8. Overseer of fortresses (mr mnw)
@@ -15678,7 +15678,7 @@ Chance : 50%
 3. Premier entre 50 (n djw)
 4. Porte-&#233;tendard (Tjah-Serut)
 5. Chef des 500 (Heru Pa-Djet)
--- Nomarque --
+-- Sesh-Mesha --
 6. Scribe de l'arm&#233;e (zs ms)
 7. Chef des troupes (mr ms)
 8. Chef des forteresses (mr mnw)
@@ -15995,7 +15995,7 @@ Chance: 50%
 3&#186; Gro&#223;er der 50 (n djw)
 4&#186; Standartentr&#228;ger (Tjah-Serut)
 5&#186; Vorsteher der 500 (Heru Pa-Djet)
--- Gauf&#252;rst / Nomarch --
+-- Sesch-Mescha --
 6&#186; Heeresschreiber (zs ms)
 7&#186; Vorsteher der Truppen (mr ms)
 8&#186; Vorsteher der Festungen (mr mnw)
@@ -16311,7 +16311,7 @@ Possibilit&#224;: 50%
 3. Grande dei 50 (n djw)
 4. Alfiere (Tjah-Serut)
 5. Capo di 500 (Heru Pa-Djet)
--- Gauf&#252;rst / Nomarca --
+-- Sesh-Mesha --
 6. Impiegato dell'esercito (zs ms)
 7. Capo delle truppe (signor ms)
 8. Capo delle fortezze (mr mnw)
@@ -16629,7 +16629,7 @@ Probabilidad: 50%
 3. El mas grande de 50 (n djw)
 4. Portaestandarte (Tjah-Serut)
 5. Supervisor de 500 (Heru Pa-Djet)
--- Nomarca --
+-- Sesh-Mesha --
 6. Escritor militar (zs ms)
 7. Supervisor de tropas (mr ms)
 8. Supervisor de fortalezas (mr mnw)

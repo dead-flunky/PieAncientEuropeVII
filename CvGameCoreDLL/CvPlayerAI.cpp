@@ -3231,7 +3231,8 @@ int CvPlayerAI::AI_goldTarget() const
 		}
 	}
 
-	return iGold + AI_getExtraGoldTarget();
+	// 7.19.1: mindestens 100 Gold Reserve (in PAE kostet jeder Bauauftrag der Arbeiter Gold)
+	return std::max(100, iGold + AI_getExtraGoldTarget());
 }
 
 
@@ -11040,6 +11041,7 @@ void CvPlayerAI::AI_doCommerce()
 				if (getGold() >= iResearchTurnsLeft * iGoldRate)
 				{
 					iGoldTarget /= 3;
+					iGoldTarget = std::max(100, iGoldTarget); // 7.19.1: Reserve fuer Bauauftraege (siehe AI_goldTarget)
 				}
 			}
 		}

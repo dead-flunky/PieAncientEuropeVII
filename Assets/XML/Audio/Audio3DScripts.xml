@@ -4,6 +4,7 @@
 <!-- Copyright Firaxis Games 2005 -->
 <!-- -->
 <!-- 3D Audio Scripts -->
+<!-- 7.19.1: AS3D_UN_UR_BELLOW, AS3D_UN_UR_SNORT, AS3D_UN_UR_GRUNT (Ur-Kampfgeraeusche, eigene lautere Dateien, etwas tiefer gestimmt) und AS3D_UN_UR_SNORT_IDLE (Leerlauf, leiser, nur etwa jeder vierte Durchgang). Keine Kommentare innerhalb der Liste: der Sound-Lader liest sie als Eintrag. -->
 <Script3DSounds xmlns="x-schema:AudioScriptSchema.xml">
 	<Script3DSound>
 		<ScriptID>AS3D_ERROR</ScriptID>
@@ -20014,6 +20015,122 @@
 		<fMinWetLevel>0.5</fMinWetLevel>
 		<fMaxWetLevel>0.5</fMaxWetLevel>
 		<iNotPlayPercent>0</iNotPlayPercent>
+	</Script3DSound>
+	<Script3DSound>
+		<ScriptID>AS3D_UN_UR_BELLOW</ScriptID>
+		<SoundID>SND_UR_BELLOW</SoundID>
+		<SoundType>GAME_SFX</SoundType>
+		<iMinVolume>85</iMinVolume>
+		<iMaxVolume>100</iMaxVolume>
+		<iPitchChangeDown>-2000</iPitchChangeDown>
+		<iPitchChangeUp>-1000</iPitchChangeUp>
+		<bLooping>0</bLooping>
+		<iMinTimeDelay>0</iMinTimeDelay>
+		<iMaxTimeDelay>0</iMaxTimeDelay>
+		<StartPosition>NONE</StartPosition>
+		<EndPosition>NONE</EndPosition>
+		<iMinVelocity>0</iMinVelocity>
+		<iMaxVelocity>0</iMaxVelocity>
+		<iMinDistanceFromListener>0</iMinDistanceFromListener>
+		<iMaxDistanceFromListener>0</iMaxDistanceFromListener>
+		<iMinDistanceForMaxVolume>500</iMinDistanceForMaxVolume>
+		<iMaxDistanceForMaxVolume>1000</iMaxDistanceForMaxVolume>
+		<iMinCutoffDistance>7000</iMinCutoffDistance>
+		<iMaxCutoffDistance>7000</iMaxCutoffDistance>
+		<bTaperForSoundtracks>0</bTaperForSoundtracks>
+		<iLengthOfSound>0</iLengthOfSound>
+		<fMinDryLevel>1.0</fMinDryLevel>
+		<fMaxDryLevel>1.0</fMaxDryLevel>
+		<fMinWetLevel>0.5</fMinWetLevel>
+		<fMaxWetLevel>0.5</fMaxWetLevel>
+		<iNotPlayPercent>0</iNotPlayPercent>
+	</Script3DSound>
+	<Script3DSound>
+		<ScriptID>AS3D_UN_UR_SNORT</ScriptID>
+		<SoundID>SND_UR_SNORT</SoundID>
+		<SoundType>GAME_SFX</SoundType>
+		<iMinVolume>85</iMinVolume>
+		<iMaxVolume>100</iMaxVolume>
+		<iPitchChangeDown>-2000</iPitchChangeDown>
+		<iPitchChangeUp>-1000</iPitchChangeUp>
+		<bLooping>0</bLooping>
+		<iMinTimeDelay>0</iMinTimeDelay>
+		<iMaxTimeDelay>0</iMaxTimeDelay>
+		<StartPosition>NONE</StartPosition>
+		<EndPosition>NONE</EndPosition>
+		<iMinVelocity>0</iMinVelocity>
+		<iMaxVelocity>0</iMaxVelocity>
+		<iMinDistanceFromListener>0</iMinDistanceFromListener>
+		<iMaxDistanceFromListener>0</iMaxDistanceFromListener>
+		<iMinDistanceForMaxVolume>500</iMinDistanceForMaxVolume>
+		<iMaxDistanceForMaxVolume>1000</iMaxDistanceForMaxVolume>
+		<iMinCutoffDistance>7000</iMinCutoffDistance>
+		<iMaxCutoffDistance>7000</iMaxCutoffDistance>
+		<bTaperForSoundtracks>0</bTaperForSoundtracks>
+		<iLengthOfSound>0</iLengthOfSound>
+		<fMinDryLevel>1.0</fMinDryLevel>
+		<fMaxDryLevel>1.0</fMaxDryLevel>
+		<fMinWetLevel>0.5</fMinWetLevel>
+		<fMaxWetLevel>0.5</fMaxWetLevel>
+		<iNotPlayPercent>0</iNotPlayPercent>
+	</Script3DSound>
+	<Script3DSound>
+		<ScriptID>AS3D_UN_UR_GRUNT</ScriptID>
+		<SoundID>SND_UR_GRUNT</SoundID>
+		<SoundType>GAME_SFX</SoundType>
+		<iMinVolume>85</iMinVolume>
+		<iMaxVolume>100</iMaxVolume>
+		<iPitchChangeDown>-2000</iPitchChangeDown>
+		<iPitchChangeUp>-1000</iPitchChangeUp>
+		<bLooping>0</bLooping>
+		<iMinTimeDelay>0</iMinTimeDelay>
+		<iMaxTimeDelay>0</iMaxTimeDelay>
+		<StartPosition>NONE</StartPosition>
+		<EndPosition>NONE</EndPosition>
+		<iMinVelocity>0</iMinVelocity>
+		<iMaxVelocity>0</iMaxVelocity>
+		<iMinDistanceFromListener>0</iMinDistanceFromListener>
+		<iMaxDistanceFromListener>0</iMaxDistanceFromListener>
+		<iMinDistanceForMaxVolume>500</iMinDistanceForMaxVolume>
+		<iMaxDistanceForMaxVolume>1000</iMaxDistanceForMaxVolume>
+		<iMinCutoffDistance>7000</iMinCutoffDistance>
+		<iMaxCutoffDistance>7000</iMaxCutoffDistance>
+		<bTaperForSoundtracks>0</bTaperForSoundtracks>
+		<iLengthOfSound>0</iLengthOfSound>
+		<fMinDryLevel>1.0</fMinDryLevel>
+		<fMaxDryLevel>1.0</fMaxDryLevel>
+		<fMinWetLevel>0.5</fMinWetLevel>
+		<fMaxWetLevel>0.5</fMaxWetLevel>
+		<iNotPlayPercent>0</iNotPlayPercent>
+	</Script3DSound>
+	<Script3DSound>
+		<ScriptID>AS3D_UN_UR_SNORT_IDLE</ScriptID>
+		<SoundID>SND_UR_SNORT</SoundID>
+		<SoundType>GAME_SFX</SoundType>
+		<iMinVolume>70</iMinVolume>
+		<iMaxVolume>90</iMaxVolume>
+		<iPitchChangeDown>-2000</iPitchChangeDown>
+		<iPitchChangeUp>-1000</iPitchChangeUp>
+		<bLooping>0</bLooping>
+		<iMinTimeDelay>0</iMinTimeDelay>
+		<iMaxTimeDelay>0</iMaxTimeDelay>
+		<StartPosition>NONE</StartPosition>
+		<EndPosition>NONE</EndPosition>
+		<iMinVelocity>0</iMinVelocity>
+		<iMaxVelocity>0</iMaxVelocity>
+		<iMinDistanceFromListener>0</iMinDistanceFromListener>
+		<iMaxDistanceFromListener>0</iMaxDistanceFromListener>
+		<iMinDistanceForMaxVolume>500</iMinDistanceForMaxVolume>
+		<iMaxDistanceForMaxVolume>1000</iMaxDistanceForMaxVolume>
+		<iMinCutoffDistance>7000</iMinCutoffDistance>
+		<iMaxCutoffDistance>7000</iMaxCutoffDistance>
+		<bTaperForSoundtracks>0</bTaperForSoundtracks>
+		<iLengthOfSound>0</iLengthOfSound>
+		<fMinDryLevel>1.0</fMinDryLevel>
+		<fMaxDryLevel>1.0</fMaxDryLevel>
+		<fMinWetLevel>0.5</fMinWetLevel>
+		<fMaxWetLevel>0.5</fMaxWetLevel>
+		<iNotPlayPercent>75</iNotPlayPercent>
 	</Script3DSound>
 	<Script3DSound>
 		<ScriptID>AS3D_IMPROV_CRAB_MOVE</ScriptID>

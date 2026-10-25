@@ -4,6 +4,7 @@
 <!-- Copyright Firaxis Games 2005 -->
 <!-- -->
 <!-- AudioDefines -->
+<!-- 7.19.1: SND_UR_BELLOW, SND_UR_SNORT, SND_UR_GRUNT fuer den Ur (UNIT_UR), Dateien Sounds/Units/Ur*.wav. Keine Kommentare innerhalb von SoundDatas: der Sound-Lader liest sie als Eintrag und das Spiel startet nicht. -->
 <AudioDefines xmlns="x-schema:AudioDefinesSchema.xml">
 	<SoundDatas>
 		<SoundData>
@@ -7695,6 +7696,27 @@
 		<SoundData>
 			<SoundID>SND_COWS_RES_GRUNT</SoundID>
 			<Filename>Sounds/Units/CowsResGrunt</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_UR_BELLOW</SoundID>
+			<Filename>Sounds/Units/UrBellow</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_UR_SNORT</SoundID>
+			<Filename>Sounds/Units/UrSnort</Filename>
+			<LoadType>DYNAMIC_RES</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
+		<SoundData>
+			<SoundID>SND_UR_GRUNT</SoundID>
+			<Filename>Sounds/Units/UrGrunt</Filename>
 			<LoadType>DYNAMIC_RES</LoadType>
 			<bIsCompressed>1</bIsCompressed>
 			<bInGeneric>1</bInGeneric>

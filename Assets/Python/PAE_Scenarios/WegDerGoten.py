@@ -766,17 +766,17 @@ def onFirstContact(argsList):
 	#Erstellen einer aktuellen Punktliste der GerVandanen.
 	#[ABFRAGE] Ist iHasMetTeamY Erster? -> DANN (A)
 	#[ABFRAGE] Steht iHasMetTeamY im Mittelfeld? -> DANN (B)
-	#[ABFRAGE] Ist iHasMetTeamY Letzter? -> DANN (C)
+	#[ABFRAGE] Ist iHasMetTeamY Letzter oder Vorletzter? -> DANN (C) (7.19.1, vorher nur Letzter)
 	# Die Hauptstadt [get.Capitalplot] wird aufgedeckt
 	if iHasMetTeamY in lGerVandalen:
-		iScoreLast = 0
-		iScoreBest = 0
+		lScores = []
 		for iPlayer in lGerVandalen:
 			if gc.getPlayer(iPlayer).isAlive():
-				if iScoreLast == 0 or CyGame().getPlayerScore(iPlayer) < iScoreLast:
-					iScoreLast = CyGame().getPlayerScore(iPlayer)
-				if CyGame().getPlayerScore(iPlayer) > iScoreBest:
-					iScoreBest = CyGame().getPlayerScore(iPlayer)
+				lScores.append(CyGame().getPlayerScore(iPlayer))
+		lScores.sort()
+		iScoreBest = lScores[-1]
+		# Punkte des Vorletzten (bei nur einem Volk: des Letzten)
+		iScoreLast = lScores[min(1, len(lScores) - 1)]
 
 		# ***TEST***
 		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Punkte Team",CyGame().getPlayerScore(iHasMetTeamY))), None, 2, None, ColorTypes(10), 0, 0, False, False)
@@ -786,35 +786,35 @@ def onFirstContact(argsList):
 		if iHasMetTeamY == 9:
 			if iScoreBest == CyGame().getPlayerScore(iHasMetTeamY):
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_VANDALEN_1", (gc.getPlayer(iHasMetTeamY).getName(), ))
-			elif iScoreLast == CyGame().getPlayerScore(iHasMetTeamY):
+			elif CyGame().getPlayerScore(iHasMetTeamY) <= iScoreLast:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_VANDALEN_3", (gc.getPlayer(iHasMetTeamY).getName(), ))
 			else:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_VANDALEN_2", (gc.getPlayer(iHasMetTeamY).getName(), ))
 		elif iHasMetTeamY == 2:
 			if iScoreBest == CyGame().getPlayerScore(iHasMetTeamY):
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_WARNEN_1", (gc.getPlayer(iHasMetTeamY).getName(), ))
-			elif iScoreLast == CyGame().getPlayerScore(iHasMetTeamY):
+			elif CyGame().getPlayerScore(iHasMetTeamY) <= iScoreLast:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_WARNEN_3", (gc.getPlayer(iHasMetTeamY).getName(), ))
 			else:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_WARNEN_2", (gc.getPlayer(iHasMetTeamY).getName(), ))
 		elif iHasMetTeamY == 4:
 			if iScoreBest == CyGame().getPlayerScore(iHasMetTeamY):
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_HERMUN_1", (gc.getPlayer(iHasMetTeamY).getName(), ))
-			elif iScoreLast == CyGame().getPlayerScore(iHasMetTeamY):
+			elif CyGame().getPlayerScore(iHasMetTeamY) <= iScoreLast:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_HERMUN_3", (gc.getPlayer(iHasMetTeamY).getName(), ))
 			else:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_HERMUN_2", (gc.getPlayer(iHasMetTeamY).getName(), ))
 		elif iHasMetTeamY == 1:
 			if iScoreBest == CyGame().getPlayerScore(iHasMetTeamY):
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_CHERUSK_1", (gc.getPlayer(iHasMetTeamY).getName(), ))
-			elif iScoreLast == CyGame().getPlayerScore(iHasMetTeamY):
+			elif CyGame().getPlayerScore(iHasMetTeamY) <= iScoreLast:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_CHERUSK_3", (gc.getPlayer(iHasMetTeamY).getName(), ))
 			else:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_CHERUSK_2", (gc.getPlayer(iHasMetTeamY).getName(), ))
 		elif iHasMetTeamY == 3:
 			if iScoreBest == CyGame().getPlayerScore(iHasMetTeamY):
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_MARKO_1", (gc.getPlayer(iHasMetTeamY).getName(), ))
-			elif iScoreLast == CyGame().getPlayerScore(iHasMetTeamY):
+			elif CyGame().getPlayerScore(iHasMetTeamY) <= iScoreLast:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_MARKO_3", (gc.getPlayer(iHasMetTeamY).getName(), ))
 			else:
 				szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_CONTACT_MARKO_2", (gc.getPlayer(iHasMetTeamY).getName(), ))

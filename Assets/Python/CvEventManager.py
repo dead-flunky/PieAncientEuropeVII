@@ -3428,25 +3428,31 @@ class CvEventManager:
 					if pWinner.isHasPromotion(iPromoFuror1):
 							iPromoFuror2 = gc.getInfoTypeForString('PROMOTION_FUROR2')
 							iPromoFuror3 = gc.getInfoTypeForString('PROMOTION_FUROR3')
-							# ------- Furor germanicus / teutonicus: 30% / 20% / 10% Chance
+							# ------- Furor germanicus / teutonicus
+							# 7.19.1: Chance haengt vom eigenen Schaden ab: Schaden x 3/2/1 / 10 (Furor I/II/III), unverletzt kein Risiko
 							iWinnerST = pWinner.baseCombatStr()
 							iLoserST = pLoser.baseCombatStr()
 							# weak units without death calc (eg animal)
 							# enemy units should be equal
 							if iLoserST >= (iWinnerST / 5) * 4:
-									iChanceSuicide = 3
+									iFactor = 3
 									if pWinner.isHasPromotion(iPromoFuror3):
-											iChanceSuicide = 1
+											iFactor = 1
 									elif pWinner.isHasPromotion(iPromoFuror2):
-											iChanceSuicide = 2
+											iFactor = 2
 
-									if CvUtil.myRandom(10, "Furor") < iChanceSuicide:
+									if CvUtil.myRandom(100, "Furor") < pWinner.getDamage() * iFactor / 10:
 											pWinner.kill(True, -1)
 											bWinnerIsDead = True
 											if pWinnerPlayer.isHuman():
 													CyInterface().addMessage(iWinnerPlayer, True, 5,
 																									 CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_FUROR_SUICIDE", (pWinner.getName(), 0)),
 																									 None, 2, pWinner.getButton(), ColorTypes(7), pWinner.getX(), pWinner.getY(), True, True)
+											# 7.19.1: auch der Verlierer erfaehrt, dass der Sieger gestorben ist
+											if pLoserPlayer.isHuman():
+													CyInterface().addMessage(iLoserPlayer, True, 5,
+																									 CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_FUROR_SUICIDE_ENEMY", (pWinner.getName(), 0)),
+																									 None, 2, pWinner.getButton(), ColorTypes(8), pWinner.getX(), pWinner.getY(), True, True)
 					
 					#### ---- Meldung für Auflösung Brander ---- ####
 					iPromoBrander = gc.getInfoTypeForString("PROMOTION_BRANDER")
