@@ -14,6 +14,7 @@ import PyHelpers
 import PAE_City
 import PAE_Unit
 import PAE_Popup
+import PAE_Lists as L
 
 # Defines
 gc = CyGlobalContext()
@@ -784,7 +785,7 @@ def doErdbeben(iX, iY):
 																iPopAlt = pCity.getPopulation()
 																if iBetrag < 2:
 																		if iPopAlt < 6:
-																				doDestroyCityWonders(pCity, 100, feat_erdbeben)
+																				doDestroyCityWonders(pCity, 100, feat_erdbeben, False)
 																				doKillUnits(loopPlot, 100)
 																				pCity.kill()
 																				bCityIsGone = True
@@ -1795,7 +1796,8 @@ def doDestroyCityBuildings(pCity, iChance):
 				iRange = gc.getNumBuildingInfos()
 				bDestroyed = False
 				for iBuilding in range(iRange):
-						if pCity.getNumRealBuilding(iBuilding):
+						# PAE 7.19.2: passive Spielgebaeude nie zerstoeren
+						if pCity.getNumRealBuilding(iBuilding) and iBuilding not in L.LDoNotDestroy:
 								pBuilding = gc.getBuildingInfo(iBuilding)
 								if not isWorldWonderClass(pBuilding.getBuildingClassType()) and not pBuilding.isCapital():
 										if CvUtil.myRandom(100, "destroyCityBuildings") < iChance:
@@ -1805,6 +1807,9 @@ def doDestroyCityBuildings(pCity, iChance):
 												if pOwner.isHuman():
 														CyInterface().addMessage(pOwner.getID(), True, 12, CyTranslator().getText("TXT_KEY_DISASTER_DESTROYED_BUILDING", (pCity.getName(),
 																						pBuilding.getDescription())), None, 2, pBuilding.getButton(), ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
+				# PAE 7.19.2: eingestuerzte Gebaeude hinterlassen Stadtruinen
+				if bDestroyed:
+						pCity.setNumRealBuilding(L.BUILDING_CITY_RUINS, 1)
 				PAE_City.doCheckCityState(pCity)
 				PAE_City.doCheckTraitBuildings(pCity)
 				PAE_City.doCheckGlobalTraitBuildings(iOwner)
@@ -1815,7 +1820,8 @@ def doDestroyCityBuildings(pCity, iChance):
 				# iFeatureType = Art der Katastrophe
 
 
-def doDestroyCityWonders(pCity, iChance, iFeatureType):
+# 7.19.2 bRuins False wenn die Stadt danach zerstoert wird
+def doDestroyCityWonders(pCity, iChance, iFeatureType, bRuins=True):
 		if pCity.getNumBuildings() > 0:
 				iOwner = pCity.getOwner()
 				iFeature_Erdbeben = gc.getInfoTypeForString("FEATURE_ERDBEBEN")
@@ -1827,9 +1833,11 @@ def doDestroyCityWonders(pCity, iChance, iFeatureType):
 				for iBuilding in range(iRange):
 						if iBuilding not in LDoNotDestroy:
 								pBuilding = gc.getBuildingInfo(iBuilding)
-								if pCity.getNumBuilding(iBuilding) and isWorldWonderClass(pBuilding.getBuildingClassType()):
+								if pCity.getNumRealBuilding(iBuilding) and isWorldWonderClass(pBuilding.getBuildingClassType()):
 										if CvUtil.myRandom(100, "destroyWW") < iChance:
 												pCity.setNumRealBuilding(iBuilding, 0)
+												if bRuins:
+														doWonderRuins(pCity, iBuilding, iFeatureType == iFeature_Erdbeben)
 												# Messages
 												pOwner = gc.getPlayer(iOwner)
 												iOwnerTeam = pOwner.getTeam()
@@ -1851,6 +1859,99 @@ def doDestroyCityWonders(pCity, iChance, iFeatureType):
 																				1), pCity.getName(), pBuilding.getDescription())), "AS2D_PLAGUE", 2, pBuilding.getButton(), ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
 
 				# iChance = Wahrscheinlichkeit, dass eine Unit gekillt wird
+
+
+# 7.19.2 Wunderruinen
+# Liste der zerstoerten Wunder im ScriptData des Stadtfelds Key wr, bleibt bei Eroberung erhalten
+def getWonderRuins(pCity):
+		if pCity.getNumRealBuilding(L.BUILDING_CITY_RUINS_WONDER) == 0:
+				return []
+		return CvUtil.getScriptData(pCity.plot(), ["wr"], [])
+
+
+# Gold fuer Wiederaufbau und Verkauf, Haemmer des Reparaturauftrags
+def getWonderRepairCost(iPlayer, iWonder):
+		return gc.getPlayer(iPlayer).getBuildingProductionNeeded(iWonder) / 2
+
+
+def _removeWonderRuin(pCity, iWonder):
+		lWonders = list(getWonderRuins(pCity))
+		if iWonder in lWonders:
+				lWonders.remove(iWonder)
+		if lWonders:
+				CvUtil.addScriptData(pCity.plot(), "wr", lWonders)
+		else:
+				CvUtil.removeScriptData(pCity.plot(), "wr")
+				pCity.setNumRealBuilding(L.BUILDING_CITY_RUINS_WONDER, 0)
+
+
+# Wunder wurde zerstoert: Ruinen setzen, Mensch bekommt Popup, KI wuerfelt
+def doWonderRuins(pCity, iWonder, bErdbeben):
+		iPlayer = pCity.getOwner()
+		pPlayer = gc.getPlayer(iPlayer)
+		lWonders = list(getWonderRuins(pCity))
+		if iWonder not in lWonders:
+				lWonders.append(iWonder)
+		CvUtil.addScriptData(pCity.plot(), "wr", lWonders)
+		pCity.setNumRealBuilding(L.BUILDING_CITY_RUINS_WONDER, 1)
+
+		iCost = getWonderRepairCost(iPlayer, iWonder)
+		bGold = pPlayer.getGold() >= iCost
+		if pPlayer.isHuman():
+				if bErdbeben:
+						szText = CyTranslator().getText("TXT_KEY_POPUP_WONDER_DESTROYED_ERDBEBEN", (gc.getBuildingInfo(iWonder).getDescription(), pCity.getName()))
+				else:
+						szText = CyTranslator().getText("TXT_KEY_POPUP_WONDER_DESTROYED", (gc.getBuildingInfo(iWonder).getDescription(), pCity.getName()))
+				popupInfo = CyPopupInfo()
+				popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
+				popupInfo.setText(szText)
+				popupInfo.setOnClickedPythonCallback("popupWonderRuins")
+				popupInfo.setData1(pCity.getID())
+				popupInfo.setData2(iWonder)
+				popupInfo.setData3(int(bGold))
+				if bGold:
+						popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_WONDER_REBUILD_GOLD", (iCost,)), gc.getBuildingInfo(iWonder).getButton())
+				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_WONDER_SELL", (iCost,)), ",Art/Interface/Buttons/WorldBuilder/Gold.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,13")
+				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_WONDER_RUINS", ()), gc.getBuildingInfo(L.BUILDING_REPAIR_WONDER).getButton())
+				popupInfo.addPopup(iPlayer)
+		else:
+				lChoices = [1, 2]
+				if bGold:
+						lChoices.append(0)
+				doWonderRuinsChoice(iPlayer, pCity.getID(), iWonder, lChoices[CvUtil.myRandom(len(lChoices), "doWonderRuins_AI")])
+
+
+# Netzmeldung 778 und KI: 0 sofort mit Gold aufbauen, 1 Reste verkaufen, 2 Ruinen bleiben
+def doWonderRuinsChoice(iPlayer, iCityID, iWonder, iChoice):
+		pPlayer = gc.getPlayer(iPlayer)
+		pCity = pPlayer.getCity(iCityID)
+		if pCity.isNone() or iWonder not in getWonderRuins(pCity):
+				return
+		iCost = getWonderRepairCost(iPlayer, iWonder)
+		if iChoice == 0:
+				if pPlayer.getGold() >= iCost:
+						pPlayer.changeGold(-iCost)
+						_removeWonderRuin(pCity, iWonder)
+						pCity.setNumRealBuilding(iWonder, 1)
+		elif iChoice == 1:
+				pPlayer.changeGold(iCost)
+				_removeWonderRuin(pCity, iWonder)
+
+
+# Reparaturauftrag fertig: erstes Wunder der Liste zurueck
+def doRepairWonder(pCity):
+		lWonders = getWonderRuins(pCity)
+		if not lWonders:
+				return
+		iWonder = lWonders[0]
+		iPlayer = pCity.getOwner()
+		pPlayer = gc.getPlayer(iPlayer)
+		_removeWonderRuin(pCity, iWonder)
+		pCity.setNumRealBuilding(iWonder, 1)
+		if pPlayer.isHuman():
+				pBuilding = gc.getBuildingInfo(iWonder)
+				CyInterface().addMessage(iPlayer, True, 12, CyTranslator().getText("TXT_KEY_MESSAGE_WONDER_REPAIRED", (pBuilding.getDescription(), pCity.getName())),
+						"AS2D_WELOVEKING", 2, pBuilding.getButton(), ColorTypes(8), pCity.getX(), pCity.getY(), True, True)
 
 
 # Kill or hurt units
@@ -1928,6 +2029,9 @@ def doDestroyWalls(pCity):
 								CyInterface().addMessage(gc.getPlayer(iPlayer).getID(), True, 12, CyTranslator().getText("TXT_KEY_DISASTER_DESTROYED_BUILDING",
 												(pCity.getName(), pBuilding.getDescription())), None, 2, pBuilding.getButton(), ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
 
+		# PAE 7.19.2: eingestuerzte Mauern hinterlassen Stadtruinen
+		if bDestroyed:
+				pCity.setNumRealBuilding(L.BUILDING_CITY_RUINS, 1)
 		if bDestroyed and pCity.getProductionProcess() != -1:
 				pCity.clearOrderQueue()
 
@@ -1998,6 +2102,9 @@ def doOracleShowsDisaster(iX, iY):
 # Hungersnot: -50% Weltbevölkerung (Pop/2) / if GAMEOPTION_PAE_APOCALYPSE: Pop = 2
 # Pest: Cities Pop > 5 (if such cities exist after 50% pop loss)
 def doGlobalDisaster():
+		# 7.19.2 KI Siegstrategie neu wie nach einem dunklen Zeitalter
+		gc.getGame().doAIVictoryStrategyCut()
+
 		iRange = gc.getMAX_PLAYERS()
 		for iPlayer in range(iRange):
 			pPlayer = gc.getPlayer(iPlayer)

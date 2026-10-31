@@ -839,7 +839,7 @@ class WBUnitScreen:
 						for i in xrange(pPlot.getNumUnits()):   # Search mark (why not simply use pNewUnit object?!)
 								pUnitX = pPlot.getUnit(i)
 								if CvUtil.getScriptData(pUnitX, ["PlatyUnit"], 0) == 1:
-										pUnitX.removeScriptData(pUnitX, "PlatyUnit")
+										CvUtil.removeScriptData(pUnitX, "PlatyUnit")
 										break
 						self.interfaceScreen(pUnitX)
 				else:

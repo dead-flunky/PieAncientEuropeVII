@@ -684,6 +684,7 @@ class CvPlayerDesc:
 				self.isPlayableCiv = 1
 				self.isMinorNationCiv = 0
 				self.isWatchingCiv = 0 # PB Mod, Beobachter Ziv
+				self.iFreeLeader = 0  # 7.19.2 freie Leaderwahl
 				self.iStartingGold = 0
 				self.iStartingX = -1
 				self.iStartingY = -1
@@ -741,7 +742,9 @@ class CvPlayerDesc:
 						if(civDesc.encode(fileencoding) == defaultDesc.encode(fileencoding)):
 								f.write("\tCivDesc=%s\n" % (civInfo.getTextKey().encode(fileencoding)))
 						else:
-								descKey = findKey(CivDescKeys, civDesc)
+								# 7.19.2 eigenen TXT_KEY bevorzugen
+								descKey = pPlayer.getCivilizationDescriptionKey()
+								if not descKey.startswith("TXT_KEY_"): descKey = findKey(CivDescKeys, civDesc)
 								if(descKey):
 										f.write("\tCivDesc=%s\n" % (descKey.encode(fileencoding)))
 								else:
@@ -750,7 +753,9 @@ class CvPlayerDesc:
 						if(civShortDesc == defaultShortDesc):
 								f.write("\tCivShortDesc=%s\n" % (civInfo.getShortDescriptionKey().encode(fileencoding)))
 						else:
-								shortDescKey = findKey(CivDescKeys, civShortDesc)
+								# 7.19.2 eigenen TXT_KEY bevorzugen
+								shortDescKey = pPlayer.getCivilizationShortDescriptionKey()
+								if not shortDescKey.startswith("TXT_KEY_"): shortDescKey = findKey(CivDescKeys, civShortDesc)
 								if(shortDescKey):
 										f.write("\tCivShortDesc=%s\n" % (shortDescKey.encode(fileencoding)))
 								else:
@@ -759,7 +764,9 @@ class CvPlayerDesc:
 						if(civAdjective == defaultAdjective):
 								f.write("\tCivAdjective=%s\n" % (pPlayer.getCivilizationAdjectiveKey().encode(fileencoding)))
 						else:
-								adjectiveKey = findKey(CivAdjectiveKeys, civAdjective)
+								# 7.19.2 eigenen TXT_KEY bevorzugen
+								adjectiveKey = pPlayer.getCivilizationAdjectiveKey()
+								if not adjectiveKey.startswith("TXT_KEY_"): adjectiveKey = findKey(CivAdjectiveKeys, civAdjective)
 								if(adjectiveKey):
 										f.write("\tCivAdjective=%s\n" % (adjectiveKey.encode(fileencoding)))
 								else:
@@ -817,8 +824,15 @@ class CvPlayerDesc:
 								f.write("\tStateReligionUnit=%d\n" % (pPlayer.getStateReligionUnitProductionModifier()))
 						if pPlayer.getStateReligionBuildingProductionModifier() != 0:
 								f.write("\tStateReligionBuilding=%d\n" % (pPlayer.getStateReligionBuildingProductionModifier()))
-						if pPlayer.getScriptData() != "":
-								f.write("\tScriptData=%s\n" % (pPlayer.getScriptData()))
+						# 7.19.2 FreeLeader als eigene Zeile, nicht in ScriptData
+						szScriptData = pPlayer.getScriptData()
+						if CvUtil.getScriptData(pPlayer, ["FL"], 0) == 1:
+								f.write("\tFreeLeader=1\n")
+								dData = CvUtil.getScriptData(pPlayer)
+								dData.pop("FL", None)
+								szScriptData = CvUtil.encode_script_data(dData)
+						if szScriptData != "":
+								f.write("\tScriptData=%s\n" % (szScriptData))
 				f.write("EndPlayer\n")
 
 		def read(self, f):
@@ -915,6 +929,12 @@ class CvPlayerDesc:
 								v = parser.findTokenValue(toks, "MinorNationStatus")
 								if v != -1:
 										self.isMinorNationCiv = int(v)
+										continue
+
+								# 7.19.2 freie Leaderwahl
+								v = parser.findTokenValue(toks, "FreeLeader")
+								if v != -1:
+										self.iFreeLeader = int(v)
 										continue
 
 								# PB Mod Beobachter Ziv #
@@ -2359,6 +2379,14 @@ class CvWBDesc:
 						pWBPlayer.aaiAttitudeExtras = filterPlayerIds2(pWBPlayer.aaiAttitudeExtras, barb_idWB)
 
 						pPlayer.setGold(pWBPlayer.iStartingGold)
+
+						# 7.19.2 TXT_KEYs aus dem Szenario setzen damit die grammatischen Formen erhalten bleiben
+						szCivDesc = szCivShort = szCivAdj = u""
+						if pWBPlayer.szCivDesc.startswith("TXT_KEY_"): szCivDesc = pWBPlayer.szCivDesc
+						if pWBPlayer.szCivShortDesc.startswith("TXT_KEY_"): szCivShort = pWBPlayer.szCivShortDesc
+						if pWBPlayer.szCivAdjective.startswith("TXT_KEY_"): szCivAdj = pWBPlayer.szCivAdjective
+						if szCivDesc or szCivShort or szCivAdj:
+								pPlayer.setCivName(szCivDesc, szCivShort, szCivAdj)
 						if ((pWBPlayer.iStartingX != -1) and (pWBPlayer.iStartingY != -1)):
 								pPlayer.setStartingPlot(CyMap().plot(pWBPlayer.iStartingX, pWBPlayer.iStartingY), True)
 
@@ -2389,6 +2417,9 @@ class CvWBDesc:
 						# pPlayer.changeStateReligionUnitProductionModifier(pWBPlayer.iStateReligionUnit)
 						# pPlayer.changeStateReligionBuildingProductionModifier(pWBPlayer.iStateReligionBuilding)
 						pPlayer.setScriptData(pWBPlayer.szScriptData)  # Usage of CvUtil.setScriptData would be wrong!
+						# 7.19.2 freie Leaderwahl, Popup in onGameStart
+						if pWBPlayer.iFreeLeader == 1:
+								CvUtil.addScriptData(pPlayer, "FL", 1)
 
 				# cities
 				for pDesc in self.plotDesc:

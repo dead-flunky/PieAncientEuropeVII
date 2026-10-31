@@ -146,6 +146,7 @@ protected:
 	bool AI_targetCity(int iFlags = 0);
 	bool AI_targetBarbCity();
 	bool AI_bombardCity();
+	bool AI_siegeCity(); // 7.19.2
 	bool AI_cityAttack(int iRange, int iOddsThreshold, bool bFollow = false);
 	bool AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack = 0, bool bFollow = false);
 	bool AI_rangeAttack(int iRange);

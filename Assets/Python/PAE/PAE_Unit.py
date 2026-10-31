@@ -873,8 +873,8 @@ def canUpgradeUnit(pUnit):
 		iUnitType = pUnit.getUnitType()
 		iNewUnit = -1
 
-		if iUnitType in L.LNoRankUnits:
-				return -1
+		# PAE 7.19.2: Einheiten ohne Raenge (L.LNoRankUnits) nur ueber ausdrueckliche Zeilen (z. B. Schwerer Reiter -> Bucellarii)
+		bNoRank = iUnitType in L.LNoRankUnits
 
 		eMounted = gc.getInfoTypeForString("UNITCOMBAT_MOUNTED")
 		eBonus = gc.getInfoTypeForString("BONUS_HORSE")
@@ -886,12 +886,18 @@ def canUpgradeUnit(pUnit):
 		if iCiv in L.LGreeks:
 				iCiv = gc.getInfoTypeForString("CIVILIZATION_GREECE")
 
+		# Praetorianer Check, im 2 Jhd. n. Chr. wurden Praetorianer abgeschafft
+		# PAE 7.19.2: nach Grenzheer keine Belobigung von und zu Praetorianern, die restlichen Zeilen gelten weiter (vorher Abbruch der ganzen Liste)
+		bGrenzheer = pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER"))
+		if bGrenzheer and iUnitType in L.LPraetorians:
+				return -1
+
 		for data in L.LRankUnits:
 				if iCiv == data[0] or data[0] == -2:
-						# Praetorianer Check, im 2 Jhd. n. Chr. wurden Praetorianer abgeschafft
-						if iUnitType in L.LPraetorians or data[1] in L.LPraetorians or data[2] in L.LPraetorians:
-								if pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")):
-										return -1
+						if bNoRank and data[1] != iUnitType:
+								continue
+						if bGrenzheer and data[2] in L.LPraetorians:
+								continue
 
 						if iUnitType == data[2]:
 								continue
@@ -901,8 +907,9 @@ def canUpgradeUnit(pUnit):
 									or data[1] == -2 and pUnit.getUnitCombatType() == eMounted
 								):
 								# neue Unit darf nicht schwächer sein als die alte
+								# PAE 7.19.2: nur diese Zeile ueberspringen (vorher Abbruch, z. B. Sparta_2 -> Sparta_3 nie moeglich)
 								if gc.getUnitInfo(iUnitType).getCombat() > gc.getUnitInfo(data[2]).getCombat():
-										return -1
+										continue
 								# bestimmte Promotion erforderlich
 								if pUnit.isHasPromotion(data[3]):
 										if pTeam.isHasTech(gc.getUnitInfo(data[2]).getPrereqAndTech()):
@@ -915,6 +922,13 @@ def canUpgradeUnit(pUnit):
 def getUpgradeUnit(iPlayer, iUnitType):
 		pPlayer = gc.getPlayer(iPlayer)
 		iCiv = pPlayer.getCivilizationType()
+		# PAE 7.19.2: Etrusker = Rom, Griechen wie bei getUpgradeUnits (vorher keine Vorschau)
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_ETRUSCANS"):
+				iCiv = gc.getInfoTypeForString("CIVILIZATION_ROME")
+		if iCiv in L.LGreeks:
+				iCiv = gc.getInfoTypeForString("CIVILIZATION_GREECE")
+		# PAE 7.19.2: iMounted war nicht definiert (NameError im Hilfetext, z. B. Belobigung zum Strategos)
+		iMounted = gc.getInfoTypeForString("UNITCOMBAT_MOUNTED")
 		iNewUnit = -1
 		
 		LPromo = [
@@ -937,8 +951,142 @@ def getUpgradeUnit(iPlayer, iUnitType):
 
 		return iNewUnit
 
+# PAE 7.19.2: alle gueltigen Belobigungen einer Einheit als Liste von (iNewUnit, iPromo)
+# Gleicher Check fuer die Buttons (CvMainInterface) und die Ausfuehrung (705, 751)
+# bIgnoreReq: auch Ziele, fuer die nur Tech oder Pferde fehlen (ausgegraute Buttons, Rangstopp in doRankPromo)
+def getUpgradeUnits(pUnit, bIgnoreReq=False):
+		lUpgrades = []
+		if pUnit is None or pUnit.isNone():
+				return lUpgrades
+		iUnitType = pUnit.getUnitType()
+		# PAE 7.19.2: Einheiten ohne Raenge (L.LNoRankUnits) nur ueber ausdrueckliche Zeilen (z. B. Schwerer Reiter -> Bucellarii)
+		bNoRank = iUnitType in L.LNoRankUnits
+		pPlayer = gc.getPlayer(pUnit.getOwner())
+		pTeam = gc.getTeam(pPlayer.getTeam())
+		eMounted = gc.getInfoTypeForString("UNITCOMBAT_MOUNTED")
 
-def doUpgradeRang(iPlayer, iUnit):
+		iCivType = pUnit.getCivilizationType()
+		iCiv = iCivType
+		# Etrusker = Rom
+		if iCivType == gc.getInfoTypeForString("CIVILIZATION_ETRUSCANS"):
+				iCiv = gc.getInfoTypeForString("CIVILIZATION_ROME")
+		# Griechen
+		if iCivType in L.LGreeks:
+				iCiv = gc.getInfoTypeForString("CIVILIZATION_GREECE")
+
+		# Praetorianer Check, im 2 Jhd. n. Chr. wurden Praetorianer abgeschafft
+		# PAE 7.19.2: nach Grenzheer keine Belobigung von und zu Praetorianern, die restlichen Zeilen gelten weiter (vorher Abbruch der ganzen Liste)
+		bGrenzheer = pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER"))
+		if bGrenzheer and iUnitType in L.LPraetorians:
+				return lUpgrades
+
+		for data in L.LRankUnits:
+				if iCiv == data[0] or data[0] == -2:
+						if bNoRank and data[1] != iUnitType:
+								continue
+						if bGrenzheer and data[2] in L.LPraetorians:
+								continue
+
+						# keine Belobigung zur gleichen Einheit
+						if iUnitType == data[2]:
+								continue
+
+						if (iUnitType == data[1]
+									or data[1] == -1 and pUnit.getUnitCombatType() in L.LMeleeCombats
+									or data[1] == -2 and pUnit.getUnitCombatType() == eMounted
+								):
+								# neue Unit darf nicht schwaecher sein als die alte
+								# PAE 7.19.2: nur diese Zeile ueberspringen (vorher Abbruch, z. B. Sparta_2 -> Sparta_3 nie moeglich)
+								if gc.getUnitInfo(iUnitType).getCombat() > gc.getUnitInfo(data[2]).getCombat():
+										continue
+								# bestimmte Promotion erforderlich
+								if pUnit.isHasPromotion(data[3]):
+										if bIgnoreReq or isPromoReqOK(pUnit, data[2]):
+												lUpgrades.append((data[2], data[3]))
+		return lUpgrades
+
+# PAE 7.19.2: Tech der Zieleinheit vorhanden
+def isPromoTechOK(pUnit, iNewUnit):
+		if iNewUnit < 0:
+				return True
+		return gc.getTeam(pUnit.getTeam()).isHasTech(gc.getUnitInfo(iNewUnit).getPrereqAndTech())
+
+# PAE 7.19.2: Tech und Pferde fuer die Zieleinheit vorhanden
+def isPromoReqOK(pUnit, iNewUnit):
+		return isPromoTechOK(pUnit, iNewUnit) and isPromoBonusOK(pUnit, iNewUnit)
+
+# PAE 7.19.2: Tooltip-Zeilen fuer fehlende Tech/Pferde einer Belobigung
+def getPromoReqText(pUnit, iNewUnit):
+		sText = u""
+		if not isPromoTechOK(pUnit, iNewUnit):
+				sText += CyTranslator().getText("[NEWLINE][ICON_BULLET]", ()) + CyTranslator().getText("TXT_KEY_MESSAGE_RANK_TECH_INFO", (gc.getTechInfo(gc.getUnitInfo(iNewUnit).getPrereqAndTech()).getDescription(),))
+		if not isPromoBonusOK(pUnit, iNewUnit):
+				sText += CyTranslator().getText("[NEWLINE][ICON_BULLET]", ()) + CyTranslator().getText("TXT_KEY_MESSAGE_RANK_BONUS_INFO", ("",))
+		return sText
+
+# PAE 7.19.2: berittene Zieleinheit oder Zieleinheit mit Pferden im XML (z. B. Streitwagen) braucht Pferde
+def isPromoBonusOK(pUnit, iNewUnit):
+		if iNewUnit < 0:
+				return True
+		eHorse = gc.getInfoTypeForString("BONUS_HORSE")
+		pInfo = gc.getUnitInfo(iNewUnit)
+		if pInfo.getUnitCombatType() != gc.getInfoTypeForString("UNITCOMBAT_MOUNTED") and pInfo.getPrereqAndBonus() != eHorse:
+				return True
+		return gc.getPlayer(pUnit.getOwner()).hasBonus(eHorse)
+
+# PAE 7.19.2: Belobigung zu Einheiten aus L.LCapitalPromoUpUnits nur in eigener Hauptstadt oder Stadt mit Provinzpalast/Praefektur
+def isPromoPlotOK(pUnit, iNewUnit):
+		if iNewUnit not in L.LCapitalPromoUpUnits:
+				return True
+		pPlot = pUnit.plot()
+		if not pPlot.isCity():
+				return False
+		pCity = pPlot.getPlotCity()
+		if pCity.getOwner() != pUnit.getOwner():
+				return False
+		return (pCity.isCapital() or pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_PROVINZPALAST"))
+						or pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_PRAEFECTUR")))
+
+# PAE 7.19.2: Grund fuer ausgegraute Belobigung (ModNetMessage 698): 3 = Tech, 1 = Pferde, 2 = Gold, -1 = Hauptstadt/Provinz
+def getPromoInfoReason(pUnit, iNewUnit, bGold):
+		if not isPromoTechOK(pUnit, iNewUnit):
+				return 3
+		if not isPromoBonusOK(pUnit, iNewUnit):
+				return 1
+		if bGold and isPromoPlotOK(pUnit, iNewUnit) and gc.getPlayer(pUnit.getOwner()).getGold() < 30:
+				return 2
+		return -1
+
+# PAE 7.19.2: Veteranenbelobigung (ModNetMessage 705) erlaubt? Gleiche Bedingungen wie die Buttons in CvMainInterface
+def canUpgradeVeteran(pUnit, iNewUnit):
+		if pUnit is None or pUnit.isNone() or iNewUnit == -1:
+				return False
+		if pUnit.getDomainType() != DomainTypes.DOMAIN_LAND:
+				return False
+		if not isPromoPlotOK(pUnit, iNewUnit):
+				return False
+		# LEGION zu Praetorians
+		if iNewUnit == gc.getInfoTypeForString("UNIT_PRAETORIAN") and pUnit.getUnitType() in L.LUnits4Praetorians:
+				if pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT4")):
+						if not gc.getTeam(pUnit.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")):
+								return True
+		for (iUnitLoop, iPromo) in getUpgradeUnits(pUnit):
+				if iUnitLoop == iNewUnit and iPromo in L.LVeteranForbiddenPromos:
+						return True
+		return False
+
+
+# PAE 7.19.2: gibt es eine Rang-Belobigung (751)? Veteranen-Ziele (L.LVeteranForbiddenPromos, Button 705) zaehlen nicht,
+# damit z. B. Legion -> Praetorianer (COMBAT4) den Rangaufstieg zum Optio nicht blockiert (doRankPromo)
+# Fehlende Tech/Pferde zaehlen nicht: der Rang stoppt trotzdem, der Button ist dann ausgegraut
+def canUpgradeRang(pUnit):
+		for (iNewUnit, iPromo) in getUpgradeUnits(pUnit, True):
+				if iPromo not in L.LVeteranForbiddenPromos:
+						return True
+		return False
+
+# PAE 7.19.2: iNewUnitSel = vom Menschen per Button (751) gewaehlte Zieleinheit, -1 = wie bisher canUpgradeUnit (KI)
+def doUpgradeRang(iPlayer, iUnit, iNewUnitSel=-1):
 		pPlayer = gc.getPlayer(iPlayer)
 		pUnit = pPlayer.getUnit(iUnit)
 		iUnitType = pUnit.getUnitType()
@@ -948,6 +1096,21 @@ def doUpgradeRang(iPlayer, iUnit):
 		iInfoTech = -1
 
 		iNewUnit = canUpgradeUnit(pUnit)
+
+		# PAE 7.19.2: gewaehlte Zieleinheit pruefen (gleicher Check wie die Buttons in CvMainInterface)
+		if iNewUnitSel != -1:
+				if CvUtil.getScriptData(pUnit, ["P", "t"]) != "RangPromoUp":
+						return False
+				if pPlayer.isHuman() and pPlayer.getGold() < 30:
+						return False
+				if not isPromoPlotOK(pUnit, iNewUnitSel):
+						return False
+				iNewUnit = -1
+				for (iUnitLoop, iPromo) in getUpgradeUnits(pUnit):
+						# nur Rang-Ziele, Veteranen-Ziele gehen ueber 705
+						if iUnitLoop == iNewUnitSel and iPromo not in L.LVeteranForbiddenPromos:
+								iNewUnit = iNewUnitSel
+								break
 
 		LRomanLegion = [
 				gc.getInfoTypeForString("UNIT_LEGION_CENTURIO"),
@@ -1031,19 +1194,42 @@ def doUpgradeRang(iPlayer, iUnit):
 				return True
 
 
+# PAE 7.19.2: Kastell-Ausbildung (ModMessage 756) moeglich? Gleiche Bedingungen fuer Button, Stapel und KI
+# Legion bis Principales (danach Belobigung zum Optio), Spaetroemer bis Ducenarius (danach Belobigung), Auxiliar nicht
+def canDoKastell(pUnit):
+		if pUnit is None or pUnit.isNone() or not pUnit.canMove():
+				return False
+		if pUnit.getUnitType() in L.LUnitAuxiliar or CvUtil.getScriptData(pUnit, ["P", "t"]) == "RangPromoUp":
+				return False
+		if not (pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_1")) and not pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_4"))
+						or pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_1")) and not pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_5"))):
+				return False
+		pPlot = pUnit.plot()
+		if not pPlot.isCity():
+				return False
+		pCity = pPlot.getPlotCity()
+		if pCity.getOwner() != pUnit.getOwner():
+				return False
+		return pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_MILITARY_ACADEMY")) or pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BARRACKS"))
+
 # Legion in Ausbildung (PAE, ModMessage:756)
 def doKastell(iPlayer, iUnit):
 		pPlayer = gc.getPlayer(iPlayer)
 		pUnit = pPlayer.getUnit(iUnit)
 		iPrice = 25
 
+		# PAE 7.19.2: nur Einheiten des Stapels, die ausgebildet werden duerfen, und nur solange das Gold reicht
 		unitGroup = pUnit.getGroup()
-		iNumUnits = unitGroup.getNumUnits()
-		for i in range(iNumUnits):
-			loopUnit = unitGroup.getUnitAt(i)
-			if (doRankPromo(loopUnit)):
-				pPlayer.changeGold(-iPrice)
-				loopUnit.finishMoves()
+		lUnits = []
+		for i in range(unitGroup.getNumUnits()):
+				lUnits.append(unitGroup.getUnitAt(i))
+		for loopUnit in lUnits:
+				if pPlayer.getGold() < iPrice:
+						break
+				if canDoKastell(loopUnit):
+						if doRankPromo(loopUnit):
+								pPlayer.changeGold(-iPrice)
+								loopUnit.finishMoves()
 		doGoToNextUnit(pUnit)
 
 
@@ -2375,6 +2561,9 @@ def doRankPromo(pWinner):
 		if pWinnerPlayer.getCivilizationType() in LRome:
 				# ROM Pedes
 				if pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_1")):
+						# PAE 7.19.2: Auxiliar nur bis ausgenommen Optio (Maximalrang Principales)
+						if iUnitType in L.LUnitAuxiliar and pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_4")):
+								return False
 						if not pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_15")):
 								iNumPromos = gc.getNumPromotionInfos()-1
 								iPromo = iNumPromos
@@ -2389,7 +2578,7 @@ def doRankPromo(pWinner):
 										if "_RANG_ROM_" in iPromoType:
 												if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
 														#if iPromo == gc.getInfoTypeForString("PROMOTION_RANG_ROM_4") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_ROM_7") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_ROM_11"):
-														if canUpgradeUnit(pWinner) != -1:
+														if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																# Auxiliar nur bis ausgenommen Optio
 																if iUnitType not in L.LUnitAuxiliar:
 																		CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
@@ -2415,7 +2604,7 @@ def doRankPromo(pWinner):
 										if "_RANG_ROM_EQUES" in iPromoType:
 												if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
 														#if iPromo == gc.getInfoTypeForString("PROMOTION_RANG_ROM_EQUES_3"):
-														if canUpgradeUnit(pWinner) != -1:
+														if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 														else:
 																pWinner.setHasPromotion(iNewPromo, True)
@@ -2440,7 +2629,7 @@ def doRankPromo(pWinner):
 										if "_RANG_ROM_LATE" in iPromoType:
 												if pWinner.isHasPromotion(iPromo):
 														#if iPromo == gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_5") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_10"):
-														if canUpgradeUnit(pWinner) != -1:
+														if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 														else:
 																pWinner.setHasPromotion(iNewPromo, True)
@@ -2468,7 +2657,7 @@ def doRankPromo(pWinner):
 										if "_RANG_GREEK_" in iPromoType:
 												if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
 														#if iPromo == gc.getInfoTypeForString("PROMOTION_RANG_GREEK_4") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_GREEK_7") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_GREEK_10"):
-														if canUpgradeUnit(pWinner) != -1:
+														if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 														else:
 																pWinner.setHasPromotion(iNewPromo, True)
@@ -2497,7 +2686,7 @@ def doRankPromo(pWinner):
 												if "_RANG_SPARTA_" in iPromoType:
 														if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
 																#if iPromo == gc.getInfoTypeForString("PROMOTION_RANG_SPARTA_4") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_SPARTA_7"):
-																if canUpgradeUnit(pWinner) != -1:
+																if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																		CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 																else:
 																		pWinner.setHasPromotion(iNewPromo, True)
@@ -2535,7 +2724,7 @@ def doRankPromo(pWinner):
 												if "_RANG_MACEDON_" in iPromoType:
 														if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
 																#if iPromo == gc.getInfoTypeForString("PROMOTION_RANG_MACEDON_4") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_MACEDON_7") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_MACEDON_9"):
-																if canUpgradeUnit(pWinner) != -1:
+																if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																		CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 																else:
 																		pWinner.setHasPromotion(iNewPromo, True)
@@ -2568,7 +2757,7 @@ def doRankPromo(pWinner):
 												break
 										if "_RANG_PERSIA2_" in iPromoType:
 												if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
-														if canUpgradeUnit(pWinner) != -1:
+														if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 														else:
 																pWinner.setHasPromotion(iNewPromo, True)
@@ -2584,6 +2773,11 @@ def doRankPromo(pWinner):
 				elif pWinnerTeam.isHasTech(gc.getInfoTypeForString("TECH_SKIRMISH_TACTICS")):
 						iNewPromo = gc.getInfoTypeForString("PROMOTION_RANG_PERSIA_1")
 						if pWinner.isHasPromotion(iNewPromo):
+								# PAE 7.19.2: hoechster Rang: anstehende Belobigung (Apfeltraeger/Unsterbliche -> Azadan) freischalten, vorher nie erreicht
+								if pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_PERSIA_10")):
+										if canUpgradeRang(pWinner):
+												CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
+										return False
 								if not pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_PERSIA_10")):
 										iNewPromo = -1
 										iNumPromos = gc.getNumPromotionInfos()-1
@@ -2595,7 +2789,7 @@ def doRankPromo(pWinner):
 												if "_RANG_PERSIA_" in iPromoType:
 														if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
 																#if iPromo == gc.getInfoTypeForString("PROMOTION_RANG_PERSIA_5") or iPromo == gc.getInfoTypeForString("PROMOTION_RANG_PERSIA_7"):
-																if canUpgradeUnit(pWinner) != -1:
+																if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																		CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 																else:
 																		pWinner.setHasPromotion(iNewPromo, True)
@@ -2618,7 +2812,12 @@ def doRankPromo(pWinner):
 
 		# Egypt, Nubia
 		elif pWinnerPlayer.getCivilizationType() in LEgypt:
-				if pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_EGYPT_10")):
+				# PAE 7.19.2: hoechster Rang: anstehende Belobigung (Sesch-Mescha -> Fuerstlicher Streitwagen) freischalten, vorher nie erreicht
+				# PAE 7.19.2: nur der Sesch-Mescha steigt ueber Rang 5 auf (Konzept: Raenge 6-10 nur fuer Sesch-Mescha), die anderen bleiben bei Rang 5 (Pharaonengarde -> Belobigung zum Sesch-Mescha)
+				if (pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_EGYPT_10")) or
+								iUnitType != gc.getInfoTypeForString("UNIT_EGYPT_RANG_OFFICER") and pWinner.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_EGYPT_5"))):
+						if canUpgradeRang(pWinner):
+								CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 						return
 				if pWinnerTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG3")):
 						if pWinner.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_SWORDSMAN") or \
@@ -2637,7 +2836,7 @@ def doRankPromo(pWinner):
 																break
 														if "_RANG_EGYPT_" in iPromoType:
 																if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
-																		if canUpgradeUnit(pWinner) != -1:
+																		if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																				CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 																		else:
 																				pWinner.setHasPromotion(iNewPromo, True)
@@ -2671,7 +2870,7 @@ def doRankPromo(pWinner):
 												break
 										if "_RANG_CARTHAGE_" in iPromoType:
 												if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
-														if canUpgradeUnit(pWinner) != -1:
+														if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 														else:
 																pWinner.setHasPromotion(iNewPromo, True)
@@ -2702,7 +2901,7 @@ def doRankPromo(pWinner):
 																break
 														if "_RANG_ASSUR_" in iPromoType:
 																if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
-																		if canUpgradeUnit(pWinner) != -1:
+																		if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																						CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 																		else:
 																				pWinner.setHasPromotion(iNewPromo, True)
@@ -2743,7 +2942,7 @@ def doRankPromo(pWinner):
 																break
 														if "_RANG_SUMER_" in iPromoType:
 																if pWinner.isHasPromotion(iPromo) and iNewPromo != -1:
-																		if canUpgradeUnit(pWinner) != -1:
+																		if canUpgradeRang(pWinner):  # PAE 7.19.2: nur Rang-Ziele (vorher canUpgradeUnit inkl. Veteranen-Ziele)
 																						CvUtil.addScriptData(pWinner, "P", "RangPromoUp")
 																		else:
 																				pWinner.setHasPromotion(iNewPromo, True)

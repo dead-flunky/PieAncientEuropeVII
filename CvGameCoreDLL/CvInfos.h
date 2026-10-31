@@ -3494,6 +3494,14 @@ public:
 	int getTechTradeKnownPercent() const;				// Exposed to Python
 	int getMaxGoldTradePercent() const;				// Exposed to Python
 	int getMaxGoldPerTurnTradePercent() const;				// Exposed to Python
+	// 7.19.2 BBAI Siegstrategie, dazu PAE Wunder und Religion
+	int getCultureVictoryWeight() const;				// Exposed to Python
+	int getSpaceVictoryWeight() const;				// Exposed to Python
+	int getConquestVictoryWeight() const;				// Exposed to Python
+	int getDominationVictoryWeight() const;				// Exposed to Python
+	int getDiplomacyVictoryWeight() const;				// Exposed to Python
+	int getWonderVictoryWeight() const;				// Exposed to Python
+	int getReligionVictoryWeight() const;				// Exposed to Python
 	int getMaxWarRand() const;				// Exposed to Python
 	int getMaxWarNearbyPowerRatio() const;				// Exposed to Python
 	int getMaxWarDistantPowerRatio() const;				// Exposed to Python
@@ -3601,6 +3609,14 @@ protected:
 	int m_iTechTradeKnownPercent;
 	int m_iMaxGoldTradePercent;
 	int m_iMaxGoldPerTurnTradePercent;
+	// 7.19.2 BBAI Siegstrategie
+	int m_iCultureVictoryWeight;
+	int m_iSpaceVictoryWeight;
+	int m_iConquestVictoryWeight;
+	int m_iDominationVictoryWeight;
+	int m_iDiplomacyVictoryWeight;
+	int m_iWonderVictoryWeight;
+	int m_iReligionVictoryWeight;
 	int m_iMaxWarRand;
 	int m_iMaxWarNearbyPowerRatio;
 	int m_iMaxWarDistantPowerRatio;

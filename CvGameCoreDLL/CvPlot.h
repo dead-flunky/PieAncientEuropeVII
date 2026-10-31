@@ -206,6 +206,16 @@ public:
 	bool isValidDomainForLocation(const CvUnit& unit) const;														// Exposed to Python
 	bool isValidDomainForAction(const CvUnit& unit) const;														// Exposed to Python
 	bool isImpassable() const;																								// Exposed to Python
+	bool isSeaImpassable() const; // PAE 7.19.2
+	bool isIce() const; // PAE 7.19.2
+
+	// 7.19.2 BBAI Gefahren-Cache
+	int getActivePlayerSafeRangeCache() const { return m_iActivePlayerSafeRangeCache; } // K-Mod sichere Reichweite, -1 unbekannt
+	bool isTeamBorderCache(TeamTypes eTeam) const { return m_abIsTeamBorderCache[eTeam]; }
+	void setActivePlayerSafeRangeCache(int iRange) { m_iActivePlayerSafeRangeCache = (char)iRange; }
+	void setIsTeamBorderCache(TeamTypes eTeam, bool bNewValue) { m_abIsTeamBorderCache[eTeam] = bNewValue; }
+	void invalidateIsTeamBorderCache();
+	void invalidateDangerCacheAround();
 
 	DllExport int getX() const;																							// Exposed to Python
 #ifdef _USRDLL
@@ -586,6 +596,10 @@ protected:
 	CvFlagEntity* m_pFlagSymbolOffset;
 	CvUnit* m_pCenterUnit;
 	IDInfo m_kPAEShowUnit; // PAE: Fernkaempfer waehrend des Abwehrschusses zeigen (reine Anzeige, nicht im Spielstand)
+
+	// 7.19.2 BBAI Gefahren-Cache, nicht im Spielstand
+	char m_iActivePlayerSafeRangeCache;
+	bool m_abIsTeamBorderCache[MAX_TEAMS];
 
 	CvPlotBuilder* m_pPlotBuilder;		// builds bonuses and improvements
 

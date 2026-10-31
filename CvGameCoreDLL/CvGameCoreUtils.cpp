@@ -1245,7 +1245,9 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 	pToPlot = GC.getMapINLINE().plotSorenINLINE(iToX, iToY);
 	FAssert(pToPlot != NULL);
 
-	pSelectionGroup = ((CvSelectionGroup *)pointer);
+	// 7.19.2 neue Wegsuche uebergibt CvPathSettings statt FAStar
+	pSelectionGroup = finder ? (CvSelectionGroup*)pointer : ((CvPathSettings*)pointer)->pGroup;
+	int iFlags = finder ? gDLL->getFAStarIFace()->GetInfo(finder) : ((CvPathSettings*)pointer)->iFlags;
 
 	if (pSelectionGroup->atPlot(pToPlot))
 	{
@@ -1261,11 +1263,11 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 
 	if (bAIControl)
 	{
-		if (!(gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_IGNORE_DANGER))
+		if (!(iFlags & MOVE_IGNORE_DANGER))
 		{
 			if (!(pSelectionGroup->canFight()) && !(pSelectionGroup->alwaysInvisible()))
 			{
-				if (GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getPlotDanger(pToPlot) > 0)
+				if (GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getAnyPlotDanger(pToPlot))
 				{
 					return FALSE;
 				}
@@ -1311,7 +1313,7 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 						{
 							if (pLoopUnit2->isGroupHead())
 							{
-								if (pLoopUnit2->getGroup()->canMoveOrAttackInto(pToPlot, (pSelectionGroup->AI_isDeclareWar(pToPlot) || (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_DECLARE_WAR))))
+								if (pLoopUnit2->getGroup()->canMoveOrAttackInto(pToPlot, (pSelectionGroup->AI_isDeclareWar(pToPlot) || (iFlags & MOVE_DECLARE_WAR))))
 								{
 									bValid = true;
 									break;
@@ -1331,7 +1333,7 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 		}
 		else
 		{
-			if (!(pSelectionGroup->canMoveOrAttackInto(pToPlot, (pSelectionGroup->AI_isDeclareWar(pToPlot) || (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_DECLARE_WAR)))))
+			if (!(pSelectionGroup->canMoveOrAttackInto(pToPlot, (pSelectionGroup->AI_isDeclareWar(pToPlot) || (iFlags & MOVE_DECLARE_WAR)))))
 			{
 				return FALSE;
 			}
@@ -1367,7 +1369,10 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 	pToPlot = GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY);
 	FAssert(pToPlot != NULL);
 
-	pSelectionGroup = ((CvSelectionGroup *)pointer);
+	// 7.19.2 neue Wegsuche uebergibt CvPathSettings statt FAStar
+	pSelectionGroup = finder ? (CvSelectionGroup*)pointer : ((CvPathSettings*)pointer)->pGroup;
+	bool bPathDest = finder ? gDLL->getFAStarIFace()->IsPathDest(finder, pToPlot->getX_INLINE(), pToPlot->getY_INLINE())
+		: (node->m_iX == ((CvPathSettings*)pointer)->iDestX && node->m_iY == ((CvPathSettings*)pointer)->iDestY);
 
 	iWorstCost = MAX_INT;
 	iWorstMovesLeft = MAX_INT;
@@ -1437,7 +1442,7 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 					{
 						if (pLoopUnit->canAttack())
 						{
-							if (gDLL->getFAStarIFace()->IsPathDest(finder, pToPlot->getX_INLINE(), pToPlot->getY_INLINE()))
+							if (bPathDest)
 							{
 								if (pToPlot->isVisibleEnemyDefender(pLoopUnit))
 								{
@@ -1487,24 +1492,13 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 }
 
 
-int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder)
+// 7.19.2 nach K-Mod geteilt, join prueft den Schritt, source das Ausgangsfeld
+int pathValid_join(FAStarNode* parent, FAStarNode* node, CvSelectionGroup* pSelectionGroup, int iFlags)
 {
-	CvSelectionGroup* pSelectionGroup;
-	CvPlot* pFromPlot;
-	CvPlot* pToPlot;
-	bool bAIControl;
-
-	if (parent == NULL)
-	{
-		return TRUE;
-	}
-
-	pFromPlot = GC.getMapINLINE().plotSorenINLINE(parent->m_iX, parent->m_iY);
+	CvPlot* pFromPlot = GC.getMapINLINE().plotSorenINLINE(parent->m_iX, parent->m_iY);
 	FAssert(pFromPlot != NULL);
-	pToPlot = GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY);
+	CvPlot* pToPlot = GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY);
 	FAssert(pToPlot != NULL);
-
-	pSelectionGroup = ((CvSelectionGroup *)pointer);
 
 	// XXX might want to take this out...
 	if (pSelectionGroup->getDomainType() == DOMAIN_SEA)
@@ -1518,12 +1512,44 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 		}
 	}
 
+	return TRUE;
+}
+
+
+int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder)
+{
+	if (parent == NULL)
+	{
+		return TRUE;
+	}
+
+	// 7.19.2 neue Wegsuche uebergibt CvPathSettings statt FAStar
+	CvSelectionGroup* pSelectionGroup = finder ? (CvSelectionGroup*)pointer : ((CvPathSettings*)pointer)->pGroup;
+	int iFlags = finder ? gDLL->getFAStarIFace()->GetInfo(finder) : ((CvPathSettings*)pointer)->iFlags;
+
+	if (!pathValid_join(parent, node, pSelectionGroup, iFlags))
+	{
+		return FALSE;
+	}
+
+	return pathValid_source(parent, pSelectionGroup, iFlags);
+}
+
+
+int pathValid_source(FAStarNode* parent, CvSelectionGroup* pSelectionGroup, int iFlags)
+{
+	CvPlot* pFromPlot;
+	bool bAIControl;
+
+	pFromPlot = GC.getMapINLINE().plotSorenINLINE(parent->m_iX, parent->m_iY);
+	FAssert(pFromPlot != NULL);
+
 	if (pSelectionGroup->atPlot(pFromPlot))
 	{
 		return TRUE;
 	}
 
-	if (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_SAFE_TERRITORY)
+	if (iFlags & MOVE_SAFE_TERRITORY)
 	{
 		if (!(pFromPlot->isRevealed(pSelectionGroup->getHeadTeam(), false)))
 		{
@@ -1539,7 +1565,7 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 		}
 	}
 
-	if (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_NO_ENEMY_TERRITORY)
+	if (iFlags & MOVE_NO_ENEMY_TERRITORY)
 	{
 		if (pFromPlot->isOwned())
 		{
@@ -1556,11 +1582,11 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 	{
 		if ((parent->m_iData2 > 1) || (parent->m_iData1 == 0))
 		{
-			if (!(gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_IGNORE_DANGER))
+			if (!(iFlags & MOVE_IGNORE_DANGER))
 			{
 				if (!(pSelectionGroup->canFight()) && !(pSelectionGroup->alwaysInvisible()))
 				{
-					if (GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getPlotDanger(pFromPlot) > 0)
+					if (GET_PLAYER(pSelectionGroup->getHeadOwner()).AI_getAnyPlotDanger(pFromPlot))
 					{
 						return FALSE;
 					}
@@ -1571,7 +1597,7 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 
 	if (bAIControl || pFromPlot->isRevealed(pSelectionGroup->getHeadTeam(), false))
 	{
-		if (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_THROUGH_ENEMY)
+		if (iFlags & MOVE_THROUGH_ENEMY)
 		{
 			if (!(pSelectionGroup->canMoveOrAttackInto(pFromPlot)))
 			{
@@ -1595,7 +1621,9 @@ int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer,
 {
 	PROFILE_FUNC();
 
-	CvSelectionGroup* pSelectionGroup = ((CvSelectionGroup *)pointer);
+	// 7.19.2 neue Wegsuche uebergibt CvPathSettings statt FAStar
+	CvSelectionGroup* pSelectionGroup = finder ? (CvSelectionGroup*)pointer : ((CvPathSettings*)pointer)->pGroup;
+	int iFlags = finder ? gDLL->getFAStarIFace()->GetInfo(finder) : ((CvPathSettings*)pointer)->iFlags;
 	FAssert(pSelectionGroup->getNumUnits() > 0);
 
 	int iTurns = 1;
@@ -1603,24 +1631,8 @@ int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer,
 
 	if (data == ASNC_INITIALADD)
 	{
-		bool bMaxMoves = (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_MAX_MOVES);
-		if (bMaxMoves)
-		{
-			iMoves = 0;
-		}
-
-		for (CLLNode<IDInfo>* pUnitNode = pSelectionGroup->headUnitNode(); pUnitNode != NULL; pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode))
-		{
-			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
-			if (bMaxMoves)
-			{
-				iMoves = std::max(iMoves, pLoopUnit->maxMoves());
-			}
-			else
-			{
-				iMoves = std::min(iMoves, pLoopUnit->movesLeft());
-			}
-		}
+		// 7.19.2 nach K-Mod, die langsamste Einheit zaehlt
+		iMoves = (iFlags & MOVE_MAX_MOVES) ? pSelectionGroup->maxMoves() : pSelectionGroup->movesLeft();
 	}
 	else
 	{
@@ -1631,20 +1643,57 @@ int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer,
 
 		int iStartMoves = parent->m_iData1;
 		iTurns = parent->m_iData2;
+
+		// 7.19.2 nach K-Mod, gemischte Gruppen mit ungleichen Kosten richtig rechnen
 		if (iStartMoves == 0)
 		{
 			iTurns++;
+			iStartMoves = pSelectionGroup->maxMoves();
 		}
 
-		for (CLLNode<IDInfo>* pUnitNode = pSelectionGroup->headUnitNode(); pUnitNode != NULL; pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode))
-		{
-			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		CLLNode<IDInfo>* pUnitNode = pSelectionGroup->headUnitNode();
+		int iMoveCost = pToPlot->movementCost(::getUnit(pUnitNode->m_data), pFromPlot);
+		bool bUniformCost = true;
 
-			int iUnitMoves = (iStartMoves == 0 ? pLoopUnit->maxMoves() : iStartMoves);
-			iUnitMoves -= pToPlot->movementCost(pLoopUnit, pFromPlot);
-			iUnitMoves = std::max(iUnitMoves, 0);
-			
-			iMoves = std::min(iMoves, iUnitMoves);
+		for (pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode); pUnitNode != NULL && bUniformCost; pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode))
+		{
+			if (pToPlot->movementCost(::getUnit(pUnitNode->m_data), pFromPlot) != iMoveCost)
+			{
+				bUniformCost = false;
+			}
+		}
+
+		if (bUniformCost)
+		{
+			iMoves = std::max(0, iStartMoves - iMoveCost);
+		}
+		else
+		{
+			// 7.19.2 alle Schritte dieser Runde fuer jede Einheit nachrechnen
+			std::vector<const CvPlot*> aPlots;
+			aPlots.push_back(pToPlot);
+			aPlots.push_back(pFromPlot);
+			FAStarNode* pStartNode = parent;
+			while (pStartNode->m_iData2 == iTurns && pStartNode->m_pParent != NULL)
+			{
+				pStartNode = pStartNode->m_pParent;
+				aPlots.push_back(GC.getMapINLINE().plotSorenINLINE(pStartNode->m_iX, pStartNode->m_iY));
+			}
+			bool bMaxMoves = (pStartNode->m_iData1 == 0 || (iFlags & MOVE_MAX_MOVES));
+
+			for (pUnitNode = pSelectionGroup->headUnitNode(); pUnitNode != NULL; pUnitNode = pSelectionGroup->nextUnitNode(pUnitNode))
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+
+				int iUnitMoves = bMaxMoves ? pLoopUnit->maxMoves() : pLoopUnit->movesLeft();
+				for (int iI = (int)aPlots.size() - 1; iI > 0; iI--)
+				{
+					iUnitMoves -= aPlots[iI - 1]->movementCost(pLoopUnit, aPlots[iI]);
+				}
+				iUnitMoves = std::max(iUnitMoves, 0);
+
+				iMoves = std::min(iMoves, iUnitMoves);
+			}
 		}
 	}
 
@@ -1794,7 +1843,7 @@ int areaValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 	// PAE: river ford ist ein Wasser-Plot, zaehlt fuer Gebiete aber als Land
 	CvPlot* pParentPlot = GC.getMapINLINE().plotSorenINLINE(parent->m_iX, parent->m_iY);
 	CvPlot* pNodePlot = GC.getMapINLINE().plotSorenINLINE(node->m_iX, node->m_iY);
-	TerrainTypes eFord = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_RIVER_FORD");
+	TerrainTypes eFord = (TerrainTypes)PAE_INFO_TYPE("TERRAIN_RIVER_FORD");
 	bool bParentWater = pParentPlot->isWater() && pParentPlot->getTerrainType() != eFord;
 	bool bNodeWater = pNodePlot->isWater() && pNodePlot->getTerrainType() != eFord;
 	return ((bParentWater == bNodeWater) ? TRUE : FALSE);
@@ -2288,3 +2337,133 @@ void gen_modversion_checksum(unsigned char *checksum){
 }
 #endif
 // PBMod End
+
+// 7.19.2 Zeitmessung je Runde, siehe PAEProfile.h
+#if PAE_PROFILE
+#include <algorithm>
+
+struct PAEProfileEntry
+{
+	std::string szName;
+	__int64 iTicks;
+	int iCalls;
+};
+
+static std::vector<PAEProfileEntry> s_aPAEProfile;
+static std::map<std::string, int> s_mapPAEProfileName;
+static std::map<const char*, int> s_mapPAEProfileLiteral;
+static __int64 s_aiPAETurnStart[MAX_PLAYERS] = {0};
+static __int64 s_iPAELastDump = 0;
+
+int paeProfileSlot(const char* szName)
+{
+	std::map<std::string, int>::iterator it = s_mapPAEProfileName.find(szName);
+	if (it != s_mapPAEProfileName.end())
+	{
+		return it->second;
+	}
+	PAEProfileEntry kEntry;
+	kEntry.szName = szName;
+	kEntry.iTicks = 0;
+	kEntry.iCalls = 0;
+	s_aPAEProfile.push_back(kEntry);
+	int iSlot = (int)s_aPAEProfile.size() - 1;
+	s_mapPAEProfileName[szName] = iSlot;
+	return iSlot;
+}
+
+// Schluessel ist der Zeiger auf einen festen Text, nur fuer Funktionsnamen
+int paeProfileLiteralSlot(const char* szPrefix, const char* szLiteral)
+{
+	std::map<const char*, int>::iterator it = s_mapPAEProfileLiteral.find(szLiteral);
+	if (it != s_mapPAEProfileLiteral.end())
+	{
+		return it->second;
+	}
+	std::string szName = std::string(szPrefix) + szLiteral;
+	int iSlot = paeProfileSlot(szName.c_str());
+	s_mapPAEProfileLiteral[szLiteral] = iSlot;
+	return iSlot;
+}
+
+// Funktionsname kann ein veraenderlicher Text sein, daher nach Inhalt
+int paeProfilePySlot(const char* szFxn)
+{
+	std::string szName = "py ";
+	szName += szFxn;
+	return paeProfileSlot(szName.c_str());
+}
+
+void paeProfileAdd(int iSlot, __int64 iTicks)
+{
+	s_aPAEProfile[iSlot].iTicks += iTicks;
+	s_aPAEProfile[iSlot].iCalls++;
+}
+
+void paeProfileTurnActive(int iPlayer, bool bActive)
+{
+	LARGE_INTEGER t;
+	QueryPerformanceCounter(&t);
+	if (bActive)
+	{
+		s_aiPAETurnStart[iPlayer] = t.QuadPart;
+	}
+	else if (s_aiPAETurnStart[iPlayer] != 0)
+	{
+		char szBuffer[64];
+		sprintf(szBuffer, "Zug P%02d %S", iPlayer, GET_PLAYER((PlayerTypes)iPlayer).getCivilizationShortDescription());
+		paeProfileAdd(paeProfileSlot(szBuffer), t.QuadPart - s_aiPAETurnStart[iPlayer]);
+		s_aiPAETurnStart[iPlayer] = 0;
+	}
+}
+
+static bool paeProfileSort(const PAEProfileEntry& a, const PAEProfileEntry& b)
+{
+	return a.iTicks > b.iTicks;
+}
+
+void paeProfileDump(int iGameTurn)
+{
+	LARGE_INTEGER t, f;
+	QueryPerformanceCounter(&t);
+	QueryPerformanceFrequency(&f);
+	double fFreq = (double)f.QuadPart;
+	char szBuffer[256];
+
+	if (s_iPAELastDump != 0)
+	{
+		sprintf(szBuffer, "===== PAE_PROFILE Runde vor Turn %d: %.3f sec =====", iGameTurn, (double)(t.QuadPart - s_iPAELastDump) / fFreq);
+		gDLL->logMsg("PAEProfiler.log", szBuffer);
+
+		std::vector<PAEProfileEntry> aSorted = s_aPAEProfile;
+		std::sort(aSorted.begin(), aSorted.end(), paeProfileSort);
+		for (int i = 0; i < (int)aSorted.size(); i++)
+		{
+			if (aSorted[i].iCalls == 0)
+			{
+				continue;
+			}
+			if (aSorted[i].iTicks == 0)
+			{
+				sprintf(szBuffer, "  %-45s Anzahl %d", aSorted[i].szName.c_str(), aSorted[i].iCalls);
+			}
+			else if ((double)aSorted[i].iTicks / fFreq >= 0.01)
+			{
+				sprintf(szBuffer, "  %-45s %8.3f sec  %8d Aufrufe", aSorted[i].szName.c_str(), (double)aSorted[i].iTicks / fFreq, aSorted[i].iCalls);
+			}
+			else
+			{
+				continue;
+			}
+			gDLL->logMsg("PAEProfiler.log", szBuffer);
+		}
+	}
+
+	for (int i = 0; i < (int)s_aPAEProfile.size(); i++)
+	{
+		s_aPAEProfile[i].iTicks = 0;
+		s_aPAEProfile[i].iCalls = 0;
+	}
+	s_iPAELastDump = t.QuadPart;
+}
+#endif

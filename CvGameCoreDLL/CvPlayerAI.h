@@ -81,6 +81,8 @@ public:
 
 	bool AI_isCommercePlot(CvPlot* pPlot) const;
 	int AI_getPlotDanger(CvPlot* pPlot, int iRange = -1, bool bTestMoves = true) const;
+	bool AI_getAnyPlotDanger(CvPlot* pPlot, int iRange = -1, bool bTestMoves = true) const; // 7.19.2 BBAI
+	void AI_setSafeRangeCache(CvPlot* pPlot, int iRange) const; // 7.19.2 K-Mod
 	int AI_getUnitDanger(CvUnit* pUnit, int iRange = -1, bool bTestMoves = true, bool bAnyDanger = true) const;
 	int AI_getWaterDanger(CvPlot* pPlot, int iRange, bool bTestMoves = true) const;
 
@@ -257,8 +259,24 @@ public:
 	EventTypes AI_chooseEvent(int iTriggeredId) const;
 	virtual void AI_launch(VictoryTypes eVictory);
 
-	int AI_getCultureVictoryStage() const;
-	
+	// 7.19.2 BBAI Siegstrategie, ohne Raumfahrt, dazu PAE Wunder und Religion
+	int AI_calculateCultureVictoryStage() const;
+	int AI_calculateConquestVictoryStage() const;
+	int AI_calculateDominationVictoryStage() const;
+	int AI_calculateDiplomacyVictoryStage() const;
+	int AI_calculateWonderVictoryStage() const;
+	int AI_calculateReligionVictoryStage() const;
+	bool AI_isDoVictoryStrategy(int iVictoryStrategy) const;
+	bool AI_isVictoryWonderClass(BuildingClassTypes eBuildingClass) const;
+	int AI_getOldVictoryStage(int iFirstBit) const;
+	bool AI_isDoVictoryStrategyLevel4() const;
+	bool AI_isDoVictoryStrategyLevel3() const;
+	int AI_getVictoryStrategyHash() const;
+	void AI_updateVictoryStrategyHash();
+	void AI_doVictoryStrategyCut();
+	void AI_initStrategyRand();
+	int AI_getStrategyRand(int iShift) const;
+
 	int AI_cultureVictoryTechValue(TechTypes eTech) const;
 	
 	bool AI_isDoStrategy(int iStrategy) const;
@@ -326,6 +344,8 @@ public:
 	
 	void AI_updateBonusValue();
 	void AI_updateBonusValue(BonusTypes eBonus);
+	void AI_updateBonusValueOfBuildingInfo(BuildingTypes eBuilding); // 7.19.2
+	void AI_updateBonusValueForBuilding(BuildingTypes eBuilding); // 7.19.2
 	
 	int AI_getAttitudeWeight(PlayerTypes ePlayer) const;
 
@@ -355,7 +375,13 @@ protected:
 	
 	mutable int m_iStrategyHash;
 	mutable int m_iStrategyHashCacheTurn;
-	
+
+	// 7.19.2 BBAI Siegstrategie
+	int m_iVictoryStrategyHash;
+	int m_iStrategyRand;
+	int m_iVictoryStrategyCutTurn;
+	int m_iOldVictoryStrategyHash; // nur fuer Hysterese, nicht im Spielstand
+
 	
 	mutable int m_iAveragesCacheTurn;
 	

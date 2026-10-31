@@ -51,6 +51,7 @@ gc = CyGlobalContext()
 #pPlayer.changeCiv(x) # change to XML Civ
 #pPlayer.setName(x) # Leader's name
 #pPlayer.setCivName("AAA", "BBB", "CCC") # CivDesc, CivShortDesc, CivAdjective
+# 7.19.2 setCivName mit TXT_KEYs aufrufen damit die grammatischen Formen erhalten bleiben
 # ----- bei Karten mit mehreren gleichen CIVs wird der Beste umbenannt -------
 # Texte:
 # Volk->Volk: TXT_KEY_MESSAGE_NEWTRIBES1-11
@@ -100,9 +101,8 @@ def doRenameCIVs():
 		if pNewPlayer1 is not None:
 			txtCivOld = pNewPlayer1.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_PICTS_DESC",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_PICTS_ADJECTIVE",())
 			pNewPlayer1.setName("Coroticus")
-			pNewPlayer1.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer1.setCivName("TXT_KEY_CIV_PICTS_DESC", "TXT_KEY_CIV_PICTS_DESC", "TXT_KEY_CIV_PICTS_ADJECTIVE")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -110,9 +110,8 @@ def doRenameCIVs():
 		if pNewPlayer2 is not None:
 			txtCivOld = pNewPlayer2.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_ALANEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_ALANEN_ADJ",())
 			pNewPlayer2.setName("Goar")
-			pNewPlayer2.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer2.setCivName("TXT_KEY_CIV_ALANEN", "TXT_KEY_CIV_ALANEN", "TXT_KEY_CIV_ALANEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -120,9 +119,8 @@ def doRenameCIVs():
 		if pNewPlayer3 is not None:
 			txtCivOld = pNewPlayer3.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_GHASSANIDEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_GHASSANIDEN_ADJ",())
 			pNewPlayer3.setName("Arethas")
-			pNewPlayer3.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer3.setCivName("TXT_KEY_CIV_GHASSANIDEN", "TXT_KEY_CIV_GHASSANIDEN", "TXT_KEY_CIV_GHASSANIDEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -130,9 +128,8 @@ def doRenameCIVs():
 		if pNewPlayer4 is not None:
 			txtCivOld = pNewPlayer4.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_SASSANIDEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_SASSANIDEN_ADJ",())
 			pNewPlayer4.setName("Sasan")
-			pNewPlayer4.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer4.setCivName("TXT_KEY_CIV_SASSANIDEN", "TXT_KEY_CIV_SASSANIDEN", "TXT_KEY_CIV_SASSANIDEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -193,9 +190,8 @@ def doRenameCIVs():
 		if pNewPlayer1 is not None:
 			txtCivOld = pNewPlayer1.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_BAJUWAREN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_BAJUWAREN_ADJ",())
 			pNewPlayer1.setName(CyTranslator().getText("TXT_KEY_CIV_BAJUWAREN_LEADER",()))
-			pNewPlayer1.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer1.setCivName("TXT_KEY_CIV_BAJUWAREN", "TXT_KEY_CIV_BAJUWAREN", "TXT_KEY_CIV_BAJUWAREN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -203,9 +199,8 @@ def doRenameCIVs():
 		if pNewPlayer2 is not None:
 			txtCivOld = pNewPlayer2.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_WESTGOTEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_WESTGOTEN_ADJ",())
 			pNewPlayer2.setName(CyTranslator().getText("TXT_KEY_CIV_WESTGOTEN_LEADER",()))
-			pNewPlayer2.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer2.setCivName("TXT_KEY_CIV_WESTGOTEN", "TXT_KEY_CIV_WESTGOTEN", "TXT_KEY_CIV_WESTGOTEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -213,9 +208,8 @@ def doRenameCIVs():
 		if pNewPlayer3 is not None:
 			txtCivOld = pNewPlayer3.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CITY_NAME_B110",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_SARMATEN_ADJ",())
 			pNewPlayer3.setName(CyTranslator().getText("TXT_KEY_CIV_SARMATEN_LEADER",()))
-			pNewPlayer3.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer3.setCivName("TXT_KEY_CITY_NAME_B110", "TXT_KEY_CITY_NAME_B110", "TXT_KEY_CIV_SARMATEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -224,18 +218,16 @@ def doRenameCIVs():
 			txtCivOld = pNewPlayer4.getCivilizationDescription(0)
 			if bGallier:
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_ALEMANNEN_SHORT_DESC",())
-				txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_ALEMANNEN_ADJECTIVE",())
 				pNewPlayer4.setName(CyTranslator().getText("TXT_KEY_GREAT_PERSON_GEN_08",()))
-				pNewPlayer4.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer4.setCivName("TXT_KEY_CIV_ALEMANNEN_SHORT_DESC", "TXT_KEY_CIV_ALEMANNEN_SHORT_DESC", "TXT_KEY_CIV_ALEMANNEN_ADJECTIVE")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:
 					CyInterface().addMessage(i, True, 10, txt, None, 2, None, ColorTypes(2), 0, 0, False, False)
 			else:
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_FRANKEN",())
-				txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_FRANKEN_ADJ",())
 				pNewPlayer4.setName(CyTranslator().getText("TXT_KEY_CIV_FRANKEN_LEADER1",()))
-				pNewPlayer4.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer4.setCivName("TXT_KEY_CIV_FRANKEN", "TXT_KEY_CIV_FRANKEN", "TXT_KEY_CIV_FRANKEN_ADJ")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:
@@ -244,18 +236,16 @@ def doRenameCIVs():
 			txtCivOld = pNewPlayer5.getCivilizationDescription(0)
 			if bGermans:
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_MEROWINGER",())
-				txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_MEROWINGER_ADJ ",())
 				pNewPlayer5.setName(CyTranslator().getText("TXT_KEY_CIV_FRANKEN_LEADER1",()))
-				pNewPlayer5.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer5.setCivName("TXT_KEY_CIV_MEROWINGER", "TXT_KEY_CIV_MEROWINGER", "TXT_KEY_CIV_MEROWINGER_ADJ")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:
 					CyInterface().addMessage(i, True, 10, txt, None, 2, None, ColorTypes(2), 0, 0, False, False)
 			else:
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_FRANKEN",())
-				txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_FRANKEN_ADJ",())
 				pNewPlayer5.setName(CyTranslator().getText("TXT_KEY_CIV_FRANKEN_LEADER1",()))
-				pNewPlayer5.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer5.setCivName("TXT_KEY_CIV_FRANKEN", "TXT_KEY_CIV_FRANKEN", "TXT_KEY_CIV_FRANKEN_ADJ")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:
@@ -316,9 +306,8 @@ def doRenameCIVs():
 		if pNewPlayer1 is not None:
 			txtCivOld = pNewPlayer1.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_BULGAREN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_BULGAREN_ADJ",())
 			pNewPlayer1.setName(CyTranslator().getText("TXT_KEY_CIV_BULGAREN_LEADER",()))
-			pNewPlayer1.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer1.setCivName("TXT_KEY_CIV_BULGAREN", "TXT_KEY_CIV_BULGAREN", "TXT_KEY_CIV_BULGAREN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -326,9 +315,8 @@ def doRenameCIVs():
 		if pNewPlayer2 is not None:
 			txtCivOld = pNewPlayer2.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_LANGOBARDEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_LANGOBARDEN_ADJ",())
 			pNewPlayer2.setName(CyTranslator().getText("TXT_KEY_CIV_LANGOBARDEN_LEADER",()))
-			pNewPlayer2.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer2.setCivName("TXT_KEY_CIV_LANGOBARDEN", "TXT_KEY_CIV_LANGOBARDEN", "TXT_KEY_CIV_LANGOBARDEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -336,9 +324,8 @@ def doRenameCIVs():
 		if pNewPlayer3 is not None:
 			txtCivOld = pNewPlayer3.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CITY_NAME_B80",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_OSTGOTEN_ADJECTIVE",())
 			pNewPlayer3.setName(CyTranslator().getText("TXT_KEY_LEADER_THEODERICH",()))
-			pNewPlayer3.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer3.setCivName("TXT_KEY_CITY_NAME_B80", "TXT_KEY_CITY_NAME_B80", "TXT_KEY_OSTGOTEN_ADJECTIVE")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -406,9 +393,8 @@ def doRenameCIVs():
 		if pNewPlayer1 is not None:
 			txtCivOld = pNewPlayer1.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_ANGELSACHSEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_ANGELSACHSEN_ADJ",())
 			pNewPlayer1.setName(CyTranslator().getText("TXT_KEY_CIV_ANGELSACHSEN_LEADER",()))
-			pNewPlayer1.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer1.setCivName("TXT_KEY_CIV_ANGELSACHSEN", "TXT_KEY_CIV_ANGELSACHSEN", "TXT_KEY_CIV_ANGELSACHSEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -416,9 +402,8 @@ def doRenameCIVs():
 		if pNewPlayer2 is not None:
 			txtCivOld = pNewPlayer2.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CITY_NAME_B86",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_AWAREN_ADJ",())
 			pNewPlayer2.setName("Bajan Khagan")
-			pNewPlayer2.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer2.setCivName("TXT_KEY_CITY_NAME_B86", "TXT_KEY_CITY_NAME_B86", "TXT_KEY_CIV_AWAREN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -426,9 +411,8 @@ def doRenameCIVs():
 		if pNewPlayer3 is not None:
 			txtCivOld = pNewPlayer3.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_UMAYYADEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_UMAYYADEN_ADJ",())
 			pNewPlayer3.setName("Muawiya I")
-			pNewPlayer3.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer3.setCivName("TXT_KEY_CIV_UMAYYADEN", "TXT_KEY_CIV_UMAYYADEN", "TXT_KEY_CIV_UMAYYADEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -436,9 +420,8 @@ def doRenameCIVs():
 		if pNewPlayer4 is not None:
 			txtCivOld = pNewPlayer4.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_SLAWEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_SLAWEN_ADJ",())
 			pNewPlayer4.setName(CyTranslator().getText("TXT_KEY_CIV_SLAWEN_LEADER",()))
-			pNewPlayer4.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer4.setCivName("TXT_KEY_CIV_SLAWEN", "TXT_KEY_CIV_SLAWEN", "TXT_KEY_CIV_SLAWEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -446,9 +429,8 @@ def doRenameCIVs():
 		if pNewPlayer5 is not None:
 			txtCivOld = pNewPlayer5.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_TURKMENEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_TURKMENEN_ADJ",())
 			pNewPlayer5.setName("Arkadag")
-			pNewPlayer5.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer5.setCivName("TXT_KEY_CIV_TURKMENEN", "TXT_KEY_CIV_TURKMENEN", "TXT_KEY_CIV_TURKMENEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -456,9 +438,8 @@ def doRenameCIVs():
 		if pNewPlayer6 is not None:
 			txtCivOld = pNewPlayer6.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_LACHMIDEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_LACHMIDEN_ADJ",())
 			pNewPlayer6.setName("al-Mundhir III")
-			pNewPlayer6.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer6.setCivName("TXT_KEY_CIV_LACHMIDEN", "TXT_KEY_CIV_LACHMIDEN", "TXT_KEY_CIV_LACHMIDEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -524,9 +505,8 @@ def doRenameCIVs():
 		if pNewPlayer1 is not None:
 			txtCivOld = pNewPlayer1.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_ABBASIDEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_ABBASIDEN_ADJ",())
 			pNewPlayer1.setName("Abu l-Abbas as-Saffah")
-			pNewPlayer1.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer1.setCivName("TXT_KEY_CIV_ABBASIDEN", "TXT_KEY_CIV_ABBASIDEN", "TXT_KEY_CIV_ABBASIDEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -534,9 +514,8 @@ def doRenameCIVs():
 		if pNewPlayer2 is not None:
 			txtCivOld = pNewPlayer2.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CITY_NAME_B90",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_MAUREN_ADJ",())
 			pNewPlayer2.setName("Tariq ibn Ziyad")
-			pNewPlayer2.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer2.setCivName("TXT_KEY_CITY_NAME_B90", "TXT_KEY_CITY_NAME_B90", "TXT_KEY_CIV_MAUREN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -544,9 +523,8 @@ def doRenameCIVs():
 		if pNewPlayer3 is not None:
 			txtCivOld = pNewPlayer3.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_SCEN_CIV_ASTURIEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_SCEN_CIV_ASTURIEN_ADJ",())
 			pNewPlayer3.setName("Pelayo")
-			pNewPlayer3.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer3.setCivName("TXT_KEY_SCEN_CIV_ASTURIEN", "TXT_KEY_SCEN_CIV_ASTURIEN", "TXT_KEY_SCEN_CIV_ASTURIEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -555,9 +533,8 @@ def doRenameCIVs():
 			txtCivOld = pNewPlayer4.getCivilizationDescription(0)
 			if bGermans:
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_KAROLINGER",())
-				txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_KAROLINGER_ADJ",())
 				pNewPlayer4.setName(CyTranslator().getText("TXT_KEY_CIV_FRANKEN_LEADER3",()))
-				pNewPlayer4.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer4.setCivName("TXT_KEY_CIV_KAROLINGER", "TXT_KEY_CIV_KAROLINGER", "TXT_KEY_CIV_KAROLINGER_ADJ")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:
@@ -565,9 +542,8 @@ def doRenameCIVs():
 		if pNewPlayer5 is not None:
 			txtCivOld = pNewPlayer5.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_KURDEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_KURDEN_ADJ",())
 			pNewPlayer5.setName("Babak Khorramdin")
-			pNewPlayer5.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer5.setCivName("TXT_KEY_CIV_KURDEN", "TXT_KEY_CIV_KURDEN", "TXT_KEY_CIV_KURDEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -634,9 +610,8 @@ def doRenameCIVs():
 			txtCivOld = pNewPlayer1.getCivilizationDescription(0)
 			if pNewPlayer1.getStateReligion() == gc.getInfoTypeForString("RELIGION_CHRISTIANITY"):
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_HOLY_ROMAN_DESC",())
-				txtCivAdj  = gc.getPlayer(gc.getInfoTypeForString("CIVILIZATION_ROME")).getCivilizationAdjective(0)
 				pNewPlayer1.setName(CyTranslator().getText("TXT_KEY_CIV_FRANKEN_LEADER6",()))
-				pNewPlayer1.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer1.setCivName("TXT_KEY_CIV_HOLY_ROMAN_DESC", "TXT_KEY_CIV_HOLY_ROMAN_DESC", "TXT_KEY_CIV_ROME_ADJECTIVE")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:
@@ -644,9 +619,8 @@ def doRenameCIVs():
 		if pNewPlayer2 is not None:
 			txtCivOld = pNewPlayer2.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_MAGYAREN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_MAGYAREN_ADJ",())
 			pNewPlayer2.setName("Arpad")
-			pNewPlayer2.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer2.setCivName("TXT_KEY_CIV_MAGYAREN", "TXT_KEY_CIV_MAGYAREN", "TXT_KEY_CIV_MAGYAREN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -654,9 +628,8 @@ def doRenameCIVs():
 		if pNewPlayer3 is not None:
 			txtCivOld = pNewPlayer3.getCivilizationDescription(0)
 			txtCivNew = CyTranslator().getText("TXT_KEY_CIV_SELDSCHUKEN",())
-			txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_SELDSCHUKEN_ADJ",())
 			pNewPlayer3.setName(CyTranslator().getText("TXT_KEY_CIV_SELDSCHUKEN_LEADER",()))
-			pNewPlayer3.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+			pNewPlayer3.setCivName("TXT_KEY_CIV_SELDSCHUKEN", "TXT_KEY_CIV_SELDSCHUKEN", "TXT_KEY_CIV_SELDSCHUKEN_ADJ")
 			txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 			txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 			for i in lPlayers:
@@ -665,9 +638,8 @@ def doRenameCIVs():
 			txtCivOld = pNewPlayer4.getCivilizationDescription(0)
 			if bGallier:
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_FRANKEN_OST",())
-				txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_FRANKEN_OST_ADJ",())
 				pNewPlayer4.setName(CyTranslator().getText("TXT_KEY_CIV_FRANKEN_LEADER5",()))
-				pNewPlayer4.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer4.setCivName("TXT_KEY_CIV_FRANKEN_OST", "TXT_KEY_CIV_FRANKEN_OST", "TXT_KEY_CIV_FRANKEN_OST_ADJ")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:
@@ -678,9 +650,8 @@ def doRenameCIVs():
 			txtCivOld = pNewPlayer5.getCivilizationDescription(0)
 			if bGermans:
 				txtCivNew = CyTranslator().getText("TXT_KEY_CIV_FRANKEN_WEST",())
-				txtCivAdj  = CyTranslator().getText("TXT_KEY_CIV_FRANKEN_WEST_ADJ",())
 				pNewPlayer5.setName(CyTranslator().getText("TXT_KEY_CIV_FRANKEN_LEADER4",()))
-				pNewPlayer5.setCivName(txtCivNew, txtCivNew, txtCivAdj)
+				pNewPlayer5.setCivName("TXT_KEY_CIV_FRANKEN_WEST", "TXT_KEY_CIV_FRANKEN_WEST", "TXT_KEY_CIV_FRANKEN_WEST_ADJ")
 				txt = "TXT_KEY_MESSAGE_NEWTRIBES" + str(CvUtil.myRandom(11, "MigrationPeriodText") + 1)
 				txt = CyTranslator().getText("TXT_KEY_CONCEPT_NEWTRIBES", ()) + u" : " + CyTranslator().getText(txt, (txtCivOld,txtCivNew))
 				for i in lPlayers:

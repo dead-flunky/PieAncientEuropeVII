@@ -22,6 +22,16 @@
 			<iTechTradeKnownPercent>0</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>0</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>0</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>0</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>0</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>0</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>75</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>0</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>0</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>0</iMaxWarDistantPowerRatio>
@@ -259,6 +269,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>13</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>13</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -869,6 +889,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>14</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -1479,6 +1509,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -2087,6 +2127,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -2697,6 +2747,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>8</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>11</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>60</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -3305,6 +3365,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>7</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -3915,6 +3985,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -4523,6 +4603,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -5131,6 +5221,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -5739,6 +5839,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -6347,6 +6457,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>16</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>13</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>180</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -6955,6 +7075,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>75</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -7563,6 +7693,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>75</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -8171,6 +8311,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -8779,6 +8929,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -9387,6 +9547,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -9991,6 +10161,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -10595,6 +10775,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -11196,6 +11386,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>80</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -11798,6 +11998,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -12400,6 +12610,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>14</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -13002,6 +13222,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>14</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -13607,6 +13837,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -14212,6 +14452,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -14817,6 +15067,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>0</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -15422,6 +15682,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -16024,6 +16294,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -16625,6 +16905,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -17226,6 +17516,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>11</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -17827,6 +18127,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -18428,6 +18738,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>75</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -19029,6 +19349,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -19637,6 +19967,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -20245,6 +20585,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>250</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -20853,6 +21203,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -21461,6 +21821,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>55</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>80</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>300</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -22069,6 +22439,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>0</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -22677,6 +23057,16 @@
 			<iTechTradeKnownPercent>15</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -23285,6 +23675,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -23893,6 +24293,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -24501,6 +24911,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>7</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -25109,6 +25529,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -25713,6 +26143,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>11</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -26317,6 +26757,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -26921,6 +27371,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>12</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -27525,6 +27985,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -28129,6 +28599,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -28730,6 +29210,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -29331,6 +29821,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>120</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -29932,6 +30432,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -30533,6 +31043,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -31134,6 +31654,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -31735,6 +32265,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>60</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -32340,6 +32880,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -32941,6 +33491,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>80</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -33542,6 +34102,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -34143,6 +34713,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>90</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -34744,6 +35324,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -35345,6 +35935,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -35946,6 +36546,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>75</iWonderVictoryWeight>
+			<iReligionVictoryWeight>80</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -36551,6 +37161,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>60</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -37152,6 +37772,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>80</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -37760,6 +38390,16 @@
 			<iTechTradeKnownPercent>35</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>75</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -38368,6 +39008,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -38976,6 +39626,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>90</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -39584,6 +40244,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -40188,6 +40858,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -40792,6 +41472,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -41396,6 +42086,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -42000,6 +42700,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>75</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -42604,6 +43314,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>190</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -43208,6 +43928,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>0</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>90</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -43814,6 +44544,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>10</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>90</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>10</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>70</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -44420,6 +45160,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -45020,6 +45770,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -45621,6 +46381,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -46221,6 +46991,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -46821,6 +47601,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>16</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>13</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -47429,6 +48219,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>75</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -48037,6 +48837,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>180</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -48645,6 +49455,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>90</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -49253,6 +50073,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>20</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -49861,6 +50691,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>10</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>120</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -50469,6 +51309,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -51077,6 +51927,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>17</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -51685,6 +52545,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -52289,6 +53159,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>75</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>30</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -52893,6 +53773,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -53501,6 +54391,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -54105,6 +55005,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>40</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>30</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -54709,6 +55619,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -55313,6 +56233,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>40</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -55921,6 +56851,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>20</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -56529,6 +57469,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>90</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -57137,6 +58087,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>30</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -57745,6 +58705,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>40</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>30</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>70</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -58353,6 +59323,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>30</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -58961,6 +59941,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>80</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -59569,6 +60559,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>30</iConquestVictoryWeight>
+			<iDominationVictoryWeight>40</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>20</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>90</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -60177,6 +61177,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>10</iConquestVictoryWeight>
+			<iDominationVictoryWeight>20</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>80</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>120</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -60785,6 +61795,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -61393,6 +62413,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>30</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -61993,6 +63023,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>30</iConquestVictoryWeight>
+			<iDominationVictoryWeight>40</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>70</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -62597,6 +63637,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>80</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -63201,6 +64251,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>11</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>20</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>90</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -63805,6 +64865,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>20</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>20</iWonderVictoryWeight>
+			<iReligionVictoryWeight>10</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -64405,6 +65475,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>30</iConquestVictoryWeight>
+			<iDominationVictoryWeight>40</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>20</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -65005,6 +66085,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>20</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>180</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -65609,6 +66699,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>30</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>30</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -66213,6 +67313,16 @@
 			<iTechTradeKnownPercent>90</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>10</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>90</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>10</iWonderVictoryWeight>
+			<iReligionVictoryWeight>10</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -66819,6 +67929,16 @@
 			<iTechTradeKnownPercent>90</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -67425,6 +68545,16 @@
 			<iTechTradeKnownPercent>90</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>20</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -68035,6 +69165,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -68639,6 +69779,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>14</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -69243,6 +70393,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>14</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>30</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>180</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -69847,6 +71007,16 @@
 			<iTechTradeKnownPercent>45</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>30</iWonderVictoryWeight>
+			<iReligionVictoryWeight>10</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>190</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -70451,6 +71621,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>12</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>80</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -71055,6 +72235,16 @@
 			<iTechTradeKnownPercent>45</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>11</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>90</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>80</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>170</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -71659,6 +72849,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>90</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -72263,6 +73463,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>20</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>20</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -72871,6 +74081,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>20</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>20</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>70</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -73479,6 +74699,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>20</iConquestVictoryWeight>
+			<iDominationVictoryWeight>30</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>40</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>30</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -74083,6 +75313,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>90</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>70</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -74687,6 +75927,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>120</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -75291,6 +76541,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -75895,6 +77155,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>90</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>80</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -76499,6 +77769,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>250</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -77103,6 +78383,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -77707,6 +78997,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -78311,6 +79611,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -78915,6 +80225,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>90</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -79519,6 +80839,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>190</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -80123,6 +81453,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>90</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -80727,6 +82067,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -81331,6 +82681,16 @@
 			<iTechTradeKnownPercent>90</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>40</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -81935,6 +83295,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>11</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>90</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>90</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -82539,6 +83909,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>190</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -83143,6 +84523,16 @@
 			<iTechTradeKnownPercent>70</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -83747,6 +85137,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>18</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>70</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -84351,6 +85751,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>12</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -84955,6 +86365,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>13</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>13</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>90</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -85559,6 +86979,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>90</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>80</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>220</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -86163,6 +87593,16 @@
 			<iTechTradeKnownPercent>90</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>30</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>10</iWonderVictoryWeight>
+			<iReligionVictoryWeight>10</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -86769,6 +88209,16 @@
 			<iTechTradeKnownPercent>90</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>50</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>10</iWonderVictoryWeight>
+			<iReligionVictoryWeight>10</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -87375,6 +88825,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>0</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>0</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>0</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>250</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -87981,6 +89441,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>60</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>200</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -88589,6 +90059,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -89197,6 +90677,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>90</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>50</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -89805,6 +91295,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>90</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -90413,6 +91913,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>30</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -91021,6 +92531,16 @@
 			<iTechTradeKnownPercent>20</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>70</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -91629,6 +93149,16 @@
 			<iTechTradeKnownPercent>40</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>12</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>40</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>90</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>30</iWonderVictoryWeight>
+			<iReligionVictoryWeight>30</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -92237,6 +93767,16 @@
 			<iTechTradeKnownPercent>30</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>15</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>80</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>60</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -92845,6 +94385,16 @@
 			<iTechTradeKnownPercent>10</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>20</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>60</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>40</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -93453,6 +95003,16 @@
 			<iTechTradeKnownPercent>60</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>40</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>70</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>150</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -94061,6 +95621,16 @@
 			<iTechTradeKnownPercent>50</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>10</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>15</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>70</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>70</iConquestVictoryWeight>
+			<iDominationVictoryWeight>70</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>80</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>60</iWonderVictoryWeight>
+			<iReligionVictoryWeight>50</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>250</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -94669,6 +96239,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>30</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>70</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>10</iWonderVictoryWeight>
+			<iReligionVictoryWeight>60</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>80</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -95270,6 +96850,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>10</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>30</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>80</iConquestVictoryWeight>
+			<iDominationVictoryWeight>80</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>60</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>10</iWonderVictoryWeight>
+			<iReligionVictoryWeight>40</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -95871,6 +97461,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>4</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -96479,6 +98079,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>4</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>25</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>25</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>50</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>25</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -97087,6 +98697,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>4</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>0</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>75</iConquestVictoryWeight>
+			<iDominationVictoryWeight>50</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>0</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>0</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -97695,6 +99315,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>4</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>25</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>75</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>
@@ -98303,6 +99933,16 @@
 			<iTechTradeKnownPercent>80</iTechTradeKnownPercent>
 			<iMaxGoldTradePercent>5</iMaxGoldTradePercent>
 			<iMaxGoldPerTurnTradePercent>4</iMaxGoldPerTurnTradePercent>
+			<!-- BBAI Victory Strategy -->
+			<iCultureVictoryWeight>50</iCultureVictoryWeight>
+			<iSpaceVictoryWeight>0</iSpaceVictoryWeight>
+			<iConquestVictoryWeight>0</iConquestVictoryWeight>
+			<iDominationVictoryWeight>25</iDominationVictoryWeight>
+			<iDiplomacyVictoryWeight>75</iDiplomacyVictoryWeight>
+			<!-- PAE Victory -->
+			<iWonderVictoryWeight>50</iWonderVictoryWeight>
+			<iReligionVictoryWeight>25</iReligionVictoryWeight>
+			<!-- BBAI Victory Strategy -->
 			<iMaxWarRand>100</iMaxWarRand>
 			<iMaxWarNearbyPowerRatio>90</iMaxWarNearbyPowerRatio>
 			<iMaxWarDistantPowerRatio>150</iMaxWarDistantPowerRatio>

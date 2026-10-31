@@ -1385,7 +1385,7 @@ void CvDLLWidgetData::doPediaTechJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToTech", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToTech", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaUnitJump(CvWidgetDataStruct &widgetDataStruct)
@@ -1393,49 +1393,49 @@ void CvDLLWidgetData::doPediaUnitJump(CvWidgetDataStruct &widgetDataStruct)
 	CyArgsList argsList;
 
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToUnit", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToUnit", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaBuildingJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToBuilding", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToBuilding", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaProjectJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToProject", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToProject", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaReligionJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToReligion", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToReligion", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaCorporationJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToCorporation", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToCorporation", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaTerrainJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToTerrain", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToTerrain", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaFeatureJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToFeature", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToFeature", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaTrainJump(CvWidgetDataStruct &widgetDataStruct)
@@ -1443,7 +1443,7 @@ void CvDLLWidgetData::doPediaTrainJump(CvWidgetDataStruct &widgetDataStruct)
 	CyArgsList argsList;
 	argsList.add(GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationUnits(widgetDataStruct.m_iData1));
 	
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToUnit", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToUnit", argsList.makeFunctionArgs());
 }
 
 
@@ -1452,18 +1452,18 @@ void CvDLLWidgetData::doPediaConstructJump(CvWidgetDataStruct &widgetDataStruct)
 	CyArgsList argsList;
 	argsList.add(GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getCivilizationBuildings(widgetDataStruct.m_iData1));
 
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToBuilding", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToBuilding", argsList.makeFunctionArgs());
 }
 
 
 void CvDLLWidgetData::doPediaBack()
 {
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaBack");	
+	PAE_PYCALL(PYScreensModule, "pediaBack");	
 }
 
 void CvDLLWidgetData::doPediaForward()
 {
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaForward");	
+	PAE_PYCALL(PYScreensModule, "pediaForward");	
 }
 
 void CvDLLWidgetData::doPediaBonusJump(CvWidgetDataStruct &widgetDataStruct, bool bData2)
@@ -1477,35 +1477,35 @@ void CvDLLWidgetData::doPediaBonusJump(CvWidgetDataStruct &widgetDataStruct, boo
 	{
 		argsList.add(widgetDataStruct.m_iData1);
 	}
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToBonus", argsList.makeFunctionArgs());	
+	PAE_PYCALL(PYScreensModule, "pediaJumpToBonus", argsList.makeFunctionArgs());	
 }
 
 void CvDLLWidgetData::doPediaSpecialistJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToSpecialist", argsList.makeFunctionArgs());	
+	PAE_PYCALL(PYScreensModule, "pediaJumpToSpecialist", argsList.makeFunctionArgs());	
 }
 
 void CvDLLWidgetData::doPediaMain(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1 < 0 ? 0 : widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaMain", argsList.makeFunctionArgs());	
+	PAE_PYCALL(PYScreensModule, "pediaMain", argsList.makeFunctionArgs());	
 }
 
 void CvDLLWidgetData::doPediaPromotionJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToPromotion", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToPromotion", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaUnitCombatJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToUnitChart", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToUnitChart", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaImprovementJump(CvWidgetDataStruct &widgetDataStruct, bool bData2)
@@ -1519,28 +1519,28 @@ void CvDLLWidgetData::doPediaImprovementJump(CvWidgetDataStruct &widgetDataStruc
 	{
 		argsList.add(widgetDataStruct.m_iData1);
 	}
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToImprovement", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToImprovement", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaCivicJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToCivic", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToCivic", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaCivilizationJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToCiv", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToCiv", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaLeaderJump(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToLeader", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaJumpToLeader", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaDescription(CvWidgetDataStruct &widgetDataStruct)
@@ -1548,7 +1548,7 @@ void CvDLLWidgetData::doPediaDescription(CvWidgetDataStruct &widgetDataStruct)
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
 	argsList.add(widgetDataStruct.m_iData2);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaShowHistorical", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "pediaShowHistorical", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::doPediaBuildJump(CvWidgetDataStruct &widgetDataStruct)
@@ -1565,7 +1565,7 @@ void CvDLLWidgetData::doPediaBuildJump(CvWidgetDataStruct &widgetDataStruct)
 	if (NO_IMPROVEMENT != eImprovement)
 	{
 		argsList.add(eImprovement);
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaJumpToImprovement", argsList.makeFunctionArgs());
+		PAE_PYCALL(PYScreensModule, "pediaJumpToImprovement", argsList.makeFunctionArgs());
 	}
 }
 
@@ -1610,7 +1610,7 @@ void CvDLLWidgetData::doForeignAdvisor(CvWidgetDataStruct &widgetDataStruct)
 {
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "showForeignAdvisorScreen", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "showForeignAdvisorScreen", argsList.makeFunctionArgs());
 }
 
 //
@@ -2211,7 +2211,7 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						if (!GET_PLAYER(pMissionCity->getOwnerINLINE()).isActiveCorporation(eCorporation))
 						{
 							szBuffer.append(NEWLINE);
-							szBuffer.append(gDLL->getText("TXT_KEY_ACTION_CORPORATION_NOT_ACTIVE", GC.getCorporationInfo(eCorporation).getTextKeyWide(), GET_PLAYER(pMissionCity->getOwnerINLINE()).getCivilizationAdjective()));
+							szBuffer.append(gDLL->getText("TXT_KEY_ACTION_CORPORATION_NOT_ACTIVE", GC.getCorporationInfo(eCorporation).getTextKeyWide(), GET_PLAYER(pMissionCity->getOwnerINLINE()).getCivilizationAdjectiveKey())); // 7.19.2 Key fuer grammatische Form
 						}
 
 						CorporationTypes eCompetition = NO_CORPORATION;
@@ -4539,7 +4539,7 @@ void CvDLLWidgetData::doRefreshMilitaryAdvisor(CvWidgetDataStruct &widgetDataStr
 	CyArgsList argsList;
 	argsList.add(widgetDataStruct.m_iData1);
 	argsList.add(widgetDataStruct.m_iData2);
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, "refreshMilitaryAdvisor", argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, "refreshMilitaryAdvisor", argsList.makeFunctionArgs());
 }
 
 void CvDLLWidgetData::parseProductionModHelp(CvWidgetDataStruct &widgetDataStruct, CvWStringBuffer &szBuffer)

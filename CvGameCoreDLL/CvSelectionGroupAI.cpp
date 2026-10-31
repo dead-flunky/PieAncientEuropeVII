@@ -127,6 +127,7 @@ void CvSelectionGroupAI::AI_seperateAI(UnitAITypes eUnitAI)
 // Returns true if the group has become busy...
 bool CvSelectionGroupAI::AI_update()
 {
+	PAE_PROFILE_SCOPE("Gruppe AI_update"); // 7.19.2 Zeitmessung
 	CLLNode<IDInfo>* pEntityNode;
 	CvUnit* pLoopUnit;
 	bool bDead;
@@ -469,6 +470,33 @@ CvUnit* CvSelectionGroupAI::AI_getBestGroupAttacker(const CvPlot* pPlot, bool bP
 							{
 								iValue *= (100 + ((pLoopUnit->collateralDamage() * iPossibleTargets) / 5));
 								iValue /= 100;
+							}
+						}
+
+						// 7.19.2 KI Angriffsreihenfolge Belagerung, Fernkampf, Rueckzug zu Fuss, Rueckzug beritten, Nahkampf
+						if (!bIsHuman)
+						{
+							static UnitCombatTypes eSiege = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_SIEGE");
+							static UnitCombatTypes eArcher = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_ARCHER");
+							static UnitCombatTypes eMounted = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_MOUNTED");
+							static UnitCombatTypes eChariot = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_CHARIOT");
+							UnitCombatTypes eCombat = pLoopUnit->getUnitCombatType();
+							bool bMounted = (eCombat == eMounted || eCombat == eChariot);
+							if (eCombat == eSiege)
+							{
+								iValue = iValue * 130 / 100;
+							}
+							else if (eCombat == eArcher || pLoopUnit->airRange() > 0)
+							{
+								iValue = iValue * 125 / 100;
+							}
+							else if (pLoopUnit->withdrawalProbability() > 0 && !bMounted)
+							{
+								iValue = iValue * 120 / 100;
+							}
+							else if (pLoopUnit->withdrawalProbability() > 0)
+							{
+								iValue = iValue * 110 / 100;
 							}
 						}
 

@@ -286,6 +286,10 @@ def canHaveBonus(pPlot, eBonus, bIgnoreLatitude):
 				if pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_OASIS") or pPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_FLOOD_PLAINS"):
 						return False
 
+		# PAE 7.19.2: Esel nur auf Ebene
+		if eBonus == gc.getInfoTypeForString("BONUS_ESEL") and pPlot.getTerrainType() != gc.getInfoTypeForString("TERRAIN_PLAINS"):
+				return False
+
 		# Pferde nicht auf bebauten Bauernhoefen zulassen
 		#if eBonus == gc.getInfoTypeForString("BONUS_HORSE") and pPlot.getImprovementType() == gc.getInfoTypeForString("IMPROVEMENT_FARM"):
 		#		return False
@@ -481,7 +485,8 @@ def doCultivation_AI(pUnit):
 				return False
 
 		# do not check every turn
-		if gc.getGame().getGameTurn() % 5 != 0:
+		# 7.19.2: das Fuhrwerk prueft jede Runde, sonst liefert es vorher schon Nahrung ab
+		if gc.getGame().getGameTurn() % 5 != 0 and pUnit.getUnitType() != gc.getInfoTypeForString("UNIT_SUPPLY_FOOD"):
 				return False
 
 		lFood = L.LBonusCorn + L.LBonusLivestock + L.LBonusPlantation
@@ -511,36 +516,37 @@ def doCultivation_AI(pUnit):
 										if iDistance == 0:
 												iValue = 1
 										else:
-												iValue = 1/iDistance
+												iValue = 1.0/iDistance  # 7.19.2: Kommazahl, sonst 0 ab 2 Feldern
 						elif eBonusOnBoard in L.LBonusPlantation:
 								if not isCityHasBonus(loopCity, eBonusOnBoard):
 										if iDistance == 0:
 												iValue = 1
 										else:
-												iValue = 1/iDistance
+												iValue = 1.0/iDistance  # 7.19.2: Kommazahl, sonst 0 ab 2 Feldern
 
 						# VARIANTE 1: Jedes Bonusgut darf 1x pro Stadt verbreitet werden
 						elif not isCityHasBonus(loopCity, eBonusOnBoard):
 								if iDistance == 0:
 										iValue = 2
 								else:
-										iValue = 1/iDistance
+										iValue = 1.0/iDistance  # 7.19.2: Kommazahl, sonst 0 ab 2 Feldern
 
 						# VARIANTE 2: Je nach Stadtstufe kann ein Gut 1x verbreitet werden
 						#elif not isCityHasBonus(loopCity, eBonusOnBoard):
 						#		if _isCityCultivationPossible(loopCity, iTyp):
 						#				if iDistance == 0: iValue = 2
-						#				else: iValue = 1/iDistance
+						#				else: iValue = 1.0/iDistance  # 7.19.2: Kommazahl, sonst 0 ab 2 Feldern
 
 						# VARIANTE 3: Je nach Stadtstufe kann ein Gut eines Typs (Getreide oder Vieh) x Mal verbreitet werden
 						# elif _isCityCultivationPossible(loopCity, iTyp):
 						#		if iDistance == 0: iValue = 2
-						#		else: iValue = 1/iDistance
+						#		else: iValue = 1.0/iDistance  # 7.19.2: Kommazahl, sonst 0 ab 2 Feldern
 				if iValue != 0:
 						lCities.append((iValue, loopCity))
 				(loopCity, pIter) = pPlayer.nextCity(pIter, False)
 
-		lSortedCities = sorted(lCities, key=lambda value: lCities[0], reverse=True)
+		# 7.19.2: nach Wert sortieren (vorher war der Schluessel fuer alle Eintraege gleich)
+		lSortedCities = sorted(lCities, key=lambda value: value[0], reverse=True)
 
 		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Cities: " + str(len(lSortedCities)), None, 2, None, ColorTypes(2), 0, 0, False, False)
 

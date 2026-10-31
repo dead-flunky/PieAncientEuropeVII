@@ -1039,7 +1039,7 @@
 	<Define>
 		<!-- the maximum percentage of a city that can be wonders, regular buildings, etc -->
 		<DefineName>GAME_CITY_SIZE_MAX_PERCENT_UNIQUE</DefineName>
-		<fDefineFloatVal>0.7</fDefineFloatVal>
+		<fDefineFloatVal>0.5</fDefineFloatVal>
 	</Define>
 	<!-- this is the way to tweak city size when METHOD_EXPONENTIAL is chosen in the above define -->
 	<Define>

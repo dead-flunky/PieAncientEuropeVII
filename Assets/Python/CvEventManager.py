@@ -37,7 +37,8 @@ from CvPythonExtensions import (CyGlobalContext, CyTranslator, plotXY, CyGameTex
 								CyGame, CyEngine, CyAudioGame, MissionTypes, FontSymbols, PlotTypes,
 								InterfaceDirtyBits, InterfaceMessageTypes, GameOptionTypes, UnitTypes,
 								EventContextTypes, getChtLvl, plotDirection, MissionAITypes, RouteTypes,
-								PlayerTypes, CyCamera, NotifyCode, PlayerOptionTypes, ControlTypes)
+								PlayerTypes, CyCamera, NotifyCode, PlayerOptionTypes, ControlTypes,
+								CommerceTypes, YieldTypes)
 import CvUtil
 if not CvUtil.isPitbossHost():
 	from CvPythonExtensions import CyGInterfaceScreen
@@ -95,6 +96,7 @@ import PAE_Vassal
 import PAE_Disasters
 import PAE_Turn_Features
 import PAE_RenameCIVs
+import PAE_FreeLeader
 import PAE_Lists as L
 
 # Flunky: Scenario files
@@ -461,6 +463,10 @@ class CvEventManager:
 												self.iPAE_ShowMessagePlayerHumanID = gc.getGame().getActivePlayer()
 												CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_PAE_CIV_TURN_ACTIVATED", ("",)), None, 2, None, ColorTypes(14), 0, 0, False, False)
 										return 1
+
+# 7.19.2 Strg-M schaltet die Musik, Musik-Knopf mitschalten, Taste nicht verbrauchen
+						if theKey == int(InputTypes.KB_M) and self.bCtrl:
+								CvScreensInterface.mainInterface.toggleMusicOff()
 
 # PAE Go To City Mode (geht nur sporadisch, keine Ahnung wieso)
 						#if theKey == int(InputTypes.KB_H):
@@ -869,7 +875,16 @@ class CvEventManager:
 				# 698 reine INFO für RangPromoUp (Grüne-Pfeil-Beförderung)
 				# Ausführung für RangPromoUp in 751
 				elif iData1 == 698:
-						CyInterface().addMessage(iData4, True, 10, CyTranslator().getText("TXT_KEY_BUTTON_RANG_PROMO_UP3", ()), None, 2, None, ColorTypes(13), 0, 0, False, False)
+						# PAE 7.19.2: iData2 = Grund (PAE_Unit.getPromoInfoReason): 3 = Tech, 1 = Pferde, 2 = Gold, sonst Hauptstadt/Provinz; iData3 = Zieleinheit
+						if iData2 == 3 and iData3 > -1:
+								sText = CyTranslator().getText("TXT_KEY_MESSAGE_RANK_TECH_INFO", (gc.getTechInfo(gc.getUnitInfo(iData3).getPrereqAndTech()).getDescription(),))
+						elif iData2 == 1:
+								sText = CyTranslator().getText("TXT_KEY_MESSAGE_RANK_BONUS_INFO", ("",))
+						elif iData2 == 2:
+								sText = CyTranslator().getText("TXT_KEY_IMPROVEMENT_REQUIRES_GOLD", ())
+						else:
+								sText = CyTranslator().getText("TXT_KEY_BUTTON_RANG_PROMO_UP3", ())
+						CyInterface().addMessage(iData4, True, 10, sText, None, 2, None, ColorTypes(13), 0, 0, False, False)
 
 				# Unit bekommt Edle Ruestung
 				elif iData1 == 699:
@@ -936,7 +951,10 @@ class CvEventManager:
 				# Veteran -> Eliteunit, Bsp: Principes + Hastati Combat4 -> Triarii mit Combat3 - Belobigung
 				elif iData1 == 705:
 						# iData1,... 705, 0, iNewUnit, iPlayer, iUnitID
-						PAE_Unit.doUpgradeVeteran(gc.getPlayer(iData4).getUnit(iData5), iData3, True)
+						pUnit = gc.getPlayer(iData4).getUnit(iData5)
+						# PAE 7.19.2: Zieleinheit und Ort pruefen (gleiche Bedingungen wie der Button)
+						if PAE_Unit.canUpgradeVeteran(pUnit, iData3):
+								PAE_Unit.doUpgradeVeteran(pUnit, iData3, True)
 
 				# Renegade City (Keep or raze) TASK_RAZE / TASK_DISBAND
 				elif iData1 == 706:
@@ -2029,8 +2047,9 @@ class CvEventManager:
 				# 751: Unit Rang Promo / Upgrade to new unit with new additional PAE ranking system
 				elif iData1 == 751:
 						# iData1, iData2, ... , iData5
-						# 751, -1, -1, iPlayer, iUnitID
-						PAE_Unit.doUpgradeRang(iData4, iData5)
+						# 751, iNewUnit, -1, iPlayer, iUnitID
+						# PAE 7.19.2: iData2 = gewaehlte Zieleinheit (wird in doUpgradeRang geprueft)
+						PAE_Unit.doUpgradeRang(iData4, iData5, iData2)
 
 				# 752: bless units
 				# iData2 0: Bless units (Hagia Sophia)
@@ -2292,7 +2311,17 @@ class CvEventManager:
 												if pNewUnit is not None:
 														pNewUnit.finishMoves()
 
-				# ab 777 ist frei
+				# 7.19.2 Freie Leaderwahl in Szenarien
+				# 777, iLeader, -1, iPlayer, -1
+				elif iData1 == 777:
+						PAE_FreeLeader.doChangeLeader(iData4, iData2)
+
+				# 7.19.2 Wunderruinen Popup
+				# 778, iCityID, iWonder, iPlayer, iChoice
+				elif iData1 == 778:
+						PAE_Disasters.doWonderRuinsChoice(iData4, iData2, iData3, iData5)
+
+				# ab 779 ist frei
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -2654,10 +2683,9 @@ class CvEventManager:
 												pTeam.setHasTech(iTechGreek, 0, iPlayer, 0, 0)
 
 								if player.isHuman():
-										popupInfo = CyPopupInfo()
-										popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON_SCREEN)
-										popupInfo.setText(u"showDawnOfMan")
-										popupInfo.addPopup(iPlayer)
+										# 7.19.2 Freie Leaderwahl, DawnOfMan kommt danach
+										if not PAE_FreeLeader.doPopup(iPlayer):
+												PAE_FreeLeader.doDawnOfMan(iPlayer)
 
 				# Flunky: sollte eigentlich problemlos gehen
 				# ++++ Das Zedernholz benoetigt Savanne. Da es in den BONUS-Infos nicht funktioniert, muss es manuell gemacht werden
@@ -2861,6 +2889,9 @@ class CvEventManager:
 				#	iEvent = gc.getInfoTypeForString("EVENTTRIGGER_CITY_FIRE") #EVENTTRIGGER_NORDIC_MOOR
 				#	pPlayer.trigger(iEvent)
 
+				#	CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Barbi",gc.getLeaderHeadInfo(gc.getInfoTypeForString("LEADER_BARBARIAN")).getWonderVictoryWeight())), None, 2, None, ColorTypes(10), 0, 0, False, False)
+
+
 
 				# PAE Debug Mark 2 begin
 				if not bPAEDebugMark2:
@@ -2990,11 +3021,13 @@ class CvEventManager:
 																			iTechCost = int(gc.getTechInfo(iTech).getResearchCost() / iFaktor)
 																			# Attitude to Player
 																			iAttitude = CyGame().getSymbolID(FontSymbols.POWER_CHAR) + 4 + vPlayer.AI_getAttitude(iPlayer)
+																			# 7.19.2 Stimmung als Text anzeigen
+																			szAttitude = gc.getAttitudeInfo(vPlayer.AI_getAttitude(iPlayer)).getDescription()
 
 																			popupInfo = CyPopupInfo()
 																			popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
 																			popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_VASSAL_TECH", (vPlayer.getName(),
-																												vPlayer.getCivilizationShortDescription(0), gc.getTechInfo(iTech).getDescription(), iTechCost, iAttitude)))
+																												vPlayer.getCivilizationShortDescription(0), gc.getTechInfo(iTech).getDescription(), iTechCost, iAttitude, szAttitude)))
 																			popupInfo.setData1(iPlayer)
 																			popupInfo.setData2(iVassal)
 																			popupInfo.setData3(iTech)
@@ -4094,6 +4127,11 @@ class CvEventManager:
 						pCity.setNumRealBuilding(iBuildingType, 0)
 						pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_CITY_RUINS"), 0)
 
+					# 7.19.2 Wunder wieder aufbauen
+					elif iBuildingType == L.BUILDING_REPAIR_WONDER:
+						pCity.setNumRealBuilding(iBuildingType, 0)
+						PAE_Disasters.doRepairWonder(pCity)
+
 
 					PAE_Cultivation.doBuildingCultivate(pCity, iBuildingType)
 
@@ -4471,6 +4509,38 @@ class CvEventManager:
 									# if iFeat > -1:
 									#  if iFeat == gc.getInfoTypeForString("FEATURE_FOREST") or iFeat == gc.getInfoTypeForString("FEATURE_DICHTERWALD") or iFeat == gc.getInfoTypeForString("FEATURE_JUNGLE"):
 									#    PAE_Unit.doUnitFormation (pUnit, -1)
+
+									# 7.19.2 Handelsposten erobern: Kriegseinheit uebernimmt den Posten
+									if pPlot.getImprovementType() == gc.getInfoTypeForString("IMPROVEMENT_HANDELSPOSTEN") and pUnit.canAttack():
+											iPostOwner = int(CvUtil.getScriptData(pPlot, ["p"], -1))
+											iUnitOwner = pUnit.getOwner()
+											if iPostOwner != -1 and iPostOwner != iUnitOwner:
+													if gc.getTeam(gc.getPlayer(iUnitOwner).getTeam()).isAtWar(gc.getPlayer(iPostOwner).getTeam()):
+															pPlot.setCulture(iPostOwner, 0, False)
+															if iUnitOwner == gc.getBARBARIAN_PLAYER():
+																	# Anzahl Posten des Besitzers vor dem Abriss
+																	eHandelsposten = pPlot.getImprovementType()
+																	iPosts = 0
+																	for i in range(CyMap().numPlots()):
+																			loopPlot = CyMap().plotByIndex(i)
+																			if loopPlot.getImprovementType() == eHandelsposten and int(CvUtil.getScriptData(loopPlot, ["p"], -1)) == iPostOwner:
+																					iPosts += 1
+																	# Barbaren reissen den Posten ab
+																	pPlot.setImprovementType(-1)
+																	CvUtil.removeScriptData(pPlot, "p")
+																	pPlot.setOwner(-1)
+																	if gc.getPlayer(iPostOwner).isHuman():
+																			if iPosts > 1:
+																					szText = CyTranslator().getText("TXT_KEY_INFO_TRADEPOST_BARBARIANS_MORE", ())
+																			else:
+																					szText = CyTranslator().getText("TXT_KEY_INFO_TRADEPOST_BARBARIANS_ONE", ())
+																			CyInterface().addMessage(iPostOwner, True, 15, szText, "AS2D_CITYRAZE", 2, gc.getImprovementInfo(eHandelsposten).getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_RED")), pPlot.getX(), pPlot.getY(), True, True)
+															else:
+																	CvUtil.addScriptData(pPlot, "p", iUnitOwner)
+																	pPlot.setCulture(iUnitOwner, 1, True)
+																	pPlot.setOwner(iUnitOwner)
+																	if gc.getPlayer(iPostOwner).isHuman():
+																			CyInterface().addMessage(iPostOwner, True, 15, CyTranslator().getText("TXT_KEY_INFO_CLOSED_TRADEPOST", ("",)), "AS2D_UNIT_BUILD_UNIT", 2, "Art/Interface/Buttons/General/button_alert_new.dds", ColorTypes(7), pPlot.getX(), pPlot.getY(), True, True)
 
 									# Cave entfernen
 									iImprovement = pPlot.getImprovementType()
@@ -5379,6 +5449,13 @@ class CvEventManager:
 
 					# War Weariness
 					PAE_City.doWarWeariness(iPreviousOwner, iNewOwner)
+
+					# 7.19.2 Popup bei Kulturflip, die Meldung allein wird leicht uebersehen
+					if not bConquest and not bTrade and pPreviousOwner.isHuman():
+							popupInfo = CyPopupInfo()
+							popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
+							popupInfo.setText(CyTranslator().getText("TXT_KEY_MISC_CITY_REVOLTED_JOINED", (pCity.getName(), pPlayer.getCivilizationDescriptionKey())))
+							popupInfo.addPopup(iPreviousOwner)
 
 					# PAE triumph movies when city is reconquered
 					if pPlayer.isHuman():

@@ -640,6 +640,7 @@ class CvVictoryScreen:
 														#        bestBuilding = teamBuilding
 														#        iBestBuildingTeam = iLoopTeam
 
+								# WELTWUNDER SIEG (VictoryThreshold:VICTORY_7_WONDERS in den BuildingClassInfos.xml)
 								for i in range(gc.getNumBuildingClassInfos()):
 										if (gc.getBuildingClassInfo(i).getVictoryThreshold(iLoopVC) > 0):
 												iRow = screen.appendTableRow(szTable)

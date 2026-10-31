@@ -27,6 +27,7 @@ def setHolyCity():
 		global bChristentum
 		# Stadt finden
 		pCity = None
+		iNumPlayers = gc.getMAX_PLAYERS()
 		iJudentum = gc.getInfoTypeForString("RELIGION_JUDAISM")
 		# Prio1: Heilige Stadt des Judentums
 		if gc.getGame().isReligionFounded(iJudentum):
@@ -124,9 +125,11 @@ def doSpreadReligion():
 				# Chance to spread
 				iRand = CvUtil.myRandom(100, "doSpreadReligion")
 				# 33 % und später 50%
+				# PAE 7.19.2: 50% griff vorher nie
 				if iReligion == iChristentum:
-					if canSpreadChristentumOverall() and iRand > 50:
-						continue
+					if canSpreadChristentumOverall():
+						if iRand > 50:
+							continue
 					elif iRand > 33:
 						continue
 				# 20%
@@ -214,6 +217,9 @@ def convertCity(pCity, iReligion):
 
 		if pCity.isHasReligion(iReligion): return
 
+		# PAE 7.19.2: Theokratie verhindert fremde Religionen
+		if not canSpreadReligion(pCity, iReligion): return False
+
 		if iReligion == gc.getInfoTypeForString("RELIGION_CHRISTIANITY"):
 				# nicht bei Hindu, Buddh
 				if not pCity.isHasReligion(gc.getInfoTypeForString("RELIGION_HINDUISM")) and not pCity.isHasReligion(gc.getInfoTypeForString("RELIGION_BUDDHISM")):
@@ -234,8 +240,6 @@ def convertCity(pCity, iReligion):
 								iChance += 20
 
 						# bei folgenden Civics Chance verringern
-						if pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_THEOCRACY")):
-								iChance -= 30
 						if pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_AMPHIKTIONIE")):
 								iChance -= 20
 
@@ -260,12 +264,11 @@ def convertCity(pCity, iReligion):
 								iChance = 25
 
 						# bei folgenden Civics Chance verringern
-						if pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_THEOCRACY")):
-								iChance -= 25
 						if pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_AMPHIKTIONIE")):
 								iChance -= 15
 
-						if CvUtil.myRandom(iChance, "convertCity") < iChance:
+						# PAE 7.19.2: Wurf auf 100, vorher immer erfolgreich
+						if CvUtil.myRandom(100, "convertCity") < iChance:
 								pCity.setHasReligion(iReligion, 1, 1, 0)
 								if pPlayer.isHuman():
 										if iReligion == gc.getInfoTypeForString("RELIGION_ISLAM"):
@@ -284,10 +287,7 @@ def convertCity(pCity, iReligion):
 # CvEventManager: onCityDoTurn
 def doReligionsKonflikt(pCity):
 
-		# Erst ab Schwierigkeitsgrad > 3
-		if gc.getGame().getHandicapType() <= 3:
-			return False
-
+		# PAE 7.19.2: gilt fuer alle Schwierigkeitsgrade
 		iPlayer = pCity.getOwner()
 		pPlayer = gc.getPlayer(iPlayer)
 		pTeam = gc.getTeam(pPlayer.getTeam())
@@ -320,9 +320,10 @@ def doReligionsKonflikt(pCity):
 		# Große Städte dürfen mehr Religionen gleichzeitig haben
 		# friedvolle Anzahl:
 		# PAE 7.12: Maximal 2 (wegen Verbreitungsmöglichkeit)!! Alles andere wäre noch unrealistischer für damalige Zeiten!
-		iPuffer = 1
-		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STADT")): iPuffer += 1
-		#if pCity.getPopulation() > 11: iPuffer += 1
+		# PAE 7.19.2: Metropole ab 12 erlaubt 3, wie im Statusbalken
+		if pCity.getPopulation() > 11: iPuffer = 3
+		elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STADT")): iPuffer = 2
+		else: iPuffer = 1
 		
 		# PAE 7.12: Judentum wird zeitweise geduldet
 		iJudentum = gc.getInfoTypeForString("RELIGION_JUDAISM")
@@ -371,23 +372,26 @@ def doReligionsKonflikt(pCity):
 			# Stufe 4a: 3:4 Stadt verliert Pop und ggf Religion
 			if CvUtil.myRandom(4, "ReligionsKonflikt6") < 3:
 				# Pop abziehen
+				# PAE 7.19.2: nie unter Pop 1
 				iPop = pCity.getPopulation() // 5
 				iPop = max(1,iPop)
-				pCity.changePopulation(-iPop)
+				iPop = min(iPop, pCity.getPopulation() - 1)
+				if iPop > 0:
+					pCity.changePopulation(-iPop)
 
-				# Kultur verringern
-				iCulture = pCity.getCulture(iPlayer)
-				pCity.changeCulture(iPlayer, -(iCulture/10*iPop), 1)
+					# Kultur verringern
+					iCulture = pCity.getCulture(iPlayer)
+					pCity.changeCulture(iPlayer, -(iCulture/10*iPop), 1)
 
-				# Auswanderer erstellen
-				pNewUnit = pPlayer.initUnit(gc.getInfoTypeForString("UNIT_EMIGRANT"), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-				PAE_Unit.setUnitCulture(pNewUnit)
-				CvUtil.addScriptData(pNewUnit, "rel", iReligion)
-				pNewUnit.finishMoves()
+					# Auswanderer erstellen
+					pNewUnit = pPlayer.initUnit(gc.getInfoTypeForString("UNIT_EMIGRANT"), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+					PAE_Unit.setUnitCulture(pNewUnit)
+					CvUtil.addScriptData(pNewUnit, "rel", iReligion)
+					pNewUnit.finishMoves()
 
-				if pPlayer.isHuman():
-					CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_RELIGIONSKONFLIKT_3", (pCity.getName(),-iPop)),
-					None, 2, "", ColorTypes(7), -1, -1, False, False)
+					if pPlayer.isHuman():
+						CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_RELIGIONSKONFLIKT_3", (pCity.getName(),-iPop)),
+						None, 2, "", ColorTypes(7), -1, -1, False, False)
 
 				# 1:4 die andere Religion fliegt raus
 				if bTempel and CvUtil.myRandom(4, "ReligionsKonflikt7") == 1:
@@ -836,6 +840,16 @@ def canSpreadChristentumOverall():
 		return False
 
 
+# PAE 7.19.2: Theokratie erlaubt nur die Staatsreligion
+def canSpreadReligion(pCity, iReligion):
+		iPlayer = pCity.getOwner()
+		if iPlayer == -1: return True
+		pPlayer = gc.getPlayer(iPlayer)
+		if pPlayer.isNoNonStateReligionSpread() and pPlayer.getStateReligion() != iReligion:
+				return False
+		return True
+
+
 # PAE 7.12a
 # Ausgetriebene Gläubige im Umkreis von x in eine Stadt ansiedeln (80%)
 # Wenn in diesem Umkreis bereits eine Stadt mit dieser Religion ist: break
@@ -859,7 +873,7 @@ def doDiaspora(pCity, iReligion):
 					loopCity = loopPlot.getPlotCity()
 					if loopCity.isHasReligion(iReligion):
 						lCities1.append(loopCity)
-					else:
+					elif canSpreadReligion(loopCity, iReligion):
 						lCities2.append(loopCity)
 
 	# Primär Städte mit dieser Religion (Gemeinschaft)

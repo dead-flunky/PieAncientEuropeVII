@@ -3479,6 +3479,7 @@ void CvGlobals::deleteInfoArrays()
 
 int CvGlobals::getInfoTypeForString(const char* szType, bool hideAssert) const
 	{
+	PAE_PROFILE_SCOPE("Global getInfoTypeForString"); // 7.19.2 Zeitmessung
 	FAssertMsg(szType, "null info type string");
 	InfosMap::const_iterator it = m_infosMap.find(szType);
 	if (it!=m_infosMap.end())

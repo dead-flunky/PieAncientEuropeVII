@@ -7,6 +7,7 @@
 
 //#include "CvStructs.h"
 #include "LinkedList.h"
+#include "KmodPathFinder.h" // 7.19.2
 
 class CvPlot;
 class CvArea;
@@ -55,7 +56,9 @@ public:
 	bool isHuman();																																											// Exposed to Python
 	DllExport bool isBusy();
 	bool isCargoBusy();
-	int baseMoves();																																										// Exposed to Python 
+	int baseMoves();																																										// Exposed to Python
+	int maxMoves() const; // 7.19.2 K-Mod
+	int movesLeft() const; // 7.19.2 K-Mod
 	bool isWaiting() const;																																							// Exposed to Python
 	bool isFull();																																											// Exposed to Python
 	bool hasCargo();																																										// Exposed to Python
@@ -201,6 +204,8 @@ public:
 	virtual void AI_seperateNonAI(UnitAITypes eUnitAI) = 0;
 	virtual void AI_seperateAI(UnitAITypes eUnitAI) = 0;
 	virtual bool AI_isFull() = 0;
+
+	static KmodPathFinder path_finder; // 7.19.2 K-Mod Wegsuche, static aendert das Klassenlayout nicht
 
 protected:
 	// WARNING: adding to this class will cause the civ4 exe to crash

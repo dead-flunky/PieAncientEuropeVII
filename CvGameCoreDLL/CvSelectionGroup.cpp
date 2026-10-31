@@ -24,6 +24,8 @@
 #include "CvEventReporter.h"
 
 
+KmodPathFinder CvSelectionGroup::path_finder; // 7.19.2 K-Mod
+
 // Public Functions...
 
 CvSelectionGroup::CvSelectionGroup()
@@ -195,7 +197,7 @@ void CvSelectionGroup::doTurn()
 
 		if (AI_isControlled())
 		{
-			if ((getActivityType() != ACTIVITY_MISSION) || (!canFight() && (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0)))
+			if ((getActivityType() != ACTIVITY_MISSION) || (!canFight() && (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2))))
 			{
 				setForceUpdate(true);
 			}
@@ -215,7 +217,7 @@ void CvSelectionGroup::doTurn()
 					}
 				}
 
-				if (bNonSpy && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0)
+				if (bNonSpy && GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2))
 				{
 					clearMissionQueue();
 				}
@@ -324,26 +326,31 @@ void CvSelectionGroup::updateTimers()
 	{
 		bCombat = false;
 
-		pUnitNode = headUnitNode();
-
-		while (pUnitNode != NULL)
+		// 7.19.2 erst laufende Kaempfe, dann wartende Angreifer nach dem Abwehrschuss
+		// sonst wartet der erste Angreifer ewig auf den Kampf eines zweiten, der nie weiterlaeuft
+		for (int iPass = 0; iPass < 2 && !bCombat; iPass++)
 		{
-			pLoopUnit = ::getUnit(pUnitNode->m_data);
-			pUnitNode = nextUnitNode(pUnitNode);
+			pUnitNode = headUnitNode();
 
-			if (pLoopUnit->isCombat())
+			while (pUnitNode != NULL)
 			{
-				if (pLoopUnit->isAirCombat())
-				{
-					pLoopUnit->updateAirCombat();
-				}
-				else
-				{
-					pLoopUnit->updateCombat();
-				}
+				pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = nextUnitNode(pUnitNode);
 
-				bCombat = true;
-				break;
+				if (iPass == 0 ? pLoopUnit->isFighting() : pLoopUnit->isCombat())
+				{
+					if (pLoopUnit->isAirCombat())
+					{
+						pLoopUnit->updateAirCombat();
+					}
+					else
+					{
+						pLoopUnit->updateCombat();
+					}
+
+					bCombat = true;
+					break;
+				}
 			}
 		}
 
@@ -518,7 +525,7 @@ void CvSelectionGroup::autoMission()
 					}
 				}
 
-				if (bVisibleHuman && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 1) > 0)
+				if (bVisibleHuman && GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 1))
 				{
 					clearMissionQueue();
 				}
@@ -2250,6 +2257,31 @@ int CvSelectionGroup::baseMoves()
 }
 
 
+// 7.19.2 K-Mod, kleinste Zugzahl der Gruppe fuer die Wegsuche
+int CvSelectionGroup::maxMoves() const
+{
+	int iMoves = MAX_INT;
+
+	for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+	{
+		iMoves = std::min(iMoves, ::getUnit(pUnitNode->m_data)->maxMoves());
+	}
+	return iMoves;
+}
+
+
+int CvSelectionGroup::movesLeft() const
+{
+	int iMoves = MAX_INT;
+
+	for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+	{
+		iMoves = std::min(iMoves, ::getUnit(pUnitNode->m_data)->movesLeft());
+	}
+	return iMoves;
+}
+
+
 bool CvSelectionGroup::isWaiting() const
 {
 	return ( (getActivityType() == ACTIVITY_HOLD) ||
@@ -3064,7 +3096,7 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 						argsList.add(gDLL->getPythonIFace()->makePythonObject(pyGroup));	// pass in Selection Group class
 						argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlot));	// pass in Plot class
 						long lResult=0;
-						gDLL->getPythonIFace()->callFunction(PYGameModule, "doCombat", argsList.makeFunctionArgs(), &lResult);
+						PAE_PYCALL(PYGameModule, "doCombat", argsList.makeFunctionArgs(), &lResult);
 						delete pyGroup;	// python fxn must not hold on to this pointer 
 						delete pyPlot;	// python fxn must not hold on to this pointer 
 						if (lResult == 1)
@@ -3074,7 +3106,18 @@ bool CvSelectionGroup::groupAttack(int iX, int iY, int iFlags, bool& bFailedAlre
 
 						if (getNumUnits() > 1)
 						{
-							if (pBestAttackUnit->plot()->isFighting() || pDestPlot->isFighting())
+							// 7.19.2 kein weiterer Angriff, solange eine Einheit der Gruppe noch angreift, z. B. Pause nach dem Abwehrschuss
+							bool bGroupAttacking = false;
+							for (CLLNode<IDInfo>* pAttackNode = headUnitNode(); pAttackNode != NULL; pAttackNode = nextUnitNode(pAttackNode))
+							{
+								if (::getUnit(pAttackNode->m_data)->isCombat())
+								{
+									bGroupAttacking = true;
+									break;
+								}
+							}
+
+							if (bGroupAttacking || pBestAttackUnit->plot()->isFighting() || pDestPlot->isFighting())
 							{
 								bFailedAlreadyFighting = true;
 							}
@@ -3753,7 +3796,11 @@ void CvSelectionGroup::setAutomateType(AutomateTypes eNewValue)
 
 FAStarNode* CvSelectionGroup::getPathLastNode() const
 {
+#if PAE_KMOD_PATHFINDER
+	return path_finder.GetEndNode(); // 7.19.2
+#else
 	return gDLL->getFAStarIFace()->GetLastNode(&GC.getPathFinder());
+#endif
 }
 
 
@@ -3762,6 +3809,13 @@ CvPlot* CvSelectionGroup::getPathFirstPlot() const
 	FAStarNode* pNode;
 
 	pNode = getPathLastNode();
+
+	// 7.19.2 ohne gefundenen Weg kein Feld
+	if (pNode == NULL)
+	{
+		FAssert(false);
+		return NULL;
+	}
 
 	if (pNode->m_pParent == NULL)
 	{
@@ -3816,14 +3870,21 @@ CvPlot* CvSelectionGroup::getPathEndTurnPlot() const
 
 bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToPlot, int iFlags, bool bReuse, int* piPathTurns) const
 {
+	PAE_PROFILE_SCOPE("Weg generatePath"); // 7.19.2 Zeitmessung
 	PROFILE("CvSelectionGroup::generatePath()")
 
 	FAStarNode* pNode;
 	bool bSuccess;
 
+#if PAE_KMOD_PATHFINDER
+	// 7.19.2 K-Mod Wegsuche, bReuse ist hier unnoetig
+	path_finder.SetSettings(this, iFlags);
+	bSuccess = path_finder.GeneratePath(pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), pToPlot->getX_INLINE(), pToPlot->getY_INLINE());
+#else
 	gDLL->getFAStarIFace()->SetData(&GC.getPathFinder(), this);
 
 	bSuccess = gDLL->getFAStarIFace()->GeneratePath(&GC.getPathFinder(), pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE(), pToPlot->getX_INLINE(), pToPlot->getY_INLINE(), false, iFlags, bReuse);
+#endif
 
 	if (piPathTurns != NULL)
 	{
@@ -3846,7 +3907,11 @@ bool CvSelectionGroup::generatePath( const CvPlot* pFromPlot, const CvPlot* pToP
 
 void CvSelectionGroup::resetPath()
 {
+#if PAE_KMOD_PATHFINDER
+	path_finder.Reset(); // 7.19.2
+#else
 	gDLL->getFAStarIFace()->ForceReset(&GC.getPathFinder());
+#endif
 }
 
 

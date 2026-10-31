@@ -1,6 +1,7 @@
 // cityAI.cpp
 
 #include "CvGameCoreDLL.h"
+#include <algorithm>
 #include "CvGlobals.h"
 #include "CvGameCoreUtils.h"
 #include "CvCityAI.h"
@@ -152,6 +153,7 @@ void CvCityAI::AI_reset()
 
 void CvCityAI::AI_doTurn()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_doTurn"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	int iI;
@@ -196,6 +198,7 @@ void CvCityAI::AI_doTurn()
 
 void CvCityAI::AI_assignWorkingPlots()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_assignWorkingPlots"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvPlot* pHomePlot;
@@ -351,6 +354,7 @@ void CvCityAI::AI_assignWorkingPlots()
 
 void CvCityAI::AI_updateAssignWork()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_updateAssignWork"); // 7.19.2 Zeitmessung
 	if (AI_isAssignWorkDirty())
 	{
 		AI_assignWorkingPlots();
@@ -419,6 +423,7 @@ bool CvCityAI::AI_ignoreGrowth()
 
 int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth, bool bRemove)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_specialistValue"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	short aiYields[NUM_YIELD_TYPES];
@@ -495,7 +500,7 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 		int iCurrentEra = GET_PLAYER(getOwnerINLINE()).getCurrentEra();
 		int iTotalEras = GC.getNumEraInfos();
 		
-		if (GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+		if (GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 		{
 			int iUnitClass = GC.getSpecialistInfo(eSpecialist).getGreatPeopleUnitClass();
 			FAssert(iUnitClass != NO_UNITCLASS);
@@ -506,7 +511,7 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 				CvUnitInfo& kUnitInfo = GC.getUnitInfo(eGreatPeopleUnit);
 				if (kUnitInfo.getGreatWorkCulture() > 0)
 				{
-					iTempValue += kUnitInfo.getGreatWorkCulture() / ((GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE3)) ? 200 : 350);
+					iTempValue += kUnitInfo.getGreatWorkCulture() / ((GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3)) ? 200 : 350);
 				}
 			}
 		}
@@ -594,6 +599,7 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 
 void CvCityAI::AI_chooseProduction()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_chooseProduction"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvArea* pWaterArea;
@@ -676,7 +682,7 @@ void CvCityAI::AI_chooseProduction()
 	CyArgsList argsList;
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "AI_chooseProduction", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "AI_chooseProduction", argsList.makeFunctionArgs(), &lResult);
 	delete pyCity;	// python fxn must not hold on to this pointer
 	if (lResult == 1)
 	{
@@ -725,6 +731,9 @@ void CvCityAI::AI_chooseProduction()
 	int iWaterPercent = AI_calculateWaterWorldPercent();
 	
 	int iBuildUnitProb = AI_buildUnitProb();
+	// 7.19.2 BBAI mehr Einheiten bei Eroberung und Dominanz
+	iBuildUnitProb += kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST3 | AI_VICTORY_DOMINATION3) ? 10 : 0;
+	iBuildUnitProb += kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4) ? 10 : 0;
     
     int iExistingWorkers = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_WORKER);
     int iNeededWorkers = kPlayer.AI_neededWorkers(pArea);
@@ -780,7 +789,7 @@ void CvCityAI::AI_chooseProduction()
 
 	if (iNumCitiesInArea > 2)
 	{	
-		if (kPlayer.AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+		if (kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 		{
 			if (iCultureRateRank <= iCulturalVictoryNumCultureCities + 1)
 			{
@@ -1329,6 +1338,15 @@ void CvCityAI::AI_chooseProduction()
 
 	int iSpreadUnitThreshold = 1000;
 	iSpreadUnitThreshold += bLandWar ? 1000 : 0;
+	// 7.19.2 Religionssieg, mehr Missionare
+	if (kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_RELIGION3))
+	{
+		iSpreadUnitThreshold /= 2;
+	}
+	else if (kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_RELIGION2))
+	{
+		iSpreadUnitThreshold = iSpreadUnitThreshold * 3 / 4;
+	}
 
 	UnitTypes eBestSpreadUnit = NO_UNIT;
 	int iBestSpreadUnitValue = -1;
@@ -1495,6 +1513,17 @@ void CvCityAI::AI_chooseProduction()
 		iWonderTime += 8;
 		if (AI_chooseBuilding(BUILDINGFOCUS_WORLDWONDER, iWonderTime))
 		{
+			return;
+		}
+	}
+
+	// 7.19.2 Wundersieg, starke Produktionsstaedte bauen Siegwunder auch mit langer Bauzeit
+	if (!bDanger && kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_WONDER2) && findYieldRateRank(YIELD_PRODUCTION) <= (kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_WONDER3) ? 3 : 2))
+	{
+		BuildingTypes eVictoryWonder = AI_bestBuildingThreshold(BUILDINGFOCUS_WORLDWONDER, kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_WONDER3) ? 60 : 35);
+		if (eVictoryWonder != NO_BUILDING && kPlayer.AI_isVictoryWonderClass((BuildingClassTypes)GC.getBuildingInfo(eVictoryWonder).getBuildingClassType()))
+		{
+			pushOrder(ORDER_CONSTRUCT, eVictoryWonder, -1, false, false, false);
 			return;
 		}
 	}
@@ -1987,7 +2016,7 @@ void CvCityAI::AI_chooseProduction()
 
 	if (!bLandWar)
 	{		
-		if ((iCulturePressure > 90) || kPlayer.AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+		if ((iCulturePressure > 90) || kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 		{
 			if (AI_chooseBuilding(BUILDINGFOCUS_CULTURE, 20))
 			{
@@ -2421,6 +2450,7 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 
 UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes eIgnoreAdvisor)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_bestUnitAI"); // 7.19.2 Zeitmessung
 	UnitTypes eLoopUnit;
 	UnitTypes eBestUnit;
 	int iValue;
@@ -2638,6 +2668,7 @@ BuildingTypes CvCityAI::AI_bestBuilding(int iFocusFlags, int iMaxTurns, bool bAs
 
 BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns, int iMinThreshold, bool bAsync, AdvisorTypes eIgnoreAdvisor)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_bestBuildingThreshold"); // 7.19.2 Zeitmessung
 	BuildingTypes eLoopBuilding;
 	BuildingTypes eBestBuilding;
 	bool bAreaAlone;
@@ -2752,6 +2783,16 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 										}
 										iValue += iTempValue;
 									}
+
+									// 7.19.2 Wundersieg, Siegwunder bevorzugen
+									CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+									if (kOwner.AI_isDoVictoryStrategy(AI_VICTORY_WONDER1) && kOwner.AI_isVictoryWonderClass((BuildingClassTypes)iI))
+									{
+										iValue += 50;
+										iValue *= kOwner.AI_isDoVictoryStrategy(AI_VICTORY_WONDER3) ? 3 : (kOwner.AI_isDoVictoryStrategy(AI_VICTORY_WONDER2) ? 2 : 1);
+										iValue *= 3;
+										iValue /= 2;
+									}
 								}
 
 								if (bAsync)
@@ -2822,6 +2863,7 @@ int CvCityAI::AI_buildingValue(BuildingTypes eBuilding, int iFocusFlags)
 // XXX in general, this function needs to be more sensitive to what makes this city unique (more likely to build airports if there already is a harbor...)
 int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags, int iThreshold)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_buildingValueThreshold"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	int iTempValue;
@@ -2882,9 +2924,9 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 
 	bool bFinancialTrouble = GET_PLAYER(getOwnerINLINE()).AI_isFinancialTrouble();
 
-	bool bCulturalVictory1 = GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE1);
-	bool bCulturalVictory2 = GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE2);
-	bool bCulturalVictory3 = GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE3);
+	bool bCulturalVictory1 = GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1);
+	bool bCulturalVictory2 = GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2);
+	bool bCulturalVictory3 = GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3);
 	
 	bool bCanPopRush = GET_PLAYER(getOwnerINLINE()).canPopRush();
 
@@ -4714,53 +4756,66 @@ CvCity* CvCityAI::AI_getRouteToCity() const
 }
 
 
+// 7.19.2 Sortierhilfe nur nach Entfernung
+static bool PAEPairFirstLess(const std::pair<int, CvCity*>& a, const std::pair<int, CvCity*>& b)
+{
+	return a.first < b.first;
+}
+
+// 7.19.2 Stadt sucht die naechste eigene Stadt ohne Strassenverbindung, Ergebnis wie BTS
+// Voll nur alle 4 Runden je Stadt versetzt, dazwischen bleibt das bisherige Ziel
 void CvCityAI::AI_updateRouteToCity()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_updateRouteToCity"); // 7.19.2 Zeitmessung
 	CvCity* pLoopCity;
-	CvCity* pBestCity;
-	int iValue;
-	int iBestValue;
 	int iLoop;
 	int iI;
 
+	bool bFullCheck = (((GC.getGameINLINE().getGameTurn() + getID()) % 4) == 0);
+	if (!bFullCheck)
+	{
+		CvCity* pOldCity = getCity(m_routeToCity);
+		if (pOldCity == NULL)
+		{
+			// bisher alle verbunden, bis zur naechsten vollen Pruefung so lassen
+			return;
+		}
+		if (pOldCity->getTeam() == getTeam() && pOldCity->area() == area())
+		{
+			// Ziel bleibt ohne Wegsuche, eine fehlende Strasse durchsucht sonst das ganze Netz
+			return;
+		}
+		// Ziel ungueltig, sofort voll pruefen
+	}
+
 	gDLL->getFAStarIFace()->ForceReset(&GC.getRouteFinder());
 
-	iBestValue = MAX_INT;
-	pBestCity = NULL;
-
+	// Kandidaten in BTS-Reihenfolge, stabil nach Luftlinie sortiert, damit bei gleicher Entfernung dieselbe Stadt gewinnt
+	std::vector< std::pair<int, CvCity*> > aCandidates;
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).getTeam() == getTeam())
 		{
 			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
 			{
-				if (pLoopCity != this)
+				if (pLoopCity != this && pLoopCity->area() == area())
 				{
-					if (pLoopCity->area() == area())
-					{
-						if (!(gDLL->getFAStarIFace()->GeneratePath(&GC.getRouteFinder(), getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), false, getOwnerINLINE(), true)))
-						{
-							iValue = plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE());
-
-							if (iValue < iBestValue)
-							{
-								iBestValue = iValue;
-								pBestCity = pLoopCity;
-							}
-						}
-					}
+					aCandidates.push_back(std::make_pair(plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()), pLoopCity));
 				}
 			}
 		}
 	}
+	std::stable_sort(aCandidates.begin(), aCandidates.end(), PAEPairFirstLess);
 
-	if (pBestCity != NULL)
+	m_routeToCity.reset();
+	for (iI = 0; iI < (int)aCandidates.size(); iI++)
 	{
-		m_routeToCity = pBestCity->getIDInfo();
-	}
-	else
-	{
-		m_routeToCity.reset();
+		pLoopCity = aCandidates[iI].second;
+		if (!(gDLL->getFAStarIFace()->GeneratePath(&GC.getRouteFinder(), getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), false, getOwnerINLINE(), true)))
+		{
+			m_routeToCity = pLoopCity->getIDInfo();
+			break;
+		}
 	}
 }
 
@@ -4904,6 +4959,7 @@ int CvCityAI::AI_totalBestBuildValue(CvArea* pArea)
 
 int CvCityAI::AI_clearFeatureValue(int iIndex)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_clearFeatureValue"); // 7.19.2 Zeitmessung
 	CvPlot* pPlot = plotCity(getX_INLINE(), getY_INLINE(), iIndex);
 	FAssert(pPlot != NULL);
 	
@@ -5013,6 +5069,7 @@ int CvCityAI::AI_countBestBuilds(CvArea* pArea)
 // Improved worker AI provided by Blake - thank you!
 void CvCityAI::AI_updateBestBuild()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_updateBestBuild"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 	
 	CvPlot* pLoopPlot;
@@ -5501,6 +5558,7 @@ void CvCityAI::AI_updateBestBuild()
 // Better drafting strategy by Blake - thank you!
 void CvCityAI::AI_doDraft(bool bForce)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_doDraft"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	FAssert(!isHuman());
@@ -5559,6 +5617,7 @@ void CvCityAI::AI_doDraft(bool bForce)
 // Better pop-rushing strategy by Blake - thank you!
 void CvCityAI::AI_doHurry(bool bForce)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_doHurry"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvArea* pWaterArea;
@@ -6059,13 +6118,14 @@ void CvCityAI::AI_doHurry(bool bForce)
 // Improved use of emphasize by Blake, to go with his whipping strategy - thank you!
 void CvCityAI::AI_doEmphasize()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_doEmphasize"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	FAssert(!isHuman());
 
 	bool bFirstTech;
 	bool bEmphasize;
-	bool bCultureVictory = GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE2);
+	bool bCultureVictory = GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2);
 
 	//Note from Blake:
 	//Emphasis proved to be too clumsy to manage AI economies,
@@ -6174,6 +6234,7 @@ void CvCityAI::AI_doEmphasize()
 
 bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_chooseUnit"); // 7.19.2 Zeitmessung
 	UnitTypes eBestUnit;
 
 	if (eUnitAI != NO_UNITAI)
@@ -6215,6 +6276,7 @@ bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 
 bool CvCityAI::AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_chooseUnit eUnit"); // 7.19.2 Zeitmessung
 	if (eUnit != NO_UNIT)
 	{
 		
@@ -6305,7 +6367,7 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 					iRoll *= (kPlayer.getStateReligion() == eReligion) ? 170 : 65;
 					iRoll /= 100;
 				}
-				if (kPlayer.AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+				if (kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 				{
 					iRoll += 25;
 				}
@@ -6440,6 +6502,7 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 
 bool CvCityAI::AI_chooseBuilding(int iFocusFlags, int iMaxTurns, int iMinThreshold)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_chooseBuilding"); // 7.19.2 Zeitmessung
 	BuildingTypes eBestBuilding;
 
 	eBestBuilding = AI_bestBuildingThreshold(iFocusFlags, iMaxTurns, iMinThreshold);
@@ -6489,6 +6552,7 @@ bool CvCityAI::AI_chooseProcess(CommerceTypes eCommerceType)
 // Returns true if a worker was added to a plot...
 bool CvCityAI::AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPlot, SpecialistTypes* peBestSpecialist)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_addBestCitizen"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	bool bAvoidGrowth = AI_avoidGrowth();
@@ -6638,6 +6702,7 @@ bool CvCityAI::AI_addBestCitizen(bool bWorkers, bool bSpecialists, int* piBestPl
 // Returns true if a worker was removed from a plot...
 bool CvCityAI::AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_removeWorstCitizen"); // 7.19.2 Zeitmessung
 	CvPlot* pLoopPlot;
 	SpecialistTypes eWorstSpecialist;
 	bool bAvoidGrowth;
@@ -6762,6 +6827,7 @@ bool CvCityAI::AI_removeWorstCitizen(SpecialistTypes eIgnoreSpecialist)
 
 void CvCityAI::AI_juggleCitizens()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_juggleCitizens"); // 7.19.2 Zeitmessung
 	bool bAvoidGrowth = AI_avoidGrowth();
 	bool bIgnoreGrowth = AI_ignoreGrowth();
 	
@@ -6954,6 +7020,7 @@ bool CvCityAI::AI_foodAvailable(int iExtra)
 
 int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bAvoidGrowth, bool bRemove, bool bIgnoreFood, bool bIgnoreGrowth, bool bIgnoreStarvation, bool bWorkerOptimization)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_yieldValue"); // 7.19.2 Zeitmessung
 	const int iBaseProductionValue = 15;
 	const int iBaseCommerceValue = 7;
 	
@@ -7505,6 +7572,7 @@ int CvCityAI::AI_yieldValue(short* piYields, short* piCommerceYields, bool bAvoi
 
 int CvCityAI::AI_plotValue(CvPlot* pPlot, bool bAvoidGrowth, bool bRemove, bool bIgnoreFood, bool bIgnoreGrowth, bool bIgnoreStarvation)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_plotValue"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	short aiYields[NUM_YIELD_TYPES];
@@ -7612,6 +7680,7 @@ int CvCityAI::AI_buildUnitProb()
 // Improved worker AI provided by Blake - thank you!
 void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peBestBuild, int iFoodPriority, int iProductionPriority, int iCommercePriority, bool bChop, int iHappyAdjust, int iHealthAdjust, int iFoodChange)
 {
+	PAE_PROFILE_SCOPE("Stadt AI_bestPlotBuild"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvCity* pCity;
@@ -7719,8 +7788,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 	iBestValue = 0;
 	// PAE: Lager und Holzfaellerlager (siehe Bonus weiter unten)
-	ImprovementTypes eCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_CAMP");
-	ImprovementTypes eLumberCamp = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LUMBER_CAMP");
+	ImprovementTypes eCamp = (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_CAMP");
+	ImprovementTypes eLumberCamp = (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LUMBER_CAMP");
 	eBestBuild = NO_BUILD;
 	
 	int iClearFeatureValue = 0;
@@ -8381,6 +8450,7 @@ int CvCityAI::AI_getHappyFromHurry(HurryTypes eHurry, BuildingTypes eBuilding, b
 
 int CvCityAI::AI_cityValue() const
 {
+	PAE_PROFILE_SCOPE("Stadt AI_cityValue"); // 7.19.2 Zeitmessung
 	
 	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
     if ((eAreaAI == AREAAI_OFFENSIVE) || (eAreaAI == AREAAI_MASSING) || (eAreaAI == AREAAI_DEFENSIVE))
@@ -8401,6 +8471,7 @@ int CvCityAI::AI_cityValue() const
 
 bool CvCityAI::AI_doPanic()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_doPanic"); // 7.19.2 Zeitmessung
 	
 	bool bLandWar = ((area()->getAreaAIType(getTeam()) == AREAAI_OFFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_MASSING));
 	
@@ -8920,7 +8991,7 @@ int CvCityAI::AI_countGoodSpecialists(bool bHealthy)
 int CvCityAI::AI_getCityImportance(bool bEconomy, bool bMilitary)
 {
     int iValue = 0;
-    if (GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+    if (GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
     {
         int iCultureRateRank = findCommerceRateRank(COMMERCE_CULTURE);
         int iCulturalVictoryNumCultureCities = GC.getGameINLINE().culturalVictoryNumCultureCities();
@@ -8945,6 +9016,7 @@ int CvCityAI::AI_getCityImportance(bool bEconomy, bool bMilitary)
 
 void CvCityAI::AI_stealPlots()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_stealPlots"); // 7.19.2 Zeitmessung
     PROFILE_FUNC();
     CvPlot* pLoopPlot;
     CvCityAI* pWorkingCity;
@@ -9385,7 +9457,7 @@ int CvCityAI::AI_cityThreat(bool bDangerPercent)
 	
 	iValue += getNumWorldWonders() * 5;
 	
-	if (GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+	if (GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
 	{
 		iValue += 10;
 		iValue += getCommerceRateModifier(COMMERCE_CULTURE) / 20;
@@ -9428,6 +9500,7 @@ void CvCityAI::AI_changeWorkersHave(int iChange)
 //This needs to be serialized for human workers.
 void CvCityAI::AI_updateWorkersNeededHere()
 {
+	PAE_PROFILE_SCOPE("Stadt AI_updateWorkersNeededHere"); // 7.19.2 Zeitmessung
 	CvPlot* pLoopPlot;
 	
 	short aiYields[NUM_YIELD_TYPES];

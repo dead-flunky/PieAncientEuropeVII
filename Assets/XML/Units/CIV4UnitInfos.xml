@@ -5292,7 +5292,7 @@
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
+					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
@@ -5486,7 +5486,7 @@
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
+					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
@@ -5680,7 +5680,7 @@
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
+					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
@@ -5866,7 +5866,7 @@
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
+					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>

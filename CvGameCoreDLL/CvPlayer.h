@@ -1215,6 +1215,10 @@ protected:
 	CvWString m_szCivDesc;
 	CvWString m_szCivShort;
 	CvWString m_szCivAdj;
+	// 7.19.2 Puffer fuer aufgeloeste Keys mit Form
+	mutable CvWString m_szCivDescTemp;
+	mutable CvWString m_szCivShortTemp;
+	mutable CvWString m_szCivAdjTemp;
 /*************************************************************************************************/
 /** REVOLUTION_MOD                          END                                                  */
 /*************************************************************************************************/

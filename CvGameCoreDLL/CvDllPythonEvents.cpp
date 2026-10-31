@@ -11,8 +11,11 @@ bool CvDllPythonEvents::preEvent()
 	return gDLL->getPythonIFace()->isInitialized();
 }
 
-bool CvDllPythonEvents::postEvent(CyArgsList& eventData)
+bool CvDllPythonEvents::postEvent(CyArgsList& eventData, const char* szName)
 {
+#if PAE_PROFILE
+	PAEProfileScope kScope(paeProfileLiteralSlot("ev ", szName)); // 7.19.2 Zeitmessung je Event
+#endif
 	eventData.add(GC.getGameINLINE().isDebugMode());
 	eventData.add(false);
 	eventData.add(gDLL->altKey());
@@ -21,7 +24,7 @@ bool CvDllPythonEvents::postEvent(CyArgsList& eventData)
 	eventData.add(gDLL->getChtLvl() > 0);
 
 	long lResult = -1;
-	bool bOK = gDLL->getPythonIFace()->callFunction(PYEventModule, "onEvent", eventData.makeFunctionArgs(), &lResult);
+	bool bOK = PAE_PYCALL(PYEventModule, "onEvent", eventData.makeFunctionArgs(), &lResult);
 
 	return (bOK && lResult==1);
 }
@@ -41,7 +44,7 @@ bool CvDllPythonEvents::reportKbdEvent(int evt, int key, int iCursorX, int iCurs
 		eventData.add(pPlot ? pPlot->getX() : -1);
 		eventData.add(pPlot ? pPlot->getY() : -1);
 
-		return postEvent(eventData);
+		return postEvent(eventData, "kbdEvent");
 	}
 	return false;
 }
@@ -66,7 +69,7 @@ bool CvDllPythonEvents::reportMouseEvent(int evt, int iCursorX, int iCursorY, bo
 		gDLL->getInterfaceIFace()->getInterfaceScreenIdsForInput(screens);
 		eventData.add(screens.size() ? &screens[0] : NULL, screens.size());
 
-		return postEvent(eventData);
+		return postEvent(eventData, "mouseEvent");
 	}
 	return false;
 }
@@ -82,7 +85,7 @@ void CvDllPythonEvents::reportModNetMessage(int iData1, int iData2, int iData3, 
 		eventData.add(iData3);
 		eventData.add(iData4);
 		eventData.add(iData5);
-		postEvent(eventData);
+		postEvent(eventData, "ModNetMessage");
 	}
 }
 
@@ -92,7 +95,7 @@ void CvDllPythonEvents::reportInit()
 	{
 		CyArgsList eventData;
 		eventData.add("Init");				// add key to lookup python handler fxn
-		postEvent(eventData);
+		postEvent(eventData, "Init");
 	}
 }
 
@@ -105,7 +108,7 @@ void CvDllPythonEvents::reportUpdate(float fDeltaTime)
 			CyArgsList eventData;
 			eventData.add("Update");				// add key to lookup python handler fxn
 			eventData.add(fDeltaTime);
-			postEvent(eventData);
+			postEvent(eventData, "Update");
 		}
 	}
 }
@@ -116,7 +119,7 @@ void CvDllPythonEvents::reportUnInit()
 	{
 		CyArgsList eventData;
 		eventData.add("UnInit");				// add key to lookup python handler fxn
-		postEvent(eventData);
+		postEvent(eventData, "UnInit");
 	}
 }
 
@@ -126,7 +129,7 @@ void CvDllPythonEvents::reportGameStart()
 	{
 		CyArgsList eventData;
 		eventData.add("GameStart");				// add key to lookup python handler fxn
-		postEvent(eventData);
+		postEvent(eventData, "GameStart");
 	}
 }
 
@@ -136,7 +139,7 @@ void CvDllPythonEvents::reportGameEnd()
 	{
 		CyArgsList eventData;
 		eventData.add("GameEnd");				// add key to lookup python handler fxn
-		postEvent(eventData);
+		postEvent(eventData, "GameEnd");
 	}
 }
 
@@ -148,7 +151,7 @@ void CvDllPythonEvents::reportWindowActivation(bool bActive)
 		CyArgsList eventData;
 		eventData.add("windowActivation");
 		eventData.add(bActive);
-		postEvent(eventData);
+		postEvent(eventData, "windowActivation");
 	}
 }
 
@@ -159,7 +162,7 @@ void CvDllPythonEvents::reportBeginGameTurn(int iGameTurn)
 		CyArgsList eventData;
 		eventData.add("BeginGameTurn");				// add key to lookup python handler fxn
 		eventData.add(iGameTurn);
-		postEvent(eventData);
+		postEvent(eventData, "BeginGameTurn");
 	}
 }
 
@@ -170,7 +173,7 @@ void CvDllPythonEvents::reportEndGameTurn(int iGameTurn)
 		CyArgsList eventData;
 		eventData.add("EndGameTurn");				// add key to lookup python handler fxn
 		eventData.add(iGameTurn);
-		postEvent(eventData);
+		postEvent(eventData, "EndGameTurn");
 	}
 }
 
@@ -182,7 +185,7 @@ void CvDllPythonEvents::reportBeginPlayerTurn(int iGameTurn, PlayerTypes ePlayer
 		eventData.add("BeginPlayerTurn");				// add key to lookup python handler fxn
 		eventData.add(iGameTurn);
 		eventData.add((int)ePlayer);
-		postEvent(eventData);
+		postEvent(eventData, "BeginPlayerTurn");
 	}
 }
 
@@ -194,7 +197,7 @@ void CvDllPythonEvents::reportEndPlayerTurn(int iGameTurn, PlayerTypes ePlayer)
 		eventData.add("EndPlayerTurn");				// add key to lookup python handler fxn
 		eventData.add(iGameTurn);
 		eventData.add((int)ePlayer);
-		postEvent(eventData);
+		postEvent(eventData, "EndPlayerTurn");
 	}
 }
 
@@ -206,7 +209,7 @@ void CvDllPythonEvents::reportFirstContact(TeamTypes eTeamID1, TeamTypes eTeamID
 		eventData.add("firstContact");				// add key to lookup python handler fxn
 		eventData.add((int)eTeamID1);
 		eventData.add((int)eTeamID2);
-		postEvent(eventData);
+		postEvent(eventData, "firstContact");
 	}
 }
 
@@ -223,7 +226,7 @@ void CvDllPythonEvents::reportCombatResult(CvUnit* pWinner, CvUnit* pLoser)
 		CyUnit* pCyLoser = new CyUnit(pLoser);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyLoser));
 
-		postEvent(eventData);
+		postEvent(eventData, "combatResult");
 		delete pCyLoser;
 		delete pCyWinner;
 	}
@@ -238,7 +241,7 @@ void CvDllPythonEvents::reportImprovementBuilt(int iImprovementType, int iX, int
 		eventData.add(iImprovementType);
 		eventData.add(iX);
 		eventData.add(iY);
-		postEvent(eventData);
+		postEvent(eventData, "improvementBuilt");
 	}
 }
 
@@ -252,7 +255,7 @@ void CvDllPythonEvents::reportImprovementDestroyed(int iImprovementType, int iPl
 		eventData.add(iPlayer);
 		eventData.add(iX);
 		eventData.add(iY);
-		postEvent(eventData);
+		postEvent(eventData, "improvementDestroyed");
 	}
 }
 
@@ -265,7 +268,7 @@ void CvDllPythonEvents::reportRouteBuilt(int iRouteType, int iX, int iY)
 		eventData.add(iRouteType);
 		eventData.add(iX);
 		eventData.add(iY);
-		postEvent(eventData);
+		postEvent(eventData, "routeBuilt");
 	}
 }
 
@@ -276,7 +279,7 @@ void CvDllPythonEvents::reportChat(CvWString szString)
 		CyArgsList eventData;
 		eventData.add("chat");							// add key to lookup python handler fxn
 		eventData.add(szString);
-		postEvent(eventData);
+		postEvent(eventData, "chat");
 	}
 }
 
@@ -291,7 +294,7 @@ void CvDllPythonEvents::reportPlotRevealed(CvPlot *pPlot, TeamTypes eTeam)
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyPlot));
 		eventData.add((int)eTeam);
 
-		postEvent(eventData);
+		postEvent(eventData, "plotRevealed");
 		delete pCyPlot;
 	}
 }
@@ -309,7 +312,7 @@ void CvDllPythonEvents::reportPlotFeatureRemoved(CvPlot *pPlot, FeatureTypes eFe
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyCity));
 		eventData.add((int)eFeature);
 
-		postEvent(eventData);
+		postEvent(eventData, "plotFeatureRemoved");
 		delete pCyPlot;
 		delete pCyCity;
 	}
@@ -325,7 +328,7 @@ void CvDllPythonEvents::reportPlotPicked(CvPlot *pPlot)
 		CyPlot* pCyPlot = new CyPlot(pPlot);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyPlot));
 
-		postEvent(eventData);
+		postEvent(eventData, "plotPicked");
 		delete pCyPlot;
 	}
 }
@@ -342,7 +345,7 @@ void CvDllPythonEvents::reportNukeExplosion(CvPlot *pPlot, CvUnit* pNukeUnit)
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyPlot));
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyUnit));
 
-		postEvent(eventData);
+		postEvent(eventData, "nukeExplosion");
 		delete pCyPlot;
 		delete pCyUnit;
 	}
@@ -359,7 +362,7 @@ void CvDllPythonEvents::reportGotoPlotSet(CvPlot *pPlot, PlayerTypes ePlayer)
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyPlot));
 		eventData.add((int) ePlayer);
 
-		postEvent(eventData);
+		postEvent(eventData, "gotoPlotSet");
 		delete pCyPlot;
 	}
 }
@@ -374,7 +377,7 @@ void CvDllPythonEvents::reportCityBuilt( CvCity *pCity )
 		CyCity* pCyCity = new CyCity(pCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyCity));
 
-		postEvent(eventData);
+		postEvent(eventData, "cityBuilt");
 		delete pCyCity;
 	}
 }
@@ -390,7 +393,7 @@ void CvDllPythonEvents::reportCityRazed( CvCity *pCity, PlayerTypes ePlayer )
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyCity));
 		eventData.add((int)ePlayer);
 
-		postEvent(eventData);
+		postEvent(eventData, "cityRazed");
 		delete pCyCity;
 	}
 }
@@ -409,7 +412,7 @@ void CvDllPythonEvents::reportCityAcquired(PlayerTypes eOldOwner, PlayerTypes eP
 
 		eventData.add(bConquest);
 		eventData.add(bTrade);
-		postEvent(eventData);
+		postEvent(eventData, "cityAcquired");
 		delete pCyCity;
 	}
 }
@@ -425,7 +428,7 @@ void CvDllPythonEvents::reportCityAcquiredAndKept(PlayerTypes ePlayer, CvCity* p
 		CyCity* pCyCity = new CyCity(pOldCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyCity));
 
-		postEvent(eventData);
+		postEvent(eventData, "cityAcquiredAndKept");
 		delete pCyCity;
 	}
 }
@@ -439,7 +442,7 @@ void CvDllPythonEvents::reportCityLost(CvCity* pCity)
 
 		CyCity* pyu = new CyCity(pCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
-		postEvent(eventData);
+		postEvent(eventData, "cityLost");
 		delete pyu;
 	}
 }
@@ -456,7 +459,7 @@ void CvDllPythonEvents::reportCultureExpansion( CvCity *pCity, PlayerTypes ePlay
 
 		eventData.add((int) ePlayer);
 
-		postEvent(eventData);
+		postEvent(eventData, "cultureExpansion");
 		delete pCyCity;
 	}
 }
@@ -473,7 +476,7 @@ void CvDllPythonEvents::reportCityGrowth( CvCity *pCity, PlayerTypes ePlayer )
 
 		eventData.add((int) ePlayer);
 
-		postEvent(eventData);
+		postEvent(eventData, "cityGrowth");
 		delete pCyCity;
 	}
 }
@@ -490,7 +493,7 @@ void CvDllPythonEvents::reportCityProduction( CvCity *pCity, PlayerTypes ePlayer
 
 		eventData.add((int) ePlayer);
 
-		postEvent(eventData);
+		postEvent(eventData, "cityDoTurn");
 		delete pCyCity;
 	}
 }
@@ -507,7 +510,7 @@ void CvDllPythonEvents::reportCityBuildingUnit( CvCity *pCity, UnitTypes eUnitTy
 
 		eventData.add((int) eUnitType);
 
-		postEvent(eventData);
+		postEvent(eventData, "cityBuildingUnit");
 		delete pCyCity;
 	}
 }
@@ -524,7 +527,7 @@ void CvDllPythonEvents::reportCityBuildingBuilding( CvCity *pCity, BuildingTypes
 
 		eventData.add((int) eBuildingType);
 
-		postEvent(eventData);
+		postEvent(eventData, "cityBuildingBuilding");
 		delete pCyCity;
 	}
 }
@@ -539,7 +542,7 @@ void CvDllPythonEvents::reportCityRename( CvCity *pCity )
 		CyCity* pCyCity = new CyCity(pCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyCity));
 
-		postEvent(eventData);
+		postEvent(eventData, "cityRename");
 		delete pCyCity;
 	}
 }
@@ -556,7 +559,7 @@ void CvDllPythonEvents::reportCityHurry( CvCity *pCity, HurryTypes eHurry )
 
 		eventData.add((int) eHurry);
 
-		postEvent(eventData);
+		postEvent(eventData, "cityHurry");
 		delete pCyCity;
 	}
 }
@@ -592,7 +595,7 @@ void CvDllPythonEvents::reportSelectionGroupPushMission(CvSelectionGroup* pSelec
 			eventData.add(aiUnitIds, iNumUnits);
 		}
 
-		postEvent(eventData);
+		postEvent(eventData, "selectionGroupPushMission");
 
 		delete aiUnitIds;
 	}
@@ -614,7 +617,7 @@ void CvDllPythonEvents::reportUnitMove(CvPlot* pPlot, CvUnit* pUnit, CvPlot* pOl
 		CyPlot* pyOld = new CyPlot(pOldPlot);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyOld));
 
-		postEvent(eventData);
+		postEvent(eventData, "unitMove");
 
 		delete py;
 		delete pyu;
@@ -637,7 +640,7 @@ void CvDllPythonEvents::reportUnitSetXY(CvPlot* pPlot, CvUnit* pUnit)
 			CyUnit* pyu = new CyUnit(pUnit);
 			eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 
-			postEvent(eventData);
+			postEvent(eventData, "unitSetXY");
 
 			delete py;
 			delete pyu;
@@ -656,7 +659,7 @@ void CvDllPythonEvents::reportUnitCreated(CvUnit* pUnit)
 
 			CyUnit* pyu = new CyUnit(pUnit);
 			eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
-			postEvent(eventData);
+			postEvent(eventData, "unitCreated");
 			delete pyu;
 		}
 	}
@@ -675,7 +678,7 @@ void CvDllPythonEvents::reportUnitBuilt(CvCity *pCity, CvUnit* pUnit)
 		CyUnit* pyu = new CyUnit(pUnit);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 
-		postEvent(eventData);
+		postEvent(eventData, "unitBuilt");
 
 		delete pyc;
 		delete pyu;
@@ -692,7 +695,7 @@ void CvDllPythonEvents::reportUnitKilled(CvUnit* pUnit, PlayerTypes eAttacker)
 		CyUnit* pyu = new CyUnit(pUnit);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 		eventData.add((int)eAttacker);
-		postEvent(eventData);
+		postEvent(eventData, "unitKilled");
 		delete pyu;
 	}
 }
@@ -708,7 +711,7 @@ void CvDllPythonEvents::reportUnitLost(CvUnit* pUnit)
 
 			CyUnit* pyu = new CyUnit(pUnit);
 			eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
-			postEvent(eventData);
+			postEvent(eventData, "unitLost");
 			delete pyu;
 		}
 	}
@@ -724,7 +727,7 @@ void CvDllPythonEvents::reportUnitPromoted(CvUnit* pUnit, PromotionTypes ePromot
 		CyUnit* pyu = new CyUnit(pUnit);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 		eventData.add((int)ePromotion);
-		postEvent(eventData);
+		postEvent(eventData, "unitPromoted");
 		delete pyu;
 	}
 }
@@ -740,7 +743,7 @@ void CvDllPythonEvents::reportUnitSelected(CvUnit* pUnit)
 
 			CyUnit* pyu = new CyUnit(pUnit);
 			eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
-			postEvent(eventData);
+			postEvent(eventData, "unitSelected");
 			delete pyu;
 		}
 	}
@@ -756,7 +759,7 @@ void CvDllPythonEvents::reportUnitRename(CvUnit *pUnit)
 		CyUnit* pCyUnit = new CyUnit(pUnit);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyUnit));
 
-		postEvent(eventData);
+		postEvent(eventData, "UnitRename");
 		delete pCyUnit;
 	}
 }
@@ -774,7 +777,7 @@ void CvDllPythonEvents::reportUnitPillage(CvUnit* pUnit, ImprovementTypes eImpro
 		eventData.add((int) eRoute);
 		eventData.add((int) ePlayer);
 
-		postEvent(eventData);
+		postEvent(eventData, "unitPillage");
 		delete pCyUnit;
 	}
 }
@@ -791,7 +794,7 @@ void CvDllPythonEvents::reportUnitSpreadReligionAttempt(CvUnit* pUnit, ReligionT
 		eventData.add((int) eReligion);
 		eventData.add(bSuccess);
 
-		postEvent(eventData);
+		postEvent(eventData, "unitSpreadReligionAttempt");
 		delete pCyUnit;
 	}
 }
@@ -809,7 +812,7 @@ void CvDllPythonEvents::reportUnitGifted(CvUnit* pUnit, PlayerTypes eGiftingPlay
 		CyPlot* pCyPlot = new CyPlot(pPlotLocation);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pCyPlot));
 
-		postEvent(eventData);
+		postEvent(eventData, "unitGifted");
 		delete pCyUnit;
 		delete pCyPlot;
 	}
@@ -827,7 +830,7 @@ void CvDllPythonEvents::reportUnitBuildImprovement(CvUnit* pUnit, BuildTypes eBu
 		eventData.add((int) eBuild);
 		eventData.add(bFinished);
 
-		postEvent(eventData);
+		postEvent(eventData, "unitBuildImprovement");
 		delete pCyUnit;
 	}
 }
@@ -849,7 +852,7 @@ void CvDllPythonEvents::reportGoodyReceived(PlayerTypes ePlayer, CvPlot *pGoodyP
 
 		eventData.add((int) eGoodyType);
 
-		postEvent(eventData);
+		postEvent(eventData, "goodyReceived");
 
 		delete py;
 		delete pyu;
@@ -871,7 +874,7 @@ void CvDllPythonEvents::reportGreatPersonBorn( CvUnit *pUnit, PlayerTypes ePlaye
 		CyCity* pyu = new CyCity(pCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 
-		postEvent(eventData);
+		postEvent(eventData, "greatPersonBorn");
 
 		delete py;
 		delete pyu;
@@ -890,7 +893,7 @@ void CvDllPythonEvents::reportBuildingBuilt(CvCity *pCity, BuildingTypes eBuildi
 
 		eventData.add(eBuilding);
 
-		postEvent(eventData);
+		postEvent(eventData, "buildingBuilt");
 
 		delete pCyCity;
 	}
@@ -908,7 +911,7 @@ void CvDllPythonEvents::reportProjectBuilt(CvCity *pCity, ProjectTypes eProject)
 
 		eventData.add(eProject);
 
-		postEvent(eventData);
+		postEvent(eventData, "projectBuilt");
 
 		delete pCyCity;
 	}
@@ -924,7 +927,7 @@ void CvDllPythonEvents::reportTechAcquired(TechTypes eType, TeamTypes eTeam, Pla
 		eventData.add((int)eTeam);
 		eventData.add((int)ePlayer);
 		eventData.add(bAnnounce);
-		postEvent(eventData);
+		postEvent(eventData, "techAcquired");
 	}
 }
 
@@ -936,7 +939,7 @@ void CvDllPythonEvents::reportTechSelected(TechTypes eTech, PlayerTypes ePlayer)
 		eventData.add("techSelected");					// add key to lookup python handler fxn
 		eventData.add((int)eTech);
 		eventData.add((int)ePlayer);
-		postEvent(eventData);
+		postEvent(eventData, "techSelected");
 	}
 }
 
@@ -948,7 +951,7 @@ void CvDllPythonEvents::reportReligionFounded(ReligionTypes eType, PlayerTypes e
 		eventData.add("religionFounded");			// add key to lookup python handler fxn
 		eventData.add((int)eType);
 		eventData.add((int)ePlayer);
-		postEvent(eventData);
+		postEvent(eventData, "religionFounded");
 	}
 }
 
@@ -964,7 +967,7 @@ void CvDllPythonEvents::reportReligionSpread(ReligionTypes eType, PlayerTypes eP
 		CyCity* pyu = new CyCity(pSpreadCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 
-		postEvent(eventData);
+		postEvent(eventData, "religionSpread");
 		delete pyu;
 	}
 }
@@ -981,7 +984,7 @@ void CvDllPythonEvents::reportReligionRemove(ReligionTypes eType, PlayerTypes eP
 		CyCity* pyu = new CyCity(pSpreadCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 
-		postEvent(eventData);
+		postEvent(eventData, "religionRemove");
 		delete pyu;
 	}
 }
@@ -994,7 +997,7 @@ void CvDllPythonEvents::reportCorporationFounded(CorporationTypes eType, PlayerT
 		eventData.add("corporationFounded");			// add key to lookup python handler fxn
 		eventData.add((int)eType);
 		eventData.add((int)ePlayer);
-		postEvent(eventData);
+		postEvent(eventData, "corporationFounded");
 	}
 }
 
@@ -1010,7 +1013,7 @@ void CvDllPythonEvents::reportCorporationSpread(CorporationTypes eType, PlayerTy
 		CyCity* pyu = new CyCity(pSpreadCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 
-		postEvent(eventData);
+		postEvent(eventData, "corporationSpread");
 		delete pyu;
 	}
 }
@@ -1027,7 +1030,7 @@ void CvDllPythonEvents::reportCorporationRemove(CorporationTypes eType, PlayerTy
 		CyCity* pyu = new CyCity(pSpreadCity);
 		eventData.add(gDLL->getPythonIFace()->makePythonObject(pyu));
 
-		postEvent(eventData);
+		postEvent(eventData, "corporationRemove");
 		delete pyu;
 	}
 }
@@ -1039,7 +1042,7 @@ void CvDllPythonEvents::reportGoldenAge(PlayerTypes ePlayer)
 		CyArgsList eventData;
 		eventData.add("goldenAge");			// add key to lookup python handler fxn
 		eventData.add((int)ePlayer);
-		postEvent(eventData);
+		postEvent(eventData, "goldenAge");
 	}
 }
 
@@ -1050,7 +1053,7 @@ void CvDllPythonEvents::reportEndGoldenAge(PlayerTypes ePlayer)
 		CyArgsList eventData;
 		eventData.add("endGoldenAge");			// add key to lookup python handler fxn
 		eventData.add((int)ePlayer);
-		postEvent(eventData);
+		postEvent(eventData, "endGoldenAge");
 	}
 }
 
@@ -1063,7 +1066,7 @@ void CvDllPythonEvents::reportChangeWar(bool bWar, TeamTypes eTeam, TeamTypes eO
 		eventData.add(bWar);
 		eventData.add((int)eTeam);
 		eventData.add((int)eOtherTeam);
-		postEvent(eventData);
+		postEvent(eventData, "changeWar");
 	}
 }
 
@@ -1075,7 +1078,7 @@ void CvDllPythonEvents::reportVictory(TeamTypes eNewWinner, VictoryTypes eNewVic
 		eventData.add("victory");					// add key to lookup python handler fxn
 		eventData.add((int)eNewWinner);
 		eventData.add((int)eNewVictory);
-		postEvent(eventData);
+		postEvent(eventData, "victory");
 	}
 }
 
@@ -1089,7 +1092,7 @@ void CvDllPythonEvents::reportVassalState(TeamTypes eMaster, TeamTypes eVassal, 
 		eventData.add((int)eVassal);
 		eventData.add(bVassal);
 
-		postEvent(eventData);
+		postEvent(eventData, "vassalState");
 	}
 }
 
@@ -1101,7 +1104,7 @@ void CvDllPythonEvents::reportSetPlayerAlive( PlayerTypes ePlayerID, bool bNewVa
 		eventData.add("setPlayerAlive");
 		eventData.add((int)ePlayerID);
 		eventData.add(bNewValue);
-		postEvent(eventData);
+		postEvent(eventData, "setPlayerAlive");
 	}
 }
 
@@ -1116,7 +1119,7 @@ void CvDllPythonEvents::reportPlayerChangeStateReligion(PlayerTypes ePlayerID, R
 		eventData.add((int)eNewReligion);
 		eventData.add((int)eOldReligion);
 
-		postEvent(eventData);
+		postEvent(eventData, "playerChangeStateReligion");
 	}
 }
 
@@ -1132,7 +1135,7 @@ void CvDllPythonEvents::reportPlayerGoldTrade(PlayerTypes eFromPlayer, PlayerTyp
 		eventData.add((int)eToPlayer);
 		eventData.add(iAmount);
 
-		postEvent(eventData);
+		postEvent(eventData, "playerGoldTrade");
 	}
 }
 
@@ -1153,6 +1156,6 @@ void CvDllPythonEvents::preSave()
 	{
 		CyArgsList eventData;
 		eventData.add("OnPreSave");
-		postEvent(eventData);
+		postEvent(eventData, "OnPreSave");
 	}
 }

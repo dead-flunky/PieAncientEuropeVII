@@ -2059,10 +2059,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MEDIA_ADJECTIVE</Tag>
 		<English>Median</English>
-		<French><Text>m&#232;de:m&#232;de:m&#232;des:m&#232;des</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<French><Text>m&#232;de:m&#232;de:m&#232;des:m&#232;des</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>medisch:medischen:medische:medischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>medio:media:medi:medie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>medos:medas:medos:medas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Spanish><Text>medo:meda:medos:medas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MEDIA_DESC</Tag>
@@ -2319,6 +2319,14 @@
 		<German>[COLOR_HIGHLIGHT_TEXT]Goldkarren zum n&#228;chstgelegenen Regierungssitz bringen[COLOR_REVERT][NEWLINE](Hauptstadt/Provinzpalast)</German>
 		<Italian>[COLOR_HIGHLIGHT_TEXT]Spostare le carrozze d'oro al pi&#249; vicino centro di governo[COLOR_REVERT][NEWLINE](capitale / palazzo provinciale)</Italian>
 		<Spanish>[COLOR_HIGHLIGHT_TEXT]Mueve los cargamentos de oro al centro gubernamental m&#225;s cercano[COLOR_REVERT][NEWLINE](capital / palacio provincial)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HELP_GOLDKARREN_NO_PALACE</Tag>
+		<English>[COLOR_WARNING_TEXT]Gold cart cannot be delivered[COLOR_REVERT][NEWLINE]No government center available. This city needs a palace (or a provincial palace).</English>
+		<French>[COLOR_WARNING_TEXT]Le chariot de butin ne peut pas &#234;tre livr&#233;[COLOR_REVERT][NEWLINE]Aucun si&#232;ge gouvernemental disponible. Cette ville a besoin d'un palais (ou d'un palais provincial).</French>
+		<German>[COLOR_WARNING_TEXT]Goldkarren kann nicht abgeliefert werden[COLOR_REVERT][NEWLINE]Kein Regierungssitz vorhanden. Diese Stadt ben&#246;tigt einen Palast (oder Provinzpalast).</German>
+		<Italian>[COLOR_WARNING_TEXT]La carrozza d'oro non pu&#242; essere consegnata[COLOR_REVERT][NEWLINE]Nessun centro di governo disponibile. Questa citt&#224; ha bisogno di un palazzo (o di un palazzo provinciale).</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]El cargamento de oro no puede entregarse[COLOR_REVERT][NEWLINE]No hay centro gubernamental. Esta ciudad necesita un palacio (o un palacio provincial).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_KAMELSTALL1</Tag>
@@ -5453,7 +5461,7 @@
 		<English>Catholic</English>
 		<French><Text>catholique:catholique:catholiques:catholiques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Katholisch:katholischen:katholische:katholischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>dei cattolico</Text><Gender>Male</Gender><Plural>0</Plural></Italian>
+		<Italian><Text>cattolico:cattolica:cattolici:cattoliche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>cat&#243;lico:cat&#243;lica:cat&#243;licos:cat&#243;licas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -5469,7 +5477,7 @@
 		<English>Orthodox</English>
 		<French><Text>orthodoxe:orthodoxe:orthodoxes:orthodoxes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Orthodox:orthodoxen:orthodoxe:orthodoxer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>ortodosso:ortodossa:ortodossi</Text><Gender>Male:Female:Neuter</Gender><Plural>0:0:1</Plural></Italian>
+		<Italian><Text>ortodosso:ortodossa:ortodossi:ortodosse</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>ortodoxo:ortodoxa:ortodoxos:ortodoxas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -6253,8 +6261,8 @@
 		<English>jainistic</English>
 		<French><Text>ja&#239;n:ja&#239;ne:ja&#239;ns:ja&#239;nes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Jainistisch:jainistischen:jainistische:jainistischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>giainista</Italian>
-		<Spanish><Text>jainisto:jainista:jainistos:jainistas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Italian><Text>giainista:giainista:giainisti:giainisti</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>jainista:jainista:jainistas:jainistas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RESERVISTEN</Tag>

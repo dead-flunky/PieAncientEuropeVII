@@ -197,6 +197,38 @@ void CvPlot::reset(int iX, int iY, bool bConstructorCall)
 	{
 		m_aiYield[iI] = 0;
 	}
+
+	// 7.19.2 BBAI Gefahren-Cache
+	m_iActivePlayerSafeRangeCache = -1;
+	invalidateIsTeamBorderCache();
+}
+
+
+// 7.19.2 BBAI Gefahren-Cache
+void CvPlot::invalidateIsTeamBorderCache()
+{
+	for (int iI = 0; iI < MAX_TEAMS; iI++)
+	{
+		m_abIsTeamBorderCache[iI] = false;
+	}
+}
+
+// 7.19.2 Grenz- und Sicherheits-Cache im Gefahrenradius loeschen, Radius wie DANGER_RANGE in CvPlayerAI
+void CvPlot::invalidateDangerCacheAround()
+{
+	const int iRange = 4;
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL)
+			{
+				pLoopPlot->setActivePlayerSafeRangeCache(-1);
+				pLoopPlot->invalidateIsTeamBorderCache();
+			}
+		}
+	}
 }
 
 
@@ -359,6 +391,7 @@ TeamTypes CvPlot::getTeam() const
 
 void CvPlot::doTurn()
 {
+	PAE_PROFILE_SCOPE("Feld doTurn"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	if (getForceUnownedTimer() > 0)
@@ -377,7 +410,8 @@ void CvPlot::doTurn()
 
 		// PAE: Brachland - Anlage verfaellt, wenn keine Stadt das Feld bewirtschaftet (Chance 1:PAE_UNWORKED_PLOT_REMOVE_CHANCE)
 		// Bedingungen in isFallowDecayPossible(), dazu nicht frisch gebaut (KI baut vor)
-		if (getImprovementDuration() > 10 && isFallowDecayPossible())
+		// 7.19.2 erst ab 25 Runden statt 10
+		if (getImprovementDuration() > 25 && isFallowDecayPossible())
 		{
 			if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("PAE_UNWORKED_PLOT_REMOVE_CHANCE"), "Remove Improvement") == 0)
 			{
@@ -386,7 +420,7 @@ void CvPlot::doTurn()
 				if (pCity != NULL)
 				{
 					CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_LOST_IMPROVEMENT", kImprovement.getTextKeyWide(), pCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MINOR_EVENT, kImprovement.getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MINOR_EVENT, kImprovement.getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 				}
 				setImprovementType(NO_IMPROVEMENT);
 			}
@@ -476,7 +510,7 @@ void CvPlot::doImprovement()
 							if (pCity != NULL)
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_DISCOVERED_NEW_RESOURCE", GC.getBonusInfo((BonusTypes) iI).getTextKeyWide(), pCity->getNameKey());
-								gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo((BonusTypes) iI).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+								gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo((BonusTypes) iI).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 							}
 
 							break;
@@ -533,12 +567,12 @@ bool CvPlot::isFallowDecayPossible() const
 	}
 
 	// Latifundien und Kolonat wurden mit Sklaven aufgebaut
-	if (eImprovement == (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_KOLONAT") ||
-		eImprovement == (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LATIFUNDIUM1") ||
-		eImprovement == (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LATIFUNDIUM2") ||
-		eImprovement == (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LATIFUNDIUM3") ||
-		eImprovement == (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LATIFUNDIUM4") ||
-		eImprovement == (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LATIFUNDIUM5"))
+	if (eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_KOLONAT") ||
+		eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LATIFUNDIUM1") ||
+		eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LATIFUNDIUM2") ||
+		eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LATIFUNDIUM3") ||
+		eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LATIFUNDIUM4") ||
+		eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LATIFUNDIUM5"))
 	{
 		return false;
 	}
@@ -1422,9 +1456,9 @@ bool CvPlot::isLake() const
 	if (pArea != NULL)
 	{
 		// PAE: Lakes and Rivers
-		int typ1 = (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_LAKE"));
-		int typ2 = (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER"));
-		int typ3 = (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD"));
+		int typ1 = (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_LAKE"));
+		int typ2 = (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER"));
+		int typ3 = (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD"));
 		if (getTerrainType() == typ1) return true;
 		if (getTerrainType() == typ2 || getTerrainType() == typ3) return false;
 		return pArea->isLake();
@@ -1441,9 +1475,9 @@ bool CvPlot::isFreshWater() const
 	CvPlot* pLoopPlot;
 	int iDX, iDY;
 	// PAE: lake and rivers
-	int e1 = (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_LAKE"));
-	int e2 = (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER"));
-	int e3 = (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD"));
+	int e1 = (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_LAKE"));
+	int e2 = (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER"));
+	int e3 = (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD"));
 
 	if (isWater())
 	{
@@ -1653,7 +1687,7 @@ bool CvPlot::isRiverSide() const
 				return true;
 			}
 			// PAE
-			if (pLoopPlot->getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER")) || pLoopPlot->getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD")))
+			if (pLoopPlot->getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER")) || pLoopPlot->getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")))
 			{
 				return true;
 			}
@@ -1669,7 +1703,7 @@ bool CvPlot::isRiver() const
 	// PAE new
 	return isRiverSide();
 	// PAE
-	if (getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER")) || getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD")))
+	if (getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER")) || getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")))
 	{
 		return true;
 	}
@@ -1801,13 +1835,13 @@ int CvPlot::seeFromLevel(TeamTypes eTeam) const
 	if (getImprovementType() != NO_IMPROVEMENT)
 	{
 		std::list<int> lList;
-		lList.push_back((ImprovementTypes)(GC.getInfoTypeForString("IMPROVEMENT_TURM")));
-		lList.push_back((ImprovementTypes)(GC.getInfoTypeForString("IMPROVEMENT_TURM2")));
-		lList.push_back((ImprovementTypes)(GC.getInfoTypeForString("IMPROVEMENT_FORT")));
-		lList.push_back((ImprovementTypes)(GC.getInfoTypeForString("IMPROVEMENT_FORT2")));
-		lList.push_back((ImprovementTypes)(GC.getInfoTypeForString("IMPROVEMENT_LIMES9")));
-		lList.push_back((ImprovementTypes)(GC.getInfoTypeForString("IMPROVEMENT_LIMES2_9")));
-		lList.push_back((ImprovementTypes)(GC.getInfoTypeForString("IMPROVEMENT_KASTELL")));
+		lList.push_back((ImprovementTypes)(PAE_INFO_TYPE("IMPROVEMENT_TURM")));
+		lList.push_back((ImprovementTypes)(PAE_INFO_TYPE("IMPROVEMENT_TURM2")));
+		lList.push_back((ImprovementTypes)(PAE_INFO_TYPE("IMPROVEMENT_FORT")));
+		lList.push_back((ImprovementTypes)(PAE_INFO_TYPE("IMPROVEMENT_FORT2")));
+		lList.push_back((ImprovementTypes)(PAE_INFO_TYPE("IMPROVEMENT_LIMES9")));
+		lList.push_back((ImprovementTypes)(PAE_INFO_TYPE("IMPROVEMENT_LIMES2_9")));
+		lList.push_back((ImprovementTypes)(PAE_INFO_TYPE("IMPROVEMENT_KASTELL")));
 		if (std::find(lList.begin(), lList.end(), getImprovementType()) != lList.end()) iLevel++;
 	}
 	// ---------------------------
@@ -2298,6 +2332,7 @@ bool CvPlot::canHaveBonus(BonusTypes eBonus, bool bIgnoreLatitude) const
 
 bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, bool bPotential) const
 {
+	PAE_PROFILE_SCOPE("Feld canHaveImprovement"); // 7.19.2 Zeitmessung
 	CvPlot* pLoopPlot;
 	bool bValid;
 	int iI;
@@ -2312,7 +2347,8 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 		return false;
 	}
 
-	if (isImpassable())
+	// PAE 7.19.2: Eis
+	if (isSeaImpassable())
 	{
 		return false;
 	}
@@ -2429,6 +2465,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 
 bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible) const
 {
+	PAE_PROFILE_SCOPE("Feld CvPlot canBuild"); // 7.19.2 Zeitmessung
 	ImprovementTypes eImprovement;
 	ImprovementTypes eFinalImprovementType;
 	RouteTypes eRoute;
@@ -2442,7 +2479,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 		argsList.add((int)eBuild);
 		argsList.add((int)ePlayer);
 		long lResult=0;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "canBuild", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "canBuild", argsList.makeFunctionArgs(), &lResult);
 		if (lResult >= 1)
 		{
 			return true;
@@ -2583,7 +2620,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 
 
 	// PAE: TERRAIN_RIVER_FORD
-	if (getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD"))) {
+	if (getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD"))) {
 		return false;
 	}
 
@@ -2605,7 +2642,7 @@ int CvPlot::getBuildTime(BuildTypes eBuild, TeamTypes eTeam) const
 	{
 		// PAE
 		int iFaktor = 1;
-		if (eTeam != NO_TEAM && GET_TEAM(eTeam).hasBonus((BonusTypes)(GC.getInfoTypeForString("BONUS_IRON2")))) iFaktor = 2;
+		if (eTeam != NO_TEAM && GET_TEAM(eTeam).hasBonus((BonusTypes)(PAE_INFO_TYPE("BONUS_IRON2")))) iFaktor = 2;
 		iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType()) / iFaktor;
 		// BTS
 		//iTime += GC.getBuildInfo(eBuild).getFeatureTime(getFeatureType());
@@ -2916,6 +2953,7 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHel
 
 int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 {
+	PAE_PROFILE_SCOPE("Feld movementCost"); // 7.19.2 Zeitmessung
 	int iRegularCost;
 	int iRouteCost;
 	int iRouteFlatCost;
@@ -2934,14 +2972,14 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 		int iUnitDirection = pUnit->getFacingDirection(true);
 		std::list<int> lFeatures;
 		
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_N")));
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_NE")));
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_E")));
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_SO")));
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_S")));
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_SW")));
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_W")));
-		lFeatures.push_back((FeatureTypes)(GC.getInfoTypeForString("FEATURE_WIND_NW")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_N")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_NE")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_E")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_SO")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_S")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_SW")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_W")));
+		lFeatures.push_back((FeatureTypes)(PAE_INFO_TYPE("FEATURE_WIND_NW")));
 		
 		if (std::find(lFeatures.begin(), lFeatures.end(), getFeatureType()) != lFeatures.end()) {
 
@@ -3085,7 +3123,7 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 	{
 		return pUnit->maxMoves();
 	}
-	else if (pFromPlot->getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD")) && !this->isWater())
+	else if (pFromPlot->getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")) && !this->isWater())
 	{
 		return pUnit->maxMoves();
 	}
@@ -3339,6 +3377,33 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 		if (!bValid)
 		{
 			eBestPlayer = NO_PLAYER;
+		}
+	}
+
+	// 7.19.2 Handelsposten ohne Kulturreichweite gehoert dem Spieler mit der meisten Kultur auf dem Feld
+	if (eBestPlayer == NO_PLAYER && getImprovementType() != NO_IMPROVEMENT && !isForceUnowned())
+	{
+		static ImprovementTypes eHandelsposten = (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_HANDELSPOSTEN");
+		if (getImprovementType() == eHandelsposten)
+		{
+			// bisheriger Besitzer behaelt den Posten solange er Kultur hat
+			if (isOwned() && getCulture(getOwnerINLINE()) > 0)
+			{
+				return getOwnerINLINE();
+			}
+			iBestCulture = 0;
+			for (iI = 0; iI < MAX_PLAYERS; ++iI)
+			{
+				if (GET_PLAYER((PlayerTypes)iI).isAlive())
+				{
+					iCulture = getCulture((PlayerTypes)iI);
+					if (iCulture > iBestCulture)
+					{
+						iBestCulture = iCulture;
+						eBestPlayer = (PlayerTypes)iI;
+					}
+				}
+			}
 		}
 	}
 
@@ -3868,15 +3933,15 @@ bool CvPlot::isValidRoute(const CvUnit* pUnit) const
 
 bool CvPlot::isTradeNetworkImpassable(TeamTypes eTeam) const
 {
-	return (isImpassable() && !isRiverNetwork(eTeam));
+	return (isSeaImpassable() && !isRiverNetwork(eTeam)); // PAE 7.19.2
 }
 
 bool CvPlot::isRiverNetwork(TeamTypes eTeam) const
 {
 	// PAE: Lakes and Rivers
-	if (getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_LAKE")) ||
-			getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER")) ||
-			getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD")))
+	if (getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_LAKE")) ||
+			getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER")) ||
+			getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")))
 	{
 		return true;
 	}
@@ -4081,8 +4146,8 @@ bool CvPlot::isValidDomainForAction(const CvUnit& unit) const
 
 	case DOMAIN_LAND:
 	case DOMAIN_IMMOBILE:
-		// PAE: river ford (Wasser-Plot, Landeinheiten erlaubt)
-		return (!isWater() || unit.canMoveAllTerrain() || getTerrainType() == (TerrainTypes)GC.getInfoTypeForString("TERRAIN_RIVER_FORD"));
+		// PAE: river ford (Wasser-Plot, Landeinheiten erlaubt), PAE 7.19.2: Eis
+		return (!isWater() || unit.canMoveAllTerrain() || getTerrainType() == (TerrainTypes)PAE_INFO_TYPE("TERRAIN_RIVER_FORD") || isIce());
 		break;
 
 	default:
@@ -4107,6 +4172,24 @@ bool CvPlot::isImpassable() const
 	}
 
 	return ((getFeatureType() == NO_FEATURE) ? GC.getTerrainInfo(getTerrainType()).isImpassable() : GC.getFeatureInfo(getFeatureType()).isImpassable());
+}
+
+// PAE 7.19.2: Eis, NO_FEATURE wenn es FEATURE_ICE nicht gibt
+static FeatureTypes getIceFeature()
+{
+	static const FeatureTypes eIce = (FeatureTypes)GC.getInfoTypeForString("FEATURE_ICE", true);
+	return eIce;
+}
+
+bool CvPlot::isIce() const
+{
+	return (getIceFeature() != NO_FEATURE && getFeatureType() == getIceFeature());
+}
+
+// PAE 7.19.2: Eis ist passierbar, sperrt aber Schiffe, Seehandel und Ertraege
+bool CvPlot::isSeaImpassable() const
+{
+	return (isImpassable() || isIce());
 }
 
 
@@ -4318,7 +4401,7 @@ void CvPlot::setArea(int iNewValue)
 
 CvArea* CvPlot::area(DomainTypes eDomain) const
 {
-	if (eDomain == DOMAIN_LAND && getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD")))
+	if (eDomain == DOMAIN_LAND && getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")))
 	{
 		return getAdjacentLandPlot(true)->area();
 	}
@@ -4331,7 +4414,7 @@ CvArea* CvPlot::area(DomainTypes eDomain) const
 }
 int CvPlot::getArea(DomainTypes eDomain) const
 {
-	if (eDomain == DOMAIN_LAND && getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD")))
+	if (eDomain == DOMAIN_LAND && getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")))
 	{
 		return getAdjacentLandPlot(true)->getArea();
 	}
@@ -5049,11 +5132,11 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 		if (pOldCity != NULL)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_REVOLTED_JOINED", pOldCity->getNameKey(), GET_PLAYER(eNewValue).getCivilizationDescriptionKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
-			gDLL->getInterfaceIFace()->addMessage(eNewValue, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+			gDLL->getInterfaceIFace()->addMessage(eNewValue, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_REVOLTS_JOINS", pOldCity->getNameKey(), GET_PLAYER(eNewValue).getCivilizationDescriptionKey());
-			GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getOwnerINLINE(), szBuffer, getX_INLINE(), getY_INLINE(), (ColorTypes)GC.getInfoTypeForString("COLOR_ALT_HIGHLIGHT_TEXT"));
+			GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getOwnerINLINE(), szBuffer, getX_INLINE(), getY_INLINE(), (ColorTypes)PAE_INFO_TYPE("COLOR_ALT_HIGHLIGHT_TEXT"));
 
 			FAssertMsg(pOldCity->getOwnerINLINE() != eNewValue, "pOldCity->getOwnerINLINE() is not expected to be equal with eNewValue");
 			GET_PLAYER(eNewValue).acquireCity(pOldCity, false, false, bUpdatePlotGroup); // will delete the pointer
@@ -5258,6 +5341,9 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 			}
 		}
 
+		// 7.19.2 BBAI Gefahren-Cache
+		invalidateDangerCacheAround();
+
 		updateSymbols();
 	}
 }
@@ -5334,9 +5420,9 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 					//WTP, ray, Lakes
 					//we do not want to change Lakes to Coast either
 					if (
-							getTerrainType() != (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_LAKE")) &&
-							getTerrainType() != (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER")) &&
-							getTerrainType() != (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD"))
+							getTerrainType() != (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_LAKE")) &&
+							getTerrainType() != (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER")) &&
+							getTerrainType() != (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD"))
 						)
 					{
 						setTerrainType(((TerrainTypes)(GC.getDefineINT("SHALLOW_WATER_TERRAIN"))), bRecalculate, bRebuildGraphics);
@@ -5351,7 +5437,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 			else
 			{
 				// PAE
-				if (getTerrainType() != (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD")))
+				if (getTerrainType() != (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")))
 				{
 					// BTS
 					setTerrainType(((TerrainTypes)(GC.getDefineINT("LAND_TERRAIN"))), bRecalculate, bRebuildGraphics);
@@ -5379,9 +5465,9 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 								//we do not want to change Large Rivers to Coast, only Ocean
 								//pLoopPlot->setTerrainType(((TerrainTypes)(GC.getDefineINT("SHALLOW_WATER_TERRAIN"))), bRecalculate, bRebuildGraphics);
 								if (
-										getTerrainType() != (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_LAKE")) &&
-										getTerrainType() != (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER")) &&
-										getTerrainType() != (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD"))
+										getTerrainType() != (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_LAKE")) &&
+										getTerrainType() != (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER")) &&
+										getTerrainType() != (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD"))
 									)
 								{
 									pLoopPlot->setTerrainType(((TerrainTypes)(GC.getDefineINT("SHALLOW_WATER_TERRAIN"))), bRecalculate, bRebuildGraphics);
@@ -5437,7 +5523,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 				bRecalculateAreas = false;
 
 				// PAE: river ford ist ein Wasser-Plot, gehoert aber zum Landgebiet
-				bool bAreaWater = isWater() && getTerrainType() != (TerrainTypes)GC.getInfoTypeForString("TERRAIN_RIVER_FORD");
+				bool bAreaWater = isWater() && getTerrainType() != (TerrainTypes)PAE_INFO_TYPE("TERRAIN_RIVER_FORD");
 
 				// XXX might want to change this if we allow diagonal water movement...
 				//if (isWater()) // BTS
@@ -5629,7 +5715,7 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 			setPlotType(((GC.getTerrainInfo(getTerrainType()).isWater()) ? PLOT_OCEAN : PLOT_LAND), bRecalculate, bRebuildGraphics);
 		}
 		// PAE: Fluss <-> Furt bleibt Wasser-Plot, die Furt gehoert aber zum Landgebiet -> Gebiete neu berechnen
-		else if (bRecalculate && isWater() && (eOldTerrain == (TerrainTypes)GC.getInfoTypeForString("TERRAIN_RIVER_FORD") || eNewValue == (TerrainTypes)GC.getInfoTypeForString("TERRAIN_RIVER_FORD")))
+		else if (bRecalculate && isWater() && (eOldTerrain == (TerrainTypes)PAE_INFO_TYPE("TERRAIN_RIVER_FORD") || eNewValue == (TerrainTypes)PAE_INFO_TYPE("TERRAIN_RIVER_FORD")))
 		{
 			GC.getMapINLINE().recalculateAreas();
 		}
@@ -5697,6 +5783,32 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 		}
 
 		updateFeatureSymbol();
+
+		// PAE 7.19.2: Eis geschmolzen, Landeinheiten darauf ertrinken
+		if (eOldFeature != eNewValue && eOldFeature != NO_FEATURE && eOldFeature == getIceFeature())
+		{
+			CLinkList<IDInfo> oldUnits;
+			CLLNode<IDInfo>* pUnitNode = headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				oldUnits.insertAtEnd(pUnitNode->m_data);
+				pUnitNode = nextUnitNode(pUnitNode);
+			}
+
+			pUnitNode = oldUnits.head();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = oldUnits.next(pUnitNode);
+
+				if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && !pLoopUnit->isCargo() && !isValidDomainForAction(*pLoopUnit))
+				{
+					CvWString szBuffer = gDLL->getText("TXT_KEY_MESSAGE_UNIT_DROWNED_ICE", pLoopUnit->getNameKey());
+					gDLL->getInterfaceIFace()->addMessage(pLoopUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_MINOR_EVENT, pLoopUnit->getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+					pLoopUnit->kill(false);
+				}
+			}
+		}
 
 		if (((eOldFeature != NO_FEATURE) && (GC.getFeatureInfo(eOldFeature).getArtInfo()->isRiverArt())) || 
 			  ((getFeatureType() != NO_FEATURE) && (GC.getFeatureInfo(getFeatureType()).getArtInfo()->isRiverArt())))
@@ -6033,6 +6145,9 @@ void CvPlot::setRouteType(RouteTypes eNewValue, bool bUpdatePlotGroups)
 		updatePlotGroupBonus(false);
 		m_eRouteType = eNewValue;
 		updatePlotGroupBonus(true);
+
+		// 7.19.2 BBAI Gefahren-Cache, Strasse aendert Reichweite
+		invalidateDangerCacheAround();
 
 		for (iI = 0; iI < MAX_TEAMS; ++iI)
 		{
@@ -6375,10 +6490,12 @@ int CvPlot::getYield(YieldTypes eIndex) const
 
 int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnoreFeature) const
 {
+	PAE_PROFILE_SCOPE("Feld calculateNatureYield"); // 7.19.2 Zeitmessung
 	BonusTypes eBonus;
 	int iYield;
 
-	if (isImpassable())
+	// PAE 7.19.2: Eis
+	if (isSeaImpassable())
 	{
 		return 0;
 	}
@@ -6462,6 +6579,7 @@ int CvPlot::calculateTotalBestNatureYield(TeamTypes eTeam) const
 
 int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, YieldTypes eYield, PlayerTypes ePlayer, bool bOptimal) const
 {
+	PAE_PROFILE_SCOPE("Feld calculateImprovementYieldChange"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	BonusTypes eBonus;
@@ -6627,7 +6745,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 
 		if (isWater())
 		{
-			if (!isImpassable())
+			if (!isSeaImpassable()) // PAE 7.19.2
 			{
 				iYield += GET_PLAYER(ePlayer).getSeaPlotYield(eYield);
 
@@ -6927,7 +7045,7 @@ int CvPlot::getFoundValue(PlayerTypes eIndex)
 			argsList.add((int)eIndex);
 			argsList.add(getX());
 			argsList.add(getY());
-			gDLL->getPythonIFace()->callFunction(PYGameModule, "getCityFoundValue", argsList.makeFunctionArgs(), &lResult);
+			PAE_PYCALL(PYGameModule, "getCityFoundValue", argsList.makeFunctionArgs(), &lResult);
 		}
 
 		if (lResult == -1)
@@ -8078,7 +8196,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, TeamTypes eTeam
 						pCity->changeFeatureProduction(iProduction);
 
 						szBuffer = gDLL->getText("TXT_KEY_MISC_CLEARING_FEATURE_BONUS", GC.getFeatureInfo(getFeatureType()).getTextKeyWide(), iProduction, pCity->getNameKey());
-						gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, GC.getFeatureInfo(getFeatureType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+						gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, GC.getFeatureInfo(getFeatureType()).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 					}
 
 					// Python Event
@@ -8682,6 +8800,12 @@ void CvPlot::addUnit(CvUnit* pUnit, bool bUpdate)
 		m_units.insertAtEnd(pUnit->getIDInfo());
 	}
 
+	// 7.19.2 fremde Einheit taucht im Zug eines anderen Spielers auf, etwa durch Python
+	if (!GET_PLAYER(pUnit->getOwnerINLINE()).isTurnActive())
+	{
+		invalidateDangerCacheAround();
+	}
+
 	if (bUpdate)
 	{
 		updateCenterUnit();
@@ -8832,17 +8956,17 @@ void CvPlot::doFeature()
 			{
 
 				// PAE: junger Wald (FEATURE_FOREST_NEW -> FEATURE_FOREST)
-				if (getFeatureType() == (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST_NEW"))
+				if (getFeatureType() == (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_NEW"))
 				{
-					eForestNew = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST");
+					eForestNew = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST");
 				}
-				else if (getFeatureType() == (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST_FIRE"))
+				else if (getFeatureType() == (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_FIRE"))
 				{
-					eForestNew = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST_BURNT");
+					eForestNew = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_BURNT");
 				}
-				else if (getFeatureType() == (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST_BURNT"))
+				else if (getFeatureType() == (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_BURNT"))
 				{
-					eForestNew = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST_NEW");
+					eForestNew = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_NEW");
 				}
 
 				// Tell the owner of this city.
@@ -8852,7 +8976,7 @@ void CvPlot::doFeature()
 					if (pCity != NULL)
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_FEATURE_GROWN_NEAR_CITY", GC.getFeatureInfo(eForestNew).getTextKeyWide(), pCity->getNameKey());
-						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO, GC.getFeatureInfo(eForestNew).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+						gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO, GC.getFeatureInfo(eForestNew).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 					}
 				}
 				// PAE ------------
@@ -8868,12 +8992,12 @@ void CvPlot::doFeature()
 
 
 		// PAE Waldbrand / Forest Fire
-		FeatureTypes eForestFire = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST_FIRE");
+		FeatureTypes eForestFire = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_FIRE");
 		if (getFeatureType() == eForestFire)
 		{
 			if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("PAE_FOREST_FIRE_SPREAD_CHANCE"), "Forest Fire") == 0)
 			{
-				FeatureTypes eForest = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST");
+				FeatureTypes eForest = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST");
 				for (iJ = 0; iJ < NUM_CARDINALDIRECTION_TYPES; iJ++)
 				{
 					pLoopPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), ((CardinalDirectionTypes)iJ));
@@ -8881,7 +9005,7 @@ void CvPlot::doFeature()
 					{
 						if (pLoopPlot->getFeatureType() == eForest)
 						{
-							if (pLoopPlot->getTerrainType() == (TerrainTypes)GC.getInfoTypeForString("TERRAIN_PLAINS"))
+							if (pLoopPlot->getTerrainType() == (TerrainTypes)PAE_INFO_TYPE("TERRAIN_PLAINS"))
 							{
 								pLoopPlot->setFeatureType(eForestFire);
 
@@ -8889,7 +9013,7 @@ void CvPlot::doFeature()
 								if (pCity != NULL)
 								{
 									szBuffer = gDLL->getText("TXT_KEY_FEATURE_FOREST_FIRE_NEAR_CITY", pCity->getNameKey());
-									gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATURE_FOREST_FIRE", MESSAGE_TYPE_INFO, GC.getFeatureInfo(eForestFire).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+									gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATURE_FOREST_FIRE", MESSAGE_TYPE_INFO, GC.getFeatureInfo(eForestFire).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 								}
 
 								break;
@@ -8904,7 +9028,7 @@ void CvPlot::doFeature()
 	}
 	else
 	{
-		eForestNew = (FeatureTypes)GC.getInfoTypeForString("FEATURE_FOREST_NEW");
+		eForestNew = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_NEW");
 		// PAE changes: Einheiten verhindern keine Waldverbreitung, Sandstürme oder Heuschreckenplagen
 		//if (!isUnit())
 		//{
@@ -8968,15 +9092,15 @@ void CvPlot::doFeature()
 										{
 											// Tell the owner of this city.
 											szBuffer = gDLL->getText("TXT_KEY_MISC_FEATURE_GROWN_NEAR_CITY", GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide(), pCity->getNameKey());
-											gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO, GC.getFeatureInfo((FeatureTypes) iI).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+											gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO, GC.getFeatureInfo((FeatureTypes) iI).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 										}
 										*/
 										
 										// PAE -----------
 										FeatureTypes eFeature     = (FeatureTypes)iI;
-										FeatureTypes eGrasshopper = (FeatureTypes)GC.getInfoTypeForString("FEATURE_GRASSHOPPER");
-										FeatureTypes eSandstorm   = (FeatureTypes)GC.getInfoTypeForString("FEATURE_STURM");
-										FeatureTypes eSavanna     = (FeatureTypes)GC.getInfoTypeForString("FEATURE_SAVANNA");
+										FeatureTypes eGrasshopper = (FeatureTypes)PAE_INFO_TYPE("FEATURE_GRASSHOPPER");
+										FeatureTypes eSandstorm   = (FeatureTypes)PAE_INFO_TYPE("FEATURE_STURM");
+										FeatureTypes eSavanna     = (FeatureTypes)PAE_INFO_TYPE("FEATURE_SAVANNA");
 
 										if (eFeature == eGrasshopper || eFeature == eSandstorm || eFeature == eSavanna) setFeatureType(eFeature);
 										else if (eForestNew != NO_FEATURE)
@@ -8994,7 +9118,7 @@ void CvPlot::doFeature()
 											else if (eFeature == eSandstorm) pszSound = "AS2D_FEATURE_STORM";
 											// Tell the owner of this city.
 											szBuffer = gDLL->getText("TXT_KEY_MISC_FEATURE_GROWN_NEAR_CITY", GC.getFeatureInfo(eFeature).getTextKeyWide(), pCity->getNameKey());
-											gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, pszSound, MESSAGE_TYPE_INFO, GC.getFeatureInfo(eFeature).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+											gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, pszSound, MESSAGE_TYPE_INFO, GC.getFeatureInfo(eFeature).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 										}
 										// PAE ------------
 
@@ -9091,9 +9215,9 @@ void CvPlot::doCulture()
 								pCity->changeOccupationTimer(GC.getDefineINT("BASE_REVOLT_OCCUPATION_TURNS") + ((iCityStrength * GC.getDefineINT("REVOLT_OCCUPATION_TURNS_PERCENT")) / 100));
 
 								// XXX announce for all seen cities?
-								szBuffer = gDLL->getText("TXT_KEY_MISC_REVOLT_IN_CITY", GET_PLAYER(eCulturalOwner).getCivilizationAdjective(), pCity->getNameKey());
-								gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
-								gDLL->getInterfaceIFace()->addMessage(eCulturalOwner, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
+								szBuffer = gDLL->getText("TXT_KEY_MISC_REVOLT_IN_CITY", GET_PLAYER(eCulturalOwner).getCivilizationAdjectiveKey(), pCity->getNameKey()); // 7.19.2 Key fuer grammatische Form
+								gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
+								gDLL->getInterfaceIFace()->addMessage(eCulturalOwner, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_GREEN"), getX_INLINE(), getY_INLINE(), true, true);
 							}
 						}
 					}
@@ -9231,7 +9355,7 @@ ColorTypes CvPlot::plotMinimapColor()
 
 		if ((pCity != NULL) && pCity->isRevealed(GC.getGameINLINE().getActiveTeam(), true))
 		{
-			return (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE");
+			return (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE");
 		}
 
 		if (isActiveVisible(true))
@@ -9250,7 +9374,7 @@ ColorTypes CvPlot::plotMinimapColor()
 		}
 	}
 
-	return (ColorTypes)GC.getInfoTypeForString("COLOR_CLEAR");
+	return (ColorTypes)PAE_INFO_TYPE("COLOR_CLEAR");
 }
 
 //
@@ -9884,7 +10008,7 @@ int CvPlot::calculateMaxYield(YieldTypes eYield) const
 	}
 	iMaxYield += iRouteYield;
 
-	if (isWater() && !isImpassable())
+	if (isWater() && !isSeaImpassable()) // PAE 7.19.2
 	{
 		int iBuildingYield = 0;
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)

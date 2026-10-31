@@ -25,6 +25,8 @@
 #include "CvEventReporter.h"
 
 #define DANGER_RANGE						(4)
+// 7.19.2 BBAI Gefahren-Cache ein 1 oder aus 0, nur fuer Zeitvergleich
+#define PAE_DANGER_CACHE					1
 #define GREATER_FOUND_RANGE			(5)
 #define CIVIC_CHANGE_DELAY			(25)
 #define RELIGION_CHANGE_DELAY		(15)
@@ -152,6 +154,7 @@ void CvPlayerAI::AI_init()
 		//AI_setCivicTimer(((getMaxAnarchyTurns() == 0) ? (GC.getDefineINT("MIN_REVOLUTION_TURNS") * 2) : CIVIC_CHANGE_DELAY) / 2);
 		AI_setReligionTimer(1);
 		AI_setCivicTimer((getMaxAnarchyTurns() == 0) ? 1 : 2);
+		AI_initStrategyRand(); // 7.19.2 BBAI Siegstrategie
 	}
 }
 
@@ -259,6 +262,12 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	
 	m_iStrategyHash = 0;
 	m_iStrategyHashCacheTurn = -1;
+
+	// 7.19.2 BBAI Siegstrategie
+	m_iVictoryStrategyHash = 0;
+	m_iStrategyRand = 0;
+	m_iVictoryStrategyCutTurn = -1;
+	m_iOldVictoryStrategyHash = 0;
 	
 	m_bWasFinancialTrouble = false;
 	m_iTurnLastProductionDirty = -1;
@@ -312,6 +321,7 @@ int CvPlayerAI::AI_getFlavorValue(FlavorTypes eFlavor) const
 
 void CvPlayerAI::AI_doTurnPre()
 {
+	PAE_PROFILE_SCOPE("Spieler AI_doTurnPre"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	FAssertMsg(getPersonalityType() != NO_LEADER, "getPersonalityType() is not expected to be equal with NO_LEADER");
@@ -322,7 +332,10 @@ void CvPlayerAI::AI_doTurnPre()
 
 	AI_doCounter();
 
-	AI_updateBonusValue();
+	AI_updateVictoryStrategyHash(); // 7.19.2 BBAI Siegstrategie
+
+	// 7.19.2 Bonuswerte nicht mehr jede Runde neu, sondern bei Tech, Stadt, Krieg, Vasall, Religion, Staatsform und Gebaeude
+	//AI_updateBonusValue();
 	
 	AI_doEnemyUnitData();
 	
@@ -357,6 +370,7 @@ void CvPlayerAI::AI_doTurnPre()
 
 void CvPlayerAI::AI_doTurnPost()
 {
+	PAE_PROFILE_SCOPE("Spieler AI_doTurnPost"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	if (isHuman())
@@ -395,6 +409,7 @@ void CvPlayerAI::AI_doTurnPost()
 
 void CvPlayerAI::AI_doTurnUnitsPre()
 {
+	PAE_PROFILE_SCOPE("Spieler AI_doTurnUnitsPre"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	AI_updateFoundValues();
@@ -502,6 +517,7 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 
 void CvPlayerAI::AI_doTurnUnitsPost()
 {
+	PAE_PROFILE_SCOPE("Spieler AI_doTurnUnitsPost"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvUnit* pLoopUnit;
@@ -551,7 +567,7 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 					}
 
 					// try to upgrade units which are in danger... but don't get obsessed
-					if (!bValid && (pLastUpgradePlot != pUnitPlot) && ((AI_getPlotDanger(pUnitPlot, 1, false)) > 0))
+					if (!bValid && (pLastUpgradePlot != pUnitPlot) && (AI_getAnyPlotDanger(pUnitPlot, 1, false)))
 					{
 						bNoDisband = true;
 						bValid = true;
@@ -592,7 +608,7 @@ void CvPlayerAI::AI_doTurnUnitsPost()
 							{
 								if ((iExp == 0) || (iExp < (iCityExp + 1) / 2))
 								{
-									if ((calculateUnitCost() > 0) && (AI_getPlotDanger( pLoopUnit->plot(), 2, false) == 0))
+									if ((calculateUnitCost() > 0) && (!AI_getAnyPlotDanger( pLoopUnit->plot(), 2, false)))
 									{
 										if ((pLoopUnit->getDomainType() != DOMAIN_LAND) || pLoopUnit->plot()->plotCount(PUF_isMilitaryHappiness, -1, -1, getID()) > 1)
 										{
@@ -708,7 +724,7 @@ void CvPlayerAI::AI_doPeace()
 													AI_changeContactTimer(((PlayerTypes)iI), CONTACT_PEACE_TREATY, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_PEACE_TREATY));
 													pDiplo = new CvDiploParameters(getID());
 													FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-													pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_PEACE"));
+													pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_PEACE"));
 													pDiplo->setAIContact(true);
 													pDiplo->setOurOfferList(theirList);
 													pDiplo->setTheirOfferList(ourList);
@@ -930,7 +946,7 @@ void CvPlayerAI::AI_doPeace()
 																AI_changeContactTimer(((PlayerTypes)iI), CONTACT_PEACE_TREATY, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_PEACE_TREATY));
 																pDiplo = new CvDiploParameters(getID());
 																FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_PEACE"));
+																pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_PEACE"));
 																pDiplo->setAIContact(true);
 																pDiplo->setOurOfferList(theirList);
 																pDiplo->setTheirOfferList(ourList);
@@ -960,6 +976,7 @@ void CvPlayerAI::AI_doPeace()
 
 void CvPlayerAI::AI_updateFoundValues(bool bStartingLoc) const
 {
+	PAE_PROFILE_SCOPE("Spieler AI_updateFoundValues"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvArea* pLoopArea;
@@ -1001,7 +1018,7 @@ void CvPlayerAI::AI_updateFoundValues(bool bStartingLoc) const
 					argsList.add((int)getID());
 					argsList.add(pLoopPlot->getX());
 					argsList.add(pLoopPlot->getY());
-					gDLL->getPythonIFace()->callFunction(PYGameModule, "getCityFoundValue", argsList.makeFunctionArgs(), &lResult);
+					PAE_PYCALL(PYGameModule, "getCityFoundValue", argsList.makeFunctionArgs(), &lResult);
 				}
 
 				if (lResult == -1)
@@ -1023,7 +1040,7 @@ void CvPlayerAI::AI_updateFoundValues(bool bStartingLoc) const
 		}
 		if (!isBarbarian())
 		{
-			int iMaxCityCount = 4;
+			int iMaxCityCount = 8; // 7.19.2: vorher 4 (mehr Stadtplaetze fuer KI-Siedler und Vorschlaege)
 			AI_updateCitySites(AI_getMinFoundValue(), iMaxCityCount);
 		}
 	}
@@ -1107,6 +1124,13 @@ int CvPlayerAI::AI_movementPriority(CvSelectionGroup* pGroup) const
 			{
 				return 7;
 			}
+			// 7.19.2 Berittene und Streitwagen ziehen nach Nahkampf und Elefanten
+			static UnitCombatTypes eMounted = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_MOUNTED");
+			static UnitCombatTypes eChariot = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_CHARIOT");
+			if (pHeadUnit->getUnitCombatType() == eMounted || pHeadUnit->getUnitCombatType() == eChariot)
+			{
+				return 15;
+			}
 			if (pHeadUnit->withdrawalProbability() > 20)
 			{
 				return 7;
@@ -1157,15 +1181,20 @@ int CvPlayerAI::AI_movementPriority(CvSelectionGroup* pGroup) const
 			}
 		}
 
-		return 15;
+		return 16; // 7.19.2 vorher 15
 	}
 
-	return 16;
+	return 17; // 7.19.2 vorher 16
 }
 
 
 void CvPlayerAI::AI_unitUpdate()
 {
+#if PAE_PROFILE
+	char szPAEProfile[48]; // 7.19.2 Zeitmessung je Spieler
+	sprintf(szPAEProfile, "P%02d AI_unitUpdate", (int)getID());
+	PAE_PROFILE_SCOPE_DYN(szPAEProfile);
+#endif
 	PROFILE_FUNC();
 
 	CLLNode<int>* pCurrUnitNode;
@@ -1639,10 +1668,10 @@ int CvPlayerAI::AI_commerceWeight(CommerceTypes eCommerce, CvCity* pCity) const
 /* Poor behavior                                                                                */
 /************************************************************************************************/
 /* original bts code
-			else if (AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+			else if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
 */
 			// Slider check works for detection of whether human player is going for cultural victory
-			else if (AI_isDoStrategy(AI_STRATEGY_CULTURE3) || getCommercePercent(COMMERCE_CULTURE) >= 90 )
+			else if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3) || getCommercePercent(COMMERCE_CULTURE) >= 90 )
 			{
 				int iCultureRateRank = pCity->findCommerceRateRank(COMMERCE_CULTURE);
 				int iCulturalVictoryNumCultureCities = GC.getGameINLINE().culturalVictoryNumCultureCities();
@@ -1662,11 +1691,11 @@ int CvPlayerAI::AI_commerceWeight(CommerceTypes eCommerce, CvCity* pCity) const
 					iWeight *= 2;
 				}
 			}
-			else if (AI_isDoStrategy(AI_STRATEGY_CULTURE2) || getCommercePercent(COMMERCE_CULTURE) >= 70)
+			else if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2) || getCommercePercent(COMMERCE_CULTURE) >= 70)
 			{
 				iWeight *= 3;
 			}
-			else if (AI_isDoStrategy(AI_STRATEGY_CULTURE1) || getCommercePercent(COMMERCE_CULTURE) >= 50)
+			else if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1) || getCommercePercent(COMMERCE_CULTURE) >= 50)
 			{
 				iWeight *= 2;
 			}
@@ -1681,17 +1710,17 @@ int CvPlayerAI::AI_commerceWeight(CommerceTypes eCommerce, CvCity* pCity) const
 		// pCity == NULL
 		else
 		{
-			if (AI_isDoStrategy(AI_STRATEGY_CULTURE3) || getCommercePercent(COMMERCE_CULTURE) >= 90 )
+			if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3) || getCommercePercent(COMMERCE_CULTURE) >= 90 )
 			{
 				iWeight *= 3;
 				iWeight /= 4;
 			}
-			else if (AI_isDoStrategy(AI_STRATEGY_CULTURE2) || getCommercePercent(COMMERCE_CULTURE) >= 70)
+			else if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2) || getCommercePercent(COMMERCE_CULTURE) >= 70)
 			{
 				iWeight *= 2;
 			iWeight /= 3;
 		}
-			else if (AI_isDoStrategy(AI_STRATEGY_CULTURE1) || getCommercePercent(COMMERCE_CULTURE) >= 50 )
+			else if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1) || getCommercePercent(COMMERCE_CULTURE) >= 50 )
 			{
 				iWeight /= 2;
 			}
@@ -1732,6 +1761,29 @@ int CvPlayerAI::AI_commerceWeight(CommerceTypes eCommerce, CvCity* pCity) const
 	}
 
 	return iWeight;
+}
+
+// 7.19.2: Bonusgut bringt Nahrung (Grundertrag oder ueber eine Verbesserung wie Farm, Weide, Plantage, Fischerboot, Lager).
+// Erze und Luxusgueter zaehlen fuer die Stadtplatz-Prioritaeten nicht, weil sie fruehes Wachstum nicht foerdern.
+static bool isFoodBonusForCitySite(BonusTypes eBonus)
+{
+	if (eBonus == NO_BONUS)
+	{
+		return false;
+	}
+	if (GC.getBonusInfo(eBonus).getYieldChange(YIELD_FOOD) > 0)
+	{
+		return true;
+	}
+	for (int iI = 0; iI < GC.getNumImprovementInfos(); iI++)
+	{
+		CvImprovementInfo& kImprovement = GC.getImprovementInfo((ImprovementTypes)iI);
+		if (kImprovement.isImprovementBonusTrade(eBonus) && kImprovement.getImprovementBonusYield(eBonus, YIELD_FOOD) > 0)
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 // Improved as per Blake - thanks!
@@ -1786,13 +1838,8 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 	
 	bool bAdvancedStart = (getAdvancedStartPoints() >= 0);
 
-	if (!bStartingLoc && !bAdvancedStart)
-	{
-		if (!bIsCoastal && iNumAreaCities == 0)
-		{
-			return 0;
-		}
-	}
+	// 7.19.2: Kuestenpflicht fuer Landmassen ohne eigene Stadt entfernt (es gibt Karten ganz ohne Kueste, z. B. BTS Highlands;
+	// vorher gab es dort und am Spielstart im Binnenland keine Stadtplaetze)
 	
 	if (bAdvancedStart)
 	{
@@ -2230,6 +2277,19 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
                     iTempValue *= ((bStartingLoc) ? 100 : iGreed);
                     iTempValue /= 100;
 
+					// 7.19.2 Nahrungsbonus doppelt, anderer Bonus ohne Abbautechnik nur ein Viertel
+					if (!bStartingLoc)
+					{
+						if (isFoodBonusForCitySite(eBonus))
+						{
+							iTempValue *= 2;
+						}
+						else if (GC.getBonusInfo(eBonus).getTechCityTrade() != NO_TECH && !GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getBonusInfo(eBonus).getTechCityTrade()))
+						{
+							iTempValue /= 4;
+						}
+					}
+
                     if (iI != CITY_HOME_PLOT && !bStartingLoc)
                     {
                         if ((pLoopPlot->getOwnerINLINE() != getID()) && stepDistance(pPlot->getX_INLINE(),pPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > 1)
@@ -2658,6 +2718,100 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 		iValue /= (std::max(0, (iDifferentAreaTile - ((NUM_CITY_PLOTS * 2) / 3))) + 2);
 	}
 
+	// 7.19.2: Stadtplatz-Prioritaeten (Pierre): nicht auf, sondern neben einem Bonusgut (Mine/Farm bringt dort mehr).
+	// 1 Suesswasser+Kueste neben Bonus, 2 Suesswasser neben Bonus, 3 Kueste neben Bonus, 4 neben Bonus (Bonus = Nahrungs-Bonusgut),
+	// 4a-4c Suesswasser/Kueste/Inland neben anderem Bonusgut, 5 Suesswasser, 6 Kueste, 7 Huegel, 8 Flachland. Suesswasser = Fluss, See oder Oase.
+	// Der Wert wird in CvPlot als short gespeichert (max. 32767), deshalb die Obergrenze; Startpositionen bleiben unberuehrt.
+	if (!bStartingLoc)
+	{
+		bool bNextToBonus = false;      // Nahrungs-Bonusgut daneben
+		bool bNextToOtherBonus = false; // anderes Bonusgut daneben (Erz, Stein, Luxus)
+		int iFoodBonusCount = 0;        // 7.19.2: Anzahl Nahrungs-Bonusgueter auf den 8 Nachbarfeldern
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+		{
+			CvPlot* pAdjPlot = plotDirection(iX, iY, (DirectionTypes)iDir);
+			// auch Bonusgueter zaehlen, die der Spieler noch nicht sieht (verdeckt oder Technologie fehlt)
+			if (pAdjPlot != NULL && pAdjPlot->getBonusType() != NO_BONUS)
+			{
+				if (isFoodBonusForCitySite(pAdjPlot->getBonusType()))
+				{
+					bNextToBonus = true;
+					iFoodBonusCount++;
+				}
+				else
+				{
+					bNextToOtherBonus = true;
+				}
+			}
+		}
+
+		int iPrioPercent = 100;
+		if (bNextToBonus)
+		{
+			if (bIsFreshWater && bIsCoastal)
+			{
+				iPrioPercent = 400;
+			}
+			else if (bIsFreshWater)
+			{
+				iPrioPercent = 350;
+			}
+			else if (bIsCoastal)
+			{
+				iPrioPercent = 300;
+			}
+			else
+			{
+				iPrioPercent = 250;
+			}
+		}
+		// Prio 4a-4c: anderes Bonusgut daneben (Suesswasser, Kueste, Inland)
+		else if (bNextToOtherBonus)
+		{
+			if (bIsFreshWater)
+			{
+				iPrioPercent = 240;
+			}
+			else if (bIsCoastal)
+			{
+				iPrioPercent = 230;
+			}
+			else
+			{
+				iPrioPercent = 220;
+			}
+		}
+		else if (bIsFreshWater)
+		{
+			iPrioPercent = 200;
+		}
+		else if (bIsCoastal)
+		{
+			iPrioPercent = 160;
+		}
+		else if (pPlot->isHills())
+		{
+			iPrioPercent = 130;
+		}
+		// 7.19.2: jedes weitere Nahrungs-Bonusgut daneben +50 % (2 = x1,5, ab 3 = x2)
+		if (iFoodBonusCount > 1)
+		{
+			iPrioPercent += (iPrioPercent * 50 * std::min(2, iFoodBonusCount - 1)) / 100;
+		}
+		// 7.19.2: durch 400 statt 100 teilen (Prio 1 = x1): sonst stiessen gute Plaetze an die short-Grenze 32767,
+		// waren alle gleich und es gewann das zuerst gepruefte Feld
+		iValue *= iPrioPercent;
+		iValue /= 400;
+
+		// 7.19.2: nicht direkt auf ein Bonusgut setzen, egal welches (Farm/Weide/Mine daneben bringt mehr als die Stadt darauf)
+		if (pPlot->getBonusType() != NO_BONUS)
+		{
+			iValue /= 4;
+		}
+
+		iValue = std::min(MAX_SHORT, iValue);
+	}
+
 	return std::max(1, iValue);
 }
 
@@ -2757,11 +2911,26 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 		if (pCity->isHolyCity((ReligionTypes)iI))
 		{
 			iValue += 2;
+			// 7.19.2 Religionssieg, fremde Heilige Staedte erobern
+			iValue += AI_isDoVictoryStrategy(AI_VICTORY_RELIGION2) ? 4 : 0;
 		}
 	}
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
+
+	// 7.19.2 Wundersieg, Staedte mit Siegwundern erobern
+	if (AI_isDoVictoryStrategy(AI_VICTORY_WONDER2) && pCity->hasActiveWorldWonder())
+	{
+		for (iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+		{
+			BuildingTypes eWonder = (BuildingTypes)GC.getBuildingClassInfo((BuildingClassTypes)iI).getDefaultBuildingIndex();
+			if (eWonder != NO_BUILDING && AI_isVictoryWonderClass((BuildingClassTypes)iI) && pCity->getNumBuilding(eWonder) > 0)
+			{
+				iValue += AI_isDoVictoryStrategy(AI_VICTORY_WONDER3) ? 10 : 5;
+			}
+		}
+	}
 
 	if (pCity->isEverOwned(getID()))
 	{
@@ -2856,8 +3025,133 @@ bool CvPlayerAI::AI_isCommercePlot(CvPlot* pPlot) const
 }
 
 
+// 7.19.2 BBAI Gefahren-Cache
+// Der Sicherheits-Cache gilt nur fuer den Spieler am Zug und nur ohne gleichzeitige Zuege.
+// Der Grenz-Cache gilt je Team, er wird bei Krieg, Frieden und Besitzerwechsel geloescht.
+bool CvPlayerAI::AI_getAnyPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) const
+{
+	PAE_PROFILE_SCOPE("Gefahr AI_getAnyPlotDanger"); // 7.19.2 Zeitmessung
+	PROFILE_FUNC();
+
+#if !PAE_DANGER_CACHE
+	return (AI_getPlotDanger(pPlot, iRange, bTestMoves) > 0);
+#endif
+
+	if (iRange == -1)
+	{
+		iRange = DANGER_RANGE;
+	}
+
+	// K-Mod sichere Reichweite statt nur ja oder nein
+	if (bTestMoves && isTurnActive() && (iRange <= pPlot->getActivePlayerSafeRangeCache()))
+	{
+		PAE_PROFILE_COUNT("Danger Cache Treffer sicher");
+		return false;
+	}
+
+	TeamTypes eTeam = getTeam();
+	bool bCheckBorder = (!isHuman() && !pPlot->isCity());
+
+	if (bCheckBorder)
+	{
+		if ((iRange >= 2) && pPlot->isTeamBorderCache(eTeam))
+		{
+			PAE_PROFILE_COUNT("Danger Cache Treffer Grenze");
+			return true;
+		}
+	}
+
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+	CvPlot* pLoopPlot;
+	int iDistance;
+	CvArea *pPlotArea = pPlot->area();
+
+	for (int iDX = -(iRange); iDX <= iRange; iDX++)
+	{
+		for (int iDY = -(iRange); iDY <= iRange; iDY++)
+		{
+			pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+
+			if (pLoopPlot != NULL)
+			{
+				if (pLoopPlot->area() == pPlotArea)
+				{
+					iDistance = stepDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+					if (bCheckBorder)
+					{
+						if (atWar(pLoopPlot->getTeam(), eTeam))
+						{
+							// nur fuer dieses Feld und Team merken, BBAI setzte auch Nachbarfeld und Gegner, das ist ungenau
+							if ((iDistance == 1) || ((iDistance == 2) && pLoopPlot->isRoute()))
+							{
+								pPlot->setIsTeamBorderCache(eTeam, true);
+								return true;
+							}
+						}
+					}
+
+					pUnitNode = pLoopPlot->headUnitNode();
+
+					while (pUnitNode != NULL)
+					{
+						pLoopUnit = ::getUnit(pUnitNode->m_data);
+						pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+
+						if (pLoopUnit->isEnemy(eTeam))
+						{
+							if (pLoopUnit->canAttack())
+							{
+								if (!(pLoopUnit->isInvisible(eTeam, false)))
+								{
+									if (pLoopUnit->canMoveOrAttackInto(pPlot))
+									{
+										if (!bTestMoves)
+										{
+											return true;
+										}
+										else
+										{
+											int iDangerRange = pLoopUnit->baseMoves();
+											iDangerRange += ((pLoopPlot->isValidRoute(pLoopUnit)) ? 1 : 0);
+											if (iDangerRange >= iDistance)
+											{
+												return true;
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Feld ist sicher, nur fuer den Spieler am Zug merken
+	AI_setSafeRangeCache(pPlot, iRange);
+
+	return false;
+}
+
+
+// 7.19.2 K-Mod sichere Reichweite merken, nur fuer den Spieler am Zug und ohne gleichzeitige Zuege
+void CvPlayerAI::AI_setSafeRangeCache(CvPlot* pPlot, int iRange) const
+{
+	if (isTurnActive() && (iRange > pPlot->getActivePlayerSafeRangeCache()))
+	{
+		if (!(GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS)) && (GC.getGameINLINE().getNumGameTurnActive() == 1))
+		{
+			pPlot->setActivePlayerSafeRangeCache(iRange);
+		}
+	}
+}
+
+
 int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) const
 {
+	PAE_PROFILE_SCOPE("Gefahr AI_getPlotDanger"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CLLNode<IDInfo>* pUnitNode;
@@ -2876,6 +3170,15 @@ int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) con
 	{
 		iRange = DANGER_RANGE;
 	}
+
+	// 7.19.2 BBAI Gefahren-Cache
+#if PAE_DANGER_CACHE
+	if (bTestMoves && isTurnActive() && (iRange <= pPlot->getActivePlayerSafeRangeCache()))
+	{
+		PAE_PROFILE_COUNT("Danger Cache Treffer sicher");
+		return 0;
+	}
+#endif
 
 	for (iDX = -(iRange); iDX <= iRange; iDX++)
 	{
@@ -2947,11 +3250,20 @@ int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) con
 	    }
 	}
 
+#if PAE_DANGER_CACHE
+	// 7.19.2 K-Mod auch hier sichere Reichweite merken
+	if (iCount == 0)
+	{
+		AI_setSafeRangeCache(pPlot, iRange);
+	}
+#endif
+
 	return iCount;
 }
 
 int CvPlayerAI::AI_getUnitDanger(CvUnit* pUnit, int iRange, bool bTestMoves, bool bAnyDanger) const
 {
+	PAE_PROFILE_SCOPE("Gefahr AI_getUnitDanger"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CLLNode<IDInfo>* pUnitNode;
@@ -3105,7 +3417,7 @@ int CvPlayerAI::AI_getWaterDanger(CvPlot* pPlot, int iRange, bool bTestMoves) co
 
 bool CvPlayerAI::AI_avoidScience() const
 {
-    if (AI_isDoStrategy(AI_STRATEGY_CULTURE4))
+    if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE4))
     {
         return true;
     }
@@ -3485,7 +3797,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 									if (GC.getTechInfo((TechTypes)iI).isCommerceFlexible(iJ))
 									{
 										iValue += 100;
-										if ((iJ == COMMERCE_CULTURE) && (AI_isDoStrategy(AI_STRATEGY_CULTURE2)))
+										if ((iJ == COMMERCE_CULTURE) && (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2)))
 										{
 											iValue += 1000;
 										}
@@ -3809,12 +4121,14 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 												case UNITAI_ATTACK:
 													iMilitaryValue += ((bWarPlan) ? 600 : 300);
 													iMilitaryValue += (AI_isDoStrategy(AI_STRATEGY_DAGGER ) ? 800 : 0);
+													iMilitaryValue += (AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST2 | AI_VICTORY_DOMINATION3) ? 600 : 0); // 7.19.2 BBAI
 													iUnitValue += 100;
 													break;
 
 												case UNITAI_ATTACK_CITY:
 													iMilitaryValue += ((bWarPlan) ? 800 : 400);
 													iMilitaryValue += (AI_isDoStrategy(AI_STRATEGY_DAGGER ) ? 800 : 0);
+													iMilitaryValue += (AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST2 | AI_VICTORY_DOMINATION3) ? 600 : 0); // 7.19.2 BBAI
 													if (kLoopUnit.getBombardRate() > 0)
 													{
 														iMilitaryValue += 200;
@@ -4262,7 +4576,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
                                             
-                                            if (AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+                                            if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
                                             {
                                                 int iMultiplier = (isLimitedWonderClass((BuildingClassTypes)iJ) ? 1 : 3);
 /************************************************************************************************/
@@ -4314,6 +4628,15 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 												iBuildingValue += kLoopBuilding.getHealth() * 150;
 											}
 
+											// 7.19.2 Wundersieg, Technik fuer fehlende Siegwunder
+											if (kLoopBuilding.getPrereqAndTech() == iI && AI_isDoVictoryStrategy(AI_VICTORY_WONDER1) && AI_isVictoryWonderClass((BuildingClassTypes)iJ))
+											{
+												if (!GC.getGameINLINE().isBuildingClassMaxedOut((BuildingClassTypes)iJ))
+												{
+													iValue += AI_isDoVictoryStrategy(AI_VICTORY_WONDER3) ? 2000 : (AI_isDoVictoryStrategy(AI_VICTORY_WONDER2) ? 1200 : 600);
+												}
+											}
+
 											if (kLoopBuilding.getPrereqAndTech() == iI)
 											{
 												if (iPathLength <= 1)
@@ -4326,7 +4649,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 															{
 																bEnablesWonder = true;
 
-																if (AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+																if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       06/10/10                        Fuyu & jdog5000       */
 /*                                                                                              */
@@ -4487,7 +4810,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 											{
 												bIsGoodProcess = true;
 											}
-											else if ((iK == COMMERCE_CULTURE) && AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+											else if ((iK == COMMERCE_CULTURE) && AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 											{
 												iTempValue *= 3;
 											}
@@ -4595,7 +4918,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 										
 										if (iReligionValue > 0)
 										{
-											if (AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+											if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1 | AI_VICTORY_RELIGION1)) // 7.19.2 auch Religionssieg
 											{
 												iReligionValue += 500;
 
@@ -4728,7 +5051,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 									}
 								}
 
-								if (AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+								if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
 								{
 									int iCVValue = AI_cultureVictoryTechValue((TechTypes)iI);
 									iValue *= (iCVValue + 10);
@@ -4769,7 +5092,7 @@ void CvPlayerAI::AI_chooseFreeTech()
 	argsList.add(getID());
 	argsList.add(true);
 	lResult = -1;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "AI_chooseTech", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "AI_chooseTech", argsList.makeFunctionArgs(), &lResult);
 	eBestTech = ((TechTypes)lResult);
 
 	if (eBestTech == NO_TECH)
@@ -4818,12 +5141,12 @@ void CvPlayerAI::AI_chooseResearch()
 		argsList.add(getID());
 		argsList.add(false);
 		lResult = -1;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "AI_chooseTech", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "AI_chooseTech", argsList.makeFunctionArgs(), &lResult);
 		eBestTech = ((TechTypes)lResult);
 
 		if (eBestTech == NO_TECH)
 		{
-			int iAIResearchDepth = (isHuman() || isBarbarian() || AI_isDoStrategy(AI_STRATEGY_CULTURE3)) ? 1 : 3;
+			int iAIResearchDepth = (isHuman() || isBarbarian() || AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3)) ? 1 : 3;
 
 			eBestTech = AI_bestTech(iAIResearchDepth);
 		}
@@ -4848,24 +5171,24 @@ DiploCommentTypes CvPlayerAI::AI_getGreeting(PlayerTypes ePlayer) const
 		{
 			if (GET_PLAYER(ePlayer).AI_hasTradedWithTeam(eWorstEnemy) && !atWar(GET_PLAYER(ePlayer).getTeam(), eWorstEnemy))
 			{
-				return (DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_WORST_ENEMY_TRADING");
+				return (DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_WORST_ENEMY_TRADING");
 			}
 			else
 			{
-				return (DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_WORST_ENEMY");
+				return (DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_WORST_ENEMY");
 			}
 		}
 		else if ((getNumNukeUnits() > 0) && (GC.getASyncRand().get(4) == 0))
 		{
-			return (DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_NUKES");
+			return (DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_NUKES");
 		}
 		else if ((GET_PLAYER(ePlayer).getPower() < getPower()) && AI_getAttitude(ePlayer) < ATTITUDE_PLEASED && (GC.getASyncRand().get(4) == 0))
 		{
-			return (DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_UNIT_BRAG");
+			return (DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_UNIT_BRAG");
 		}
 	}
 
-	return (DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GREETINGS");
+	return (DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_GREETINGS");
 }
 
 
@@ -6704,6 +7027,7 @@ int CvPlayerAI::AI_goldPerTurnTradeVal(int iGoldPerTurn) const
 
 int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange) const
 {
+	PAE_PROFILE_SCOPE("Spieler AI_bonusVal"); // 7.19.2 Zeitmessung
 	int iValue = 0;
 	int iBonusCount = getNumAvailableBonuses(eBonus);
 	if ((iChange == 0) || ((iChange == 1) && (iBonusCount == 0)) || ((iChange == -1) && (iBonusCount == 1)))
@@ -8340,7 +8664,7 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 				break;
 			}
 		}
-		if (AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+		if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 		{
 		    int iTempValue = 0;
 		    for (iI = 0; iI < GC.getNumReligionInfos(); iI++)
@@ -8738,7 +9062,7 @@ int CvPlayerAI::AI_neededMissionaries(CvArea* pArea, ReligionTypes eReligion) co
     PROFILE_FUNC();
 	int iCount;
 	bool bHoly, bState, bHolyState;
-	bool bCultureVictory = AI_isDoStrategy(AI_STRATEGY_CULTURE2);
+	bool bCultureVictory = AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2);
 
 	bHoly = hasHolyCity(eReligion);
 	bState = (getStateReligion() == eReligion);
@@ -8888,13 +9212,13 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 /* Bugfix                                                                                       */
 /************************************************************************************************/
 /* orginal bts code
-	if (AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+	if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 	{
 		iSpreadInternalValue += 500;
-		if (AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+		if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 		{
 			iSpreadInternalValue += 1500;
-			if (AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+			if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 			{
 				iSpreadInternalValue += 3000;
 			}
@@ -8902,13 +9226,13 @@ int CvPlayerAI::AI_missionaryValue(CvArea* pArea, ReligionTypes eReligion, Playe
 	}
 */
 	// Obvious copy & paste bug
-	if (AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+	if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 	{
 		iSpreadInternalValue += 500;
-		if (AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+		if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 		{
 			iSpreadInternalValue += 1500;
-			if (AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+			if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
 			{
 				iSpreadInternalValue += 3000;
 			}
@@ -9497,8 +9821,8 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	int iTempValue;
 	int iI, iJ;
 
-	bool bCultureVictory3 = AI_isDoStrategy(AI_STRATEGY_CULTURE3);
-	bool bCultureVictory2 = AI_isDoStrategy(AI_STRATEGY_CULTURE2);
+	bool bCultureVictory3 = AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3);
+	bool bCultureVictory2 = AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2);
 
 	FAssertMsg(eCivic < GC.getNumCivicInfos(), "eCivic is expected to be within maximum bounds (invalid Index)");
 	FAssertMsg(eCivic >= 0, "eCivic is expected to be non-negative (invalid Index)");
@@ -9834,7 +10158,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		}
 	}
 
-	if (AI_isDoStrategy(AI_STRATEGY_CULTURE2) && (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread()))
+	if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2) && (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread()))
 	{
 	    iValue /= 10;    
 	}
@@ -11100,7 +11424,7 @@ void CvPlayerAI::AI_doCommerce()
 
 			iIdealPercent = std::min(iIdealPercent, 20);
 
-			if (AI_isDoStrategy(AI_STRATEGY_CULTURE4))
+			if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE4))
 			{
 			    iIdealPercent = 100;
 			}
@@ -11111,7 +11435,7 @@ void CvPlayerAI::AI_doCommerce()
 
 	if (isCommerceFlexible(COMMERCE_RESEARCH))
 	{
-		if ((isNoResearchAvailable() || AI_isDoStrategy(AI_STRATEGY_CULTURE4)) && !bFirstTech)
+		if ((isNoResearchAvailable() || AI_isDoVictoryStrategy(AI_VICTORY_CULTURE4)) && !bFirstTech)
 		{
 			setCommercePercent(COMMERCE_RESEARCH, 0);
 		}
@@ -11182,7 +11506,7 @@ void CvPlayerAI::AI_doCommerce()
 
 		//if economy is weak, neglect espionage spending.
 		//instead invest hammers into espionage via spies/builds
-		if (AI_isFinancialTrouble() || AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+		if (AI_isFinancialTrouble() || AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
 		{
 			//can still get trickle espionage income
 			iEspionageTargetRate = 0;
@@ -11372,7 +11696,7 @@ void CvPlayerAI::AI_doDiplo()
 	CyArgsList argsList;
 	argsList.add(getID());
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "AI_doDiplo", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "AI_doDiplo", argsList.makeFunctionArgs(), &lResult);
 	if (lResult == 1)
 	{
 		return;
@@ -11486,14 +11810,14 @@ void CvPlayerAI::AI_doDiplo()
 
 													if (pLoopDeal->isVassalDeal())
 													{
-														pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_NO_VASSAL"));
+														pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_NO_VASSAL"));
 														pDiplo->setAIContact(true);
 														gDLL->beginDiplomacy(pDiplo, ((PlayerTypes)iI));
 
 													}
 													else
 													{
-														pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_CANCEL_DEAL"));
+														pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_CANCEL_DEAL"));
 														pDiplo->setAIContact(true);
 														pDiplo->setOurOfferList(theirList);
 														pDiplo->setTheirOfferList(ourList);
@@ -11556,7 +11880,7 @@ void CvPlayerAI::AI_doDiplo()
 										{
 											pDiplo = new CvDiploParameters(getID());
 											FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-											pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
+											pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_GIVE_HELP"));
 											pDiplo->setAIContact(true);
 											pDiplo->setTheirOfferList(ourList);
 											gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -11608,7 +11932,7 @@ void CvPlayerAI::AI_doDiplo()
 										{
 											pDiplo = new CvDiploParameters(getID());
 											FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-											pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
+											pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_GIVE_HELP"));
 											pDiplo->setAIContact(true);
 											pDiplo->setTheirOfferList(ourList);
 											gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -11717,7 +12041,7 @@ void CvPlayerAI::AI_doDiplo()
 																{
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_CITY"));
+																	pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_CITY"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setTheirOfferList(ourList);
 																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -11761,7 +12085,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_PERMANENT_ALLIANCE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_PERMANENT_ALLIANCE));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_DEAL"));
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
@@ -11795,7 +12119,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_PERMANENT_ALLIANCE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_PERMANENT_ALLIANCE));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_VASSAL"));
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_VASSAL"));
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
@@ -11847,7 +12171,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_RELIGION_PRESSURE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_RELIGION_PRESSURE));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_RELIGION_PRESSURE"));
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_RELIGION_PRESSURE"));
 															pDiplo->setAIContact(true);
 															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
 															abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
@@ -11879,7 +12203,7 @@ void CvPlayerAI::AI_doDiplo()
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_CIVIC_PRESSURE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_CIVIC_PRESSURE));
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_CIVIC_PRESSURE"), GC.getCivicInfo(eFavoriteCivic).getTextKeyWide());
+																	pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_CIVIC_PRESSURE"), GC.getCivicInfo(eFavoriteCivic).getTextKeyWide());
 																	pDiplo->setAIContact(true);
 																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
 																	abContacted[GET_PLAYER((PlayerTypes)iI).getTeam()] = true;
@@ -11933,7 +12257,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_JOIN_WAR, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_JOIN_WAR));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_JOIN_WAR"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_JOIN_WAR"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
 															pDiplo->setAIContact(true);
 															pDiplo->setData(eBestTeam);
 															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -11965,7 +12289,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_STOP_TRADING, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_STOP_TRADING));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_STOP_TRADING"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_STOP_TRADING"), GET_PLAYER(GET_TEAM(eBestTeam).getLeaderID()).getCivilizationAdjectiveKey());
 															pDiplo->setAIContact(true);
 															pDiplo->setData(eBestTeam);
 															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -12020,7 +12344,7 @@ void CvPlayerAI::AI_doDiplo()
 																AI_changeContactTimer(((PlayerTypes)iI), CONTACT_GIVE_HELP, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_GIVE_HELP));
 																pDiplo = new CvDiploParameters(getID());
 																FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_GIVE_HELP"));
+																pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_GIVE_HELP"));
 																pDiplo->setAIContact(true);
 																pDiplo->setTheirOfferList(ourList);
 																gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -12072,7 +12396,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_ASK_FOR_HELP, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_ASK_FOR_HELP));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_ASK_FOR_HELP"));
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_ASK_FOR_HELP"));
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -12125,7 +12449,7 @@ void CvPlayerAI::AI_doDiplo()
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
+																	pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
 																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -12176,7 +12500,7 @@ void CvPlayerAI::AI_doDiplo()
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
+																	pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
 																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -12249,7 +12573,7 @@ void CvPlayerAI::AI_doDiplo()
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
+																	pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
 																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -12325,7 +12649,7 @@ void CvPlayerAI::AI_doDiplo()
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEMAND_TRIBUTE, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEMAND_TRIBUTE));
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
+																	pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_DEMAND_TRIBUTE"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
 																	gDLL->beginDiplomacy(pDiplo, (PlayerTypes)iI);
@@ -12362,7 +12686,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_OPEN_BORDERS, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_OPEN_BORDERS));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_DEAL"));
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
@@ -12402,7 +12726,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_DEFENSIVE_PACT, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_DEFENSIVE_PACT));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_DEAL"));
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
@@ -12553,7 +12877,7 @@ void CvPlayerAI::AI_doDiplo()
 																	AI_changeContactTimer(((PlayerTypes)iI), CONTACT_TRADE_TECH, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_TRADE_TECH));
 																	pDiplo = new CvDiploParameters(getID());
 																	FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																	pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+																	pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_DEAL"));
 																	pDiplo->setAIContact(true);
 																	pDiplo->setOurOfferList(theirList);
 																	pDiplo->setTheirOfferList(ourList);
@@ -12654,7 +12978,7 @@ void CvPlayerAI::AI_doDiplo()
 																AI_changeContactTimer(((PlayerTypes)iI), CONTACT_TRADE_BONUS, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_TRADE_BONUS));
 																pDiplo = new CvDiploParameters(getID());
 																FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-																pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+																pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_DEAL"));
 																pDiplo->setAIContact(true);
 																pDiplo->setOurOfferList(theirList);
 																pDiplo->setTheirOfferList(ourList);
@@ -12698,7 +13022,7 @@ void CvPlayerAI::AI_doDiplo()
 															AI_changeContactTimer(((PlayerTypes)iI), CONTACT_TRADE_MAP, GC.getLeaderHeadInfo(getPersonalityType()).getContactDelay(CONTACT_TRADE_MAP));
 															pDiplo = new CvDiploParameters(getID());
 															FAssertMsg(pDiplo != NULL, "pDiplo must be valid");
-															pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_OFFER_DEAL"));
+															pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_OFFER_DEAL"));
 															pDiplo->setAIContact(true);
 															pDiplo->setOurOfferList(theirList);
 															pDiplo->setTheirOfferList(ourList);
@@ -12951,6 +13275,10 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 
 	pStream->Read(&m_iStrategyHash);
 	pStream->Read(&m_iStrategyHashCacheTurn);
+	// 7.19.2 BBAI Siegstrategie
+	pStream->Read(&m_iVictoryStrategyHash);
+	pStream->Read(&m_iStrategyRand);
+	pStream->Read(&m_iVictoryStrategyCutTurn);
 	pStream->Read(&m_iAveragesCacheTurn);
 	pStream->Read(&m_iAverageGreatPeopleMultiplier);
 
@@ -13028,6 +13356,10 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 
 	pStream->Write(m_iStrategyHash);
 	pStream->Write(m_iStrategyHashCacheTurn);
+	// 7.19.2 BBAI Siegstrategie
+	pStream->Write(m_iVictoryStrategyHash);
+	pStream->Write(m_iStrategyRand);
+	pStream->Write(m_iVictoryStrategyCutTurn);
 	pStream->Write(m_iAveragesCacheTurn);
 	pStream->Write(m_iAverageGreatPeopleMultiplier);
 
@@ -14053,137 +14385,843 @@ int CvPlayerAI::AI_cultureVictoryTechValue(TechTypes eTech) const
 	return iValue;
 }
 
-int CvPlayerAI::AI_getCultureVictoryStage() const
+// 7.19.2 BBAI Siegstrategie nach BBAI und K-Mod, ohne Raumfahrt, dazu PAE Wunder und Religion
+int CvPlayerAI::AI_calculateCultureVictoryStage() const
 {
-    int iValue;
-	
-    if (!GC.getGameINLINE().culturalVictoryValid())
-    {
-        return 0;
-    }
-
-    if (getCapitalCity() == NULL)
-    {
-        return 0;
-    }
-
-    if (getCapitalCity()->getGameTurnFounded() > (10 + GC.getGameINLINE().getStartTurn()))
-    {
-        //the loss of the capital indicates it might be a good idea to abort any culture victory
-        return 0;
-    }
-
-    if (GC.getGame().getStartEra() > 1)
-    {
-    	return 0;
-    }
-
-    iValue = 0;
-
-	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE))
-    {
-    	iValue += 4;
-    }
-
-    for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
-    {
-        if (hasTrait((TraitTypes)iI))
-        {
-            // spiritual +4
-			iValue += ((GC.getTraitInfo((TraitTypes)iI).getMaxAnarchy() == 0) ? 4 : 0);
-
-			// creative +4
-            iValue += (GC.getTraitInfo((TraitTypes)iI).getCommerceChange(COMMERCE_CULTURE) * 2);
-
-			// (none in default xml), set so 25% boost = 4
-            iValue += (GC.getTraitInfo((TraitTypes)iI).getCommerceModifier(COMMERCE_CULTURE) / 6);
-
-			// philisophical +4
-            iValue += (GC.getTraitInfo((TraitTypes)iI).getGreatPeopleRateModifier() / 25);
-
-			// financial +4
-            iValue += (GC.getTraitInfo((TraitTypes)iI).getExtraYieldThreshold(YIELD_COMMERCE)) * 2 * GC.getDefineINT("EXTRA_YIELD");
-            
-			// (none in default xml), set so 100% boost = 4
-			iValue += (GC.getTraitInfo((TraitTypes)iI).getTradeYieldModifier(YIELD_COMMERCE)) / 25;
-            
-			// industrious +4
-			iValue += ((GC.getTraitInfo((TraitTypes)iI).getMaxGlobalBuildingProductionModifier() / 25));
-        }
-    }
-    
-    iValue += (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? -3 : 0);
-	
-	CivicTypes eCivic = (CivicTypes)GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic();
-	if ((eCivic != NO_CIVIC) && (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread()))
+	if (!GC.getGameINLINE().culturalVictoryValid())
 	{
-		iValue -= 3;
-	}
-	
-	iValue += countHolyCities();
-	if ((GET_TEAM(getTeam()).isAVassal()) && (getNumCities() > 5))
-	{
-		int iReligionCount = countTotalHasReligion();
-		if (((iReligionCount * 100) / getNumCities()) > 250)
-		{
-			iValue += 1;
-			iValue += ((2 * iReligionCount) + 1) / getNumCities();
-		}
+		return 0;
 	}
 
-    //atleast I'm honest
-    int iNonsense = 0;
-    iNonsense += getCapitalCity()->getX();
-    iNonsense += getCapitalCity()->getY();
+	if (getCapitalCity() == NULL)
+	{
+		return 0;
+	}
 
-    iValue += (iNonsense % 7);
+	CultureLevelTypes eVictoryLevel = GC.getGameINLINE().culturalVictoryCultureLevel();
+	int iVictoryCities = GC.getGameINLINE().culturalVictoryNumCultureCities();
+	if (eVictoryLevel == NO_CULTURELEVEL || iVictoryCities <= 0)
+	{
+		return 0;
+	}
 
-    if (iValue < 10)
-    {
-        return 0;
-    }
-    
-    if (getCurrentEra() >= (GC.getNumEraInfos() - (2 + iNonsense % 2)))
-    {
-        if (countTotalHasReligion() >= getNumCities() * 3)
-        {
-            return 3;
-        }
+	int iEra = getCurrentEra();
+	int iStage2Era = GC.getDefineINT("PAE_VICTORY_STAGE2_ERA");
+	int iStage3Era = GC.getDefineINT("PAE_VICTORY_STAGE3_ERA");
 
-		int iHighCultureCount = 0;
-		
-		int iLoop;
-		CvCity* pLoopCity;
-		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	int iHighCultureCount = 0;
+	int iCloseToLegendaryCount = 0;
+	int iLegendaryCount = 0;
+	int iVictoryCulture = CvCity::getCultureThreshold(eVictoryLevel);
+
+	// 7.19.2 Runden bis zur Zielstufe, die noch als hoch gelten
+	int iHighCultureMark = 200;
+	iHighCultureMark *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
+	iHighCultureMark /= 100;
+
+	std::vector<int> countdownList;
+
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->getCultureLevel() >= (eVictoryLevel - 1))
 		{
-			// is culture rate over 100?
-			if (pLoopCity->getBaseCommerceRate(COMMERCE_CULTURE) > 100)
+			// geschaetzte Kultur bei hoeherem Regler
+			int iEstimatedRate = pLoopCity->getCommerceRate(COMMERCE_CULTURE);
+			iEstimatedRate += std::max(0, 60 - getCommercePercent(COMMERCE_CULTURE)) * pLoopCity->getYieldRate(YIELD_COMMERCE) * pLoopCity->getTotalCommerceRateModifier(COMMERCE_CULTURE) / 10000;
+			int iCountdown = std::max(0, iVictoryCulture - pLoopCity->getCulture(getID())) / std::max(1, iEstimatedRate);
+			countdownList.push_back(iCountdown);
+			// Hysterese
+			if (iCountdown * 100 < iHighCultureMark * (AI_getOldVictoryStage(AI_VICTORY_CULTURE1) >= 3 ? 110 : 100))
 			{
 				iHighCultureCount++;
 			}
-			// or is the culture level 1 less than required to win?
-			else if (pLoopCity->getCultureLevel() >= (GC.getGameINLINE().culturalVictoryCultureLevel() - 1))
+
+			// mehr als die Haelfte erreicht
+			if (2 * pLoopCity->getCulture(getID()) > iVictoryCulture)
 			{
-				iHighCultureCount++;
+				iCloseToLegendaryCount++;
+			}
+
+			if (pLoopCity->getCulture(getID()) > iVictoryCulture)
+			{
+				iLegendaryCount++;
 			}
 		}
-		
-		// if we have enough high culture cities, go to stage 3
-		if (iHighCultureCount >= GC.getGameINLINE().culturalVictoryNumCultureCities())
+	}
+
+	if (iLegendaryCount >= iVictoryCities)
+	{
+		return 3;
+	}
+
+	// Mensch nur nach Spiellage
+	if (isHuman() && !GC.getGameINLINE().isDebugMode())
+	{
+		if (iCloseToLegendaryCount >= iVictoryCities)
+		{
+			return 4;
+		}
+		else if (getCommercePercent(COMMERCE_CULTURE) > 50)
 		{
 			return 3;
 		}
-    }
-	
-	if (getCurrentEra() >= ((GC.getNumEraInfos() / 3) + iNonsense % 2))
-	{
-	    return 2;
+		return 0;
 	}
-	else
+
+	if (iCloseToLegendaryCount < iVictoryCities)
 	{
-        return 1;
+		int iValue = GC.getLeaderHeadInfo(getPersonalityType()).getCultureVictoryWeight();
+
+		if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE))
+		{
+			iValue += 30;
+		}
+
+		iValue += (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? -20 : 0);
+
+		iValue += 30 * std::min(iCloseToLegendaryCount, iVictoryCities + 1);
+		iValue += 10 * std::min(iHighCultureCount, iVictoryCities + 1);
+
+		if (iValue > 20 && getNumCities() >= iVictoryCities)
+		{
+			iValue += 5 * countHolyCities();
+
+			// kein Kultursieg, wenn uns alle hassen
+			int iScore = 0;
+			int iTotalPop = 0;
+			for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+			{
+				const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+				if (iI != getID() && kLoopPlayer.isAlive() && GET_TEAM(getTeam()).isHasMet(kLoopPlayer.getTeam())
+					&& !kLoopPlayer.isMinorCiv() && !GET_TEAM(kLoopPlayer.getTeam()).isAVassal())
+				{
+					iTotalPop += kLoopPlayer.getTotalPopulation();
+					if (AI_getAttitude((PlayerTypes)iI) <= ATTITUDE_ANNOYED)
+					{
+						iScore -= 20 * kLoopPlayer.getTotalPopulation();
+					}
+					else if (AI_getAttitude((PlayerTypes)iI) >= ATTITUDE_PLEASED)
+					{
+						iScore += 10 * kLoopPlayer.getTotalPopulation();
+					}
+				}
+			}
+			iValue += iScore / std::max(1, iTotalPop);
+			iValue -= AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST1) ? 20 : 0;
+		}
+
+		iValue += (AI_getStrategyRand(0) % 100);
+		iValue += (AI_getOldVictoryStage(AI_VICTORY_CULTURE1) > 0) ? 15 : 0; // Hysterese
+
+		if (iValue < 100)
+		{
+			return 0;
+		}
 	}
-	FAssert(false);
+
+	// kleinste Restzeit der benoetigten Staedte
+	int iWinningCountdown = MAX_INT;
+	if ((int)countdownList.size() >= iVictoryCities)
+	{
+		for (int iI = 0; iI < iVictoryCities; iI++)
+		{
+			for (int iJ = iI + 1; iJ < (int)countdownList.size(); iJ++)
+			{
+				if (countdownList[iJ] < countdownList[iI])
+				{
+					int iTemp = countdownList[iI];
+					countdownList[iI] = countdownList[iJ];
+					countdownList[iJ] = iTemp;
+				}
+			}
+		}
+		iWinningCountdown = countdownList[iVictoryCities - 1];
+	}
+
+	if (iCloseToLegendaryCount >= iVictoryCities || iEra >= iStage3Era)
+	{
+		if (iHighCultureCount >= iVictoryCities)
+		{
+			// volle Kultur, wenn die Restzeit unter dem Ziel liegt
+			int iCountdownTarget = 180;
+			int iDenominator = 100;
+			iDenominator += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST1 | AI_VICTORY_DOMINATION1) ? 20 : 0;
+			iDenominator += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST2) ? 50 : 0;
+			iDenominator += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST3) ? 50 : 0;
+			iDenominator += AI_isDoVictoryStrategy(AI_VICTORY_DOMINATION3) ? 80 : 0;
+			iDenominator += AI_cultureVictoryTechValue(getCurrentResearch()) > 100 ? 80 : 0;
+			if (GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0)
+			{
+				iDenominator += 50;
+				iDenominator += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4) ? 200 : 0;
+			}
+			iDenominator += 50 - GC.getLeaderHeadInfo(getPersonalityType()).getCultureVictoryWeight();
+
+			iCountdownTarget *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getVictoryDelayPercent();
+			iCountdownTarget /= std::max(1, iDenominator);
+
+			if (iWinningCountdown * 100 < iCountdownTarget * (AI_getOldVictoryStage(AI_VICTORY_CULTURE1) >= 4 ? 110 : 100)) // Hysterese
+			{
+				return 4;
+			}
+			return 3;
+		}
+	}
+
+	if (iEra >= iStage2Era || iHighCultureCount >= iVictoryCities - 1)
+	{
+		return 2;
+	}
+
+	return 1;
+}
+
+// 7.19.2 nach K-Mod, ohne Elternspieler
+int CvPlayerAI::AI_calculateConquestVictoryStage() const
+{
+	const CvTeamAI& kTeam = GET_TEAM(getTeam());
+
+	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE) || kTeam.isAVassal())
+	{
+		return 0;
+	}
+
+	{
+		bool bValid = false;
+		for (int iI = 0; !bValid && iI < GC.getNumVictoryInfos(); iI++)
+		{
+			if (GC.getGameINLINE().isVictoryValid((VictoryTypes)iI) && GC.getVictoryInfo((VictoryTypes)iI).isConquest())
+			{
+				bValid = true;
+			}
+		}
+		if (!bValid)
+		{
+			return 0;
+		}
+	}
+
+	int iDoWs = 0, iKnownCivs = 0, iRivalPop = 0, iStartCivs = 0, iConqueredCivs = 0, iAttitudeWeight = 0;
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		const CvTeamAI& kLoopTeam = GET_TEAM(kLoopPlayer.getTeam());
+
+		if (!kLoopPlayer.isEverAlive() || kLoopPlayer.getTeam() == getTeam() || kLoopTeam.isMinorCiv())
+		{
+			continue;
+		}
+
+		iDoWs += kLoopPlayer.AI_getMemoryCount(getID(), MEMORY_DECLARED_WAR);
+		iStartCivs++;
+
+		if (!kLoopPlayer.isAlive() || kLoopTeam.isVassal(getTeam()))
+		{
+			iKnownCivs++;
+			iConqueredCivs++;
+			continue;
+		}
+
+		if (!kTeam.isHasMet(kLoopPlayer.getTeam()))
+		{
+			continue;
+		}
+
+		iKnownCivs++;
+		iRivalPop += kLoopPlayer.getTotalPopulation();
+		iAttitudeWeight += kLoopPlayer.getTotalPopulation() * AI_getAttitudeWeight((PlayerTypes)iI);
+	}
+	iAttitudeWeight /= std::max(1, iRivalPop);
+
+	int iRivalTeams = 0;
+	int iRivalPower = 0;
+	int iStrongerTeams = 0;
+	int iOurPower = kTeam.getPower(true);
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const CvTeamAI& kLoopTeam = GET_TEAM((TeamTypes)iI);
+
+		if (iI == getTeam() || !kLoopTeam.isAlive() || kLoopTeam.isMinorCiv())
+		{
+			continue;
+		}
+
+		if (kTeam.isHasMet((TeamTypes)iI) && !kLoopTeam.isAVassal())
+		{
+			iRivalTeams++;
+			int iPower = kLoopTeam.getPower(true);
+			iRivalPower += iPower;
+			if (iPower >= iOurPower)
+			{
+				iStrongerTeams++;
+			}
+		}
+	}
+	int iAverageRivalPower = iRivalPower / std::max(1, iRivalTeams);
+
+	// Leader und Zufall
+	int iValue = GC.getLeaderHeadInfo(getPersonalityType()).getConquestVictoryWeight();
+	iValue += (AI_getStrategyRand(4) % 100);
+
+	bool bVeryStrong = iRivalTeams > 0 && iOurPower > 2 * iAverageRivalPower && iOurPower - iAverageRivalPower > 100;
+	bool bTopRank = iStrongerTeams < (iRivalTeams + 4) / 5;
+	bool bWarmonger = iDoWs > iStartCivs / 2 || (iKnownCivs >= iStartCivs && iDoWs > iRivalTeams * 3 / 4);
+	bool bHateful = iAttitudeWeight < -25;
+
+	iValue += iDoWs > 1 || AI_isDoStrategy(AI_STRATEGY_CRUSH) ? 10 : 0;
+	iValue += bVeryStrong ? 30 : 0;
+	iValue += bTopRank && bHateful ? 30 : 0;
+	iValue += bWarmonger ? 30 : 0;
+	iValue += iRivalTeams > 1 && (iStrongerTeams > iRivalTeams / 2 || iOurPower < iAverageRivalPower * 3 / 4) ? -30 : 0;
+	iValue += iOurPower < iAverageRivalPower * 4 / 3 && iAttitudeWeight >= 50 ? -30 : 0;
+
+	iValue += (AI_getOldVictoryStage(AI_VICTORY_CONQUEST1) > 0) ? 15 : 0; // 7.19.2 Hysterese
+
+	if (iKnownCivs <= iConqueredCivs || iValue < 110)
+	{
+		return 0;
+	}
+
+	if ((iDoWs > 0 || iRivalTeams == 1 || iConqueredCivs > iStartCivs / 3) && (bTopRank || bVeryStrong || bWarmonger || (iConqueredCivs >= iKnownCivs / 3 && bHateful)))
+	{
+		if ((bVeryStrong || bWarmonger || (bTopRank && bHateful)) && iKnownCivs >= iStartCivs * 3 / 4 && iConqueredCivs >= iKnownCivs / 3)
+		{
+			if (iKnownCivs >= iStartCivs && bTopRank && (bVeryStrong || (bWarmonger && bHateful && iConqueredCivs >= iKnownCivs / 2)))
+			{
+				// Stufe 4 nur, wenn es ein Ziel fuer Krieg gibt
+				for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+				{
+					if (iI != getTeam() && GET_TEAM((TeamTypes)iI).isAlive() && kTeam.isHasMet((TeamTypes)iI) && !GET_TEAM((TeamTypes)iI).isMinorCiv())
+					{
+						if (kTeam.AI_getWarPlan((TeamTypes)iI) != NO_WARPLAN || kTeam.canDeclareWar((TeamTypes)iI))
+						{
+							return 4;
+						}
+					}
+				}
+			}
+			return 3;
+		}
+		return 2;
+	}
+	return 1;
+}
+
+int CvPlayerAI::AI_calculateDominationVictoryStage() const
+{
+	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE))
+	{
+		return 0;
+	}
+
+	if (GET_TEAM(getTeam()).isAVassal())
+	{
+		return 0;
+	}
+
+	VictoryTypes eDomination = NO_VICTORY;
+	for (int iI = 0; iI < GC.getNumVictoryInfos(); iI++)
+	{
+		if (GC.getGameINLINE().isVictoryValid((VictoryTypes)iI))
+		{
+			CvVictoryInfo& kVictoryInfo = GC.getVictoryInfo((VictoryTypes)iI);
+			if (kVictoryInfo.getLandPercent() > 0 && kVictoryInfo.getPopulationPercentLead() > 0)
+			{
+				eDomination = (VictoryTypes)iI;
+				break;
+			}
+		}
+	}
+
+	if (eDomination == NO_VICTORY)
+	{
+		return 0;
+	}
+
+	int iOurPopPercent = (100 * GET_TEAM(getTeam()).getTotalPopulation()) / std::max(1, GC.getGameINLINE().getTotalPopulation());
+	int iOurLandPercent = (100 * GET_TEAM(getTeam()).getTotalLand()) / std::max(1, GC.getMapINLINE().getLandPlots());
+
+	int iPercentOfDomination = (100 * iOurPopPercent) / std::max(1, GC.getGameINLINE().getAdjustedPopulationPercent(eDomination));
+	iPercentOfDomination = std::min(iPercentOfDomination, (100 * iOurLandPercent) / std::max(1, GC.getGameINLINE().getAdjustedLandPercent(eDomination)));
+
+	// 7.19.2 Hysterese
+	int iOldDomination = AI_getOldVictoryStage(AI_VICTORY_DOMINATION1);
+	if (iPercentOfDomination > (iOldDomination >= 4 ? 72 : 80))
+	{
+		return 4;
+	}
+
+	if (iPercentOfDomination > (iOldDomination >= 3 ? 45 : 50))
+	{
+		return 3;
+	}
+
+	if (isHuman() && !GC.getGameINLINE().isDebugMode())
+	{
+		return 0;
+	}
+
+	int iValue = GC.getLeaderHeadInfo(getPersonalityType()).getDominationVictoryWeight();
+	iValue += (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 20 : 0);
+	iValue += (AI_getStrategyRand(5) % 100);
+	iValue += (iOldDomination > 0) ? 15 : 0;
+
+	if (iValue >= 100)
+	{
+		if (getCurrentEra() >= GC.getDefineINT("PAE_VICTORY_STAGE2_ERA") && getNumCities() > 3 && (GC.getGameINLINE().getPlayerRank(getID()) < (GC.getGameINLINE().countCivPlayersAlive() + 1) / 2))
+		{
+			return 2;
+		}
+		return 1;
+	}
+
+	return 0;
+}
+
+int CvPlayerAI::AI_calculateDiplomacyVictoryStage() const
+{
+	bool bDiploVictory = false;
+	for (int iI = 0; iI < GC.getNumVictoryInfos(); iI++)
+	{
+		if (GC.getGameINLINE().isVictoryValid((VictoryTypes)iI) && GC.getVictoryInfo((VictoryTypes)iI).isDiploVote())
+		{
+			bDiploVictory = true;
+			break;
+		}
+	}
+
+	if (!bDiploVictory)
+	{
+		return 0;
+	}
+
+	bool bVoteEligible = false;
+	for (int iVoteSource = 0; iVoteSource < GC.getNumVoteSourceInfos(); iVoteSource++)
+	{
+		if (GC.getGameINLINE().isDiploVote((VoteSourceTypes)iVoteSource))
+		{
+			if (GC.getGameINLINE().isTeamVoteEligible(getTeam(), (VoteSourceTypes)iVoteSource))
+			{
+				bVoteEligible = true;
+				break;
+			}
+		}
+	}
+
+	int iValue = GC.getLeaderHeadInfo(getPersonalityType()).getDiplomacyVictoryWeight();
+	if (GC.getGameINLINE().isOption(GAMEOPTION_ALWAYS_PEACE))
+	{
+		iValue += 30;
+	}
+	iValue += (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? -20 : 0);
+	iValue += (AI_getStrategyRand(6) % 100);
+	iValue += (AI_getOldVictoryStage(AI_VICTORY_DIPLOMACY1) > 0) ? 15 : 0; // 7.19.2 Hysterese
+
+	bool bDiploInclined = (iValue >= 100);
+
+	if (bVoteEligible && (bDiploInclined || isHuman()))
+	{
+		return 3;
+	}
+
+	if (isHuman() && !GC.getGameINLINE().isDebugMode())
+	{
+		return 0;
+	}
+
+	if (bDiploInclined)
+	{
+		return 1;
+	}
+
+	return 0;
+}
+
+// 7.19.2 Wundersieg ueber VictoryThresholds der Gebaeudeklassen, zerstoerte Wunder zaehlen erst nach Wiederaufbau
+int CvPlayerAI::AI_calculateWonderVictoryStage() const
+{
+	VictoryTypes eWonderVictory = NO_VICTORY;
+	for (int iI = 0; iI < GC.getNumVictoryInfos() && eWonderVictory == NO_VICTORY; iI++)
+	{
+		if (GC.getGameINLINE().isVictoryValid((VictoryTypes)iI))
+		{
+			for (int iJ = 0; iJ < GC.getNumBuildingClassInfos(); iJ++)
+			{
+				if (GC.getBuildingClassInfo((BuildingClassTypes)iJ).getVictoryThreshold((VictoryTypes)iI) > 0)
+				{
+					eWonderVictory = (VictoryTypes)iI;
+					break;
+				}
+			}
+		}
+	}
+
+	if (eWonderVictory == NO_VICTORY)
+	{
+		return 0;
+	}
+
+	const CvTeam& kTeam = GET_TEAM(getTeam());
+	int iTotal = 0;
+	int iOwned = 0;
+	int iFree = 0;
+	int iReachable = 0; // 7.19.2 bei bekannten Gegnern oder Barbaren, eroberbar
+	int iLost = 0;
+	for (int iJ = 0; iJ < GC.getNumBuildingClassInfos(); iJ++)
+	{
+		int iThreshold = GC.getBuildingClassInfo((BuildingClassTypes)iJ).getVictoryThreshold(eWonderVictory);
+		if (iThreshold > 0)
+		{
+			iTotal++;
+			if (kTeam.getBuildingClassCount((BuildingClassTypes)iJ) >= iThreshold)
+			{
+				iOwned++;
+			}
+			else if (GC.getGameINLINE().getBuildingClassCreatedCount((BuildingClassTypes)iJ) == 0)
+			{
+				iFree++;
+			}
+			else
+			{
+				bool bReachable = false;
+				for (int iT = 0; iT < MAX_TEAMS; iT++)
+				{
+					if (iT != getTeam() && GET_TEAM((TeamTypes)iT).isAlive() && GET_TEAM((TeamTypes)iT).getBuildingClassCount((BuildingClassTypes)iJ) > 0)
+					{
+						if (GET_TEAM((TeamTypes)iT).isBarbarian() || kTeam.isAtWar((TeamTypes)iT) || (kTeam.isHasMet((TeamTypes)iT) && kTeam.canDeclareWar((TeamTypes)iT)))
+						{
+							bReachable = true;
+						}
+						break;
+					}
+				}
+				if (bReachable)
+				{
+					iReachable++;
+				}
+				else
+				{
+					iLost++;
+				}
+			}
+		}
+	}
+
+	// nach Spiellage
+	if (iOwned >= iTotal - 2)
+	{
+		return 4;
+	}
+
+	if (2 * iOwned > iTotal)
+	{
+		return 3;
+	}
+
+	if (isHuman() && !GC.getGameINLINE().isDebugMode())
+	{
+		return 0;
+	}
+
+	int iValue = GC.getLeaderHeadInfo(getPersonalityType()).getWonderVictoryWeight();
+	iValue += 10 * iOwned;
+	iValue -= 2 * iReachable;
+	iValue -= 5 * iLost;
+	if (iOwned == 0 && 2 * (iOwned + iFree) < iTotal)
+	{
+		// die meisten Wunder sind schon weg
+		iValue -= 20;
+	}
+	iValue += (AI_getStrategyRand(7) % 100);
+	iValue += (AI_getOldVictoryStage(AI_VICTORY_WONDER1) > 0) ? 15 : 0; // 7.19.2 Hysterese
+
+	if (iValue < 100)
+	{
+		return 0;
+	}
+
+	if (getCurrentEra() >= GC.getDefineINT("PAE_VICTORY_STAGE3_ERA") && iOwned + iFree >= iTotal - 2)
+	{
+		return 3;
+	}
+
+	if (getCurrentEra() >= GC.getDefineINT("PAE_VICTORY_STAGE2_ERA") || iOwned >= 2)
+	{
+		return 2;
+	}
+
+	return 1;
+}
+
+// 7.19.2 Religionssieg mit Heiliger Stadt und Anteil wie in testVictory
+int CvPlayerAI::AI_calculateReligionVictoryStage() const
+{
+	int iTarget = 0;
+	for (int iI = 0; iI < GC.getNumVictoryInfos(); iI++)
+	{
+		if (GC.getGameINLINE().isVictoryValid((VictoryTypes)iI) && GC.getVictoryInfo((VictoryTypes)iI).getReligionPercent() > 0)
+		{
+			iTarget = GC.getVictoryInfo((VictoryTypes)iI).getReligionPercent();
+			break;
+		}
+	}
+
+	if (iTarget <= 0)
+	{
+		return 0;
+	}
+
+	const CvTeam& kTeam = GET_TEAM(getTeam());
+	int iHolyCount = 0;
+	int iBestPercent = 0;
+	for (int iI = 0; iI < GC.getNumReligionInfos(); iI++)
+	{
+		if (kTeam.hasHolyCity((ReligionTypes)iI))
+		{
+			iHolyCount++;
+			iBestPercent = std::max(iBestPercent, GC.getGameINLINE().calculateReligionPercent((ReligionTypes)iI));
+		}
+	}
+
+	// nach Spiellage
+	// 7.19.2 Hysterese
+	int iOldReligion = AI_getOldVictoryStage(AI_VICTORY_RELIGION1);
+	if (iHolyCount > 0)
+	{
+		if (iBestPercent * 100 >= iTarget * (iOldReligion >= 4 ? 72 : 80))
+		{
+			return 4;
+		}
+		if (iBestPercent * 100 >= iTarget * (iOldReligion >= 3 ? 45 : 50))
+		{
+			return 3;
+		}
+	}
+
+	if (isHuman() && !GC.getGameINLINE().isDebugMode())
+	{
+		return 0;
+	}
+
+	int iValue = GC.getLeaderHeadInfo(getPersonalityType()).getReligionVictoryWeight();
+	iValue += 15 * iHolyCount;
+	if (iHolyCount == 0)
+	{
+		iValue -= 30;
+	}
+	iValue += (AI_getStrategyRand(8) % 100);
+	iValue += (iOldReligion > 0) ? 15 : 0;
+
+	if (iValue < 100)
+	{
+		return 0;
+	}
+
+	if (iHolyCount > 0)
+	{
+		if (getCurrentEra() >= GC.getDefineINT("PAE_VICTORY_STAGE3_ERA") && iBestPercent * 3 >= iTarget)
+		{
+			return 3;
+		}
+		if (getCurrentEra() >= GC.getDefineINT("PAE_VICTORY_STAGE2_ERA"))
+		{
+			return 2;
+		}
+	}
+
+	return 1;
+}
+
+// 7.19.2 Stufe der letzten Runde fuer die Hysterese
+int CvPlayerAI::AI_getOldVictoryStage(int iFirstBit) const
+{
+	int iStage = 0;
+	for (int iS = 0; iS < 4; iS++)
+	{
+		if (m_iOldVictoryStrategyHash & (iFirstBit << iS))
+		{
+			iStage = iS + 1;
+		}
+	}
+	return iStage;
+}
+
+// 7.19.2 Gebaeudeklasse ist fuer einen gueltigen Sieg noetig, z.B. die 7 Weltwunder
+bool CvPlayerAI::AI_isVictoryWonderClass(BuildingClassTypes eBuildingClass) const
+{
+	for (int iI = 0; iI < GC.getNumVictoryInfos(); iI++)
+	{
+		if (GC.getBuildingClassInfo(eBuildingClass).getVictoryThreshold((VictoryTypes)iI) > 0 && GC.getGameINLINE().isVictoryValid((VictoryTypes)iI))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CvPlayerAI::AI_isDoVictoryStrategy(int iVictoryStrategy) const
+{
+	if (isBarbarian() || isMinorCiv() || !isAlive())
+	{
+		return false;
+	}
+
+	return ((iVictoryStrategy & m_iVictoryStrategyHash) != 0);
+}
+
+bool CvPlayerAI::AI_isDoVictoryStrategyLevel4() const
+{
+	return AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_CULTURE4 | AI_VICTORY_DOMINATION4 | AI_VICTORY_DIPLOMACY4 | AI_VICTORY_WONDER4 | AI_VICTORY_RELIGION4);
+}
+
+bool CvPlayerAI::AI_isDoVictoryStrategyLevel3() const
+{
+	return AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST3 | AI_VICTORY_CULTURE3 | AI_VICTORY_DOMINATION3 | AI_VICTORY_DIPLOMACY3 | AI_VICTORY_WONDER3 | AI_VICTORY_RELIGION3);
+}
+
+int CvPlayerAI::AI_getVictoryStrategyHash() const
+{
+	return m_iVictoryStrategyHash;
+}
+
+// 7.19.2 einmal je Runde in AI_doTurnPre, gleicher Stand auf allen Rechnern
+void CvPlayerAI::AI_updateVictoryStrategyHash()
+{
+	PAE_PROFILE_SCOPE("Spieler Siegstufen"); // 7.19.2 Zeitmessung
+
+	if (isBarbarian() || isMinorCiv() || !isAlive())
+	{
+		m_iVictoryStrategyHash = 0;
+		return;
+	}
+
+	int iOldHash = m_iVictoryStrategyHash;
+	m_iOldVictoryStrategyHash = m_iVictoryStrategyHash;
+	m_iVictoryStrategyHash = AI_DEFAULT_VICTORY_STRATEGY;
+
+	if (getCapitalCity() == NULL)
+	{
+		return;
+	}
+
+	// nach globaler Katastrophe eine Weile nur Neigung
+	int iMaxStage = 4;
+	if (!isHuman() && m_iVictoryStrategyCutTurn >= 0 && GC.getGameINLINE().getGameTurn() - m_iVictoryStrategyCutTurn < GC.getDefineINT("PAE_VICTORY_CUT_TURNS"))
+	{
+		iMaxStage = 1;
+	}
+
+	bool bStartedLevel3 = false;
+	bool bStartedLevel4 = false;
+
+	// Reihenfolge wie K-Mod, Kultur prueft Eroberung und Dominanz
+	const int aiFirstBit[] = { AI_VICTORY_CONQUEST1, AI_VICTORY_DOMINATION1, AI_VICTORY_WONDER1, AI_VICTORY_RELIGION1, AI_VICTORY_CULTURE1, AI_VICTORY_DIPLOMACY1 };
+	for (int iI = 0; iI < 6; iI++)
+	{
+		int iFirstBit = aiFirstBit[iI];
+		int iStage = 0;
+		switch (iFirstBit)
+		{
+		case AI_VICTORY_CONQUEST1: iStage = AI_calculateConquestVictoryStage(); break;
+		case AI_VICTORY_DOMINATION1: iStage = AI_calculateDominationVictoryStage(); break;
+		case AI_VICTORY_WONDER1: iStage = AI_calculateWonderVictoryStage(); break;
+		case AI_VICTORY_RELIGION1: iStage = AI_calculateReligionVictoryStage(); break;
+		case AI_VICTORY_CULTURE1: iStage = AI_calculateCultureVictoryStage(); break;
+		case AI_VICTORY_DIPLOMACY1: iStage = AI_calculateDiplomacyVictoryStage(); break;
+		}
+
+		iStage = range(iStage, 0, iMaxStage);
+
+		// Stufe 4 nur einmal, ausser Kultur und Wunder kurz vor dem Sieg
+		if (iStage > 3 && bStartedLevel4 && iFirstBit != AI_VICTORY_CULTURE1 && iFirstBit != AI_VICTORY_WONDER1)
+		{
+			iStage = 3;
+		}
+		// Diplomatie Stufe 3 nur ohne andere Stufe 3
+		if (iStage > 2 && bStartedLevel3 && iFirstBit == AI_VICTORY_DIPLOMACY1)
+		{
+			iStage = 2;
+		}
+
+		if (iStage > 2)
+		{
+			bStartedLevel3 = true;
+		}
+		if (iStage > 3)
+		{
+			bStartedLevel4 = true;
+		}
+
+		m_iVictoryStrategyHash |= ((1 << iStage) - 1) * iFirstBit;
+	}
+
+	// 7.19.2 Log bei jeder Aenderung, PAEVictory.log
+	if (m_iVictoryStrategyHash != iOldHash)
+	{
+		const int aiLogBit[] = { AI_VICTORY_CONQUEST1, AI_VICTORY_DOMINATION1, AI_VICTORY_CULTURE1, AI_VICTORY_DIPLOMACY1, AI_VICTORY_WONDER1, AI_VICTORY_RELIGION1 };
+		const char* aszLogName[] = { "Conquest", "Domination", "Culture", "Diplomacy", "Wonder", "Religion" };
+		CvString szLog;
+		szLog.Format("Runde %d, Spieler %d %s %s, Aera %d%s:", GC.getGameINLINE().getGameTurn(), getID(), GC.getCivilizationInfo(getCivilizationType()).getType(),
+			GC.getLeaderHeadInfo(getPersonalityType()).getType(), getCurrentEra(), (iMaxStage < 4) ? ", nach Katastrophe" : "");
+		for (int iV = 0; iV < 6; iV++)
+		{
+			int iStage = 0;
+			for (int iS = 0; iS < 4; iS++)
+			{
+				if (m_iVictoryStrategyHash & (aiLogBit[iV] << iS))
+				{
+					iStage = iS + 1;
+				}
+			}
+			if (iStage > 0)
+			{
+				CvString szPart;
+				szPart.Format(" %s%d", aszLogName[iV], iStage);
+				szLog += szPart;
+			}
+		}
+		gDLL->logMsg("PAEVictory.log", szLog);
+	}
+}
+
+// 7.19.2 globale Katastrophe, neuer Zufall und Stufen zuruecksetzen
+void CvPlayerAI::AI_doVictoryStrategyCut()
+{
+	AI_initStrategyRand();
+	m_iVictoryStrategyCutTurn = GC.getGameINLINE().getGameTurn();
+	m_iVictoryStrategyHash = 0;
+	gDLL->logMsg("PAEVictory.log", CvString::format("Runde %d, Spieler %d, globale Katastrophe, Siegstufen neu", GC.getGameINLINE().getGameTurn(), getID()));
+	AI_updateVictoryStrategyHash();
+	AI_forceUpdateStrategies();
+}
+
+// 7.19.2 Zufall je Spieler nach K-Mod, getSorenRandNum liefert nur 16 Bit
+void CvPlayerAI::AI_initStrategyRand()
+{
+	int iHigh = GC.getGameINLINE().getSorenRandNum(32767, "AI Strategy Rand");
+	int iLow = GC.getGameINLINE().getSorenRandNum(32767, "AI Strategy Rand");
+	m_iStrategyRand = (iHigh << 10) ^ iLow;
+}
+
+// 7.19.2 Zufall je Spieler nach K-Mod, wechselt mit der Aera
+int CvPlayerAI::AI_getStrategyRand(int iShift) const
+{
+	const unsigned int iBits = 24;
+
+	iShift += getCurrentEra();
+	while (iShift < 0)
+	{
+		iShift += iBits;
+	}
+	iShift %= iBits;
+
+	unsigned int iRand = ((unsigned int)m_iStrategyRand) & ((1 << (iBits + 1)) - 1);
+	unsigned int x = 2654435761u;
+	x *= (iRand << iShift) + (iRand >> (iBits - iShift));
+	x >>= 1;
+	return (int)x;
 }
 
 
@@ -14295,7 +15333,8 @@ int CvPlayerAI::AI_getStrategyHash() const
 
     iParanoia -= iCurrentEra * 10;
 
-    if (iParanoia < ((iMetCount > 1) ? 100 : 50))
+    // 7.19.2 BBAI kein Friedensmodus bei Eroberungssieg
+    if (iParanoia < ((iMetCount > 1) ? 100 : 50) && !AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST2))
     {
     	m_iStrategyHash |= AI_STRATEGY_PEACE;
     }
@@ -14482,6 +15521,12 @@ int CvPlayerAI::AI_getStrategyHash() const
 	    }
 	}
 
+    // 7.19.2 Religionssieg, Missionare
+    if (AI_isDoVictoryStrategy(AI_VICTORY_RELIGION2))
+    {
+        m_iStrategyHash |= AI_STRATEGY_MISSIONARY;
+    }
+
     //dagger
     if (!(m_iStrategyHash & AI_STRATEGY_MISSIONARY)
      && ((iCurrentEra <= (2+(iNonsense%2)) && (iMetCount > 0)) && (iParanoia > 0)))
@@ -14592,32 +15637,19 @@ int CvPlayerAI::AI_getStrategyHash() const
             iDagger += (iAttackUnitCount > 0) ? 40 : 20;
         }
         
+        // 7.19.2 BBAI Eroberungssieg
+        iDagger += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST1) ? 20 : 0;
+        iDagger += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST2) ? 20 : 0;
+
         if (iDagger >= AI_DAGGER_THRESHOLD)
         {
             m_iStrategyHash |= AI_STRATEGY_DAGGER;            
         }
 	}
 	
-	int iCultureStage = AI_getCultureVictoryStage();
-	if (iCultureStage > 0)
-	{
-	    m_iStrategyHash |= AI_STRATEGY_CULTURE1;
-	    if (iCultureStage > 1)
-	    {
-	        m_iStrategyHash |= AI_STRATEGY_CULTURE2;
-            if (iCultureStage > 2)
-            {
-                m_iStrategyHash |= AI_STRATEGY_CULTURE3;
-                if (AI_cultureVictoryTechValue(getCurrentResearch()) < 100)
-                {
-                	m_iStrategyHash |= AI_STRATEGY_CULTURE4; 
-                }
-            }
-	    }
-	}
-
+	// 7.19.2 Kultur jetzt in AI_updateVictoryStrategyHash
 	// turn off dagger if culture gets to 2
-	if (m_iStrategyHash & AI_STRATEGY_CULTURE2)
+	if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 	{
 		m_iStrategyHash &= ~AI_STRATEGY_DAGGER;
 	}
@@ -14637,6 +15669,9 @@ int CvPlayerAI::AI_getStrategyHash() const
 		{
 			iCrushValue += 3;
 		}
+		// 7.19.2 BBAI Eroberungssieg
+		iCrushValue += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST3) ? 3 : 0;
+		iCrushValue += AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4) ? 3 : 0;
 
 		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
 		{
@@ -14831,7 +15866,7 @@ int CvPlayerAI::AI_getStrategyHash() const
 				}
 				else if (kVictory.getCityCulture() > 0)
 				{
-					if (m_iStrategyHash & AI_STRATEGY_CULTURE1)
+					if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
 					{
 						iAchieveVictories++;
 					}
@@ -15578,7 +16613,7 @@ int CvPlayerAI::AI_getTotalFloatingDefendersNeeded(CvArea* pArea) const
 		iDefenders /= 2;
 	}
 	
-	if (AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+	if (AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
 	{
 		iDefenders += 2 * iAreaCities;
 		if (pArea->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE)
@@ -16703,7 +17738,7 @@ void CvPlayerAI::AI_recalculateFoundValues(int iX, int iY, int iInnerRadius, int
 							argsList.add((int)getID());
 							argsList.add(pLoopPlot->getX());
 							argsList.add(pLoopPlot->getY());
-							gDLL->getPythonIFace()->callFunction(PYGameModule, "getCityFoundValue", argsList.makeFunctionArgs(), &lResult);
+							PAE_PYCALL(PYGameModule, "getCityFoundValue", argsList.makeFunctionArgs(), &lResult);
 						}
 
 						if (lResult == -1)
@@ -16764,6 +17799,7 @@ void CvPlayerAI::AI_updateCitySites(int iMinFoundValueThreshold, int iMaxSites) 
 	int iI;
 	
 	int iPass = 0;
+	int iFirstSiteValue = 0; // 7.19.2: Wert des besten Stadtplatzes
 	while (iPass < iMaxSites)
 	{
 		//Add a city to the list.
@@ -16776,7 +17812,8 @@ void CvPlayerAI::AI_updateCitySites(int iMinFoundValueThreshold, int iMaxSites) 
 			if (pLoopPlot->isRevealed(getTeam(), false))
 			{
 				iValue = pLoopPlot->getFoundValue(getID());
-				if (iValue > iMinFoundValueThreshold)
+				// 7.19.2: nur Plaetze mit mindestens der Haelfte des besten Platzwerts (keine schwachen Lueckenfueller als Vorschlag)
+				if (iValue > iMinFoundValueThreshold && iValue * 2 >= iFirstSiteValue)
 				{
 					if (!AI_isPlotCitySite(pLoopPlot))
 					{
@@ -16793,6 +17830,10 @@ void CvPlayerAI::AI_updateCitySites(int iMinFoundValueThreshold, int iMaxSites) 
 		}
 		if (pBestFoundPlot != NULL)
 		{
+			if (iPass == 0)
+			{
+				iFirstSiteValue = pBestFoundPlot->getFoundValue(getID());
+			}
 			m_aiAICitySites.push_back(GC.getMapINLINE().plotNum(pBestFoundPlot->getX_INLINE(), pBestFoundPlot->getY_INLINE()));
 			AI_recalculateFoundValues(pBestFoundPlot->getX_INLINE(), pBestFoundPlot->getY_INLINE(), CITY_PLOTS_RADIUS, 2 * CITY_PLOTS_RADIUS);
 		}
@@ -17006,8 +18047,64 @@ void CvPlayerAI::AI_updateBonusValue(BonusTypes eBonus)
 {
 	FAssert(m_aiBonusValue != NULL);
 
+	// 7.19.2 Schutz, falls vor AI_init aufgerufen
+	if (m_aiBonusValue == NULL || eBonus < 0 || eBonus >= GC.getNumBonusInfos())
+	{
+		return;
+	}
+
 	//reset
     m_aiBonusValue[eBonus] = -1;
+}
+
+
+// 7.19.2 nur die Ressourcen neu bewerten, die ein Gebaeude nutzt
+void CvPlayerAI::AI_updateBonusValueOfBuildingInfo(BuildingTypes eBuilding)
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+
+	AI_updateBonusValue((BonusTypes)kBuilding.getPrereqAndBonus());
+	for (int iJ = 0; iJ < GC.getNUM_BUILDING_PREREQ_OR_BONUSES(); iJ++)
+	{
+		AI_updateBonusValue((BonusTypes)kBuilding.getPrereqOrBonuses(iJ));
+	}
+	AI_updateBonusValue((BonusTypes)kBuilding.getPowerBonus());
+	AI_updateBonusValue((BonusTypes)kBuilding.getFreeBonus());
+
+	for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		bool bUses = (kBuilding.getBonusProductionModifier(iI) != 0);
+		for (int iY = 0; !bUses && iY < NUM_YIELD_TYPES; iY++)
+		{
+			bUses = (kBuilding.getBonusYieldModifier(iI, iY) != 0);
+		}
+		if (bUses)
+		{
+			AI_updateBonusValue((BonusTypes)iI);
+		}
+	}
+}
+
+
+// 7.19.2 Gebaeude gebaut oder verloren, auch Gebaeude neu bewerten, die es voraussetzen
+void CvPlayerAI::AI_updateBonusValueForBuilding(BuildingTypes eBuilding)
+{
+	if (eBuilding == NO_BUILDING)
+	{
+		return;
+	}
+
+	AI_updateBonusValueOfBuildingInfo(eBuilding);
+
+	int iClass = GC.getBuildingInfo(eBuilding).getBuildingClassType();
+	for (int iI = 0; iI < GC.getNumBuildingInfos(); iI++)
+	{
+		CvBuildingInfo& kLoop = GC.getBuildingInfo((BuildingTypes)iI);
+		if (kLoop.getPrereqNumOfBuildingClass(iClass) > 0 || kLoop.isBuildingClassNeededInCity(iClass))
+		{
+			AI_updateBonusValueOfBuildingInfo((BuildingTypes)iI);
+		}
+	}
 }
 
 

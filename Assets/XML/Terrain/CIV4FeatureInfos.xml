@@ -27,7 +27,7 @@
 			<bRequiresFlatlands>0</bRequiresFlatlands>
 			<bRequiresRiver>0</bRequiresRiver>
 			<bAddsFreshWater>0</bAddsFreshWater>
-			<bImpassable>1</bImpassable>
+			<bImpassable>0</bImpassable>
 			<bNoCity>1</bNoCity>
 			<bNoImprovement>0</bNoImprovement>
 			<bVisibleAlways>0</bVisibleAlways>

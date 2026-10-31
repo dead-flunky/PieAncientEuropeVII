@@ -388,8 +388,10 @@ def canApplyLooters3(argsList):
 	kTriggeredData = argsList[1]
 	otherPlayer = gc.getPlayer(kTriggeredData.eOtherPlayer)
 	city = otherPlayer.getCity(kTriggeredData.iOtherPlayerCityId)
-	iNumBuildings = 0	
+	iNumBuildings = 0
 	for iBuilding in range(gc.getNumBuildingInfos()):
+		if iBuilding in L.LDoNotDestroy:
+			continue
 		if (city.getNumRealBuilding(iBuilding) > 0 and gc.getBuildingInfo(iBuilding).getProductionCost() <= 100 and gc.getBuildingInfo(iBuilding).getProductionCost() > 0  and not isLimitedWonderClass(gc.getBuildingInfo(iBuilding).getBuildingClassType())):
 			iNumBuildings += 1
 	return (iNumBuildings > 0)
@@ -403,6 +405,9 @@ def applyLooters3(argsList):
 	iNumBuildingsDestroyed = 0
 	listBuildings = []
 	for iBuilding in range(gc.getNumBuildingInfos()):
+		# PAE 7.19.2: passive Spielgebaeude nie zerstoeren
+		if iBuilding in L.LDoNotDestroy:
+			continue
 		if (city.getNumRealBuilding(iBuilding) > 0 and gc.getBuildingInfo(iBuilding).getProductionCost() <= 100 and gc.getBuildingInfo(iBuilding).getProductionCost() > 0  and not isLimitedWonderClass(gc.getBuildingInfo(iBuilding).getBuildingClassType())):
 			listBuildings.append(iBuilding)
 	for i in range(iNumBuildings+1):
@@ -556,6 +561,9 @@ def getHurricaneBuilding(kTriggeredData):
 		city = gc.getPlayer(kTriggeredData.ePlayer).getCity(kTriggeredData.iCityId)
 		listBuildings = []
 		for iBuilding in range(gc.getNumBuildingInfos()):
+			# PAE 7.19.2: passive Spielgebaeude nie zerstoeren
+			if iBuilding in L.LDoNotDestroy:
+				continue
 			if city.getNumRealBuilding(iBuilding) > 0 and gc.getBuildingInfo(iBuilding).getProductionCost() > 0 and not isLimitedWonderClass(gc.getBuildingInfo(iBuilding).getBuildingClassType()):
 				listBuildings.append(iBuilding)
 		if not listBuildings:
@@ -617,6 +625,9 @@ def applyCityFire(argsList):
 		listCheapBuildings = []
 		listExpensiveBuildings = []
 		for iBuilding in range(gc.getNumBuildingInfos()):
+			# PAE 7.19.2: passive Spielgebaeude nie zerstoeren
+			if iBuilding in L.LDoNotDestroy:
+				continue
 			pBuildingInfo = gc.getBuildingInfo(iBuilding)
 			if city.getNumRealBuilding(iBuilding) > 0 and pBuildingInfo.getProductionCost() > 0:
 				if not isLimitedWonderClass(pBuildingInfo.getBuildingClassType()):
@@ -2192,6 +2203,7 @@ def getHelpGreedDone1(argsList):
 
 		iNumUnits = gc.getMap().getWorldSize() + 4
 		iUnitType = getGreedUnit(player, plot)
+		szHelp = ""
 
 		if iUnitType != -1:
 				szHelp = localText.getText("TXT_KEY_EVENT_GREED_DONE_HELP_1", (iNumUnits, gc.getUnitInfo(iUnitType).getTextKey()))
@@ -3800,7 +3812,15 @@ def applyKamel(argsList):
 def setForestFire(argsList):
 		kTriggeredData = argsList[0]
 		plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
-		plot.setFeatureType(gc.getInfoTypeForString("FEATURE_FOREST_FIRE"), 1)
+		iForestFire = gc.getInfoTypeForString("FEATURE_FOREST_FIRE")
+		plot.setFeatureType(iForestFire, 1)
+		# PAE 7.19.2: Meldung an den Besitzer
+		pPlayer = gc.getPlayer(kTriggeredData.ePlayer)
+		if pPlayer.isHuman():
+				pCity = pPlayer.getCity(kTriggeredData.iCityId)
+				if not pCity.isNone():
+						CyInterface().addMessage(kTriggeredData.ePlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_FOREST_FIRE_START", (pCity.getName(),)),
+																		 "AS2D_FEATURE_FOREST_FIRE", 2, gc.getFeatureInfo(iForestFire).getButton(), ColorTypes(7), plot.getX(), plot.getY(), True, True)
 
 def applyForest1(argsList):
 		kTriggeredData = argsList[1]
@@ -3960,11 +3980,10 @@ def canDoNO_WAR_2(argsList):
 		kTriggeredData = argsList[1]
 		pPlayer = gc.getPlayer(kTriggeredData.ePlayer)
 		pCity = pPlayer.getCity(kTriggeredData.iCityId)
-		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_TAVERN")):
-				return True
+		# 7.19.2: nur Braustaette oder Taverne
 		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BRAUSTAETTE")):
 				return True
-		if pCity.hasBonus(gc.getInfoTypeForString("BONUS_WINE")):
+		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_TAVERN")):
 				return True
 		return False
 

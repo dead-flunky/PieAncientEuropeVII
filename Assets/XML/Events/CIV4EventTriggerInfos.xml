@@ -17208,6 +17208,7 @@
 			<Events>
 				<Event>EVENT_NO_WAR_1</Event>
 				<Event>EVENT_NO_WAR_2</Event>
+				<Event>EVENT_NO_WAR_6</Event>
 				<Event>EVENT_NO_WAR_3</Event>
 				<Event>EVENT_NO_WAR_4</Event>
 				<Event>EVENT_NO_WAR_5</Event>

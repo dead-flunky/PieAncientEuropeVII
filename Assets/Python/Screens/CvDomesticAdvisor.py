@@ -549,9 +549,10 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				ButtonX = (260 * self.nTableWidth) / self.nNormalizedTableWidth
 				MarginX = (56 * self.nTableWidth) / self.nNormalizedTableWidth
 				ColWidth = (56 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
+				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth + (ColWidth - ButtonSize) / 2
 				
 				player = gc.getPlayer(gc.getGame().getActivePlayer())
 				pTeam = gc.getTeam(player.getTeam())
@@ -1002,9 +1003,10 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				ButtonX = (250 * self.nTableWidth) / self.nNormalizedTableWidth
 				MarginX = (44 * self.nTableWidth) / self.nNormalizedTableWidth
 				ColWidth = (44 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
+				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (170 * self.nTableWidth) / self.nNormalizedTableWidth + (ColWidth - ButtonSize) / 2
 
 				# Get the screen and the player
 				screen = self.getScreen()
@@ -1147,9 +1149,10 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				ButtonX = (230 * self.nTableWidth) / self.nNormalizedTableWidth
 				MarginX = (40 * self.nTableWidth) / self.nNormalizedTableWidth
 				ColWidth = (40 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
+				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth - 10 + (ColWidth - ButtonSize) / 2
 
 				# Get the screen and the player
 				screen = self.getScreen()
@@ -1223,9 +1226,10 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				ButtonX = (263 * self.nTableWidth) / self.nNormalizedTableWidth
 				MarginX = (56 * self.nTableWidth) / self.nNormalizedTableWidth
 				ColWidth = (56 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
+				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth + (ColWidth - ButtonSize) / 2
 				
 				player = gc.getPlayer(gc.getGame().getActivePlayer())
 
@@ -1338,9 +1342,10 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				ButtonX = (263 * self.nTableWidth) / self.nNormalizedTableWidth
 				MarginX = (56 * self.nTableWidth) / self.nNormalizedTableWidth
 				ColWidth = (56 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
+				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth + (ColWidth - ButtonSize) / 2
 				
 				player = gc.getPlayer(gc.getGame().getActivePlayer())
 

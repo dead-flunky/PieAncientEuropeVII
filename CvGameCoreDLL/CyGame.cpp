@@ -1359,3 +1359,17 @@ boost::python::list CyGame::getTeamsInTurnOrder(){
 	return ret;
 }
 //PBMod
+// 7.19.2 BBAI Siegstrategie, nach globaler Katastrophe neuer Zufall und Stufen zuruecksetzen
+void CyGame::doAIVictoryStrategyCut()
+{
+	if (m_pGame)
+	{
+		for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+		{
+			if (GET_PLAYER((PlayerTypes)iI).isAlive())
+			{
+				GET_PLAYER((PlayerTypes)iI).AI_doVictoryStrategyCut();
+			}
+		}
+	}
+}

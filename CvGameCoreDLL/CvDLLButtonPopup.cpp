@@ -167,7 +167,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		}
 		else if (pPopupReturn->getButtonClicked() == 6)
 		{	// options
-			gDLL->getPythonIFace()->callFunction("CvScreensInterface", "showOptionsScreen");
+			PAE_PYCALL("CvScreensInterface", "showOptionsScreen");
 		}
 		else if (pPopupReturn->getButtonClicked() == 7)
 		{
@@ -301,7 +301,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 	case BUTTONPOPUP_CHOOSETECH:
 		if (pPopupReturn->getButtonClicked() == GC.getNumTechInfos())
 		{
-			gDLL->getPythonIFace()->callFunction("CvScreensInterface", "showTechChooser");
+			PAE_PYCALL("CvScreensInterface", "showTechChooser");
 			GET_PLAYER(GC.getGameINLINE().getActivePlayerInternal()).chooseTech(0, "", true);
 		}
 		break;
@@ -390,7 +390,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 		}
 		else if (pPopupReturn->getButtonClicked() == 2)
 		{
-			gDLL->getPythonIFace()->callFunction(PYScreensModule, "showCivicsScreen");
+			PAE_PYCALL(PYScreensModule, "showCivicsScreen");
 		}
 		break;
 
@@ -438,7 +438,7 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 			argsList.add(info.getText());
 			argsList.add(info.getOption1());
 			argsList.add(info.getOption2());
-			gDLL->getPythonIFace()->callFunction((info.getPythonModule().IsEmpty() ? PYScreensModule : info.getPythonModule()), info.getOnClickedPythonCallback(), argsList.makeFunctionArgs());
+			PAE_PYCALL((info.getPythonModule().IsEmpty() ? PYScreensModule : info.getPythonModule()), info.getOnClickedPythonCallback(), argsList.makeFunctionArgs());
 			break;
 		}
 		break;
@@ -855,7 +855,7 @@ void CvDLLButtonPopup::OnFocus(CvPopup* pPopup, CvPopupInfo &info)
 			argsList.add(info.getText());
 			argsList.add(info.getOption1());
 			argsList.add(info.getOption2());
-			gDLL->getPythonIFace()->callFunction(PYScreensModule, info.getOnFocusPythonCallback(), argsList.makeFunctionArgs(), &iResult);
+			PAE_PYCALL(PYScreensModule, info.getOnFocusPythonCallback(), argsList.makeFunctionArgs(), &iResult);
 			if (0 != iResult)
 			{
 				gDLL->getInterfaceIFace()->popupSetAsCancelled(pPopup);
@@ -1017,7 +1017,7 @@ bool CvDLLButtonPopup::launchProductionPopup(CvPopup* pPopup, CvPopupInfo &info)
 	CyArgsList argsList;
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in plot class
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "skipProductionPopup", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "skipProductionPopup", argsList.makeFunctionArgs(), &lResult);
 	delete pyCity;	// python fxn must not hold on to this pointer 
 	if (lResult == 1)
 	{
@@ -1096,7 +1096,7 @@ bool CvDLLButtonPopup::launchProductionPopup(CvPopup* pPopup, CvPopupInfo &info)
 	CyArgsList argsList2;
 	argsList2.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in plot class
 	lResult=1;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "showExamineCityButton", argsList2.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "showExamineCityButton", argsList2.makeFunctionArgs(), &lResult);
 	delete pyCity;	// python fxn must not hold on to this pointer 
 	if (lResult == 1)
 	{
@@ -1120,12 +1120,12 @@ bool CvDLLButtonPopup::launchProductionPopup(CvPopup* pPopup, CvPopupInfo &info)
 	CyArgsList argsList3;
 	argsList3.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
 	lResult=-1;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "getRecommendedUnit", argsList3.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "getRecommendedUnit", argsList3.makeFunctionArgs(), &lResult);
 	eProductionUnit = ((UnitTypes)lResult);
 	CyArgsList argsList4; // XXX
 	argsList4.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
 	lResult=-1;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "getRecommendedBuilding", argsList4.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "getRecommendedBuilding", argsList4.makeFunctionArgs(), &lResult);
 	eProductionBuilding = ((BuildingTypes)lResult);
 	delete pyCity;	// python fxn must not hold on to this pointer 
 
@@ -1502,7 +1502,7 @@ bool CvDLLButtonPopup::launchChooseTechPopup(CvPopup* pPopup, CvPopupInfo &info)
 	CyArgsList argsList;
 	argsList.add(GC.getGameINLINE().getActivePlayerInternal());
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "skipResearchPopup", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "skipResearchPopup", argsList.makeFunctionArgs(), &lResult);
 	if (lResult == 1)
 	{
 		return false;
@@ -1534,7 +1534,7 @@ bool CvDLLButtonPopup::launchChooseTechPopup(CvPopup* pPopup, CvPopupInfo &info)
 	if (iDiscover == 0)
 	{
 		lResult=1;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "showTechChooserButton", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "showTechChooserButton", argsList.makeFunctionArgs(), &lResult);
 		if (lResult == 1)
 		{
 			// Allow user to Jump to the Tech Chooser
@@ -1547,7 +1547,7 @@ bool CvDLLButtonPopup::launchChooseTechPopup(CvPopup* pPopup, CvPopupInfo &info)
 	TechTypes eNextBestTech = NO_TECH;
 
 	lResult = -1;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "getFirstRecommendedTech", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "getFirstRecommendedTech", argsList.makeFunctionArgs(), &lResult);
 	eBestTech = ((TechTypes)lResult);
 
 	if (eBestTech == NO_TECH)
@@ -1559,7 +1559,7 @@ bool CvDLLButtonPopup::launchChooseTechPopup(CvPopup* pPopup, CvPopupInfo &info)
 	{
 		argsList.add(eBestTech);
 		lResult = -1;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "getSecondRecommendedTech", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "getSecondRecommendedTech", argsList.makeFunctionArgs(), &lResult);
 		eNextBestTech = ((TechTypes)lResult);
 
 		if (eNextBestTech == NO_TECH)
@@ -1719,7 +1719,7 @@ bool CvDLLButtonPopup::launchDeclareWarMovePopup(CvPopup* pPopup, CvPopupInfo &i
 	CvWString szBuffer;
 	if ((pPlot != NULL) && (pPlot->getTeam() == eRivalTeam))
 	{
-		szBuffer = gDLL->getText("TXT_KEY_POPUP_ENTER_LANDS_WAR", GET_PLAYER(pPlot->getOwnerINLINE()).getCivilizationAdjective());
+		szBuffer = gDLL->getText("TXT_KEY_POPUP_ENTER_LANDS_WAR", GET_PLAYER(pPlot->getOwnerINLINE()).getCivilizationAdjectiveKey()); // 7.19.2 Key fuer grammatische Form
 
 		if (GET_TEAM(GC.getGameINLINE().getActiveTeam()).isOpenBordersTrading())
 		{
@@ -2210,7 +2210,7 @@ bool CvDLLButtonPopup::launchPythonScreen(CvPopup* pPopup, CvPopupInfo &info)
 	argsList.add(info.getData3());
 	argsList.add(info.getOption1());
 	argsList.add(info.getOption2());
-	gDLL->getPythonIFace()->callFunction(PYScreensModule, CvString(info.getText()).GetCString(), argsList.makeFunctionArgs());
+	PAE_PYCALL(PYScreensModule, CvString(info.getText()).GetCString(), argsList.makeFunctionArgs());
 
 	return (false); // return false, so the Popup object is deleted, since it's just a dummy
 }
@@ -2547,7 +2547,7 @@ bool CvDLLButtonPopup::launchEventPopup(CvPopup* pPopup, CvPopupInfo &info)
 		CvPlot* pPlot = GC.getMapINLINE().plot(pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY);
 		if (NULL != pPlot)
 		{
-			gDLL->getEngineIFace()->addColoredPlot(pPlot->getX_INLINE(), pPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+			gDLL->getEngineIFace()->addColoredPlot(pPlot->getX_INLINE(), pPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 			gDLL->getInterfaceIFace()->lookAt(pPlot->getPoint(), CAMERALOOKAT_NORMAL);
 		}
 	}

@@ -159,7 +159,7 @@ void generate_mod_checksum_popup(int status){
 	long iResult;
 	CyArgsList argsList;
 	argsList.add(status);
-	gDLL->getPythonIFace()->callFunction("CvScreensInterface", "showModChecksumPopup",
+	PAE_PYCALL("CvScreensInterface", "showModChecksumPopup",
 			argsList.makeFunctionArgs(), &iResult);
 }
 
@@ -1880,7 +1880,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			break;
 
 		case DOMAIN_LAND:
-			bValid = !(pPlot->isWater()) || pAttacker->canMoveAllTerrain() || pPlot->getTerrainType() == (TerrainTypes)(GC.getInfoTypeForString("TERRAIN_RIVER_FORD"));
+			bValid = !(pPlot->isWater()) || pAttacker->canMoveAllTerrain() || pPlot->getTerrainType() == (TerrainTypes)(PAE_INFO_TYPE("TERRAIN_RIVER_FORD")) || pPlot->isIce(); // PAE 7.19.2: Eis
 			break;
 
 		case DOMAIN_IMMOBILE:
@@ -2936,25 +2936,26 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
                 szTempBuffer.Format(L"Dagger, ");
                 szString.append(szTempBuffer);
             }
-            if (GET_PLAYER(pPlot->getOwner()).AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+            // 7.19.2 BBAI Siegstufen je Siegart, hoechste Stufe
             {
-                szTempBuffer.Format(L"Culture1, ");
-                szString.append(szTempBuffer);
-            }
-            if (GET_PLAYER(pPlot->getOwner()).AI_isDoStrategy(AI_STRATEGY_CULTURE2))
-            {
-                szTempBuffer.Format(L"Culture2, ");
-                szString.append(szTempBuffer);
-            }
-            if (GET_PLAYER(pPlot->getOwner()).AI_isDoStrategy(AI_STRATEGY_CULTURE3))
-            {
-                szTempBuffer.Format(L"Culture3, ");
-                szString.append(szTempBuffer);
-            }
-			if (GET_PLAYER(pPlot->getOwner()).AI_isDoStrategy(AI_STRATEGY_CULTURE4))
-            {
-                szTempBuffer.Format(L"Culture4, ");
-                szString.append(szTempBuffer);
+                const int aiFirstBit[] = { AI_VICTORY_CONQUEST1, AI_VICTORY_DOMINATION1, AI_VICTORY_CULTURE1, AI_VICTORY_DIPLOMACY1, AI_VICTORY_WONDER1, AI_VICTORY_RELIGION1 };
+                const wchar_t* aszVictory[] = { L"Conquest", L"Domination", L"Culture", L"Diplomacy", L"Wonder", L"Religion" };
+                for (int iV = 0; iV < 6; iV++)
+                {
+                    int iStage = 0;
+                    for (int iS = 0; iS < 4; iS++)
+                    {
+                        if (GET_PLAYER(pPlot->getOwner()).AI_isDoVictoryStrategy(aiFirstBit[iV] << iS))
+                        {
+                            iStage = iS + 1;
+                        }
+                    }
+                    if (iStage > 0)
+                    {
+                        szTempBuffer.Format(L"%s%d, ", aszVictory[iV], iStage);
+                        szString.append(szTempBuffer);
+                    }
+                }
             }
             if (GET_PLAYER(pPlot->getOwner()).AI_isDoStrategy(AI_STRATEGY_MISSIONARY))
             {
@@ -3463,9 +3464,9 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		// Chariots: no movement on forests, jungle without roads
 		/*
 		if (eRoute == NO_ROUTE && pPlot->getFeatureType() != NO_FEATURE) {
-			if (pPlot->getFeatureType() == GC.getInfoTypeForString("FEATURE_FOREST") ||
-				 pPlot->getFeatureType() == GC.getInfoTypeForString("FEATURE_JUNGLE") ||
-				 pPlot->getFeatureType() == GC.getInfoTypeForString("FEATURE_DICHTERWALD") )
+			if (pPlot->getFeatureType() == PAE_INFO_TYPE("FEATURE_FOREST") ||
+				 pPlot->getFeatureType() == PAE_INFO_TYPE("FEATURE_JUNGLE") ||
+				 pPlot->getFeatureType() == PAE_INFO_TYPE("FEATURE_DICHTERWALD") )
 			{
 				szString.append(NEWLINE);
 				szString.append(gDLL->getText("TXT_KEY_UNIT_IMPASSABLE_FEATURE"));
@@ -3750,7 +3751,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		{
 			// PAE
 			szString.append(NEWLINE);
-			if (eRoute == GC.getInfoTypeForString("ROUTE_TRADE_ROAD") || eRoute == GC.getInfoTypeForString("ROUTE_ROMAN_ROAD"))
+			if (eRoute == PAE_INFO_TYPE("ROUTE_TRADE_ROAD") || eRoute == PAE_INFO_TYPE("ROUTE_ROMAN_ROAD"))
 				szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT")));
 			else
 				szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT")));
@@ -3875,11 +3876,11 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 	szString.append(pCity->getName());
 	szString.append(CvWString::format(ENDCOLR));
 
-	int iCityStatus1 = GC.getInfoTypeForString("BUILDING_SIEDLUNG");
-	int iCityStatus2 = GC.getInfoTypeForString("BUILDING_KOLONIE");
-	int iCityStatus3 = GC.getInfoTypeForString("BUILDING_STADT");
-	int iCityStatus4 = GC.getInfoTypeForString("BUILDING_PROVINZ");
-	int iCityStatus5 = GC.getInfoTypeForString("BUILDING_METROPOLE");
+	int iCityStatus1 = PAE_INFO_TYPE("BUILDING_SIEDLUNG");
+	int iCityStatus2 = PAE_INFO_TYPE("BUILDING_KOLONIE");
+	int iCityStatus3 = PAE_INFO_TYPE("BUILDING_STADT");
+	int iCityStatus4 = PAE_INFO_TYPE("BUILDING_PROVINZ");
+	int iCityStatus5 = PAE_INFO_TYPE("BUILDING_METROPOLE");
 	if (pCity->getNumRealBuilding((BuildingTypes)iCityStatus5)) szString.append(L" (" + gDLL->getText("TXT_KEY_BUILDING_METROPOLE") + L")");
 	else if (pCity->getNumRealBuilding((BuildingTypes)iCityStatus4)) szString.append(L" (" + gDLL->getText("TXT_KEY_BUILDING_PROVINZ") + L")");
 	else if (pCity->getNumRealBuilding((BuildingTypes)iCityStatus3)) szString.append(L" (" + gDLL->getText("TXT_KEY_BUILDING_STADT") + L")");
@@ -13136,8 +13137,8 @@ void CvGameTextMgr::getCityBillboardFoodbarColors(CvCity* pCity, std::vector<NiC
 	aColors[INFOBAR_STORED] = GC.getColorInfo((ColorTypes)(GC.getYieldInfo(YIELD_FOOD).getColorType())).getColor();
 	aColors[INFOBAR_RATE] = aColors[INFOBAR_STORED];
 	aColors[INFOBAR_RATE].a = 0.5f;
-	aColors[INFOBAR_RATE_EXTRA] = GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_RATE")).getColor();
-	aColors[INFOBAR_EMPTY] = GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_EMPTY")).getColor();
+	aColors[INFOBAR_RATE_EXTRA] = GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_NEGATIVE_RATE")).getColor();
+	aColors[INFOBAR_EMPTY] = GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_EMPTY")).getColor();
 }
 
 void CvGameTextMgr::getCityBillboardProductionbarColors(CvCity* pCity, std::vector<NiColorA>& aColors)
@@ -13148,7 +13149,7 @@ void CvGameTextMgr::getCityBillboardProductionbarColors(CvCity* pCity, std::vect
 	aColors[INFOBAR_RATE].a = 0.5f;
 	aColors[INFOBAR_RATE_EXTRA] = GC.getColorInfo((ColorTypes)(GC.getYieldInfo(YIELD_FOOD).getColorType())).getColor();
 	aColors[INFOBAR_RATE_EXTRA].a = 0.5f;
-	aColors[INFOBAR_EMPTY] = GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_EMPTY")).getColor();
+	aColors[INFOBAR_EMPTY] = GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_EMPTY")).getColor();
 }
 
 
@@ -13855,7 +13856,7 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 		argsList.add(eEvent);
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pTriggeredData));
 
-		gDLL->getPythonIFace()->callFunction(PYRandomEventModule, kEvent.getPythonHelp(), argsList.makeFunctionArgs(), &szHelp);
+		PAE_PYCALL(PYRandomEventModule, kEvent.getPythonHelp(), argsList.makeFunctionArgs(), &szHelp);
 
 		szBuffer.append(NEWLINE);
 		szBuffer.append(szHelp);

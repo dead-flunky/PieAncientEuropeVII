@@ -555,10 +555,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ABBASIDEN_ADJ</Tag>
 		<English>Abbasid</English>
-		<French>abbasside</French>
-		<German>abbasidisch/e/r</German>
-		<Italian>abbaside</Italian>
-		<Spanish>abas&#237;</Spanish>
+		<French><Text>abbasside:abbasside:abbassides:abbassides</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>abbasidisch:abbasidischen:abbasidische:abbasidischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>abbaside:abbaside:abbasidi:abbasidi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>abas&#237;:abas&#237;:abas&#237;es:abas&#237;es</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ALANEN</Tag>
@@ -571,10 +571,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ALANEN_ADJ</Tag>
 		<English>Alanian</English>
-		<French>alanien</French>
-		<German>alanisch/e/r</German>
-		<Italian>alaniano</Italian>
-		<Spanish>alan</Spanish>
+		<French><Text>alain:alaine:alains:alaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>alanisch:alanischen:alanische:alanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>alano:alana:alani:alane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>alano:alana:alanos:alanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ANGELSACHSEN</Tag>
@@ -587,10 +587,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ANGELSACHSEN_ADJ</Tag>
 		<English>Anglo-Saxon</English>
-		<French>anglo-saxon</French>
-		<German>angels&#228;chsische/r</German>
-		<Italian>anglosassone</Italian>
-		<Spanish>anglosaj&#243;n</Spanish>
+		<French><Text>anglo-saxon:anglo-saxonne:anglo-saxons:anglo-saxonnes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>angels&#228;chsisch:angels&#228;chsischen:angels&#228;chsische:angels&#228;chsischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>anglosassone:anglosassone:anglosassoni:anglosassoni</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>anglosaj&#243;n:anglosajona:anglosajones:anglosajonas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ANGELSACHSEN_LEADER</Tag>
@@ -603,10 +603,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_AWAREN_ADJ</Tag>
 		<English>Avar</English>
-		<French>avar</French>
-		<German>awarisch/e/r</German>
-		<Italian>avar</Italian>
-		<Spanish>&#225;var</Spanish>
+		<French><Text>avar:avare:avars:avares</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>awarisch:awarischen:awarische:awarischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>avaro:avara:avari:avare</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>&#225;varo:&#225;vara:&#225;varos:&#225;varas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BAJUWAREN</Tag>
@@ -619,10 +619,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BAJUWAREN_ADJ</Tag>
 		<English>Bavarian</English>
-		<French>bavarois</French>
-		<German>bajuwarisch/e/r</German>
-		<Italian>bavarese</Italian>
-		<Spanish>b&#225;varo</Spanish>
+		<French><Text>bavarois:bavaroise:bavarois:bavaroises</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>bajuwarisch:bajuwarischen:bajuwarische:bajuwarischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>bavarese:bavarese:bavaresi:bavaresi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>b&#225;varo:b&#225;vara:b&#225;varos:b&#225;varas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BAJUWAREN_LEADER</Tag>
@@ -643,10 +643,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BULGAREN_ADJ</Tag>
 		<English>Bulgarian</English>
-		<French>bulgare</French>
-		<German>bulgarisch/e/r</German>
-		<Italian>bulgaro</Italian>
-		<Spanish>b&#250;lgaro</Spanish>
+		<French><Text>bulgare:bulgare:bulgares:bulgares</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>bulgarisch:bulgarischen:bulgarische:bulgarischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>bulgaro:bulgara:bulgari:bulgare</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>b&#250;lgaro:b&#250;lgara:b&#250;lgaros:b&#250;lgaras</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BULGAREN_LEADER</Tag>
@@ -666,11 +666,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_FRANKEN_ADJ</Tag>
-		<English>Franconian</English>
-		<French>franconien</French>
-		<German>fr&#228;nkisch/e/r</German>
-		<Italian>francone</Italian>
-		<Spanish>franconio</Spanish>
+		<English>Frankish</English>
+		<French><Text>franc:franque:francs:franques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>fr&#228;nkisch:fr&#228;nkischen:fr&#228;nkische:fr&#228;nkischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>franco:franca:franchi:franche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>franco:franca:francos:francas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_FRANKEN_LEADER1</Tag>
@@ -730,11 +730,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_FRANKEN_OST_ADJ</Tag>
-		<English>East Franconian</English>
-		<French>franconie orientale</French>
-		<German>ostfr&#228;nkisch/e/r</German>
-		<Italian>franconia orientale</Italian>
-		<Spanish>franconia oriental</Spanish>
+		<English>East Frankish</English>
+		<French><Text>franc oriental:franque orientale:francs orientaux:franques orientales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>ostfr&#228;nkisch:ostfr&#228;nkischen:ostfr&#228;nkische:ostfr&#228;nkischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>franco orientale:franca orientale:franchi orientali:franche orientali</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>franco oriental:franca oriental:francos orientales:francas orientales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_FRANKEN_WEST</Tag>
@@ -746,11 +746,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_FRANKEN_WEST_ADJ</Tag>
-		<English>West Franconian</English>
-		<French>franconie occidentale</French>
-		<German>westfr&#228;nkisch/e/r</German>
-		<Italian>franconia occidentale</Italian>
-		<Spanish>franconia occidental</Spanish>
+		<English>West Frankish</English>
+		<French><Text>franc occidental:franque occidentale:francs occidentaux:franques occidentales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>westfr&#228;nkisch:westfr&#228;nkischen:westfr&#228;nkische:westfr&#228;nkischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>franco occidentale:franca occidentale:franchi occidentali:franche occidentali</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>franco occidental:franca occidental:francos occidentales:francas occidentales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_GHASSANIDEN</Tag>
@@ -763,10 +763,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_GHASSANIDEN_ADJ</Tag>
 		<English>Ghassanid</English>
-		<French>ghassanide</French>
-		<German>ghassanidisch/e/r</German>
-		<Italian>ghassanid</Italian>
-		<Spanish>ghassanid</Spanish>
+		<French><Text>ghassanide:ghassanide:ghassanides:ghassanides</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>ghassanidisch:ghassanidischen:ghassanidische:ghassanidischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ghassanide:ghassanide:ghassanidi:ghassanidi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>gas&#225;nida:gas&#225;nida:gas&#225;nidas:gas&#225;nidas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HABEN_BEREITS</Tag>
@@ -794,11 +794,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_KAROLINGER_ADJ</Tag>
-		<English>carolingian</English>
-		<French>Carolingien</French>
-		<German>karolingisch/e/r</German>
-		<Italian>carolingio</Italian>
-		<Spanish>carolingio</Spanish>
+		<English>Carolingian</English>
+		<French><Text>carolingien:carolingienne:carolingiens:carolingiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>karolingisch:karolingischen:karolingische:karolingischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>carolingio:carolingia:carolingi:carolingie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>carolingio:carolingia:carolingios:carolingias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_KURDEN</Tag>
@@ -811,10 +811,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_KURDEN_ADJ</Tag>
 		<English>Kurdish</English>
-		<French>kurde</French>
-		<German>kurdisch/e/r</German>
-		<Italian>curdo</Italian>
-		<Spanish>kurdo</Spanish>
+		<French><Text>kurde:kurde:kurdes:kurdes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>kurdisch:kurdischen:kurdische:kurdischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>curdo:curda:curdi:curde</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>kurdo:kurda:kurdos:kurdas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LACHMIDEN</Tag>
@@ -826,11 +826,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LACHMIDEN_ADJ</Tag>
-		<English>Lachmidian</English>
-		<French>lachmidien</French>
-		<German>lachmidisch/e/r</German>
-		<Italian>lachmidiano</Italian>
-		<Spanish>lachmidio</Spanish>
+		<English>Lakhmid</English>
+		<French><Text>lakhmide:lakhmide:lakhmides:lakhmides</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>lachmidisch:lachmidischen:lachmidische:lachmidischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>lakhmide:lakhmide:lakhmidi:lakhmidi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>l&#225;jmida:l&#225;jmida:l&#225;jmidas:l&#225;jmidas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LANGOBARDEN</Tag>
@@ -843,10 +843,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LANGOBARDEN_ADJ</Tag>
 		<English>Longobard</English>
-		<French>longobarde</French>
-		<German>langobardisch/e/r</German>
-		<Italian>longobardo</Italian>
-		<Spanish>longobardo</Spanish>
+		<French><Text>lombard:lombarde:lombards:lombardes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>langobardisch:langobardischen:langobardische:langobardischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>longobardo:longobarda:longobardi:longobarde</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>longobardo:longobarda:longobardos:longobardas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LANGOBARDEN_LEADER</Tag>
@@ -874,19 +874,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MAGYAREN_ADJ</Tag>
-		<English>magyar</English>
-		<French>magyar</French>
-		<German>magyarisch/e/r</German>
-		<Italian>ungherese</Italian>
-		<Spanish>magiar</Spanish>
+		<English>Magyar</English>
+		<French><Text>magyar:magyare:magyars:magyares</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>magyarisch:magyarischen:magyarische:magyarischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>magiaro:magiara:magiari:magiare</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>magiar:magiar:magiares:magiares</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MAUREN_ADJ</Tag>
-		<English>moorish</English>
-		<French>mauresque</French>
-		<German>maurische/r/n</German>
-		<Italian>moresco</Italian>
-		<Spanish>moruno</Spanish>
+		<English>Moorish</English>
+		<French><Text>maure:maure:maures:maures</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>maurisch:maurischen:maurische:maurischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>moresco:moresca:moreschi:moresche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>moro:mora:moros:moras</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MEROWINGER</Tag>
@@ -899,10 +899,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MEROWINGER_ADJ</Tag>
 		<English>Merovingian</English>
-		<French>m&#233;rovingien</French>
-		<German>merowingisch/e/r</German>
-		<Italian>merovingio</Italian>
-		<Spanish>merovingio</Spanish>
+		<French><Text>m&#233;rovingien:m&#233;rovingienne:m&#233;rovingiens:m&#233;rovingiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>merowingisch:merowingischen:merowingische:merowingischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>merovingio:merovingia:merovingi:merovingie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>merovingio:merovingia:merovingios:merovingias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SARAZENEN</Tag>
@@ -915,18 +915,18 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SARAZENEN_ADJ</Tag>
 		<English>Saracen</English>
-		<French>sarrasin</French>
-		<German>sarazenisch/e/r</German>
-		<Italian>saraceno</Italian>
-		<Spanish>sarraceno</Spanish>
+		<French><Text>sarrasin:sarrasine:sarrasins:sarrasines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sarazenisch:sarazenischen:sarazenische:sarazenischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>saraceno:saracena:saraceni:saracene</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>sarraceno:sarracena:sarracenos:sarracenas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SARMATEN_ADJ</Tag>
-		<English>sarmatian</English>
-		<French>sarmate</French>
-		<German>sarmatisch/e/r</German>
-		<Italian>sarmato</Italian>
-		<Spanish>s&#225;rmata</Spanish>
+		<English>Sarmatian</English>
+		<French><Text>sarmate:sarmate:sarmates:sarmates</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sarmatisch:sarmatischen:sarmatische:sarmatischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>sarmatico:sarmatica:sarmatici:sarmatiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>s&#225;rmata:s&#225;rmata:s&#225;rmatas:s&#225;rmatas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SARMATEN_LEADER</Tag>
@@ -947,10 +947,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SASSANIDEN_ADJ</Tag>
 		<English>Sassanid</English>
-		<French>sassanide</French>
-		<German>sassanidisch/e/r</German>
-		<Italian>sasanide</Italian>
-		<Spanish>sas&#225;nida</Spanish>
+		<French><Text>sassanide:sassanide:sassanides:sassanides</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sassanidisch:sassanidischen:sassanidische:sassanidischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>sasanide:sasanide:sasanidi:sasanidi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>sas&#225;nida:sas&#225;nida:sas&#225;nidas:sas&#225;nidas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SELDSCHUKEN</Tag>
@@ -963,10 +963,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SELDSCHUKEN_ADJ</Tag>
 		<English>Seljuk</English>
-		<French>seldjoukide</French>
-		<German>seldschukisch/e/r</German>
-		<Italian>selgiuchide</Italian>
-		<Spanish>sely&#250;cidas</Spanish>
+		<French><Text>seldjoukide:seldjoukide:seldjoukides:seldjoukides</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>seldschukisch:seldschukischen:seldschukische:seldschukischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>selgiuchide:selgiuchide:selgiuchidi:selgiuchidi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>sely&#250;cida:sely&#250;cida:sely&#250;cidas:sely&#250;cidas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SELDSCHUKEN_LEADER</Tag>
@@ -987,10 +987,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SLAWEN_ADJ</Tag>
 		<English>Slavic</English>
-		<French>slave</French>
-		<German>slawisch/e/r</German>
-		<Italian>slavo</Italian>
-		<Spanish>eslavo</Spanish>
+		<French><Text>slave:slave:slaves:slaves</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>slawisch:slawischen:slawische:slawischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>slavo:slava:slavi:slave</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>eslavo:eslava:eslavos:eslavas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SLAWEN_LEADER</Tag>
@@ -1011,10 +1011,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_TURKMENEN_ADJ</Tag>
 		<English>Turkmen</English>
-		<French>turkm&#232;nes</French>
-		<German>turkmenisch/e/r</German>
-		<Italian>turkmen</Italian>
-		<Spanish>turcomanos</Spanish>
+		<French><Text>turkm&#232;ne:turkm&#232;ne:turkm&#232;nes:turkm&#232;nes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>turkmenisch:turkmenischen:turkmenische:turkmenischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>turkmeno:turkmena:turkmeni:turkmene</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>turcomano:turcomana:turcomanos:turcomanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UMAYYADEN</Tag>
@@ -1027,10 +1027,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UMAYYADEN_ADJ</Tag>
 		<English>Umayyad</English>
-		<French>omeyyade</French>
-		<German>umayyadisch/e/r</German>
-		<Italian>omayyade</Italian>
-		<Spanish>omeyas</Spanish>
+		<French><Text>omeyyade:omeyyade:omeyyades:omeyyades</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>umayyadisch:umayyadischen:umayyadische:umayyadischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>omayyade:omayyade:omayyadi:omayyadi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>omeya:omeya:omeyas:omeyas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_WESTGOTEN</Tag>
@@ -1043,10 +1043,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_WESTGOTEN_ADJ</Tag>
 		<English>Visigothic</English>
-		<French>wisigothique</French>
-		<German>westgotisch/e/r</German>
-		<Italian>visigoto</Italian>
-		<Spanish>visigodo</Spanish>
+		<French><Text>wisigoth:wisigothe:wisigoths:wisigothes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>westgotisch:westgotischen:westgotische:westgotischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>visigoto:visigota:visigoti:visigote</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>visigodo:visigoda:visigodos:visigodas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_WESTGOTEN_LEADER</Tag>
@@ -1802,11 +1802,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_BUILD_ENEMY_ROUTE</Tag>
-		<English>The construction of the road has improved your attitude toward %s1.</English>
-		<French>La construction de la route a am&#233;lior&#233; votre attitude envers %s1.</French>
-		<German>Der Bau der Stra&#223;e hat Eure Haltung gegen&#252;ber %s1 verbessert.</German>
-		<Italian>La costruzione della strada ha migliorato il vostro atteggiamento nei confronti di %s1.</Italian>
-		<Spanish>La construcci&#243;n de la carretera ha mejorado vuestra actitud hacia %s1.</Spanish>
+		<English>The construction of the road has improved the attitude of %s1 toward you.</English>
+		<French>La construction de la route a am&#233;lior&#233; l'attitude de %s1 envers vous.</French>
+		<German>Der Bau der Stra&#223;e hat die Haltung von %s1 Euch gegen&#252;ber verbessert.</German>
+		<Italian>La costruzione della strada ha migliorato l'atteggiamento di %s1 nei vostri confronti.</Italian>
+		<Spanish>La construcci&#243;n de la carretera ha mejorado la actitud de %s1 hacia vosotros.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_DYING_GENERAL2_1</Tag>
@@ -2442,11 +2442,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PAE_VERSION</Tag>
-		<English>Pie's Ancient Europe VII (7.19)</English>
-		<French>Pie's Ancient Europe VII (7.19)</French>
-		<German>Pie's Ancient Europe VII (7.19)</German>
-		<Italian>Pie's Ancient Europe VII (7.19)</Italian>
-		<Spanish>Pie's Ancient Europe VII (7.19)</Spanish>
+		<English>Pie's Ancient Europe VII (7.20)</English>
+		<French>Pie's Ancient Europe VII (7.20)</French>
+		<German>Pie's Ancient Europe VII (7.20)</German>
+		<Italian>Pie's Ancient Europe VII (7.20)</Italian>
+		<Spanish>Pie's Ancient Europe VII (7.20)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PROGRESS_TOWARDS_TECH</Tag>

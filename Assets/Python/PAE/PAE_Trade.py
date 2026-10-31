@@ -299,23 +299,44 @@ def doBuildTradeRoad(pUnit, pCity):
 				# wird es zum Handelszentrum (Building: 100% auf Trade Routes)
 				iBuilding = gc.getInfoTypeForString("BUILDING_HANDELSZENTRUM")
 				if not pCity.isHasBuilding(iBuilding):
-						iAnz = 0
 						iMax = 3
 						if pCity.isCoastal(4):
 								iMax = 2
-						for i in range(8):
-								pLoopPlot = plotDirection(pCity.getX(), pCity.getY(), DirectionTypes(i))
-								if pLoopPlot is not None and not pLoopPlot.isNone():
-										if pLoopPlot.getRouteType() == iRouteType or pLoopPlot.getRouteType() == iRouteType2:
-												iAnz += 1
-										if iAnz >= iMax:
-												break
-						if iAnz >= iMax:
+						if getTradeRoadExits(pCity, [iRouteType, iRouteType2]) >= iMax:
 								pCity.setNumRealBuilding(iBuilding, 1)
 								if pCity.getOwner() == gc.getGame().getActivePlayer():
 										sMessage = CyTranslator().getText("TXT_KEY_TRADE_ROUTE_HANDELSZENTRUM", (pCity.getName(),))
 										CyInterface().addMessage(pCity.getOwner(), True, 10, sMessage, "AS2D_WELOVEKING", 2, gc.getBuildingInfo(iBuilding).getButton(), ColorTypes(10), pCity.getX(), pCity.getY(), True, True)
 										#CvUtil.pyPrint(sMessage)
+
+
+# 7.19.2 Zaehlt Strassenausgaenge einer Stadt
+# Ein Nachbarfeld zaehlt nur, wenn die Strasse von dort weiter nach aussen fuehrt
+def getTradeRoadExits(pCity, lRouteTypes):
+		iX = pCity.getX()
+		iY = pCity.getY()
+		iAnz = 0
+		for dx in range(-1, 2):
+				for dy in range(-1, 2):
+						if dx == 0 and dy == 0:
+								continue
+						pLoopPlot = plotXY(iX, iY, dx, dy)
+						if pLoopPlot is None or pLoopPlot.isNone() or pLoopPlot.getRouteType() not in lRouteTypes:
+								continue
+						bExit = False
+						for ex in range(-1, 2):
+								for ey in range(-1, 2):
+										if max(abs(dx + ex), abs(dy + ey)) != 2:
+												continue
+										pOuterPlot = plotXY(iX, iY, dx + ex, dy + ey)
+										if pOuterPlot is not None and not pOuterPlot.isNone() and pOuterPlot.getRouteType() in lRouteTypes:
+												bExit = True
+												break
+								if bExit:
+										break
+						if bExit:
+								iAnz += 1
+		return iAnz
 
 
 # Gibt Plot zurueck, auf dem das naechste Handelsstrassen-Stueck entstehen soll bzw. ob die Strasse schon fertig ist. Von Pie.

@@ -303,6 +303,8 @@ public:
 	boost::python::list getTeamsInTurnOrder();
 	/* PBMod */
 
+	void doAIVictoryStrategyCut(); // 7.19.2 BBAI Siegstrategie nach globaler Katastrophe
+
 protected:
 	CvGame* m_pGame;
 };

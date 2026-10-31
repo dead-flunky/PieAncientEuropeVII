@@ -226,6 +226,8 @@ namespace python = boost::python;
 #include "CvCityAI.h"
 #include "CvSelectionGroupAI.h"
 #include "CvUnitAI.h"
+#include "PAEProfile.h" // 7.19.2 Zeitmessung
+#include "PAEUtils.h" // 7.19.2 Info-Typ-Zwischenspeicher
 
 #ifdef FINAL_RELEASE
 // Undefine OutputDebugString in final release builds

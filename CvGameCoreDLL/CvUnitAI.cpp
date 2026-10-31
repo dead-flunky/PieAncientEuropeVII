@@ -71,6 +71,7 @@ void CvUnitAI::AI_reset(UnitAITypes eUnitAI)
 // AI_update returns true when we should abort the loop and wait until next slice
 bool CvUnitAI::AI_update()
 {
+	PAE_PROFILE_SCOPE("Einheit AI_update"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvUnit* pTransportUnit;
@@ -83,7 +84,7 @@ bool CvUnitAI::AI_update()
 	CyArgsList argsList;
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));	// pass in unit class
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "AI_unitUpdate", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "AI_unitUpdate", argsList.makeFunctionArgs(), &lResult);
 	delete pyUnit;	// python fxn must not hold on to this pointer
 	if (lResult == 1)
 	{
@@ -95,7 +96,8 @@ bool CvUnitAI::AI_update()
 		// BTS
 		//if (plot()->isWater() && !canMoveAllTerrain())
 		// PAE: river ford ist ein Wasser-Plot, Landeinheiten duerfen von dort weiterziehen
-		if (plot()->isWater() && !canMoveAllTerrain() && plot()->getTerrainType() != (TerrainTypes)GC.getInfoTypeForString("TERRAIN_RIVER_FORD"))
+		// PAE 7.19.2: Eis
+		if (plot()->isWater() && !canMoveAllTerrain() && plot()->getTerrainType() != (TerrainTypes)PAE_INFO_TYPE("TERRAIN_RIVER_FORD") && !plot()->isIce())
 		{
 			getGroup()->pushMission(MISSION_SKIP);
 			return false;
@@ -1145,6 +1147,7 @@ int CvUnitAI::AI_sacrificeValue(const CvPlot* pPlot) const
 
 void CvUnitAI::AI_animalMove()
 {
+	PAE_PROFILE_SCOPE("Tier AI_animalMove"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	if (GC.getGameINLINE().getSorenRandNum(100, "Animal Attack") < GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAnimalAttackProb())
@@ -1153,6 +1156,14 @@ void CvUnitAI::AI_animalMove()
 		{
 			return;
 		}
+	}
+
+	// 7.19.2 wilde Tiere grasen jede Runde mit 50 Prozent und bleiben stehen, spart Rechenzeit
+	if (isBarbarian() && GC.getGameINLINE().getSorenRandNum(100, "Animal Graze") < 50)
+	{
+		PAE_PROFILE_COUNT("Tier grast");
+		getGroup()->pushMission(MISSION_SKIP);
+		return;
 	}
 
 	if (AI_heal())
@@ -1287,7 +1298,7 @@ void CvUnitAI::AI_settleMove()
 
 	if (plot()->isCity() && (plot()->getOwnerINLINE() == getOwnerINLINE()))
 	{
-		if ((GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot()) > 0) 
+		if ((GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot())) 
 			&& (GC.getGameINLINE().getMaxCityElimination() > 0))
 		{
 			if (getGroup()->getNumUnits() < 3)
@@ -1815,7 +1826,7 @@ void CvUnitAI::AI_barbAttackMove()
 void CvUnitAI::AI_attackMove()
 {
 	PROFILE_FUNC();
-	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 3) > 0);
+	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 3));
 	{
 		PROFILE("CvUnitAI::AI_attackMove() 1");
 
@@ -2291,6 +2302,12 @@ void CvUnitAI::AI_attackCityMove()
 
 	if (!bCity)
 	{
+		// 7.19.2 eigene Belagerung vor der BTS Logik
+		if (AI_siegeCity())
+		{
+			return;
+		}
+
 		if (AI_bombardCity())
 		{
 			return;
@@ -2760,7 +2777,7 @@ void CvUnitAI::AI_reserveMove()
 {
 	PROFILE_FUNC();
 	
-	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 3) > 0);
+	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 3));
 
 
 	if (bDanger && AI_leaveAttack(2, 55, 130))
@@ -2936,7 +2953,7 @@ void CvUnitAI::AI_counterMove()
         }
     }
     
-	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 3) > 0);
+	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 3));
 
 	if (plot()->getOwnerINLINE() == getOwnerINLINE())
 	{
@@ -3023,7 +3040,7 @@ void CvUnitAI::AI_cityDefenseMove()
 {
 	PROFILE_FUNC();
 	
-	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 3) > 0);
+	bool bDanger = (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 3));
 	
 	if (bDanger)
 	{
@@ -3467,7 +3484,7 @@ void CvUnitAI::AI_prophetMove()
 		}
 	}
 
-	if ((GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0) ||
+	if ((GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2)) ||
 		  (getGameTurnCreated() < (GC.getGameINLINE().getGameTurn() - 25)))
 	{
 		if (AI_discover())
@@ -3553,7 +3570,7 @@ void CvUnitAI::AI_artistMove()
 		}
 	}
 
-	if ((GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0) ||
+	if ((GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2)) ||
 		  (getGameTurnCreated() < (GC.getGameINLINE().getGameTurn() - 25)))
 	{
 		if (AI_discover())
@@ -3644,7 +3661,7 @@ void CvUnitAI::AI_scientistMove()
 		}
 	}
 
-	if ((GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0) ||
+	if ((GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2)) ||
 		  (getGameTurnCreated() < (GC.getGameINLINE().getGameTurn() - 25)))
 	{
 		if (AI_discover())
@@ -3813,7 +3830,7 @@ void CvUnitAI::AI_merchantMove()
 		}
 	}
 
-	if ((GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0) ||
+	if ((GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2)) ||
 		  (getGameTurnCreated() < (GC.getGameINLINE().getGameTurn() - 25)))
 	{
 		if (AI_discover())
@@ -3899,7 +3916,7 @@ void CvUnitAI::AI_engineerMove()
 		}
 	}
 
-	if ((GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0) ||
+	if ((GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2)) ||
 		  (getGameTurnCreated() < (GC.getGameINLINE().getGameTurn() - 25)))
 	{
 		if (AI_discover())
@@ -4155,7 +4172,7 @@ void CvUnitAI::AI_workerSeaMove()
 
 	if (!(getGroup()->canDefend()))
 	{
-		if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot()) > 0)
+		if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot()))
 		{
 			if (AI_retreatToCity())
 			{
@@ -4912,7 +4929,7 @@ void CvUnitAI::AI_assaultSeaMove()
 					}
 				}
 			}
-			else if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2))
+			else if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2))
 			{		
 				if (getGroup()->hasCargo())
 				{
@@ -5867,7 +5884,7 @@ void CvUnitAI::AI_networkAutomated()
 
 	if (!(getGroup()->canDefend()))
 	{
-		if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot()) > 0)
+		if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot()))
 		{
 			if (AI_retreatToCity()) // XXX maybe not do this??? could be working productively somewhere else...
 			{
@@ -5948,7 +5965,7 @@ void CvUnitAI::AI_cityAutomated()
 
 	if (!(getGroup()->canDefend()))
 	{
-		if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot()) > 0)
+		if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot()))
 		{
 			if (AI_retreatToCity()) // XXX maybe not do this??? could be working productively somewhere else...
 			{
@@ -8524,7 +8541,7 @@ bool CvUnitAI::AI_spreadReligion()
 	int iI;
 
 
-    bool bCultureVictory = GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE2);
+    bool bCultureVictory = GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2);
 	eReligion = NO_RELIGION;
 
 	if (eReligion == NO_RELIGION)
@@ -8926,7 +8943,7 @@ bool CvUnitAI::AI_spreadReligionAirlift()
 		return false;
 	}
 
-	//bool bCultureVictory = GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE2);
+	//bool bCultureVictory = GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2);
 	eReligion = NO_RELIGION;
 
 	if (eReligion == NO_RELIGION)
@@ -9312,7 +9329,7 @@ bool CvUnitAI::AI_join(int iMaxCount)
 						
 						if (canJoin(pLoopCity->plot(), ((SpecialistTypes)iI)))
 						{
-							if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pLoopCity->plot(), 2) == 0)
+							if (!GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(pLoopCity->plot(), 2))
 							{
 								iValue = pLoopCity->AI_specialistValue(((SpecialistTypes)iI), pLoopCity->AI_avoidGrowth(), false);
 								if (iValue > iBestValue)
@@ -10995,6 +11012,135 @@ bool CvUnitAI::AI_bombardCity()
 			getGroup()->pushMission(MISSION_BOMBARD);
 			return true;
 		}
+	}
+
+	return false;
+}
+
+
+// 7.19.2 Belagerung einer Nachbarstadt durch den ganzen Stack
+// Erst bombardieren, dann Fernangriff von Belagerung und Fernkaempfern, Sturm ab PAE_AI_CITY_ATTACK
+// Darunter und nichts mehr zu tun: Rueckzug in die naechste befreundete Stadt
+bool CvUnitAI::AI_siegeCity()
+{
+	CvPlot* pCityPlot = NULL;
+	for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+	{
+		CvPlot* pAdjPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iDir);
+		if (pAdjPlot != NULL && pAdjPlot->isCity() && isEnemy(pAdjPlot->getTeam()) && pAdjPlot->getNumVisibleEnemyDefenders(this) > 0)
+		{
+			pCityPlot = pAdjPlot;
+			break;
+		}
+	}
+	if (pCityPlot == NULL)
+	{
+		return false;
+	}
+
+	static UnitCombatTypes eSiege = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_SIEGE");
+	CvSelectionGroup* pGroup = getGroup();
+	int iCityX = pCityPlot->getX_INLINE();
+	int iCityY = pCityPlot->getY_INLINE();
+	bool bAction = false;
+	CLLNode<IDInfo>* pUnitNode;
+	CvUnit* pLoopUnit;
+
+	// Bombardieren
+	pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		if (pLoopUnit->canBombard(plot()) && pLoopUnit->bombardTarget(plot())->plot() == pCityPlot)
+		{
+			if (pLoopUnit->bombard())
+			{
+				bAction = true;
+			}
+		}
+	}
+
+	// Fernangriff, zuerst Belagerung dann Fernkaempfer
+	for (int iPass = 0; iPass < 2; iPass++)
+	{
+		pUnitNode = pGroup->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pGroup->nextUnitNode(pUnitNode);
+			bool bSiegeUnit = (pLoopUnit->getUnitCombatType() == eSiege);
+			if ((iPass == 0) == bSiegeUnit && pLoopUnit->canRangeStrikeAt(plot(), iCityX, iCityY))
+			{
+				if (pLoopUnit->rangeStrike(iCityX, iCityY))
+				{
+					bAction = true;
+				}
+			}
+		}
+	}
+
+	if (pGroup->getNumUnits() == 0 || !pCityPlot->isCity())
+	{
+		return true;
+	}
+
+	// Siegchance der staerksten Einheit, die noch angreifen kann
+	int iBestOdds = 0;
+	pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		if (pLoopUnit->canAttack() && pLoopUnit->canMove() && pLoopUnit->canMoveInto(pCityPlot, true))
+		{
+			iBestOdds = std::max(iBestOdds, pLoopUnit->AI_attackOdds(pCityPlot, true));
+		}
+	}
+
+	// Sturm, Reihenfolge regelt AI_getBestGroupAttacker
+	if (iBestOdds >= GC.getDefineINT("PAE_AI_CITY_ATTACK"))
+	{
+		pGroup->pushMission(MISSION_MOVE_TO, iCityX, iCityY, MOVE_DIRECT_ATTACK);
+		return true;
+	}
+
+	// Noch zu stark, Rest wartet
+	if (bAction)
+	{
+		pGroup->pushMission(MISSION_SKIP);
+		return true;
+	}
+
+	// Nichts mehr zu bombardieren oder zu beschiessen und zu schwach: in die naechste befreundete Stadt abziehen, heilen und sammeln
+	CvPlot* pBestRetreatPlot = NULL;
+	int iBestPathTurns = MAX_INT;
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kLoopPlayer.isAlive())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+		{
+			CvPlot* pLoopPlot = pLoopCity->plot();
+			if (pLoopPlot->isFriendlyCity(*this, false) && !pLoopPlot->isVisibleEnemyUnit(this) && pLoopPlot->area() == area())
+			{
+				int iPathTurns;
+				if (generatePath(pLoopPlot, 0, true, &iPathTurns) && iPathTurns < iBestPathTurns)
+				{
+					iBestPathTurns = iPathTurns;
+					pBestRetreatPlot = pLoopPlot;
+				}
+			}
+		}
+	}
+	if (pBestRetreatPlot != NULL)
+	{
+		pGroup->pushMission(MISSION_MOVE_TO, pBestRetreatPlot->getX_INLINE(), pBestRetreatPlot->getY_INLINE());
+		return true;
 	}
 
 	return false;
@@ -16283,7 +16429,7 @@ bool CvUnitAI::AI_moveToStagingCity()
 
 bool CvUnitAI::AI_seaRetreatFromCityDanger()
 {
-	if (plot()->isCity(true) && GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0) //prioritize getting outta there
+	if (plot()->isCity(true) && GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2)) //prioritize getting outta there
 	{
 		if (AI_anyAttack(2, 40))
 		{
@@ -16313,7 +16459,7 @@ bool CvUnitAI::AI_airRetreatFromCityDanger()
 	if (plot()->isCity(true))
 	{
 		CvCity* pCity = plot()->getPlotCity();
-		if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2) > 0 || (pCity != NULL && !pCity->AI_isDefended()))
+		if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2) || (pCity != NULL && !pCity->AI_isDefended()))
 		{
 			if (AI_airOffensiveCity())
 			{
@@ -16946,12 +17092,12 @@ bool CvUnitAI::AI_artistCultureVictoryMove()
     bool bGreatWork = false;
     bool bJoin = true;
 
-    if (!GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE1))
+    if (!GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE1))
     {
         return false;        
     }
     
-    if (GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+    if (GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
     {
         //Great Work
         bGreatWork = true;
@@ -17438,7 +17584,7 @@ bool CvUnitAI::AI_allowGroup(const CvUnit* pUnit, UnitAITypes eUnitAI) const
 
 	if (eUnitAI == UNITAI_SETTLE)
 	{
-		if (GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(pPlot, 3) > 0)
+		if (GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(pPlot, 3))
 		{
 			return false;
 		}

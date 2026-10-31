@@ -188,6 +188,12 @@ protected:
 	int AI_makePeaceRand() const;
 	int AI_noWarAttitudeProb(AttitudeTypes eAttitude) const;
 
+	// 7.19.2 BBAI Siegstrategie
+	bool AI_isAnyMemberDoVictoryStrategy(int iVictoryStrategy) const;
+	bool AI_isAnyMemberDoVictoryStrategyLevel4() const;
+	bool AI_isAnyMemberDoVictoryStrategyLevel3() const;
+	int AI_getVictoryWonderCount() const;
+
 	void AI_doCounter();
 	void AI_doWar();
 

@@ -16,16 +16,8 @@
 <Gender>Male:Female:Male:Female</Gender>
 <Plural>0:0:1:1</Plural>
 		</French>
-		<German>
-<Text>Aquitanisch:aquitanischen:aquitanische</Text>
-<Gender>Neuter:Neuter:Neuter</Gender>
-<Plural>0:0:0</Plural>
-		</German>
-		<Italian>
-<Text>d'Aquitania</Text>
-<Gender>Male</Gender>
-<Plural>0</Plural>
-		</Italian>
+		<German><Text>aquitanisch:aquitanischen:aquitanische:aquitanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>aquitano:aquitana:aquitani:aquitane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish>
 <Text>aquitano:aquitana:aquitanos:aquitanas</Text>
 <Gender>Male:Female:Male:Female</Gender>
@@ -59,10 +51,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_AREVACI_ADJECTIVE</Tag>
 		<English>Arevacian</English>
-		<French><Text>arevacain:arevacaine:arevacains:arevacaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<French><Text>ar&#233;vaque:ar&#233;vaque:ar&#233;vaques:ar&#233;vaques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>arevakisch:arevakischen:arevakische:arevakischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>d'Arevacia</Text><Gender>Male</Gender><Plural>0</Plural></Italian>
-		<Spanish><Text>arevacano:arevacana:arevacanos:arevacanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Italian><Text>arevaco:arevaca:arevaci:arevache</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>arevaco:arevaca:arevacos:arevacas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AREVACI_SHORT_DESC</Tag>
@@ -115,26 +107,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CALLAECIA_ADJECTIVE</Tag>
 		<English>Callaecian</English>
-		<French>
-<Text>gallaeciain:gallaeciaine:gallaeciains:gallaeciaines</Text>
-<Gender>Male:Female:Male:Female</Gender>
-<Plural>0:0:1:1</Plural>
-		</French>
-		<German>
-<Text>callaecianisch:callaecianischen:callaecianische</Text>
-<Gender>Neuter:Neuter:Neuter</Gender>
-<Plural>0:0:0</Plural>
-		</German>
-		<Italian>
-<Text>d'Callaecia</Text>
-<Gender>Male</Gender>
-<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-<Text>gallaeciano:gallaeciana:gallaecianos:gallaecianas</Text>
-<Gender>Male:Female:Male:Female</Gender>
-<Plural>0:0:1:1</Plural>
-		</Spanish>
+		<French><Text>calla&#239;que:calla&#239;que:calla&#239;ques:calla&#239;ques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>gallaekisch:gallaekischen:gallaekische:gallaekischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>callaico:callaica:callaici:callaiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>galaico:galaica:galaicos:galaicas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CALLAECIA_SHORT_DESC</Tag>
@@ -165,7 +141,7 @@
 		<English>Carpetanian</English>
 		<French><Text>carp&#233;tain:carp&#233;taine:carp&#233;tains:carp&#233;taines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Carpetanisch:carpetanischen:carpetanische:carpetanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>de Carpetania</Text><Gender>Male</Gender><Plural>0</Plural></Italian>
+		<Italian><Text>carpetano:carpetana:carpetani:carpetane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>carpetano:carpetana:carpetanos:carpetanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -189,7 +165,7 @@
 		<English>Celtician</English>
 		<French><Text>celticain:celticaine:celticains:celticaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>celticisch:celticischen:celticische:celticischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>d'Celticia</Text><Gender>Male</Gender><Plural>0</Plural></Italian>
+		<Italian><Text>celtico:celtica:celtici:celtiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>celticano:celticana:celticanos:celticanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -211,10 +187,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CHERSUKER_ADJECTIVE</Tag>
 		<English>Cheruscan</English>
-		<French>ch&#233;rusque</French>
-		<German>cheruskisch/e/r</German>
-		<Italian>cherusco</Italian>
-		<Spanish>cherusco</Spanish>
+		<French><Text>ch&#233;rusque:ch&#233;rusque:ch&#233;rusques:ch&#233;rusques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>cheruskisch:cheruskischen:cheruskische:cheruskischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>cherusco:cherusca:cherusci:cherusche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>querusco:querusca:queruscos:queruscas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ABYSSINIA</Tag>
@@ -228,9 +204,9 @@
 		<Tag>TXT_KEY_CIV_ABYSSINIA_ADJECTIVE</Tag>
 		<English>Abyssinian</English>
 		<French><Text>abyssin:abyssine:abyssins:abyssines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>abyssinisch/e/r</German>
-		<Italian>abbissino</Italian>
-		<Spanish>abyssinio</Spanish>
+		<German><Text>abessinisch:abessinischen:abessinische:abessinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>abissino:abissina:abissini:abissine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>abisinio:abisinia:abisinios:abisinias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ABYSSINIA_LEADER</Tag>
@@ -244,8 +220,8 @@
 		<Tag>TXT_KEY_CIV_ACHAIER_ADJECTIVE</Tag>
 		<English>Achaean</English>
 		<French><Text>ach&#233;en:ach&#233;enne:ach&#233;ens:ach&#233;ennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>achaiisch/e/r</German>
-		<Italian>achea</Italian>
+		<German><Text>achaiisch:achaiischen:achaiische:achaiischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>acheo:achea:achei:achee</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>aqueo:aquea:aqueos:aqueas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -346,11 +322,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ALEMANNEN_ADJECTIVE</Tag>
-		<English>Alemanni</English>
-		<French>alamane</French>
-		<German>alemannisch/e/r</German>
-		<Italian>alemanni</Italian>
-		<Spanish>alamanes</Spanish>
+		<English>Alemannic</English>
+		<French><Text>alaman:alamane:alamans:alamanes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>alemannisch:alemannischen:alemannische:alemannischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>alemanno:alemanna:alemanni:alemanne</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>alam&#225;n:alamana:alamanes:alamanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ALEMANNEN_SHORT_DESC</Tag>
@@ -363,10 +339,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ARMENIA_ADJECTIVE</Tag>
 		<English>Armenian</English>
-		<French><Text>arm&#233;nien:arm&#233;nienne:arm&#233;niens:arm&#233;niennes</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>armenisch/e/r</German>
-		<Italian>armenio</Italian>
-		<Spanish>armenio</Spanish>
+		<French><Text>arm&#233;nien:arm&#233;nienne:arm&#233;niens:arm&#233;niennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>armenisch:armenischen:armenische:armenischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>armeno:armena:armeni:armene</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>armenio:armenia:armenios:armenias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ARMENIA_DESC</Tag>
@@ -395,10 +371,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BACTRIA_ADJECTIVE</Tag>
 		<English>Bactrian</English>
-		<French><Text>bactrien:bactrienne:bactriens:bactriennes</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>baktrisch/e/r</German>
-		<Italian>battriana</Italian>
-		<Spanish>bactriano</Spanish>
+		<French><Text>bactrien:bactrienne:bactriens:bactriennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>baktrisch:baktrischen:baktrische:baktrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>battriano:battriana:battriani:battriane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>bactriano:bactriana:bactrianos:bactrianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BACTRIA_DESC</Tag>
@@ -436,9 +412,9 @@
 		<Tag>TXT_KEY_CIV_BELGER_ADJECTIVE</Tag>
 		<English>Belgian</English>
 		<French><Text>belge:belge:belges:belges</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>belgisch/e/r</German>
-		<Italian>belgi</Italian>
-		<Spanish>belgio</Spanish>
+		<German><Text>belgisch:belgischen:belgische:belgischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>belga:belga:belgi:belghe</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>belga:belga:belgas:belgas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BELGER_LEADER</Tag>
@@ -459,26 +435,26 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BITURIGEN_ADJECTIVE</Tag>
 		<English>Biturigian</English>
-		<French>biturigii</French>
-		<German>biturigisch/e/r</German>
-		<Italian>biturigii</Italian>
-		<Spanish>biturigii</Spanish>
+		<French><Text>biturige:biturige:bituriges:bituriges</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>biturigisch:biturigischen:biturigische:biturigischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>biturige:biturige:biturigi:biturigi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>bit&#250;rigo:bit&#250;riga:bit&#250;rigos:bit&#250;rigas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BRIGANTEN_ADJECTIVE</Tag>
 		<English>Brigantian</English>
-		<French>brigantien</French>
-		<German>brigantisch/e/r</German>
-		<Italian>brigantino</Italian>
-		<Spanish>briganta</Spanish>
+		<French><Text>brigante:brigante:brigantes:brigantes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>brigantisch:brigantischen:brigantische:brigantischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>brigante:brigante:briganti:briganti</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>brigante:brigante:brigantes:brigantes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_CIMBRI_ADJECTIVE</Tag>
 		<English>Cimbrian</English>
-		<French><Text>cimbre:cimbre:cimbres:cimbres</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>kimbrisch/e/r</German>
-		<Italian>cimbri</Italian>
-		<Spanish>cimbri</Spanish>
+		<French><Text>cimbre:cimbre:cimbres:cimbres</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>kimbrisch:kimbrischen:kimbrische:kimbrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>cimbro:cimbra:cimbri:cimbre</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>cimbrio:cimbria:cimbrios:cimbrias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_CIMBRI_LEADER</Tag>
@@ -493,7 +469,7 @@
 		<English>Cimmerian</English>
 		<French><Text>cimm&#233;rien:cimm&#233;rienne:cimm&#233;riens:cimm&#233;riennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>kimmerisch:kimmerischen:kimmerische:kimmerischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>cimmerio:cimmeri:cimmeria:cimmerie</Text><Gender>Male:Female</Gender><Plural>0:1</Plural></Italian>
+		<Italian><Text>cimmerio:cimmeria:cimmeri:cimmerie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>cimerio:cimeria:cimerios:cimerias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -507,10 +483,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_CITYSTATE_ADJECTIVE</Tag>
 		<English>city state</English>
-		<French>&#233;tat de la ville</French>
-		<German>stadtstaatlich</German>
-		<Italian>stato della citt&#224;</Italian>
-		<Spanish>estado de la ciudad</Spanish>
+		<French><Text>de la cit&#233;-&#201;tat:de la cit&#233;-&#201;tat:de la cit&#233;-&#201;tat:de la cit&#233;-&#201;tat</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>stadtstaatlich:stadtstaatlichen:stadtstaatliche:stadtstaatlicher</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>della citt&#224;-stato:della citt&#224;-stato:della citt&#224;-stato:della citt&#224;-stato</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>de la ciudad-estado:de la ciudad-estado:de la ciudad-estado:de la ciudad-estado</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_DESC_AKRAGAS</Tag>
@@ -579,9 +555,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_EPHESOS_ADJECTIVE</Tag>
 		<English>Ephesian</English>
-		<French>&#201;ph&#233;sien</French>
-		<German><Text>Ephesisch:ephesischen:ephesische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
-		<Italian>efesia</Italian>
+		<French><Text>&#233;ph&#233;sien:&#233;ph&#233;sienne:&#233;ph&#233;siens:&#233;ph&#233;siennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>ephesisch:ephesischen:ephesische:ephesischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>efesino:efesina:efesini:efesine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>efesio:efesia:efesios:efesias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -603,10 +579,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HALIKARNASSOS_ADJECTIVE</Tag>
 		<English>Halicarnassian</English>
-		<French>Halicarnassien</French>
-		<German><Text>Halikarnassisch:halikarnassischen:halikarnassische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
-		<Italian>alicarnassa</Italian>
-		<Spanish>alicarnassa</Spanish>
+		<French><Text>halicarnassien:halicarnassienne:halicarnassiens:halicarnassiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>halikarnassisch:halikarnassischen:halikarnassische:halikarnassischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>alicarnasseo:alicarnassea:alicarnassei:alicarnassee</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>halicarnasio:halicarnasia:halicarnasios:halicarnasias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HALIKARNASSOS_DESC</Tag>
@@ -635,10 +611,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HERAKLEA_ADJECTIVE</Tag>
 		<English>Heracleian</English>
-		<French>H&#233;racl&#233;en</French>
-		<German>herakleisch</German>
-		<Italian>eracleia</Italian>
-		<Spanish>herakleisch</Spanish>
+		<French><Text>h&#233;racl&#233;en:h&#233;racl&#233;enne:h&#233;racl&#233;ens:h&#233;racl&#233;ennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>herakleisch:herakleischen:herakleische:herakleischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>eracleese:eracleese:eracleesi:eracleesi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>heracleense:heracleense:heracleenses:heracleenses</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HERAKLEA_DESC</Tag>
@@ -659,10 +635,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HERMUNDUREN_ADJECTIVE</Tag>
 		<English>Hermundurian</English>
-		<French>Hermundure</French>
-		<German>hermundurisch/e/r</German>
-		<Italian>ermunduro</Italian>
-		<Spanish>herm&#250;nduro</Spanish>
+		<French><Text>hermondure:hermondure:hermondures:hermondures</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>hermundurisch:hermundurischen:hermundurische:hermundurischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ermunduro:ermundura:ermunduri:ermundure</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>herm&#250;nduro:herm&#250;ndura:herm&#250;nduros:herm&#250;nduras</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HERMUNDUREN_SHORT_DESC</Tag>
@@ -675,10 +651,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HURRITER_ADJECTIVE</Tag>
 		<English>Hurrian</English>
-		<French>hourrite</French>
-		<German>hurritisch/e/r</German>
-		<Italian>hurrita</Italian>
-		<Spanish>hurrita</Spanish>
+		<French><Text>hourrite:hourrite:hourrites:hourrites</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>hurritisch:hurritischen:hurritische:hurritischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>hurrita:hurrita:hurriti:hurrite</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>hurrita:hurrita:hurritas:hurritas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_HURRITER_DESC</Tag>
@@ -691,18 +667,18 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ICENI_ADJECTIVE</Tag>
 		<English>Icenian</English>
-		<French>Icene</French>
-		<German>icenisch/e/r</German>
-		<Italian>iceni</Italian>
-		<Spanish>iceno</Spanish>
+		<French><Text>ic&#232;ne:ic&#232;ne:ic&#232;nes:ic&#232;nes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>icenisch:icenischen:icenische:icenischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>iceno:icena:iceni:icene</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>iceno:icena:icenos:icenas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ILION_ADJECTIVE</Tag>
 		<English>Ilionic</English>
-		<French>Ilionien</French>
-		<German>ilionisch</German>
-		<Italian>iliona</Italian>
-		<Spanish>ilionisch</Spanish>
+		<French><Text>ilien:ilienne:iliens:iliennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>ilionisch:ilionischen:ilionische:ilionischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>iliaco:iliaca:iliaci:iliache</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>il&#237;aco:il&#237;aca:il&#237;acos:il&#237;acas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ILION_DESC</Tag>
@@ -724,8 +700,8 @@
 		<Tag>TXT_KEY_CIV_IONIER_ADJECTIVE</Tag>
 		<English>Ionian</English>
 		<French><Text>ionien:ionienne:ioniens:ioniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>ionisch/e/r</German>
-		<Italian>ionia</Italian>
+		<German><Text>ionisch:ionischen:ionische:ionischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ionico:ionica:ionici:ioniche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>jonio:jonia:jonios:jonias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -763,10 +739,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_JUTES_ADJECTIVE</Tag>
 		<English>Jutian</English>
-		<French><Text>jute:jute:jutes:jutes</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>j&#252;tisch/e/r</German>
-		<Italian>jutio</Italian>
-		<Spanish>jutio</Spanish>
+		<French><Text>jute:jute:jutes:jutes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>j&#252;tisch:j&#252;tischen:j&#252;tische:j&#252;tischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>iuto:iuta:iuti:iute</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>juto:juta:jutos:jutas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_JUTES_LEADER</Tag>
@@ -859,9 +835,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LOWER_IONIAN_ADJECTIVE</Tag>
 		<English>Southern Ionian</English>
-		<French><Text>thessalien:thessalienne:thessaliens:thessaliennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>s&#252;dionisch:s&#252;dionischen:s&#252;dionisches</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
-		<Italian><Text>tessaglio:tessaglia:tessagli:tessagle</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<French><Text>ionien du sud:ionienne du sud:ioniens du sud:ioniennes du sud</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>s&#252;dionisch:s&#252;dionischen:s&#252;dionische:s&#252;dionischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ionico meridionale:ionica meridionale:ionici meridionali:ioniche meridionali</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>j&#243;nico sure&#241;o:j&#243;nica sure&#241;a:j&#243;nicos sure&#241;os:j&#243;nicas sure&#241;as</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -884,16 +860,16 @@
 		<Tag>TXT_KEY_CIV_MARKOMANNI_ADJECTIVE</Tag>
 		<English>Marcomannian</English>
 		<French><Text>marcoman:marcomane:marcomans:marcomanes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>markomannisch/e/r</German>
-		<Italian>marcomanno</Italian>
-		<Spanish>marcomanno</Spanish>
+		<German><Text>markomannisch:markomannischen:markomannische:markomannischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>marcomanno:marcomanna:marcomanni:marcomanne</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>marcomano:marcomana:marcomanos:marcomanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MAURYA_ADJECTIVE</Tag>
 		<English>Mauryan</English>
-		<French>Maurya</French>
-		<German>mauryanisch/e/r</German>
-		<Italian>mauria</Italian>
+		<French><Text>maurya:maurya:mauryas:mauryas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>mauryanisch:mauryanischen:mauryanische:mauryanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>maurya:maurya:maurya:maurya</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>mauria:mauria:maurias:maurias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -915,9 +891,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MYKONOS_ADJECTIVE</Tag>
 		<English>Mykonian</English>
-		<French>Myconien</French>
-		<German>mykonisch</German>
-		<Italian>miconia</Italian>
+		<French><Text>myconien:myconienne:myconiens:myconiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>mykonisch:mykonischen:mykonische:mykonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>miconio:miconia:miconi:miconie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>miconiano:miconiana:miconianos:miconianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -939,9 +915,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NABATU_ADJECTIVE</Tag>
 		<English>Nabataean</English>
-		<French>nabat&#233;en</French>
-		<German>nabat&#228;isch/e/r</German>
-		<Italian><Text>nabateo:nabatea:nabatei:nabateie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<French><Text>nabat&#233;en:nabat&#233;enne:nabat&#233;ens:nabat&#233;ennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>nabat&#228;isch:nabat&#228;ischen:nabat&#228;ische:nabat&#228;ischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>nabateo:nabatea:nabatei:nabatee</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>nabateo:nabatea:nabateos:nabateas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -963,7 +939,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NANDA_ADJECTIVE</Tag>
 		<English>Nanda-Indian</English>
-		<French>Nanda-indien</French>
+		<French><Text>Nanda-indien:Nanda-indienne:Nanda-indiens:Nanda-indiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Nanda-indisch:Nanda-indischen:Nanda-indische:Nanda-indischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>Nanda-indio:Nanda-india:Nanda-indi:Nanda-indie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>Nanda-indio:Nanda-india:Nanda-indios:Nanda-indias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -995,10 +971,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NUMIDIA_OST_ADJECTIVE</Tag>
 		<English>East Numidian</English>
-		<French>Numide oriental</French>
-		<German>ostnumidische</German>
-		<Italian>Numidia orientale</Italian>
-		<Spanish>Numidiano oriental</Spanish>
+		<French><Text>numide oriental:numide orientale:numides orientaux:numides orientales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>ostnumidisch:ostnumidischen:ostnumidische:ostnumidischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>numida orientale:numida orientale:numidi orientali:numide orientali</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>n&#250;mida oriental:n&#250;mida oriental:n&#250;midas orientales:n&#250;midas orientales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NUMIDIA_WEST</Tag>
@@ -1011,25 +987,25 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_NUMIDIA_WEST_ADJECTIVE</Tag>
 		<English>West Numidian</English>
-		<French>Numide occidental</French>
-		<German>westnumidisch/e/r</German>
-		<Italian>Numidia occidentale</Italian>
-		<Spanish>Numidiano occidental</Spanish>
+		<French><Text>numide occidental:numide occidentale:numides occidentaux:numides occidentales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>westnumidisch:westnumidischen:westnumidische:westnumidischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>numida occidentale:numida occidentale:numidi occidentali:numide occidentali</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>n&#250;mida occidental:n&#250;mida occidental:n&#250;midas occidentales:n&#250;midas occidentales</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_PARISI_ADJECTIVE</Tag>
 		<English>Parisian</English>
 		<French><Text>parisii:parisii:parisii:parisii</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>parisisch/e/r</German>
-		<Italian>parisi</Italian>
-		<Spanish>parisi</Spanish>
+		<German><Text>parisisch:parisischen:parisische:parisischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>parisio:parisia:parisi:parisie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>parisio:parisia:parisios:parisias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_PERGAMON_ADJECTIVE</Tag>
 		<English>Pergamonian</English>
-		<French>Pergam&#233;nien</French>
-		<German>Pergamenisch/e/r</German>
-		<Italian>pergamena</Italian>
+		<French><Text>pergam&#233;nien:pergam&#233;nienne:pergam&#233;niens:pergam&#233;niennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>pergamenisch:pergamenischen:pergamenische:pergamenischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>pergameno:pergamena:pergameni:pergamene</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>pergameno:pergamena:pergamenos:pergamenas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -1051,10 +1027,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_PICTS_ADJECTIVE</Tag>
 		<English>Pictish</English>
-		<French>picte/s</French>
-		<German>piktisch/e/r</German>
-		<Italian>picti</Italian>
-		<Spanish>picto/a</Spanish>
+		<French><Text>picte:picte:pictes:pictes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>piktisch:piktischen:piktische:piktischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>pitto:pitta:pitti:pitte</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>picto:picta:pictos:pictas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_PICTS_DESC</Tag>
@@ -1364,7 +1340,7 @@
 		<Tag>TXT_KEY_CIV_RHODOS_ADJECTIVE</Tag>
 		<English>Rhodian</English>
 		<French><Text>rhodien:rhodienne:rhodiens:rhodiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>Rhodisch:rhodischen:rhodische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
+		<German><Text>rhodisch:rhodischen:rhodische:rhodischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>rodio:rodia:rodi:rodie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>rodio:rodia:rodios:rodias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
@@ -1484,17 +1460,17 @@
 		<Tag>TXT_KEY_CIV_SUEBEN_ADJECTIVE</Tag>
 		<English>Suebian</English>
 		<French><Text>su&#232;ve:su&#232;ve:su&#232;ves:su&#232;ves</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>suebisch/e/r</German>
-		<Italian>suebo</Italian>
-		<Spanish>suevo</Spanish>
+		<German><Text>suebisch:suebischen:suebische:suebischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>suebo:sueba:suebi:suebe</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>suevo:sueva:suevos:suevas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SUGAMBRER_ADJECTIVE</Tag>
-		<English>Sicambri</English>
-		<French>Sicambres</French>
-		<German><Text>sugambrisch:sugambrischen:sugambrisch:sugambrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>Sigambri</Italian>
-		<Spanish>Sicambrios</Spanish>
+		<English>Sicambrian</English>
+		<French><Text>sicambre:sicambre:sicambres:sicambres</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sugambrisch:sugambrischen:sugambrische:sugambrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>sigambro:sigambra:sigambri:sigambre</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>sicambrio:sicambria:sicambrios:sicambrias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SUGAMBRER_SHORT_DESC</Tag>
@@ -1516,16 +1492,16 @@
 		<Tag>TXT_KEY_CIV_TURDETANI_ADJECTIVE</Tag>
 		<English>Turdetanic</English>
 		<French><Text>turd&#233;tan:turd&#233;tane:turd&#233;tans:turd&#233;tanes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>turdetanisch/e/r</German>
-		<Italian>turdetano</Italian>
-		<Spanish>turdetano</Spanish>
+		<German><Text>turdetanisch:turdetanischen:turdetanische:turdetanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>turdetano:turdetana:turdetani:turdetane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>turdetano:turdetana:turdetanos:turdetanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UPPER_IONIAN_ADJECTIVE</Tag>
 		<English>Northern Ionian</English>
-		<French><Text>corcyre:corcyre:corcyres:corcyres</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>nordionisch:nordionischen:nordionische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
-		<Italian>corcyro</Italian>
+		<French><Text>ionien du nord:ionienne du nord:ioniens du nord:ioniennes du nord</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>nordionisch:nordionischen:nordionische:nordionischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ionico settentrionale:ionica settentrionale:ionici settentrionali:ioniche settentrionali</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>j&#243;nico norte&#241;o:j&#243;nica norte&#241;a:j&#243;nicos norte&#241;os:j&#243;nicas norte&#241;as</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -1547,10 +1523,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_VEDER_ADJECTIVE</Tag>
 		<English>Vedic</English>
-		<French><Text>veda:veda:vedas:vedas</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>vedisch/e/r</German>
-		<Italian>vedico</Italian>
-		<Spanish>v&#233;dico</Spanish>
+		<French><Text>v&#233;dique:v&#233;dique:v&#233;diques:v&#233;diques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>vedisch:vedischen:vedische:vedischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>vedico:vedica:vedici:vediche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>v&#233;dico:v&#233;dica:v&#233;dicos:v&#233;dicas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_VEDER_DESC</Tag>
@@ -1867,9 +1843,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_EDETANI_ADJECTIVE</Tag>
 		<English>Edetanian</English>
-		<French><Text>edetanain:edetanaine:edetanains:edetanaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>edetanisch:edetanischen:edetanische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
-		<Italian><Text>d'Edetania</Text><Gender>Male</Gender><Plural>0</Plural></Italian>
+		<French><Text>&#233;d&#233;tan:&#233;d&#233;tane:&#233;d&#233;tans:&#233;d&#233;tanes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>edetanisch:edetanischen:edetanische:edetanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>edetano:edetana:edetani:edetane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>edetano:edetana:edetanos:edetanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -1966,7 +1942,7 @@
 		<French><Text>goth:gothe:goths:gothes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Gotisch:gotischen:gotische:gotischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>gotico:gotica:gotici:gotiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>g&#243;tico:g&#243;ticos</Text><Plural>0:1</Plural></Spanish>
+		<Spanish><Text>godo:goda:godos:godas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GOTEN_DESC</Tag>
@@ -1987,10 +1963,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_HAEDUER_ADJECTIVE</Tag>
 		<English>Aeduic</English>
-		<French>&#233;duen</French>
-		<German>haeduisch/e/r</German>
-		<Italian>eduico</Italian>
-		<Spanish>heduico</Spanish>
+		<French><Text>&#233;duen:&#233;duenne:&#233;duens:&#233;duennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>haeduisch:haeduischen:haeduische:haeduischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>eduo:edua:edui:edue</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>eduo:edua:eduos:eduas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HAEDUER_CIV</Tag>
@@ -2130,11 +2106,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV1_ADJECTIVE</Tag>
-		<English>Menapic</English>
-		<French>M&#233;napien</French>
-		<German>menapisch/e/r</German>
-		<Italian>Menapio</Italian>
-		<Spanish>Menapio</Spanish>
+		<English>Menapian</English>
+		<French><Text>m&#233;napien:m&#233;napienne:m&#233;napiens:m&#233;napiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>menapisch:menapischen:menapische:menapischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>menapio:menapia:menapi:menapie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>menapio:menapia:menapios:menapias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV1_DESC</Tag>
@@ -2154,11 +2130,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV2_ADJECTIVE</Tag>
-		<English>Lingonic</English>
-		<French>Lingonien</French>
-		<German>lingonisch/e/r</German>
-		<Italian>Lingoni</Italian>
-		<Spanish>Lingono</Spanish>
+		<English>Lingonian</English>
+		<French><Text>lingon:lingonne:lingons:lingonnes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>lingonisch:lingonischen:lingonische:lingonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>lingone:lingone:lingoni:lingoni</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>ling&#243;n:lingona:lingones:lingonas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV2_DESC</Tag>
@@ -2178,10 +2154,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV3_ADJECTIVE</Tag>
-		<English>Goths</English>
-		<French>Goths</French>
-		<German>Gotonen</German>
-		<Italian>Goti</Italian>
+		<English>Gothic</English>
+		<French><Text>goth:gothe:goths:gothes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>gotonisch:gotonischen:gotonische:gotonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>goto:gota:goti:gote</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>godo:goda:godos:godas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2203,10 +2179,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV4_ADJECTIVE</Tag>
 		<English>Variscian</English>
-		<French>Varisque</French>
-		<German>naristisch/e/r</German>
-		<Italian>Naristio</Italian>
-		<Spanish>Naristio</Spanish>
+		<French><Text>narisque:narisque:narisques:narisques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>naristisch:naristischen:naristische:naristischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>narisco:narisca:narisci:narische</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>narisco:narisca:nariscos:nariscas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV4_DESC</Tag>
@@ -2226,10 +2202,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CIV5_ADJECTIVE</Tag>
-		<English>Bastarnae</English>
-		<French>Bastarne</French>
-		<German>Bastarnen</German>
-		<Italian>Bastarni</Italian>
+		<English>Bastarnian</English>
+		<French><Text>bastarne:bastarne:bastarnes:bastarnes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>bastarnisch:bastarnischen:bastarnische:bastarnischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>bastarno:bastarna:bastarni:bastarne</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>bastarno:bastarna:bastarnos:bastarnas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2603,10 +2579,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_LUSITAN_ADJECTIVE</Tag>
 		<English>Lusitanian</English>
-		<French><Text>lusitanien:lusitanienne:lusitaniens:lusitaniennes</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>lusitanisch/e/r</German>
-		<Italian>lusitano</Italian>
-		<Spanish>lusitano</Spanish>
+		<French><Text>lusitanien:lusitanienne:lusitaniens:lusitaniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>lusitanisch:lusitanischen:lusitanische:lusitanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>lusitano:lusitana:lusitani:lusitane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>lusitano:lusitana:lusitanos:lusitanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LUSITAN_LEADER</Tag>
@@ -3748,9 +3724,9 @@
 		<Tag>TXT_KEY_OSTGOTEN_ADJECTIVE</Tag>
 		<English>Ostrogothic</English>
 		<French><Text>ostrogoth:ostrogothe:ostrogoths:ostrogothes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>ostgotisch/e/r</German>
-		<Italian>ostrogoto</Italian>
-		<Spanish>ostrog&#243;tico</Spanish>
+		<German><Text>ostgotisch:ostgotischen:ostgotische:ostgotischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ostrogoto:ostrogota:ostrogoti:ostrogote</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>ostrogodo:ostrogoda:ostrogodos:ostrogodas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PAE_ORIENT</Tag>
@@ -3796,9 +3772,9 @@
 		<Tag>TXT_KEY_SALLUVIER_ADJECTIVE</Tag>
 		<English>Salluvian</English>
 		<French><Text>salyen:salyenne:salyens:salyennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>salluvisch/e/r</German>
-		<Italian>salluvico</Italian>
-		<Spanish>salluvico</Spanish>
+		<German><Text>salluvisch:salluvischen:salluvische:salluvischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>salluvio:salluvia:salluvi:salluvie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>saluvio:saluvia:saluvios:saluvias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SALLUVIER_SHORT_DESC</Tag>
@@ -3850,11 +3826,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCENARIO_CIVIII_RISEOFROME</Tag>
-		<English>The popular CIV III Conquests scenario The Rise of Rome on the Eurasia XL (130x70).[NEWLINE][NEWLINE]The blows of sharp blades resound through the valleys of Europe and across the waters of the Mediterranean as four powerful powers - Rome, Carthage, Macedonia and Persia - vie to build the greatest empire of the ancient world. In the north, the dark forests of Europe and the vast plains of Eurasia are populated by wild bands of Gauls, Teutons and Scythians. The Egyptians continue to cultivate fertile alluvial land along the Nile, although their glorious days are only distant memories.[NEWLINE][NEWLINE]This scenario begins with Rome already waging war with Carthage; Macedonia and Egypt with Persia. Can you establish an Imperial civilization and reward your people with the comforts of life, a life filled with the joys of Bacchanalia?[NEWLINE][NEWLINE]Map by brettschmitt, scenario by Pie</English>
-		<French>Le sc&#233;nario populaire CIV III Conquests L'ascension de Rome sur la carte Eurasia XL (130x70).[NEWLINE][NEWLINE]Les coups de lames tranchantes r&#233;sonnent &#224; travers les vall&#233;es de l'Europe et &#224; travers les eaux de la M&#233;diterran&#233;e alors que quatre puissantes puissances - Rome, Carthage, Mac&#233;doine et Perse - rivalisent pour construire le plus grand empire du monde antique. Au nord, les sombres for&#234;ts d'Europe et les vastes plaines d'Eurasie sont peupl&#233;es de bandes sauvages de Gaulois, de Teutons et de Scythes. Les &#201;gyptiens continuent de cultiver des terres alluviales fertiles le long du Nil, bien que leurs jours glorieux ne soient que des souvenirs lointains.[NEWLINE][NEWLINE]Ce sc&#233;nario commence avec Rome qui m&#232;ne d&#233;j&#224; la guerre avec Carthage et la Mac&#233;doine et l'&#201;gypte avec la Perse. Pouvez-vous &#233;tablir une civilisation imp&#233;riale et r&#233;compenser votre peuple avec le confort de la vie, une vie remplie des joies des Bacchanales?[NEWLINE][NEWLINE]Carte par Brettschmitt, sc&#233;nario par Pie</French>
-		<German>Das beliebte CIV III Conquests Szenario Der Aufstieg Roms auf der Eurasia XL Karte (130x70).[NEWLINE][NEWLINE]Die Hiebe scharfer Klingen hallen erneut durch die T&#228;ler Europas und &#252;ber die Gew&#228;sser des Mittelmeeres, wenn vier starke M&#228;chte - Rom, Karthago, Makedonien und Persien - wetteifern, das gr&#246;&#223;te Imperium der Antike zu errichten. Im Norden sind die finsteren W&#228;lder Europas und die ausgedehnten Ebenen Eurasiens von wilden Banden der Gallier, Germanen und Skythen bev&#246;lkert. Entlang des Nils bewirtschaften die &#196;gypter weiterhin fruchtbares Schwemmland, obwohl ihre ruhmreichen Tage nur noch entfernte Erinnerungen sind.[NEWLINE][NEWLINE]Dieses Szenario beginnt damit, dass Rom bereits mit Karthago sowie Makedonien und &#196;gypten mit Persien Krieg f&#252;hrt. K&#246;nnt Ihr eine imperiale Zivilisation errichten und Euer Volk mit den Annehmlichkeiten des Lebens belohnen, einem Leben erf&#252;llt mit den Freuden der Bacchanalien?[NEWLINE][NEWLINE]Karte von brettschmitt, Szenario von Pie</German>
-		<Italian>Il popolare scenario CIV III Conquests L'ascesa di Roma sulla mappa Eurasia XL (130x70).[NEWLINE][NEWLINE]I colpi di lame affilate risuonano attraverso le valli dell'Europa e attraverso le acque del Mediterraneo mentre quattro potenti potenze - Roma, Cartagine, Macedonia e Persia - gareggiano per costruire il pi&#249; grande impero del mondo antico. Nel nord, le foreste oscure dell'Europa e le vaste pianure dell'Eurasia sono popolate da bande selvagge di Galli, Teutoni e Sciti. Gli egiziani continuano a coltivare fertili terre alluvionali lungo il Nilo, anche se i loro giorni gloriosi sono solo lontani ricordi.[NEWLINE][NEWLINE]Questo scenario inizia con Roma che gi&#224; fa guerra con Cartagine e Macedonia e l'Egitto con la Persia. Riuscirai a stabilire una civilt&#224; imperiale e ricompensare la tua gente con le comodit&#224; della vita, una vita piena delle gioie di Bacchanalia?[NEWLINE][NEWLINE]Mappa di Brettschmitt, scenario di Pie</Italian>
-		<Spanish>El popular escenario de Conquistas de CIV III El ascenso de Roma en el mapa Eurasia XL (130x70).[NEWLINE][NEWLINE]Los golpes de hojas afiladas resuenan en los valles de Europa y en las aguas del Mediterr&#225;neo mientras cuatro poderosas potencias (Roma, Cartago, Macedonia y Persia) compiten por construir el imperio m&#225;s grande del mundo antiguo. En el norte, los bosques oscuros de Europa y las vastas llanuras de Eurasia est&#225;n pobladas por bandas salvajes de galos, teutones y escitas. Los egipcios contin&#250;an cultivando f&#233;rtiles tierras aluviales a lo largo del Nilo, aunque sus gloriosos d&#237;as son solo recuerdos lejanos.[NEWLINE][NEWLINE]Este escenario comienza con Roma ya en guerra con Cartago y Macedonia y Egipto con Persia. &#191;Puedes establecer una civilizaci&#243;n imperial y recompensar a tu pueblo con las comodidades de la vida, una vida llena de las alegr&#237;as de las bacanales?[NEWLINE][NEWLINE]Mapa de Brettschmitt, escenario de Pie</Spanish>
+		<English>The popular CIV III Conquests scenario The Rise of Rome on the Eurasia XL (130x70).[NEWLINE][NEWLINE]The blows of sharp blades resound through the valleys of Europe and across the waters of the Mediterranean as four powerful powers - Rome, Carthage, Macedonia and Persia - vie to build the greatest empire of the ancient world. In the north, the dark forests of Europe and the vast plains of Eurasia are populated by wild bands of Gauls, Teutons and Scythians. The Egyptians continue to cultivate fertile alluvial land along the Nile, although their glorious days are only distant memories.[NEWLINE][NEWLINE]This scenario begins with Rome already waging war with Carthage; Macedonia and Egypt with Persia. Can you establish an Imperial civilization and reward your people with the comforts of life, a life filled with the joys of Bacchanalia?[NEWLINE][NEWLINE]Free choice of leader.[NEWLINE]Map by brettschmitt, scenario by Pie</English>
+		<French>Le sc&#233;nario populaire CIV III Conquests L'ascension de Rome sur la carte Eurasia XL (130x70).[NEWLINE][NEWLINE]Les coups de lames tranchantes r&#233;sonnent &#224; travers les vall&#233;es de l'Europe et &#224; travers les eaux de la M&#233;diterran&#233;e alors que quatre puissantes puissances - Rome, Carthage, Mac&#233;doine et Perse - rivalisent pour construire le plus grand empire du monde antique. Au nord, les sombres for&#234;ts d'Europe et les vastes plaines d'Eurasie sont peupl&#233;es de bandes sauvages de Gaulois, de Teutons et de Scythes. Les &#201;gyptiens continuent de cultiver des terres alluviales fertiles le long du Nil, bien que leurs jours glorieux ne soient que des souvenirs lointains.[NEWLINE][NEWLINE]Ce sc&#233;nario commence avec Rome qui m&#232;ne d&#233;j&#224; la guerre avec Carthage et la Mac&#233;doine et l'&#201;gypte avec la Perse. Pouvez-vous &#233;tablir une civilisation imp&#233;riale et r&#233;compenser votre peuple avec le confort de la vie, une vie remplie des joies des Bacchanales?[NEWLINE][NEWLINE]Libre choix du chef.[NEWLINE]Carte par Brettschmitt, sc&#233;nario par Pie</French>
+		<German>Das beliebte CIV III Conquests Szenario Der Aufstieg Roms auf der Eurasia XL Karte (130x70).[NEWLINE][NEWLINE]Die Hiebe scharfer Klingen hallen erneut durch die T&#228;ler Europas und &#252;ber die Gew&#228;sser des Mittelmeeres, wenn vier starke M&#228;chte - Rom, Karthago, Makedonien und Persien - wetteifern, das gr&#246;&#223;te Imperium der Antike zu errichten. Im Norden sind die finsteren W&#228;lder Europas und die ausgedehnten Ebenen Eurasiens von wilden Banden der Gallier, Germanen und Skythen bev&#246;lkert. Entlang des Nils bewirtschaften die &#196;gypter weiterhin fruchtbares Schwemmland, obwohl ihre ruhmreichen Tage nur noch entfernte Erinnerungen sind.[NEWLINE][NEWLINE]Dieses Szenario beginnt damit, dass Rom bereits mit Karthago sowie Makedonien und &#196;gypten mit Persien Krieg f&#252;hrt. K&#246;nnt Ihr eine imperiale Zivilisation errichten und Euer Volk mit den Annehmlichkeiten des Lebens belohnen, einem Leben erf&#252;llt mit den Freuden der Bacchanalien?[NEWLINE][NEWLINE]Freie Anf&#252;hrerwahl.[NEWLINE]Karte von brettschmitt, Szenario von Pie</German>
+		<Italian>Il popolare scenario CIV III Conquests L'ascesa di Roma sulla mappa Eurasia XL (130x70).[NEWLINE][NEWLINE]I colpi di lame affilate risuonano attraverso le valli dell'Europa e attraverso le acque del Mediterraneo mentre quattro potenti potenze - Roma, Cartagine, Macedonia e Persia - gareggiano per costruire il pi&#249; grande impero del mondo antico. Nel nord, le foreste oscure dell'Europa e le vaste pianure dell'Eurasia sono popolate da bande selvagge di Galli, Teutoni e Sciti. Gli egiziani continuano a coltivare fertili terre alluvionali lungo il Nilo, anche se i loro giorni gloriosi sono solo lontani ricordi.[NEWLINE][NEWLINE]Questo scenario inizia con Roma che gi&#224; fa guerra con Cartagine e Macedonia e l'Egitto con la Persia. Riuscirai a stabilire una civilt&#224; imperiale e ricompensare la tua gente con le comodit&#224; della vita, una vita piena delle gioie di Bacchanalia?[NEWLINE][NEWLINE]Libera scelta del leader.[NEWLINE]Mappa di Brettschmitt, scenario di Pie</Italian>
+		<Spanish>El popular escenario de Conquistas de CIV III El ascenso de Roma en el mapa Eurasia XL (130x70).[NEWLINE][NEWLINE]Los golpes de hojas afiladas resuenan en los valles de Europa y en las aguas del Mediterr&#225;neo mientras cuatro poderosas potencias (Roma, Cartago, Macedonia y Persia) compiten por construir el imperio m&#225;s grande del mundo antiguo. En el norte, los bosques oscuros de Europa y las vastas llanuras de Eurasia est&#225;n pobladas por bandas salvajes de galos, teutones y escitas. Los egipcios contin&#250;an cultivando f&#233;rtiles tierras aluviales a lo largo del Nilo, aunque sus gloriosos d&#237;as son solo recuerdos lejanos.[NEWLINE][NEWLINE]Este escenario comienza con Roma ya en guerra con Cartago y Macedonia y Egipto con Persia. &#191;Puedes establecer una civilizaci&#243;n imperial y recompensar a tu pueblo con las comodidades de la vida, una vida llena de las alegr&#237;as de las bacanales?[NEWLINE][NEWLINE]Elecci&#243;n libre de l&#237;der.[NEWLINE]Mapa de Brettschmitt, escenario de Pie</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCENARIO_EASTERN_MED</Tag>
@@ -3986,11 +3962,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCENARIO_RISEOFEGYPT</Tag>
-		<English>It's the year 5000 BC. On fertile banks of the Nile the first foundations of a new civilization were set. But also on the coasts of the Eastern Mediterranean and the Aegean new civilizations are arising and in inland of Anatolia another power heads to a glorious future.[NEWLINE][NEWLINE]Created by Thorgal</English>
-		<French>Au 5&#232;me mill&#233;naire av. J.-C., sur les fertiles rives du Nil sont pos&#233;es les premi&#232;res pierres qui m&#232;neront &#224; la fondation d'une nouvelle civilisation. Mais une &#233;closion similaire a lieu sur les c&#244;tes orientales de la M&#233;diterran&#233;e et dans la mer Eg&#233;e, jusque dans les terres de l'Anatolie. Partout, de nouvelles cultures se fraient un chemin menant &#224; un avenir glorieux.[NEWLINE][NEWLINE]Cr&#233;&#233; par Thorgal</French>
-		<German>Wir schreiben das Jahr 5000 v. Chr. Am fruchtbaren Ufer des Nils wurden die ersten Grundsteine einer neuen Zivilisation gesetzt. Aber auch an den K&#252;sten des &#246;stlichen Mittelmeers und der &#196;g&#228;is entstehen neue Kulturen und im Innland Anatolien macht sich ein weiteres Volk auf den Weg in eine glorreiche Zukunft.[NEWLINE][NEWLINE]Erstellt von Thorgal</German>
-		<Italian>&#200; l'anno 5000 aC. Sulle fertili sponde del Nilo furono poste le prime fondamenta di una nuova civilt&#224;. Ma anche sulle coste del Mediterraneo orientale e dell'Egeo stanno sorgendo nuove civilt&#224; e nell'entroterra dell'Anatolia un'altra potenza si avvia verso un glorioso futuro.[NEWLINE][NEWLINE]Creato da Thorgal</Italian>
-		<Spanish>Es el a&#241;o 5000 a.C. En las f&#233;rtiles orillas del Nilo la primera fundaci&#243;n de una nueva civilizaci&#243;n se ha asentado. Pero tambi&#233;n en las costas orientales meditarr&#225;neas y en el Egeo, nuevas civilizaciones est&#225;n surgiendo. As&#237; como en una isla de Anatolia otro poder se dirige a un futuro glorioso.[NEWLINE][NEWLINE]Creado por Thorgal</Spanish>
+		<English>It's the year 5000 BC. On fertile banks of the Nile the first foundations of a new civilization were set. But also on the coasts of the Eastern Mediterranean and the Aegean new civilizations are arising and in inland of Anatolia another power heads to a glorious future.[NEWLINE][NEWLINE]Free choice of leader.[NEWLINE]Created by Thorgal</English>
+		<French>Au 5&#232;me mill&#233;naire av. J.-C., sur les fertiles rives du Nil sont pos&#233;es les premi&#232;res pierres qui m&#232;neront &#224; la fondation d'une nouvelle civilisation. Mais une &#233;closion similaire a lieu sur les c&#244;tes orientales de la M&#233;diterran&#233;e et dans la mer Eg&#233;e, jusque dans les terres de l'Anatolie. Partout, de nouvelles cultures se fraient un chemin menant &#224; un avenir glorieux.[NEWLINE][NEWLINE]Libre choix du chef.[NEWLINE]Cr&#233;&#233; par Thorgal</French>
+		<German>Wir schreiben das Jahr 5000 v. Chr. Am fruchtbaren Ufer des Nils wurden die ersten Grundsteine einer neuen Zivilisation gesetzt. Aber auch an den K&#252;sten des &#246;stlichen Mittelmeers und der &#196;g&#228;is entstehen neue Kulturen und im Innland Anatolien macht sich ein weiteres Volk auf den Weg in eine glorreiche Zukunft.[NEWLINE][NEWLINE]Freie Anf&#252;hrerwahl.[NEWLINE]Erstellt von Thorgal</German>
+		<Italian>&#200; l'anno 5000 aC. Sulle fertili sponde del Nilo furono poste le prime fondamenta di una nuova civilt&#224;. Ma anche sulle coste del Mediterraneo orientale e dell'Egeo stanno sorgendo nuove civilt&#224; e nell'entroterra dell'Anatolia un'altra potenza si avvia verso un glorioso futuro.[NEWLINE][NEWLINE]Libera scelta del leader.[NEWLINE]Creato da Thorgal</Italian>
+		<Spanish>Es el a&#241;o 5000 a.C. En las f&#233;rtiles orillas del Nilo la primera fundaci&#243;n de una nueva civilizaci&#243;n se ha asentado. Pero tambi&#233;n en las costas orientales meditarr&#225;neas y en el Egeo, nuevas civilizaciones est&#225;n surgiendo. As&#237; como en una isla de Anatolia otro poder se dirige a un futuro glorioso.[NEWLINE][NEWLINE]Elecci&#243;n libre de l&#237;der.[NEWLINE]Creado por Thorgal</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCENARIO_RISE_OF_GREECE</Tag>
@@ -4115,10 +4091,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ADUATUKER_ADJ</Tag>
 		<English>Aduatuc</English>
-		<French>Aduatuque</French>
-		<German>aduatukisch/e/r</German>
-		<Italian>aduatuco</Italian>
-		<Spanish>aduatuco</Spanish>
+		<French><Text>aduatuque:aduatuque:aduatuques:aduatuques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>aduatukisch:aduatukischen:aduatukische:aduatukischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>aduatuco:aduatuca:aduatuci:aduatuche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>aduatuco:aduatuca:aduatucos:aduatucas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ADUATUKER_LEADER</Tag>
@@ -4138,11 +4114,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ARECOMICER_ADJ</Tag>
-		<English>arecomic</English>
-		<French>arecomique</French>
-		<German>arecomicisch/e/r</German>
-		<Italian>arecomico</Italian>
-		<Spanish>arecomico</Spanish>
+		<English>Arecomican</English>
+		<French><Text>ar&#233;comique:ar&#233;comique:ar&#233;comiques:ar&#233;comiques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>arekomikisch:arekomikischen:arekomikische:arekomikischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>arecomico:arecomica:arecomici:arecomiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>arec&#243;mico:arec&#243;mica:arec&#243;micos:arec&#243;micas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ARECOMICER_LEADER</Tag>
@@ -4163,10 +4139,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ASTURIEN_ADJ</Tag>
 		<English>Asturian</English>
-		<French>Asturien</French>
-		<German>asturiansch/e/r</German>
-		<Italian>Asturiano</Italian>
-		<Spanish>Asturiano</Spanish>
+		<French><Text>asturien:asturienne:asturiens:asturiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>asturisch:asturischen:asturische:asturischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>asturiano:asturiana:asturiani:asturiane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>asturiano:asturiana:asturianos:asturianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ASTURIEN_LEADER</Tag>
@@ -4187,10 +4163,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ATREBATEN_ADJ</Tag>
 		<English>Atrebatian</English>
-		<French>atrebatien</French>
-		<German>atrebatisch/e/r</German>
-		<Italian>atrebatio</Italian>
-		<Spanish>atrebatio</Spanish>
+		<French><Text>atr&#233;bate:atr&#233;bate:atr&#233;bates:atr&#233;bates</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>atrebatisch:atrebatischen:atrebatische:atrebatischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>atrebate:atrebate:atrebati:atrebati</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>atr&#233;bate:atr&#233;bate:atr&#233;bates:atr&#233;bates</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ATREBATEN_LEADER</Tag>
@@ -4210,11 +4186,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_AULERKER_ADJ</Tag>
-		<English>Aulerkic</English>
-		<French>aulerkien</French>
-		<German>aulerkisch/e/r</German>
-		<Italian>aulerco</Italian>
-		<Spanish>aulerco</Spanish>
+		<English>Aulercan</English>
+		<French><Text>aulerque:aulerque:aulerques:aulerques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>aulerkisch:aulerkischen:aulerkische:aulerkischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>aulerco:aulerca:aulerci:aulerche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>aulerco:aulerca:aulercos:aulercas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_AULERKER_LEADER</Tag>
@@ -4227,10 +4203,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BATAVER_ADJ</Tag>
 		<English>Batavian</English>
-		<French>Batavique</French>
-		<German>bataverisch/e/r</German>
-		<Italian>batavio</Italian>
-		<Spanish>batavio</Spanish>
+		<French><Text>batave:batave:bataves:bataves</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>batavisch:batavischen:batavische:batavischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>batavo:batava:batavi:batave</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>b&#225;tavo:b&#225;tava:b&#225;tavos:b&#225;tavas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BATAVER_LEADER</Tag>
@@ -4250,11 +4226,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BELLOVAKER_ADJ</Tag>
-		<English>bellovakian</English>
-		<French>bellovacien</French>
-		<German>bellovakisch/e/r</German>
-		<Italian>bellovaci</Italian>
-		<Spanish>bellovaco</Spanish>
+		<English>Bellovacian</English>
+		<French><Text>bellovaque:bellovaque:bellovaques:bellovaques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>bellovakisch:bellovakischen:bellovakische:bellovakischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>bellovaco:bellovaca:bellovaci:bellovache</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>bel&#243;vaco:bel&#243;vaca:bel&#243;vacos:bel&#243;vacas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BELLOVAKER_LEADER</Tag>
@@ -4266,11 +4242,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BOIER_ADJ</Tag>
-		<English>boii</English>
-		<French>bo&#239;en</French>
-		<German>boiisch/e/r</German>
-		<Italian>boii</Italian>
-		<Spanish>boii</Spanish>
+		<English>Boian</English>
+		<French><Text>bo&#239;en:bo&#239;enne:bo&#239;ens:bo&#239;ennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>boisch:boischen:boische:boischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>boio:boia:boii:boie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>boio:boia:boios:boias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BOIER_LEADER</Tag>
@@ -4291,10 +4267,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BRUKTERER_ADJ</Tag>
 		<English>Bructeric</English>
-		<French>Bruct&#232;rien</French>
-		<German>brukterisch/e/r</German>
-		<Italian>bructerio</Italian>
-		<Spanish>br&#250;cterio</Spanish>
+		<French><Text>bruct&#232;re:bruct&#232;re:bruct&#232;res:bruct&#232;res</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>brukterisch:brukterischen:brukterische:brukterischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>bructero:bructera:bructeri:bructere</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>br&#250;ctero:br&#250;ctera:br&#250;cteros:br&#250;cteras</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_BRUKTERER_LEADER</Tag>
@@ -4314,11 +4290,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_CANTABRER_ADJ</Tag>
-		<English>cantabrian</English>
-		<French>cantabrien</French>
-		<German>Cantabrisch/e/r</German>
-		<Italian>cantabrio</Italian>
-		<Spanish>cantabrio</Spanish>
+		<English>Cantabrian</English>
+		<French><Text>cantabre:cantabre:cantabres:cantabres</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>kantabrisch:kantabrischen:kantabrische:kantabrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>cantabro:cantabra:cantabri:cantabre</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>c&#225;ntabro:c&#225;ntabra:c&#225;ntabros:c&#225;ntabras</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_CANTABRER_LEADER</Tag>
@@ -4339,18 +4315,18 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_CARNUTEN_ADJECTIVE</Tag>
 		<English>Carnutian</English>
-		<French>carnutian</French>
-		<German>carnutisch/e/r</German>
-		<Italian>carnuti</Italian>
-		<Spanish>carnutio</Spanish>
+		<French><Text>carnute:carnute:carnutes:carnutes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>carnutisch:carnutischen:carnutische:carnutischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>carnute:carnute:carnuti:carnuti</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>carnute:carnute:carnutes:carnutes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_CHATTEN_ADJ</Tag>
-		<English>chattic</English>
-		<French>chattes</French>
-		<German>chattisch/e/r</German>
-		<Italian>chattii</Italian>
-		<Spanish>chattii</Spanish>
+		<English>Chattian</English>
+		<French><Text>chattique:chattique:chattiques:chattiques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>chattisch:chattischen:chattische:chattischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>catto:catta:catti:catte</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>cato:cata:catos:catas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_CHATTEN_LEADER</Tag>
@@ -4362,11 +4338,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_DUMNON_ADJ</Tag>
-		<English>dumnonian</English>
-		<French>dumnonien</French>
-		<German>dumnonisch/e/r</German>
-		<Italian>dumnonio</Italian>
-		<Spanish>dumnonio</Spanish>
+		<English>Dumnonian</English>
+		<French><Text>dumnonien:dumnonienne:dumnoniens:dumnoniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>dumnonisch:dumnonischen:dumnonische:dumnonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>dumnonio:dumnonia:dumnoni:dumnonie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>dumnonio:dumnonia:dumnonios:dumnonias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_DUMNON_LEADER</Tag>
@@ -4387,10 +4363,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ILERGETES_ADJ</Tag>
 		<English>Ilergetian</English>
-		<French>Il&#233;rg&#233;tien</French>
-		<German>ilergetisch/e/r</German>
-		<Italian>Ilergetio</Italian>
-		<Spanish>Ilergetio</Spanish>
+		<French><Text>ilerg&#232;te:ilerg&#232;te:ilerg&#232;tes:ilerg&#232;tes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>ilergetisch:ilergetischen:ilergetische:ilergetischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ilergete:ilergete:ilergeti:ilergeti</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>ilergete:ilergete:ilergetes:ilergetes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_ILERGETES_LEADER</Tag>
@@ -4411,10 +4387,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_LEXOVIER_ADJ</Tag>
 		<English>Lexovian</English>
-		<French>lexovique</French>
-		<German>lexovisch/e/r</German>
-		<Italian>lexovio</Italian>
-		<Spanish>lexovio</Spanish>
+		<French><Text>lexovien:lexovienne:lexoviens:lexoviennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>lexovisch:lexovischen:lexovische:lexovischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>lexovio:lexovia:lexovi:lexovie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>lexovio:lexovia:lexovios:lexovias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_LEXOVIER_LEADER</Tag>
@@ -4443,10 +4419,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_MASSILIA_ADJ</Tag>
 		<English>Massilian</English>
-		<French>Massilien</French>
-		<German>massilianisch/e/r</German>
-		<Italian>massiliano</Italian>
-		<Spanish>massiliano</Spanish>
+		<French><Text>massaliote:massaliote:massaliotes:massaliotes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>massaliotisch:massaliotischen:massaliotische:massaliotischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>massaliota:massaliota:massalioti:massaliote</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>masaliota:masaliota:masaliotas:masaliotas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_MASSILIA_LEADER</Tag>
@@ -4466,11 +4442,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_MORINER_ADJ</Tag>
-		<English>Morin</English>
-		<French>morin</French>
-		<German>morinisch/e/r</German>
-		<Italian>morino</Italian>
-		<Spanish>morino</Spanish>
+		<English>Morinian</English>
+		<French><Text>morin:morine:morins:morines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>morinisch:morinischen:morinische:morinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>morino:morina:morini:morine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>morino:morina:morinos:morinas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_MORINER_LEADER</Tag>
@@ -4498,11 +4474,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_NORIKER_ADJECTIVE</Tag>
-		<English>noric</English>
-		<French>norician</French>
-		<German>Norikisch/e/r</German>
-		<Italian>norico</Italian>
-		<Spanish>norico</Spanish>
+		<English>Norican</English>
+		<French><Text>norique:norique:noriques:noriques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>norisch:norischen:norische:norischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>norico:norica:norici:noriche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>n&#243;rico:n&#243;rica:n&#243;ricos:n&#243;ricas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_NORIKER_LEADER</Tag>
@@ -4514,11 +4490,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_PICTONEN_ADJ</Tag>
-		<English>pictonian</English>
-		<French>pictonien</French>
-		<German>Piktonisch/e/r</German>
-		<Italian>pictonio</Italian>
-		<Spanish>pictonio</Spanish>
+		<English>Pictonian</English>
+		<French><Text>picton:pictonne:pictons:pictonnes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>piktonisch:piktonischen:piktonische:piktonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>pittone:pittone:pittoni:pittoni</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>pict&#243;n:pictona:pictones:pictonas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_PICTONEN_LEADER</Tag>
@@ -4530,11 +4506,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_RAETER_ADJ</Tag>
-		<English>raetic</English>
-		<French>raetique</French>
-		<German>raetisch/e/r</German>
-		<Italian>raeti</Italian>
-		<Spanish>raeti</Spanish>
+		<English>Raetian</English>
+		<French><Text>rh&#232;te:rh&#232;te:rh&#232;tes:rh&#232;tes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>r&#228;tisch:r&#228;tischen:r&#228;tische:r&#228;tischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>retico:retica:retici:retiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>r&#233;tico:r&#233;tica:r&#233;ticos:r&#233;ticas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_REMER</Tag>
@@ -4546,11 +4522,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_REMER_ADJ</Tag>
-		<English>Remerian</English>
-		<French>r&#233;meur</French>
-		<German>remerisch/e/r</German>
-		<Italian>remeii</Italian>
-		<Spanish>remeo</Spanish>
+		<English>Remian</English>
+		<French><Text>r&#232;me:r&#232;me:r&#232;mes:r&#232;mes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>remisch:remischen:remische:remischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>remo:rema:remi:reme</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>remo:rema:remos:remas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_REMER_LEADER</Tag>
@@ -4570,11 +4546,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_RUTENI_ADJ</Tag>
-		<English>Rutian</English>
-		<French>rutenique</French>
-		<German>rutenisch/e/r</German>
-		<Italian>ruteno</Italian>
-		<Spanish>ruteno</Spanish>
+		<English>Rutenian</English>
+		<French><Text>rut&#232;ne:rut&#232;ne:rut&#232;nes:rut&#232;nes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>rutenisch:rutenischen:rutenische:rutenischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>ruteno:rutena:ruteni:rutene</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>ruteno:rutena:rutenos:rutenas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_RUTENI_LEADER</Tag>
@@ -4594,11 +4570,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_SANTONEN_ADJ</Tag>
-		<English>Santon</English>
-		<French>Santonien</French>
-		<German>Santonisch/e/r</German>
-		<Italian>santono</Italian>
-		<Spanish>santono</Spanish>
+		<English>Santonian</English>
+		<French><Text>santon:santone:santons:santones</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>santonisch:santonischen:santonische:santonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>santone:santone:santoni:santoni</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>sant&#243;n:santona:santones:santonas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_SANTONEN_LEADER</Tag>
@@ -4618,11 +4594,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_SEGUSIAVI_ADJ</Tag>
-		<English>Segusiavic</English>
-		<French>Segusiavique</French>
-		<German>segusiavisch/e/r</German>
-		<Italian>Segusiavi</Italian>
-		<Spanish>Segusiavi</Spanish>
+		<English>Segusiavian</English>
+		<French><Text>s&#233;gusiave:s&#233;gusiave:s&#233;gusiaves:s&#233;gusiaves</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>segusiavisch:segusiavischen:segusiavische:segusiavischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>segusiavo:segusiava:segusiavi:segusiave</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>segusiavo:segusiava:segusiavos:segusiavas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_SEGUSIAVI_LEADER</Tag>
@@ -4642,11 +4618,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_SEQUAN_ADJECTIVE</Tag>
-		<English>sequan</English>
-		<French>s&#233;quane</French>
-		<German>sequanisch/e/r</German>
-		<Italian>sequano</Italian>
-		<Spanish>sequano</Spanish>
+		<English>Sequanian</English>
+		<French><Text>s&#233;quane:s&#233;quane:s&#233;quanes:s&#233;quanes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sequanisch:sequanischen:sequanische:sequanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>sequano:sequana:sequani:sequane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>secuano:secuana:secuanos:secuanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_SEQUAN_LEADER</Tag>
@@ -4674,11 +4650,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_TIGURIN_ADJ</Tag>
-		<English>Tigurin</English>
-		<French>tigurinien</French>
-		<German>Tigurinisch/e/r</German>
-		<Italian>tigurino</Italian>
-		<Spanish>tigurino</Spanish>
+		<English>Tigurine</English>
+		<French><Text>tigurin:tigurine:tigurins:tigurines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>tigurinisch:tigurinischen:tigurinische:tigurinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>tigurino:tigurina:tigurini:tigurine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>tigurino:tigurina:tigurinos:tigurinas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_TIGURIN_LEADER</Tag>
@@ -4691,10 +4667,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_TREVERER_ADJECTIVE</Tag>
 		<English>Treverian</English>
-		<French>Tr&#233;virien</French>
-		<German>treverisch/e/r</German>
-		<Italian>trevero</Italian>
-		<Spanish>trevero</Spanish>
+		<French><Text>tr&#233;vire:tr&#233;vire:tr&#233;vires:tr&#233;vires</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>treverisch:treverischen:treverische:treverischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>trevero:trevera:treveri:trevere</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>tr&#233;vero:tr&#233;vera:tr&#233;veros:tr&#233;veras</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_TREVERER_LEADER</Tag>
@@ -4714,11 +4690,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_TRIBOK_ADJECTIVE</Tag>
-		<English>tribocian</English>
-		<French>tribocien</French>
-		<German>tribokisch/e/r</German>
-		<Italian>tribocii</Italian>
-		<Spanish>tribocio</Spanish>
+		<English>Tribocian</English>
+		<French><Text>triboque:triboque:triboques:triboques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>tribokisch:tribokischen:tribokische:tribokischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>triboco:triboca:triboci:triboche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>triboco:triboca:tribocos:tribocas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_TRIBOK_LEADER</Tag>
@@ -4731,10 +4707,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VENETER_ADJECTIVE</Tag>
 		<English>Venetian</English>
-		<French>v&#233;n&#232;te</French>
-		<German>Venetisch/e/r</German>
-		<Italian>venetii</Italian>
-		<Spanish>venetii</Spanish>
+		<French><Text>v&#233;n&#232;te:v&#233;n&#232;te:v&#233;n&#232;tes:v&#233;n&#232;tes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>venetisch:venetischen:venetische:venetischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>veneto:veneta:veneti:venete</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>v&#233;neto:v&#233;neta:v&#233;netos:v&#233;netas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VENETICA</Tag>
@@ -4746,11 +4722,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VENETICA_ADJ</Tag>
-		<English>veneticai</English>
-		<French>veneticai</French>
-		<German>veneticaisch/e/r</German>
-		<Italian>veneticaii</Italian>
-		<Spanish>veneticaio</Spanish>
+		<English>Venetic</English>
+		<French><Text>v&#233;n&#233;tique:v&#233;n&#233;tique:v&#233;n&#233;tiques:v&#233;n&#233;tiques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>venetisch:venetischen:venetische:venetischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>venetico:venetica:venetici:venetiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>ven&#233;tico:ven&#233;tica:ven&#233;ticos:ven&#233;ticas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VENETICA_LEADER</Tag>
@@ -4771,10 +4747,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VERAGRER_ADJ</Tag>
 		<English>Veragrian</English>
-		<French>veragrique</French>
-		<German>veragrisch/e/r</German>
-		<Italian>veragrio</Italian>
-		<Spanish>veragrio</Spanish>
+		<French><Text>v&#233;ragre:v&#233;ragre:v&#233;ragres:v&#233;ragres</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>veragrisch:veragrischen:veragrische:veragrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>veragro:veragra:veragri:veragre</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>veragro:veragra:veragros:veragras</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VERAGRER_LEADER</Tag>
@@ -4794,11 +4770,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VOLCAE_ADJ</Tag>
-		<English>volcaeic</English>
-		<French>volcaeique</French>
-		<German>volcaeisch/e/r</German>
-		<Italian>volcaeio</Italian>
-		<Spanish>volcaeio</Spanish>
+		<English>Volcian</English>
+		<French><Text>volque:volque:volques:volques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>volcisch:volcischen:volcische:volcischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>volco:volca:volci:volche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>volco:volca:volcos:volcas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_VOLCAE_LEADER</Tag>
@@ -4818,11 +4794,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_WARNEN_ADJECTIVE</Tag>
-		<English>warnian</English>
-		<French>warnien</French>
+		<English>Varnian</English>
+		<French><Text>varne:varne:varnes:varnes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German>warnisch/e/r</German>
-		<Italian>warniano</Italian>
-		<Spanish>warniano</Spanish>
+		<Italian><Text>varno:varna:varni:varne</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>varno:varna:varnos:varnas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_CIV_WARNEN_LEADER</Tag>

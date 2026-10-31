@@ -24,6 +24,7 @@ import PAE_Cultivation
 import PAE_City
 import PAE_Unit
 import PAE_Sklaven
+import PAE_Disasters
 import PAE_Lists as L
 
 # TODO remove
@@ -242,6 +243,14 @@ class CvGameUtils:
 												gc.getInfoTypeForString("BONUS_IVORY"),
 												gc.getInfoTypeForString("BONUS_IVORY2")
 										]
+										# 7.19.2 Bauauftraege fuer Modernisierungen und Strassen
+										lImpBuilds = []
+										lRouteBuilds = []
+										for iBuild in range(gc.getNumBuildInfos()):
+												if gc.getBuildInfo(iBuild).getImprovement() != -1:
+														lImpBuilds.append(iBuild)
+												elif gc.getBuildInfo(iBuild).getRoute() != -1:
+														lRouteBuilds.append(iBuild)
 										for x in range(iMapW):
 												for y in range(iMapH):
 														loopPlot = gc.getMap().plot(x, y)
@@ -254,12 +263,18 @@ class CvGameUtils:
 																		eBonus = loopPlot.getBonusType(iPlayer)
 																		if eBonus != -1:
 																				iImprovement = loopPlot.getImprovementType()
-																				# or not loopPlot.isConnectedToCapital(iPlayer)
-																				if (iImprovement == -1 or
-																						not gc.getImprovementInfo(iImprovement).isImprovementBonusTrade(eBonus) and not gc.getImprovementInfo(iImprovement).isActsAsCity() or
-																						not loopPlot.isBonusNetwork(pPlayer.getTeam())
-																				):
-																						CyEngine().addColoredPlotAlt(loopPlot.getX(), loopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_HIGHLIGHT_TEXT", 1)
+																				# 7.19.2 nur markieren wenn die Einheit hier jetzt etwas Passendes bauen kann
+																				if iImprovement == -1 or not gc.getImprovementInfo(iImprovement).isImprovementBonusTrade(eBonus) and not gc.getImprovementInfo(iImprovement).isActsAsCity():
+																						for iBuild in lImpBuilds:
+																								if gc.getImprovementInfo(gc.getBuildInfo(iBuild).getImprovement()).isImprovementBonusTrade(eBonus) and pHeadSelectedUnit.canBuild(loopPlot, iBuild, False):
+																										CyEngine().addColoredPlotAlt(loopPlot.getX(), loopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_HIGHLIGHT_TEXT", 1)
+																										break
+																				elif not loopPlot.isBonusNetwork(iTeam):
+																						# 7.19.2 fehlende Strasse
+																						for iBuild in lRouteBuilds:
+																								if pHeadSelectedUnit.canBuild(loopPlot, iBuild, False):
+																										CyEngine().addColoredPlotAlt(loopPlot.getX(), loopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_HIGHLIGHT_TEXT", 1)
+																										break
 																				elif iImprovement == iCamp and eBonus not in lCampBonus:
 																						if loopPlot.getFeatureType() == gc.getInfoTypeForString("FEATURE_FOREST"):
 																								if pTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG")):
@@ -400,6 +415,26 @@ class CvGameUtils:
 																						if iImprovement == -1:
 																								CyEngine().addColoredPlotAlt(loopPlot.getX(), loopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_HIGHLIGHT_TEXT", 1)
 
+										# 7.19.2: Handelskarren / Karawane an Land: immer weisse Kreise auf aufgedeckten herrenlosen Ressourcen (moegliche Handelsposten).
+										# Stand vorher in einem eigenen elif weiter unten, das wegen dieses Zweigs nie erreicht wurde.
+										if iUnitType in L.LTradeUnits and pHeadSelectedUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+												iMapW = gc.getMap().getGridWidth()
+												iMapH = gc.getMap().getGridHeight()
+												iDarkIce = gc.getInfoTypeForString("FEATURE_DARK_ICE")
+												for x in range(iMapW):
+														for y in range(iMapH):
+																loopPlot = gc.getMap().plot(x, y)
+																if loopPlot is None or loopPlot.isNone():
+																		continue
+																if loopPlot.getFeatureType() == iDarkIce:
+																		continue
+																if loopPlot.isWater() or loopPlot.isPeak() or loopPlot.isCity():
+																		continue
+																if loopPlot.getOwner() != -1 or not loopPlot.isRevealed(iTeam, False):
+																		continue
+																if loopPlot.getBonusType(iTeam) != -1:
+																		CyEngine().addColoredPlotAlt(x, y, PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_WHITE", 1)
+
 										eBonus = CvUtil.getScriptData(pHeadSelectedUnit, ["b"], -1)
 										if eBonus != -1:  # and not gc.getActivePlayer().isOption(PlayerOptionTypes.PLAYEROPTION_NO_UNIT_RECOMMENDATIONS):
 											if eBonus in L.LBonusStratCultivatable:
@@ -452,24 +487,6 @@ class CvGameUtils:
 								# elif iUnitType == gc.getInfoTypeForString("UNIT_ELEFANT"):
 								#    eBonus = gc.getInfoTypeForString("BONUS_IVORY")
 								#    self.colorPlots4strategicBonus(pHeadSelectedUnit, eBonus)
-
-								# Handelskarren, Karawanen
-								elif iUnitType in L.LTradeUnits and pHeadSelectedUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
-										iMapW = gc.getMap().getGridWidth()
-										iMapH = gc.getMap().getGridHeight()
-										iDarkIce = gc.getInfoTypeForString("FEATURE_DARK_ICE")
-										for x in range(iMapW):
-												for y in range(iMapH):
-														loopPlot = gc.getMap().plot(x, y)
-														if loopPlot and not loopPlot.isNone():
-																if loopPlot.getFeatureType() == iDarkIce:
-																		continue
-																if loopPlot.isWater() or loopPlot.isPeak() or loopPlot.isCity():
-																		continue
-																if loopPlot.getOwner() != -1 or loopPlot.getBonusType(iPlayer) == -1:
-																		continue
-																if loopPlot.isActiveVisible(0) and (loopPlot.getImprovementType() == -1 or loopPlot.getImprovementType() != -1 and loopPlot.getOwner() == -1):
-																		CyEngine().addColoredPlotAlt(x, y, PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_WHITE", 1)
 
 								# Great General
 								elif iUnitType == gc.getInfoTypeForString("UNIT_GREAT_GENERAL"):
@@ -1092,7 +1109,12 @@ class CvGameUtils:
 
 				# PAE 7.17: Bauschutt
 				elif eBuilding == L.BUILDING_BAUSCHUTT:
-					if not pCity.isHasBuilding(L.BUILDING_CITY_RUINS):
+					if pCity.getNumRealBuilding(L.BUILDING_CITY_RUINS) == 0:
+						return True
+
+				# 7.19.2 Wunder wieder aufbauen
+				elif eBuilding == L.BUILDING_REPAIR_WONDER:
+					if not PAE_Disasters.getWonderRuins(pCity):
 						return True
 
 				# Buildings, die ihre notwendige Ressource im Stadtradius brauchen
@@ -1600,8 +1622,9 @@ class CvGameUtils:
 										lUnit.append(eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SUPPLY_FOOD")))
 
 								# Unit already exists
-								bUnit = False
 								for iUnit in lUnit:
+										# PAE 7.19.2: fuer jede Einheit neu pruefen (vorher wurde nach der ersten vorhandenen Einheit keine weitere mehr gebaut)
+										bUnit = False
 										if pCity.canTrain(iUnit, 0, 0):
 												# if there is a Unit, don't Build one
 												(pUnit, pIter) = pPlayer.firstUnit(False)
@@ -1791,6 +1814,55 @@ class CvGameUtils:
 														# Zuege immer verbrauchen (auch wenn kein Weg gefunden wurde), sonst ruft die DLL AI_update erneut auf
 														pUnit.finishMoves()
 														return True
+
+						# 7.19.2: Versorgungskarren, der keinem Stack angehoert: je Stadt hoechstens einer, keine Reserve.
+						# Ueberzaehlige fahren zur naechsten eigenen Stadt ohne Karren; gibt es keine, wird der Karren aufgeloest.
+						# Karren in einem Stack mit anderen Einheiten bleiben der DLL ueberlassen.
+						if iUnitType == gc.getInfoTypeForString("UNIT_SUPPLY_WAGON") and iOwner != iBarbarianPlayer and not pUnit.isCargo() and not pPlot.isWater():
+								pGroup = pUnit.getGroup()
+								bStack = False
+								lOtherWagons = []
+								for i in range(pGroup.getNumUnits()):
+										loopUnit = pGroup.getUnitAt(i)
+										if loopUnit.getUnitType() != iUnitType:
+												bStack = True
+												break
+										if loopUnit.getID() != pUnit.getID():
+												lOtherWagons.append(loopUnit)
+								if not bStack:
+										# Gruppen nur aus Karren lassen sich in Python nicht teilen: nur der Kopf bleibt
+										for loopUnit in lOtherWagons:
+												loopUnit.kill(True, -1)
+
+										# eigene Stadt ohne weiteren freien Karren: der Stadt-Karren, die DLL entscheidet weiter (z. B. Anschluss an einen Stack)
+										if pPlot.isCity() and pPlot.getOwner() == iOwner and not self.hasOtherFreeSupplyWagon(pPlot, pUnit, True):
+												return False
+
+										# sonst zur naechsten eigenen Stadt (gleiche Landmasse) ohne freien Karren
+										iX = pUnit.getX()
+										iY = pUnit.getY()
+										pTargetCity = None
+										iBestDist = -1
+										for loopCity in CvUtil.getCities(pOwner):
+												if loopCity.plot().getArea() != pPlot.getArea():
+														continue
+												if loopCity.getX() == iX and loopCity.getY() == iY:
+														continue
+												if self.hasOtherFreeSupplyWagon(loopCity.plot(), pUnit):
+														continue
+												iDist = plotDistance(iX, iY, loopCity.getX(), loopCity.getY())
+												if iBestDist == -1 or iDist < iBestDist:
+														iBestDist = iDist
+														pTargetCity = loopCity
+										if pTargetCity is not None:
+												pGroup.pushMission(MissionTypes.MISSION_MOVE_TO, pTargetCity.getX(), pTargetCity.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pTargetCity.plot(), pUnit)
+												if not pUnit.isDead():
+														pUnit.finishMoves()
+												return True
+
+										# alle Staedte haben schon einen Karren: aufloesen
+										pUnit.kill(True, -1)
+										return True
 
 						# Worker (771): Schürflager
 						#if iUnitType == gc.getInfoTypeForString("UNIT_WORKER"):
@@ -1987,6 +2059,10 @@ class CvGameUtils:
 										return True
 
 								#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "CultivationUnit: False", None, 2, None, ColorTypes(5), 0, 0, False, False)
+								# 7.19.2: Fuhrwerk ohne Bonus-Aufgabe: eines bleibt als Reserve, weitere beliefern eine Stadt mit Nahrung
+								if iUnitType == gc.getInfoTypeForString("UNIT_SUPPLY_FOOD"):
+										if self.doSupplyFood_AI(pUnit):
+												return True
 								if iUnitType != gc.getInfoTypeForString("UNIT_WORKBOAT") and not pUnit.plot().isCity():
 										pCity = PAE_Unit.getNearestCity(pUnit)
 										if pCity != None:
@@ -2052,16 +2128,7 @@ class CvGameUtils:
 								#pUnit.getGroup().pushMission(MissionTypes.MISSION_SKIP, 0, 0, 0, True, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
 								return False
 
-						# Supply waggon
-						if iUnitType == gc.getInfoTypeForString("UNIT_SUPPLY_FOOD"):
-								# Option: Stadt mit Nahrung versorgen
-								pCity = PAE_Unit.getNearestCity(pUnit)
-								if pCity != None and not pCity.isNone():
-										pUnit.getGroup().pushMoveToMission(pCity.getX(), pCity.getY())
-										if pUnit.getX() == pCity.getX() and pUnit.getY() == pCity.getY():
-												pCity.changeFood(PAE_Unit.getUnitSupplyFood())
-												pUnit.kill(True, -1)
-										return True
+						# 7.19.2: Fuhrwerk (Nahrung abliefern) jetzt in doSupplyFood_AI, nach der Bonusverbreitung
 
 						# 7.19.1: Praetorianer / Cohortes Urbanae bauen im Frieden ein Latifundium auf einer passenden Ressource im Stadtradius
 						# (wie beim Menschen: Einheit wird verbraucht, kostet Gold; KI behaelt 100 Gold Reserve)
@@ -2133,21 +2200,13 @@ class CvGameUtils:
 										return True
 
 						# Legion Kastell
-						# KI: immer, aber mit Kosten
-						# nie hoeher als Tribun/General
+						# KI: mit Kosten, wegen Reserve erst ab 50 Gold
+						# PAE 7.19.2: gleiche Bedingungen wie beim Menschen (PAE_Unit.canDoKastell: eigene Stadt mit Ausbildungslager/Militaerakademie, Legion bis Principales)
 						# Romans/Etruscans only
 						if iCivType == gc.getInfoTypeForString("CIVILIZATION_ROME") or iCivType == gc.getInfoTypeForString("CIVILIZATION_ETRUSCANS"):
-								if (pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_1")) and not
-										pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_15"))
-										or
-										pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_1")) and not
-										pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_10"))
-										):
-
-										# Kostet 25, aber wegen Reserve
-										if pOwner.getGold() > 50:
-												PAE_Unit.doKastell(iOwner, pUnit.getID())
-												return True
+								if pOwner.getGold() > 50 and PAE_Unit.canDoKastell(pUnit):
+										PAE_Unit.doKastell(iOwner, pUnit.getID())
+										return True
 
 						# Terrain Promos - Ausbildner / Trainer (in City)
 						lTrainerPromotions = [
@@ -3014,6 +3073,7 @@ class CvGameUtils:
 				# pPlot = argsList[0]
 				return True
 
+		# 7.19.2 wird nicht mehr aufgerufen, gleiche Logik in der DLL
 		def getUnitCostMod(self, argsList):
 				iPlayer, iUnit = argsList
 				iCostMod = -1  # Any value > 0 will be used
@@ -3045,6 +3105,17 @@ class CvGameUtils:
 								else:
 										iCostMod = 75
 				# --
+				# 7.19.2 Wunder wieder aufbauen kostet halb so viele Haemmer wie das Wunder
+				if iBuilding == L.BUILDING_REPAIR_WONDER and iPlayer != -1:
+						pCity = pPlayer.getCity(iCityID)
+						if not pCity.isNone():
+								lWonders = PAE_Disasters.getWonderRuins(pCity)
+								iBase = pPlayer.getBuildingProductionNeeded(iBuilding)
+								if lWonders and iBase > 0:
+										iMod = PAE_Disasters.getWonderRepairCost(iPlayer, lWonders[0]) * 100 / iBase
+										if iCostMod > 0:
+												iMod = iMod * iCostMod / 100
+										iCostMod = max(iMod, 2)
 				return iCostMod
 
 		def canUpgradeAnywhere(self, argsList):
@@ -3422,6 +3493,15 @@ class CvGameUtils:
 										return CyTranslator().getText("TXT_KEY_TRADE_ROUTE_ADVISOR_SCREEN", ())
 								if iData2 == 2:
 										return CyTranslator().getText("TXT_KEY_TRADE_ROUTE2_ADVISOR_SCREEN", ())
+								# 7.19.2 Klingelton zu Rundenbeginn
+								if iData2 == 3:
+										return CyTranslator().getText("TXT_KEY_PAE_END_TURN_SOUND", ())
+								# 7.19.2 Naechstes Zufallslied
+								if iData2 == 4:
+										import CvScreensInterface
+										if CvScreensInterface.mainInterface.bMusicOff:
+												return CyTranslator().getText("TXT_KEY_PAE_MUSIC_OFF", ())
+										return CyTranslator().getText("TXT_KEY_PAE_NEXT_MUSIC", ())
 
 						# Inquisitor
 						elif iData1 == 665:
@@ -3473,6 +3553,9 @@ class CvGameUtils:
 						elif iData1 == 677:
 								if iData2 == 1:
 										return CyTranslator().getText("TXT_KEY_MESSAGE_GOLDKARREN", ())
+								# 7.19.2 kein Regierungssitz
+								elif iData2 == 3:
+										return CyTranslator().getText("TXT_KEY_HELP_GOLDKARREN_NO_PALACE", ())
 								else:
 										return CyTranslator().getText("TXT_KEY_HELP_GOLDKARREN2GOVCENTER", ())
 
@@ -3544,7 +3627,15 @@ class CvGameUtils:
 
 						# Veteran -> Unit Upgrade eg. Principes + Hastati -> Triarii
 						elif iData1 == 705 and iData2 > -1:
-								return CyTranslator().getText("TXT_KEY_HELP_VETERAN2ELITE", (PyInfo.UnitInfo(iData2).getDescription(), gc.getUnitCombatInfo(PyInfo.UnitInfo(iData2).getUnitCombatType()).getDescription(), gc.getUnitInfo(iData2).getCombat(), gc.getUnitInfo(iData2).getMoves(), gc.getUnitInfo(iData2).getExtraCost()))
+								sText = CyTranslator().getText("TXT_KEY_HELP_VETERAN2ELITE", (PyInfo.UnitInfo(iData2).getDescription(), gc.getUnitCombatInfo(PyInfo.UnitInfo(iData2).getUnitCombatType()).getDescription(), gc.getUnitInfo(iData2).getCombat(), gc.getUnitInfo(iData2).getMoves(), gc.getUnitInfo(iData2).getExtraCost()))
+								# PAE 7.19.2: Hauptstadtpflicht
+								if iData2 in L.LCapitalPromoUpUnits:
+										sText += CyTranslator().getText("[NEWLINE][ICON_BULLET]", ()) + CyTranslator().getText("TXT_KEY_BUTTON_RANG_PROMO_UP3", ())
+								# PAE 7.19.2: fehlende Tech/Pferde
+								pUnit = CyInterface().getHeadSelectedUnit()
+								if pUnit is not None and not pUnit.isNone():
+										sText += PAE_Unit.getPromoReqText(pUnit, iData2)
+								return sText
 
 						# ID 706 PopUp Renegade City (keep or raze)
 
@@ -3790,13 +3881,26 @@ class CvGameUtils:
 						# 698 nur für die INFO (wird nicht im CvEventManager ausgeführt)
 						elif iData1 == 751 or iData1 == 698:
 								iPlayer = gc.getGame().getActivePlayer()
-								iUnit = gc.getPlayer(iPlayer).getUnit(iData2).getUnitType()
-								iNewUnit = PAE_Unit.getUpgradeUnit(iPlayer, iUnit)
+								# PAE 7.19.2: iData2 = Zieleinheit (vorher Unit-ID), die Einheit ist die ausgewaehlte
+								iUnit = -1
+								pUnit = CyInterface().getHeadSelectedUnit()
+								if pUnit is not None and not pUnit.isNone():
+										iUnit = pUnit.getUnitType()
+								iNewUnit = iData2
 
 								sText = u"<font=3>" + CyTranslator().getText("TXT_KEY_BUTTON_RANG_PROMO_UP", ()) + u"</font>"
 								sText += u"<font=2>" + CyTranslator().getText("TXT_KEY_BUTTON_RANG_PROMO_UP2", ()) + u"</font>"
 								if iNewUnit in L.LCapitalPromoUpUnits:
 										sText += CyTranslator().getText("[NEWLINE][ICON_BULLET]", ()) + u"<font=3>" + CyTranslator().getText("TXT_KEY_BUTTON_RANG_PROMO_UP3", ()) + u"</font>"
+
+								# PAE 7.19.2: ohne Einheit oder Ziel nur die Kopfzeilen
+								if iUnit == -1 or iNewUnit == -1:
+										return sText
+
+								# PAE 7.19.2: fehlende Tech/Pferde
+								sReq = PAE_Unit.getPromoReqText(pUnit, iNewUnit)
+								if sReq:
+										sText += u"<font=3>" + sReq + u"</font>"
 
 								sText += u"<font=2>"
 								if iUnit != -1 and iNewUnit != -1:
@@ -3964,7 +4068,7 @@ class CvGameUtils:
 										text += CyTranslator().getText("TXT_KEY_BUILD_CAMP_HUNTER", ())
 										return text
 								# Pfad / Path
-								elif iData == 4:
+								elif iData2 == 4:
 										return
 
 						# Gladiator: Gladiatorenschule bauen
@@ -4011,6 +4115,7 @@ class CvGameUtils:
 
 				return u""
 
+		# 7.19.2 wird nicht mehr aufgerufen, gleiche Logik in der DLL
 		def getUpgradePriceOverride(self, argsList):
 				iPlayer, iUnitID, iUnitTypeUpgrade = argsList
 
@@ -4252,6 +4357,92 @@ class CvGameUtils:
 				return False
 
 		# Religion des Missionars herausfinden
+		# 7.19.2: Fuhrwerk (UNIT_SUPPLY_FOOD) der KI, das gerade kein Bonusgut verbreiten kann.
+		# Das Fuhrwerk mit der kleinsten ID (ohne geladenes Bonusgut) bleibt als Reserve in einer Stadt.
+		# Jedes weitere beliefert eine zufaellige andere eigene Stadt derselben Landmasse mit Nahrung,
+		# Staedte ohne Nahrungsueberschuss werden bevorzugt. Das Ziel wird gemerkt (fx, fy).
+		def doSupplyFood_AI(self, pUnit):
+				iOwner = pUnit.getOwner()
+				pOwner = gc.getPlayer(iOwner)
+				pPlot = pUnit.plot()
+				iUnitType = pUnit.getUnitType()
+				
+				iReserveID = -1
+				(loopUnit, pIter) = pOwner.firstUnit(False)
+				while loopUnit:
+						if loopUnit.getUnitType() == iUnitType and not loopUnit.isDead() and int(CvUtil.getScriptData(loopUnit, ["b"], -1)) == -1:
+								if iReserveID == -1 or loopUnit.getID() < iReserveID:
+										iReserveID = loopUnit.getID()
+						(loopUnit, pIter) = pOwner.nextUnit(pIter, False)
+				
+				if pUnit.getID() == iReserveID:
+						if pPlot.isCity() and pPlot.getOwner() == iOwner:
+								pUnit.getGroup().pushMission(MissionTypes.MISSION_SKIP, 0, 0, 0, False, False, MissionAITypes.NO_MISSIONAI, pPlot, pUnit)
+								pUnit.finishMoves()
+								return True
+						pCity = PAE_Unit.getNearestCity(pUnit)
+						if pCity is not None:
+								pUnit.getGroup().pushMoveToMission(pCity.getX(), pCity.getY())
+								if not pUnit.isDead():
+										pUnit.finishMoves()
+								return True
+						return False
+				
+				# gemerktes Ziel noch gueltig?
+				pTarget = None
+				iX = int(CvUtil.getScriptData(pUnit, ["fx"], -1))
+				iY = int(CvUtil.getScriptData(pUnit, ["fy"], -1))
+				if iX != -1 and iY != -1:
+						loopPlot = gc.getMap().plot(iX, iY)
+						if loopPlot is not None and not loopPlot.isNone() and loopPlot.isCity() and loopPlot.getOwner() == iOwner:
+								pTarget = loopPlot.getPlotCity()
+				
+				if pTarget is None:
+						lAll = []
+						lNeed = []
+						for loopCity in CvUtil.getCities(pOwner):
+								if loopCity.getX() == pUnit.getX() and loopCity.getY() == pUnit.getY():
+										continue
+								if loopCity.plot().getArea() != pPlot.getArea():
+										continue
+								if CyMap().calculatePathDistance(pPlot, loopCity.plot()) == -1:
+										continue
+								lAll.append(loopCity)
+								if loopCity.foodDifference(True) <= 0:
+										lNeed.append(loopCity)
+						if lNeed:
+								lAll = lNeed
+						if lAll:
+								pTarget = lAll[CvUtil.myRandom(len(lAll), "doSupplyFood_AI")]
+								CvUtil.addScriptData(pUnit, "fx", pTarget.getX())
+								CvUtil.addScriptData(pUnit, "fy", pTarget.getY())
+						elif pPlot.isCity() and pPlot.getOwner() == iOwner:
+								# keine andere Stadt erreichbar: hier abliefern
+								pTarget = pPlot.getPlotCity()
+						else:
+								return False
+				
+				if pUnit.atPlot(pTarget.plot()):
+						pTarget.changeFood(PAE_Unit.getUnitSupplyFood())
+						pUnit.kill(True, -1)
+						return True
+				pUnit.getGroup().pushMoveToMission(pTarget.getX(), pTarget.getY())
+				if not pUnit.isDead():
+						pUnit.finishMoves()
+				return True
+
+		# 7.19.2: steht auf dem Feld ein anderer eigener Versorgungskarren, der keinem Stack angehoert?
+		# bLowerID: nur Karren mit kleinerer ID zaehlen (so bleibt von mehreren in einer Stadt genau der erste)
+		def hasOtherFreeSupplyWagon(self, pPlot, pUnit, bLowerID=False):
+				for k in range(pPlot.getNumUnits()):
+						loopUnit = pPlot.getUnit(k)
+						if loopUnit.getOwner() == pUnit.getOwner() and loopUnit.getUnitType() == pUnit.getUnitType() and loopUnit.getID() != pUnit.getID():
+								if bLowerID and loopUnit.getID() > pUnit.getID():
+										continue
+								if loopUnit.getGroup().getNumUnits() == 1:
+										return True
+				return False
+
 		def getUnitReligion(self, iUnitType):
 				if iUnitType == gc.getInfoTypeForString("UNIT_CELTIC_MISSIONARY"):
 						return 0
@@ -4342,6 +4533,9 @@ class CvGameUtils:
 								iVassalTeam = pVassal.getTeam()
 								pVassalTeam = gc.getTeam(iVassalTeam)
 								if pVassalTeam.isVassal(iPlayerTeam):
+										# PAE 7.19.2: Theokratie des Vasallen
+										if pVassal.isNoNonStateReligionSpread() and pVassal.getStateReligion() != iReligion:
+												continue
 										(loopCity, pIter) = pVassal.firstCity(False)
 										while loopCity:
 												if not loopCity.isNone():

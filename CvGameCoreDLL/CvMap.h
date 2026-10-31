@@ -106,6 +106,10 @@ public:
 	void updateMinOriginalStartDist(CvArea* pArea);										// Exposed to Python
 	void updateYield();
 
+	// 7.19.2 BBAI Gefahren-Cache
+	void invalidateIsActivePlayerNoDangerCache();
+	void invalidateIsTeamBorderCache(TeamTypes eTeam);
+
 	void verifyUnitValidPlot();
 
 	void combinePlotGroups(PlayerTypes ePlayer, CvPlotGroup* pPlotGroup1, CvPlotGroup* pPlotGroup2);	

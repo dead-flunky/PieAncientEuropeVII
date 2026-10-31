@@ -131,6 +131,7 @@ LGlobalTechs = []
 DCottages = {}
 DCottageDowngrade = {}
 LTraits = []
+LDoNotDestroy = []
 
 
 def init():
@@ -249,6 +250,7 @@ def init():
 		global DCottages
 		global DCottageDowngrade
 		global LTraits
+		global LDoNotDestroy
 
 		if gc.getInfoTypeForString("COLOR_EMPTY") == -1:
 			raise Exception("Called init() to early. getInfoTypeForString() returns -1.")
@@ -1350,10 +1352,10 @@ def init():
 		LBonusPlantation = []
 		LBonusLuxury = []
 		LBonusRarity = []
+		# 7.19.2: Banane ist handelbar
 		LBonusUntradeable = [
 			gc.getInfoTypeForString("BONUS_DEER"),
-			gc.getInfoTypeForString("BONUS_FISH"),
-			gc.getInfoTypeForString("BONUS_BANANA")
+			gc.getInfoTypeForString("BONUS_FISH")
 		]
 		LBonusCultivatableCoast = [
 			gc.getInfoTypeForString("BONUS_CRAB"),
@@ -1455,6 +1457,7 @@ def init():
 			(iRome, gc.getInfoTypeForString("UNIT_PRAETORIAN_RIDER"),   gc.getInfoTypeForString("UNIT_ROME_SCHOLAE"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(iRome, gc.getInfoTypeForString("UNIT_CLIBANARII_ROME"), gc.getInfoTypeForString("UNIT_ROME_SCHOLAE"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(iRome, gc.getInfoTypeForString("UNIT_CATAPHRACT_ROME"), gc.getInfoTypeForString("UNIT_ROME_SCHOLAE"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
+			# PAE 7.19.2: Bucellarii nur fuer Rom/Etrusker (Zeilen der anderen Voelker entfernt)
 			(iRome, gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(iRome, gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("UNIT_ROME_EXCUBITORES"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
@@ -1466,7 +1469,6 @@ def init():
 			(gc.getInfoTypeForString("CIVILIZATION_GREECE"), gc.getInfoTypeForString("UNIT_HOPLIT_2"), gc.getInfoTypeForString("UNIT_ELITE_HOPLIT"), gc.getInfoTypeForString("PROMOTION_RANG_GREEK_7")),
 			(gc.getInfoTypeForString("CIVILIZATION_GREECE"), gc.getInfoTypeForString("UNIT_ELITE_HOPLIT"), gc.getInfoTypeForString("UNIT_GREEK_STRATEGOS"), gc.getInfoTypeForString("PROMOTION_RANG_GREEK_10")),
 			(gc.getInfoTypeForString("CIVILIZATION_GREECE"), gc.getInfoTypeForString("UNIT_ARCHER_REFLEX_GREEK"), gc.getInfoTypeForString("UNIT_ARCHER_REFLEX_GREEK2"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
-			(gc.getInfoTypeForString("CIVILIZATION_GREECE"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_GREECE"), -2, gc.getInfoTypeForString("UNIT_GREEK_HIPPARCH"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_SPARTA"), gc.getInfoTypeForString("UNIT_HOPLIT"), gc.getInfoTypeForString("UNIT_HOPLIT_KALOS"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
@@ -1474,7 +1476,6 @@ def init():
 			(gc.getInfoTypeForString("CIVILIZATION_SPARTA"), -1, gc.getInfoTypeForString("UNIT_SPARTA_1"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(gc.getInfoTypeForString("CIVILIZATION_SPARTA"), gc.getInfoTypeForString("UNIT_SPARTA_1"), gc.getInfoTypeForString("UNIT_SPARTA_2"), gc.getInfoTypeForString("PROMOTION_RANG_SPARTA_4")),
 			(gc.getInfoTypeForString("CIVILIZATION_SPARTA"), gc.getInfoTypeForString("UNIT_SPARTA_2"), gc.getInfoTypeForString("UNIT_SPARTA_3"), gc.getInfoTypeForString("PROMOTION_RANG_SPARTA_7")),
-			(gc.getInfoTypeForString("CIVILIZATION_SPARTA"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_MACEDONIA"), gc.getInfoTypeForString("UNIT_ARCHER_REFLEX_GREEK"), gc.getInfoTypeForString("UNIT_ARCHER_REFLEX_GREEK2"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(gc.getInfoTypeForString("CIVILIZATION_MACEDONIA"), gc.getInfoTypeForString("UNIT_SCHILDTRAEGER"), gc.getInfoTypeForString("UNIT_HYPASPIST"), gc.getInfoTypeForString("PROMOTION_RANG_MACEDON_4")),
@@ -1488,7 +1489,6 @@ def init():
 			(gc.getInfoTypeForString("CIVILIZATION_MACEDONIA"), gc.getInfoTypeForString("UNIT_COMPANION_CAVALRY"), gc.getInfoTypeForString("UNIT_HORSEMAN_MACEDON3"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(gc.getInfoTypeForString("CIVILIZATION_MACEDONIA"), gc.getInfoTypeForString("UNIT_HORSEMAN_MACEDON3"), gc.getInfoTypeForString("UNIT_HORSEMAN_MACEDON4"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(gc.getInfoTypeForString("CIVILIZATION_MACEDONIA"), gc.getInfoTypeForString("UNIT_HORSEMAN_MACEDON4"), gc.getInfoTypeForString("UNIT_GREEK_HIPPARCH"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
-			(gc.getInfoTypeForString("CIVILIZATION_MACEDONIA"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_PERSIA"), gc.getInfoTypeForString("UNIT_UNSTERBLICH"), gc.getInfoTypeForString("UNIT_UNSTERBLICH_2"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_PERSIA"), -1, gc.getInfoTypeForString("UNIT_APFELTRAEGER"), gc.getInfoTypeForString("PROMOTION_RANG_PERSIA_5")),
@@ -1519,13 +1519,17 @@ def init():
 			(gc.getInfoTypeForString("CIVILIZATION_PHON"), gc.getInfoTypeForString("UNIT_CARTH_SACRED_BAND_HOPLIT"), gc.getInfoTypeForString("UNIT_CARTH_SACRED_BAND_HOPLIT2"), gc.getInfoTypeForString("PROMOTION_RANG_CARTHAGE_2")),
 			(gc.getInfoTypeForString("CIVILIZATION_PHON"), gc.getInfoTypeForString("UNIT_CARTH_SACRED_BAND_HOPLIT2"), gc.getInfoTypeForString("UNIT_CARTH_SACRED_BAND_OFFICER"), gc.getInfoTypeForString("PROMOTION_RANG_CARTHAGE_4")),
 			(-1,0,0,0),
+			# PAE 7.19.2: Assur-Zeilen korrigiert (vorher verrutscht: Turtanu -> Sa-resi fehlte, Sukallu -> Quradu schwaecher), Quradu als Veteranen-Belobigung
+			(gc.getInfoTypeForString("CIVILIZATION_ASSYRIA"), -1, gc.getInfoTypeForString("UNIT_ELITE_ASSUR"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_ASSYRIA"), -1, gc.getInfoTypeForString("UNIT_ASSUR_RANG1"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_3")),
-			(gc.getInfoTypeForString("CIVILIZATION_ASSYRIA"), gc.getInfoTypeForString("UNIT_ASSUR_RANG2"), gc.getInfoTypeForString("UNIT_ASSUR_RANG3"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_6")),
-			(gc.getInfoTypeForString("CIVILIZATION_ASSYRIA"), gc.getInfoTypeForString("UNIT_ASSUR_RANG3"), gc.getInfoTypeForString("UNIT_ELITE_ASSUR"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_10")),
+			(gc.getInfoTypeForString("CIVILIZATION_ASSYRIA"), gc.getInfoTypeForString("UNIT_ASSUR_RANG1"), gc.getInfoTypeForString("UNIT_ASSUR_RANG2"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_6")),
+			(gc.getInfoTypeForString("CIVILIZATION_ASSYRIA"), gc.getInfoTypeForString("UNIT_ASSUR_RANG2"), gc.getInfoTypeForString("UNIT_ASSUR_RANG3"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_10")),
 			(-1,0,0,0),
+			# PAE 7.19.2: Assur-Zeilen korrigiert (vorher verrutscht: Turtanu -> Sa-resi fehlte, Sukallu -> Quradu schwaecher), Quradu als Veteranen-Belobigung
+			(gc.getInfoTypeForString("CIVILIZATION_BABYLON"), -1, gc.getInfoTypeForString("UNIT_ELITE_ASSUR"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_BABYLON"), -1, gc.getInfoTypeForString("UNIT_ASSUR_RANG1"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_3")),
-			(gc.getInfoTypeForString("CIVILIZATION_BABYLON"), gc.getInfoTypeForString("UNIT_ASSUR_RANG2"), gc.getInfoTypeForString("UNIT_ASSUR_RANG3"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_6")),
-			(gc.getInfoTypeForString("CIVILIZATION_BABYLON"), gc.getInfoTypeForString("UNIT_ASSUR_RANG3"), gc.getInfoTypeForString("UNIT_ELITE_ASSUR"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_10")),
+			(gc.getInfoTypeForString("CIVILIZATION_BABYLON"), gc.getInfoTypeForString("UNIT_ASSUR_RANG1"), gc.getInfoTypeForString("UNIT_ASSUR_RANG2"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_6")),
+			(gc.getInfoTypeForString("CIVILIZATION_BABYLON"), gc.getInfoTypeForString("UNIT_ASSUR_RANG2"), gc.getInfoTypeForString("UNIT_ASSUR_RANG3"), gc.getInfoTypeForString("PROMOTION_RANG_ASSUR_10")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_SUMERIA"), -1, gc.getInfoTypeForString("UNIT_ELITE_SUMER"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_SUMERIA"), -1, gc.getInfoTypeForString("UNIT_SUMER_RANG1"), gc.getInfoTypeForString("PROMOTION_RANG_SUMER_4")),
@@ -1537,31 +1541,24 @@ def init():
 			(gc.getInfoTypeForString("CIVILIZATION_INDIA"), gc.getInfoTypeForString("UNIT_SCHILDTRAEGER"), gc.getInfoTypeForString("UNIT_INDIAN_NAYAR"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_DAKER"), gc.getInfoTypeForString("UNIT_SCHILDTRAEGER"), gc.getInfoTypeForString("UNIT_FUERST_DAKER"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
-			(gc.getInfoTypeForString("CIVILIZATION_DAKER"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_GERMANEN"), -1, gc.getInfoTypeForString("UNIT_STAMMESFUERST"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_GERMANEN"), gc.getInfoTypeForString("UNIT_SPEARMAN"), gc.getInfoTypeForString("UNIT_GERMAN_HARIER"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_GERMANEN"), gc.getInfoTypeForString("UNIT_AXEMAN2"), gc.getInfoTypeForString("UNIT_BERSERKER_GERMAN"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
-			(gc.getInfoTypeForString("CIVILIZATION_GERMANEN"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_GOTEN"), -1, gc.getInfoTypeForString("UNIT_STAMMESFUERST"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(gc.getInfoTypeForString("CIVILIZATION_GOTEN"), gc.getInfoTypeForString("UNIT_AXEMAN2"), gc.getInfoTypeForString("UNIT_BERSERKER_GERMAN"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
-			(gc.getInfoTypeForString("CIVILIZATION_GOTEN"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_VANDALS"), -1, gc.getInfoTypeForString("UNIT_STAMMESFUERST"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
-			(gc.getInfoTypeForString("CIVILIZATION_VANDALS"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_CELT"), -1, gc.getInfoTypeForString("UNIT_STAMMESFUERST"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
-			(gc.getInfoTypeForString("CIVILIZATION_CELT"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_GALLIEN"), -1, gc.getInfoTypeForString("UNIT_STAMMESFUERST"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
-			(gc.getInfoTypeForString("CIVILIZATION_GALLIEN"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_BRITEN"), gc.getInfoTypeForString("UNIT_SPEARMAN"), gc.getInfoTypeForString("UNIT_CELTIC_FIANNA"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(gc.getInfoTypeForString("CIVILIZATION_BRITEN"), -1, gc.getInfoTypeForString("UNIT_STAMMESFUERST"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(gc.getInfoTypeForString("CIVILIZATION_HUNNEN"), gc.getInfoTypeForString("UNIT_MONGOL_KESHIK"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN_HUN"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
-			(gc.getInfoTypeForString("CIVILIZATION_HUNNEN"), gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"), gc.getInfoTypeForString("UNIT_BUCELLARII"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
 			(-1,0,0,0),
 			(-2, gc.getInfoTypeForString("UNIT_HORSEMAN_ISLAM"), gc.getInfoTypeForString("UNIT_HORSEMAN_ISLAM2"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(-2, gc.getInfoTypeForString("UNIT_HORSEMAN_ISLAM2"), gc.getInfoTypeForString("UNIT_HORSEMAN_ISLAM_KALIF"), gc.getInfoTypeForString("PROMOTION_COMBAT5"))
@@ -1649,6 +1646,11 @@ def init():
 			gc.getInfoTypeForString("UNIT_LEGION_TRIBUN"),
 			gc.getInfoTypeForString("UNIT_ROME_SCHOLAE"),
 			gc.getInfoTypeForString("UNIT_ELITE_HOPLIT"),
+			# PAE 7.19.2: Strategos, Sparta_2/3 und Hypaspist2 angeglichen
+			gc.getInfoTypeForString("UNIT_GREEK_STRATEGOS"),
+			gc.getInfoTypeForString("UNIT_SPARTA_2"),
+			gc.getInfoTypeForString("UNIT_SPARTA_3"),
+			gc.getInfoTypeForString("UNIT_HYPASPIST2"),
 			gc.getInfoTypeForString("UNIT_HORSEMAN_MACEDON3"),
 			gc.getInfoTypeForString("UNIT_HORSEMAN_MACEDON4"),
 			gc.getInfoTypeForString("UNIT_HYPASPIST3"),
@@ -1660,6 +1662,7 @@ def init():
 			gc.getInfoTypeForString("UNIT_MOUNTED_SACRED_BAND_CARTHAGE"),
 			gc.getInfoTypeForString("UNIT_EGYPT_RANG_OFFICER"),
 			gc.getInfoTypeForString("UNIT_ASSUR_RANG2"),
+			gc.getInfoTypeForString("UNIT_ASSUR_RANG3"),  # PAE 7.19.2: Sukallu
 			gc.getInfoTypeForString("UNIT_ELITE_ASSUR"),
 			gc.getInfoTypeForString("UNIT_SUMER_RANG2"),
 			gc.getInfoTypeForString("UNIT_ELITE_SUMER"),
@@ -1791,6 +1794,24 @@ def init():
 			(2, gc.getInfoTypeForString("TRAIT_CREATIVE"), "Art/Interface/Buttons/Traits/button_trait_creative.dds"),
 			(2, gc.getInfoTypeForString("TRAIT_IMPERIALIST"), "Art/Interface/Buttons/Traits/button_trait_imperial.dds")
 		]
+		
+		LDoNotDestroy = [
+			gc.getInfoTypeForString("BUILDING_SIEDLUNG"),
+			gc.getInfoTypeForString("BUILDING_KOLONIE"),
+			gc.getInfoTypeForString("BUILDING_STADT"),
+			gc.getInfoTypeForString("BUILDING_PROVINZ"),
+			gc.getInfoTypeForString("BUILDING_METROPOLE"),
+			gc.getInfoTypeForString("BUILDING_CIVIL_WAR"),
+			gc.getInfoTypeForString("BUILDING_PLAGUE"),
+			gc.getInfoTypeForString("BUILDING_SEUCHE"),
+			gc.getInfoTypeForString("BUILDING_FIRE"),
+			gc.getInfoTypeForString("BUILDING_CITY_RUINS"),
+			gc.getInfoTypeForString("BUILDING_CITY_RUINS_WONDER"),
+			gc.getInfoTypeForString("BUILDING_TRAIT_MARITIME_GLOBAL"),
+			gc.getInfoTypeForString("BUILDING_TRAIT_CREATIVE_LOCAL"),
+			gc.getInfoTypeForString("BUILDING_TRAIT_CREATIVE_GLOBAL"),
+			gc.getInfoTypeForString("BUILDING_TRAIT_PHILOSOPHICAL_GLOBAL")
+		]
 
 		initConstants()
 
@@ -1810,7 +1831,7 @@ LConstantTags = (
 		"BUILDING_ACROPOLIS", "BUILDING_PALACE", "BUILDING_STADT", "BUILDING_BARRACKS", "BUILDING_AQUEDUCT",
 		"BUILDING_GREAT_WALL_GORGAN", "BUILDING_SCHMIEDE_BRONZE", "BUILDING_SCHMIEDE_MESSING",
 		"BUILDING_GOLDSCHMIED", "BUILDING_GUSS_IRON", "BUILDING_PALISADE", "BUILDING_REL_STEUER",
-		"BUILDING_BAUSCHUTT", "BUILDING_CITY_RUINS",
+		"BUILDING_BAUSCHUTT", "BUILDING_CITY_RUINS", "BUILDING_REPAIR_WONDER", "BUILDING_CITY_RUINS_WONDER",
 		"BUILDING_WINERY", "BUILDING_PAPYRUSPOST", "BUILDING_MUREX", "BUILDING_WINDOFEN_NATIONAL",
 		"BUILDING_GUSS_BLEI", "BUILDING_GUSS_COPPER", "BUILDING_GUSS_ZINN", "BUILDING_GUSS_ZINK",
 		"BUILDING_FURRIER", "BUILDING_MARMOR_WERKSTATT", "BUILDING_IVORY_MARKET",
@@ -1858,7 +1879,7 @@ def initConstants():
 				BUILDING_ACROPOLIS, BUILDING_PALACE, BUILDING_BARRACKS, BUILDING_AQUEDUCT,
 				BUILDING_GREAT_WALL_GORGAN, BUILDING_SCHMIEDE_BRONZE, BUILDING_SCHMIEDE_MESSING,
 				BUILDING_GOLDSCHMIED, BUILDING_GUSS_IRON, BUILDING_PALISADE, BUILDING_REL_STEUER,
-				BUILDING_BAUSCHUTT])
+				BUILDING_BAUSCHUTT, BUILDING_REPAIR_WONDER])
 
 		# Alle Einheiten mit Sonderregel in cannotTrain -> alle anderen sofort "baubar"
 		SSpecialUnits = set(LTradeUnits + LRammen + [UNIT_EMIGRANT, UNIT_SETTLER])

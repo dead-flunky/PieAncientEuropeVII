@@ -284,6 +284,7 @@ void CyGamePythonInterface()
 		.def("getPlayersInTurnOrder", &CyGame::getPlayersInTurnOrder, "list(int) (void) - Order of player ids if sequential turn option is active")
 		.def("swapTeamsInTurnOrder", &CyGame::swapTeamsInTurnOrder, "int (int iTeamA, int iTeamB) - Swap two team ids in movement order.")
 		.def("getTeamsInTurnOrder", &CyGame::getTeamsInTurnOrder, "list(int) (void) - Order of team ids if sequential turn option is active")
+		.def("doAIVictoryStrategyCut", &CyGame::doAIVictoryStrategyCut, "void () - 7.19.2 KI Siegstufen nach globaler Katastrophe neu")
 		;
 
 	python::class_<CyDeal>("CyDeal")

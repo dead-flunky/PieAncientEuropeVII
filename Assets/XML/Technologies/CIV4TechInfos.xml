@@ -19850,7 +19850,7 @@
 				<iCost>-1</iCost>
 				<iAdvancedStartCost>0</iAdvancedStartCost>
 				<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-				<Era>ERA_RENAISSANCE</Era>
+				<Era>ERA_ANCIENT</Era>
 				<FirstFreeUnitClass>NONE</FirstFreeUnitClass>
 				<iFeatureProductionModifier>0</iFeatureProductionModifier>
 				<iWorkerSpeedModifier>0</iWorkerSpeedModifier>

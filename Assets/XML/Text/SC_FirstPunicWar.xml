@@ -3,10 +3,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ALLOBROGES_ADJECTIVE</Tag>
 		<English>Allobrogan</English>
-		<French>Allobroge</French>
+		<French><Text>allobroge:allobroge:allobroges:allobroges</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>allobrogisch:allobrogischen:allobrogische:allobrogischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>allobrogo:allobroga:allobrogi:allobroge</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>al&#243;broge:al&#243;broges:al&#243;broges:al&#243;broges</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Spanish><Text>al&#243;broge:al&#243;broge:al&#243;broges:al&#243;broges</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ALLOBROGES_DESC</Tag>
@@ -28,9 +28,9 @@
 		<Tag>TXT_KEY_CIV_ARVERNI_ADJECTIVE</Tag>
 		<English>Arvernian</English>
 		<French><Text>arverne:arverne:arvernes:arvernes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>arvernisch/e/r</German>
-		<Italian>arverno</Italian>
-		<Spanish>arverno</Spanish>
+		<German><Text>arvernisch:arvernischen:arvernische:arvernischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>arverno:arverna:arverni:arverne</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>arverno:arverna:arvernos:arvernas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ARVERNI_DESC</Tag>
@@ -51,7 +51,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BOII_ADJECTIVE</Tag>
 		<English>Boian</English>
-		<French>Bo&#239;en</French>
+		<French><Text>bo&#239;en:bo&#239;enne:bo&#239;ens:bo&#239;ennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>boisch:boischen:boische:boischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>boio:boia:boii:boie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>boio:boia:boios:boias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -75,8 +75,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_BRUTTII_ET_LUCANI_ADJECTIVE</Tag>
 		<English>Bruttian</English>
-		<French>brutte</French>
-		<German><Text>bruttisch:bruttischen:bruttisches:bruttischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<French><Text>bruttien:bruttienne:bruttiens:bruttiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>bruttisch:bruttischen:bruttische:bruttischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>brucio:brucia:bruci:brucie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>brucio:brucia:brucios:brucias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
@@ -99,7 +99,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_CAPUA_ADJECTIVE</Tag>
 		<English>Capuan</English>
-		<French>Capoue</French>
+		<French><Text>capouan:capouane:capouans:capouanes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>capuanisch:capuanischen:capuanische:capuanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>capuano:capuana:capuani:capuane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>capuano:capuana:capuanos:capuanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -123,7 +123,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_EPEIROS_ADJECTIVE</Tag>
 		<English>Epirotian</English>
-		<French>epirotien</French>
+		<French><Text>&#233;pirote:&#233;pirote:&#233;pirotes:&#233;pirotes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>epirotisch:epirotischen:epirotische:epirotischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>epirote:epirota:epiroti:epirote</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>epirote:epirota:epirotes:epirotas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -147,7 +147,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_INSUBRES_ADJECTIVE</Tag>
 		<English>Insubrian</English>
-		<French>Insubres</French>
+		<French><Text>insubre:insubre:insubres:insubres</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>insubrisch:insubrischen:insubrische:insubrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>insubre:insubra:insubri:insubre</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>&#237;nsubre:&#237;nsubre:&#237;nsubres:&#237;nsubres</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -171,7 +171,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LIGURES_ADJECTIVE</Tag>
 		<English>Liguran</English>
-		<French>Ligurian</French>
+		<French><Text>ligure:ligure:ligures:ligures</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>ligurisch:ligurischen:ligurische:ligurischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>liguro:ligura:liguri:ligure</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>ligur:ligur:ligures:ligures</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -195,8 +195,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LUCANI_ADJECTIVE</Tag>
 		<English>Lucan</English>
-		<French>lucanienne</French>
-		<German><Text>lukanisch:lukanischen:lukanisches:lukanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<French><Text>lucanien:lucanienne:lucaniens:lucaniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>lukanisch:lukanischen:lukanische:lukanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>lucano:lucana:lucani:lucane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>lucano:lucana:lucanos:lucanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
@@ -219,7 +219,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MAGNA_GRAECIA_ADJECTIVE</Tag>
 		<English>Greek</English>
-		<French>grecien</French>
+		<French><Text>grec:grecque:grecs:grecques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>griechisch:griechischen:griechische:griechischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>greco:greca:grechi:greche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>greco:greca:grecos:grecas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -243,7 +243,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_MESSANA_ADJECTIVE</Tag>
 		<English>Mamertine</English>
-		<French>Prison Mamertine</French>
+		<French><Text>mamertin:mamertine:mamertins:mamertines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>mamertinisch:mamertinischen:mamertinische:mamertinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>mamertino:mamertina:mamertini:mamertine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>mamertino:mamertina:mamertinos:mamertinas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -267,8 +267,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SAMNITES_ADJECTIVE</Tag>
 		<English>Samnite</English>
-		<French>samnite</French>
-		<German><Text>samnitisch:samnitischen:samnitisches:samnitischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<French><Text>samnite:samnite:samnites:samnites</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>samnitisch:samnitischen:samnitische:samnitischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>sannita:sannita:sanniti:sannite</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>samnita:samnita:samnitas:samnitas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
@@ -291,10 +291,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SYRACUSAE_ADJECTIVE</Tag>
 		<English>Syracusian</English>
-		<French><Text>syracusain:syracusaine:syracusains:syracusaines</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>syrakusisch/e/r</German>
-		<Italian>siracusano</Italian>
-		<Spanish>siracusano</Spanish>
+		<French><Text>syracusain:syracusaine:syracusains:syracusaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>syrakusisch:syrakusischen:syrakusische:syrakusischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>siracusano:siracusana:siracusani:siracusane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>siracusano:siracusana:siracusanos:siracusanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SYRACUSAE_DESC</Tag>
@@ -315,8 +315,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_TARENTUM_ADJECTIVE</Tag>
 		<English>Tarentian</English>
-		<French>Tarentin</French>
-		<German><Text>tarentinisch:tarentinischen:tarentinisches:tarentischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<French><Text>tarentin:tarentine:tarentins:tarentines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>tarentinisch:tarentinischen:tarentinische:tarentinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>tarentino:tarentina:tarentini:tarentine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>tarentino:tarentina:tarentinos:tarentinas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
@@ -339,10 +339,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_VOCONTII_ADJECTIVE</Tag>
 		<English>Vocontian</English>
-		<French>Voconce</French>
+		<French><Text>voconce:voconce:voconces:voconces</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>vokontisch:vokontischen:vokontische:vokontischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>voconcio:voconcia:voconci:voconcie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>voconcio:voconcia:voconios:voconcias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Spanish><Text>voconcio:voconcia:voconcios:voconcias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_VOCONTII_DESC</Tag>
@@ -363,7 +363,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_WESTERN_GREEK_COLONIES_ADJECTIVE</Tag>
 		<English>Greek</English>
-		<French>Grec</French>
+		<French><Text>grec:grecque:grecs:grecques</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>griechisch:griechischen:griechische:griechischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>greco:greca:grechi:greche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>griego:griega:griegos:griegas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>

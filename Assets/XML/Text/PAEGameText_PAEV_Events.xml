@@ -1514,11 +1514,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_NO_WAR_2</Tag>
-		<English>Give the young warriors compensation so they can drown their frustrations in alcohol. (-30 [ICON_GOLD])</English>
-		<French>Donnez aux jeunes guerriers une compensation pour qu'ils puissent noyer leurs frustrations dans l'alcool. (-30 [ICON_GOLD])</French>
-		<German>Gebt den jungen Kriegern eine Entsch&#228;digung, sodass sie ihren Frust in Alkohol ertr&#228;nken k&#246;nnen. (-30 [ICON_GOLD])</German>
-		<Italian>Dai un compenso ai giovani guerrieri in modo che possano annegare le loro frustrazioni nell'alcool. (-30 [ICON_GOLD])</Italian>
-		<Spanish>Dales una compensaci&#243;n a los j&#243;venes guerreros para que puedan ahogar sus frustraciones en alcohol. (-30 [ICON_GOLD])</Spanish>
+		<English>Give the young warriors alcohol so they can drown their frustration in it. (-10 [ICON_GOLD])</English>
+		<French>Donnez de l'alcool aux jeunes guerriers pour qu'ils puissent y noyer leur frustration. (-10 [ICON_GOLD])</French>
+		<German>Gebt den jungen Kriegern Alkohol, damit sie ihren Frust darin ertr&#228;nken k&#246;nnen. (-10 [ICON_GOLD])</German>
+		<Italian>Date alcol ai giovani guerrieri, cos&#236; che possano annegarvi la loro frustrazione. (-10 [ICON_GOLD])</Italian>
+		<Spanish>Dad alcohol a los j&#243;venes guerreros para que puedan ahogar en &#233;l su frustraci&#243;n. (-10 [ICON_GOLD])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_NO_WAR_3</Tag>
@@ -1545,6 +1545,14 @@
 		<Spanish>D&#233;jalos vagar por las calles de la ciudad, frustrando y saqueando. (-50% [ICON_FOOD], -50% [ICON_PRODUCTION])</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_NO_WAR_6</Tag>
+		<English>Give the young warriors extra pay to take their minds off things. (-30 [ICON_GOLD])</English>
+		<French>Donnez une solde suppl&#233;mentaire aux jeunes guerriers pour qu'ils pensent &#224; autre chose. (-30 [ICON_GOLD])</French>
+		<German>Gebt den jungen Kriegern einen Extra-Sold, damit sie auf andere Gedanken kommen. (-30 [ICON_GOLD])</German>
+		<Italian>Date ai giovani guerrieri una paga extra, cos&#236; che pensino ad altro. (-30 [ICON_GOLD])</Italian>
+		<Spanish>Dad a los j&#243;venes guerreros una paga extra para que piensen en otra cosa. (-30 [ICON_GOLD])</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_NO_WAR_HELP1</Tag>
 		<English>[ICON_BULLET]A slave (unit) is consumed.</English>
 		<French>[ICON_BULLET]Un esclave (unit&#233;) est consomm&#233;.</French>
@@ -1554,11 +1562,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_NO_WAR_HELP2</Tag>
-		<English>[ICON_BULLET]The town must have a tavern or brewery or access to wine.</English>
-		<French>[ICON_BULLET]La ville doit avoir une taverne ou une brasserie ou avoir acc&#232;s au vin.</French>
-		<German>[ICON_BULLET]Die Stadt muss eine Braust&#228;tte oder Taverne besitzen oder Zugang zu Wein haben.</German>
-		<Italian>[ICON_BULLET]La citt&#224; deve avere una taverna o un birrificio o avere accesso al vino.</Italian>
-		<Spanish>[ICON_BULLET]El pueblo debe tener taberna o cervecer&#237;a o acceso al vino.</Spanish>
+		<English>[ICON_BULLET]The city must have a brewery or a tavern.</English>
+		<French>[ICON_BULLET]La ville doit avoir une brasserie ou une taverne.</French>
+		<German>[ICON_BULLET]Die Stadt muss eine Braust&#228;tte oder eine Taverne besitzen.</German>
+		<Italian>[ICON_BULLET]La citt&#224; deve avere un birrificio o una taverna.</Italian>
+		<Spanish>[ICON_BULLET]La ciudad debe tener una cervecer&#237;a o una taberna.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_NO_WAR_HELP3</Tag>

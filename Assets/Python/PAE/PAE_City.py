@@ -1986,6 +1986,15 @@ def doRenegadeCity(pCity, iNewOwner, LoserUnit):
 												text = "TXT_KEY_MESSAGE_RENEGADE_CITY_B_" + str(iRand)
 										CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText(text, (pCity.getName(), gc.getPlayer(iOldOwner).getCivilizationDescription(0), pNewOwner.getCivilizationShortDescription(0))), "", 0, button, ColorTypes(10), iX, iY, True, True)
 
+		# 7.19.2 Popup fuer den bisherigen Besitzer bei Rebellion, Kampf hat eigenes Popup
+		if iLoserID == -1 and gc.getPlayer(iOldOwner).isHuman():
+				if iOldOwner == gc.getGame().getActivePlayer():
+						CyAudioGame().Play2DSound('AS2D_REVOLTSTART')
+				popupInfo = CyPopupInfo()
+				popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
+				popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_RENEGADE_CITY_A", (pCity.getName(), gc.getPlayer(iOldOwner).getCivilizationDescription(0), pNewOwner.getCivilizationShortDescription(0))))
+				popupInfo.addPopup(iOldOwner)
+
 def AI_defendAndHire(pCity, iPlayer):
 		pPlayer = gc.getPlayer(iPlayer)
 		pTeam = gc.getTeam(pPlayer.getTeam())
@@ -3829,10 +3838,10 @@ def doSettledSlavesAndReservists(pCity):
 																iDone += 1
 
 										iNumRebels = 0
+										# 7.19.2: auch fuer Sklaven-Einheiten ohne angesiedelte Sklaven
+										iUnitType = PAE_Barbaren.getPartisan(pPlayer)
 										# SLAVE REVOLT (SKLAVENAUFSTAND)
 										if iCitySlaves > iCityGlads and iCitySlaves > 0:
-												iUnitType = PAE_Barbaren.getPartisan(pPlayer)
-
 												# Settled slaves
 												iNumRebels = CvUtil.myRandom(iCitySlaves - 1, "Settled slaves") + 1
 												iNumRebTmp = iNumRebels
@@ -3987,7 +3996,7 @@ def doSettledSlavesAndReservists(pCity):
 				if PAE_Christen.canSpreadChristentumOverall():
 						iRand = CvUtil.myRandom(20, "RELIGION_CHRISTIANITY")
 						if iRand == 1:
-								if not pCity.isHasReligion(iReligion):
+								if not pCity.isHasReligion(iReligion) and PAE_Christen.canSpreadReligion(pCity, iReligion):
 										pCity.setHasReligion(iReligion, 1, 1, 0)
 										if pPlayer.isHuman():
 												CyInterface().addMessage(iPlayer, True, 8, CyTranslator().getText("TXT_KEY_SLAVES_SPREAD_CHRISTIANITY", (pCity.getName(), )),
@@ -4466,7 +4475,7 @@ def doRefugeeToNeighborCity(pCity, iPreviousOwner, iNewOwner):
 																# Religion (ab PAE VII)
 																iReligion = getCityReligion(pCity)
 																if iReligion != -1:
-																	if not loopCity.isHasReligion(iReligion):
+																	if not loopCity.isHasReligion(iReligion) and PAE_Christen.canSpreadReligion(loopCity, iReligion):
 																		loopCity.setHasReligion(iReligion, 1, 1, 0)
 
 														# PAE Provinzcheck

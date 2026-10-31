@@ -805,11 +805,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DISASTER_DESTROYED_WONDER_ERDBEBEN</Tag>
-		<English>The wonder %s3 in the %s1 city of %s2 was destroyed by an earthquake!</English>
-		<French>Une merveille (%s3) a &#233;t&#233; d&#233;truite par un tremblement de terre dans la ville %s1:2 de %s2 !</French>
-		<German>Das Wunder %s3 in der %s1 Stadt %s2 wurde von einem Erdbeben zerst&#246;rt!</German>
-		<Italian>La meraviglia %s3 nella citt&#224; %s1 di %s2 &#232; stata rasa al suolo da un terremoto!</Italian>
-		<Spanish>&#161;La maravilla %s3 en la ciudad %s1:2 de %s2 fue destru&#237;da por un terremoto!</Spanish>
+		<English>A devastating earthquake shakes the %s1 city of %s2. The monumental %s3 was destroyed.</English>
+		<French>Un terrible tremblement de terre secoue la ville %s1:2 de %s2. L'&#233;difice monumental %s3 a &#233;t&#233; d&#233;truit.</French>
+		<German>Ein verheerendes Erdbeben ersch&#252;ttert die %s1 Stadt %s2. Das monumentale Bauwerk %s3 wurde zerst&#246;rt.</German>
+		<Italian>Un devastante terremoto scuote la citt&#224; %s1 di %s2. Il monumentale edificio %s3 &#232; stato distrutto.</Italian>
+		<Spanish>Un devastador terremoto sacude la ciudad %s1:2 de %s2. La monumental obra %s3 fue destruida.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DISASTER_DESTROYED_WONDER_KOMET</Tag>
@@ -7965,11 +7965,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_TECH</Tag>
-		<English>[H1]A request![\H1][NEWLINE]%s1_leader asks you, that you support %s2_civ_shortdesc technologically and requires the %s3_technology technology!</English>
-		<French>[H1]Une requ&#234;te ![\H1][NEWLINE]%s1_leader aimerait que vous aidiez les %s2_civ_shortdesc en partageant les secrets d'une technologie (%s3_technology) avec eux.</French>
-		<German>[H1]Eine Anfrage![\H1][NEWLINE]%s1_leader bittet Euch, dass Ihr %s2_civ_shortdesc technologisch zur Seite steht und verlangt nach der Technologie %s3_technology!</German>
-		<Italian>[H1]Una richiesta![\H1][NEWLINE]%s1_leader chiede il tuo supporto tecnologico per %s2_civ_shortdesc e richiede la tecnologia %s3_technology!</Italian>
-		<Spanish>[H1]&#161;Una petici&#243;n![\H1][NEWLINE]%s1_leader te pregunta, &#161;que si puedes ayudar a %s2_civ_shortdesc tecnol&#243;gicamente y requiere la tencnolog&#237;a %s3_technology!</Spanish>
+		<English>[H1]A request![\H1][NEWLINE]%s1_leader asks you, that you support %s2_civ_shortdesc technologically and requires the %s3_technology technology![NEWLINE][NEWLINE]Relations: %c5 %s6_attitude</English>
+		<French>[H1]Une requ&#234;te ![\H1][NEWLINE]%s1_leader aimerait que vous aidiez les %s2_civ_shortdesc en partageant les secrets d'une technologie (%s3_technology) avec eux.[NEWLINE][NEWLINE]Relations : %c5 %s6_attitude</French>
+		<German>[H1]Eine Anfrage![\H1][NEWLINE]%s1_leader bittet Euch, dass Ihr %s2_civ_shortdesc technologisch zur Seite steht und verlangt nach der Technologie %s3_technology![NEWLINE][NEWLINE]Beziehung: %c5 %s6_attitude</German>
+		<Italian>[H1]Una richiesta![\H1][NEWLINE]%s1_leader chiede il tuo supporto tecnologico per %s2_civ_shortdesc e richiede la tecnologia %s3_technology![NEWLINE][NEWLINE]Relazioni: %c5 %s6_attitude</Italian>
+		<Spanish>[H1]&#161;Una petici&#243;n![\H1][NEWLINE]%s1_leader te pregunta, &#161;que si puedes ayudar a %s2_civ_shortdesc tecnol&#243;gicamente y requiere la tencnolog&#237;a %s3_technology![NEWLINE][NEWLINE]Relaciones: %c5 %s6_attitude</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_TECH_2</Tag>

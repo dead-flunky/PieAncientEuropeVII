@@ -2792,7 +2792,7 @@ Battle on land:
 
 10) Flight: Each defeated unit has the chance to flee. Flight promotions increase the chance to escape. See below. Caution: units (chariots, ships) that flee during defense lose their load!
 
-11) Mounted units: see below
+11) Mounted units: can, among other things, dismount from their horses and fight as foot soldiers (no forest penalty), see below
 
 12) Defeated animals provide food (from Tech: Hunting). Domestizable animals (horses, camels, elephants) are captured as soon as their domestication has been investigated.
 
@@ -2930,7 +2930,7 @@ Combat sur terre :
 
 10) Fuite : Toute unit&#233; vaincue a une chance de fuir. La promotion Fuite am&#233;liore les chances de s'&#233;chapper. Voir ci-dessous. Avertissement : les unit&#233;s types chars ou navires qui fuient apr&#232;s avoir &#233;t&#233; attaqu&#233;es perdent leur chargement !
 
-11) Unit&#233;s mont&#233;es : voir ci-dessous
+11) Unit&#233;s mont&#233;es : peuvent, entre autres, descendre de cheval et combattre en tant que fantassins (aucun malus en for&#234;t), voir ci-dessous
 
 12) Les animaux tu&#233;s fournissent de la nourriture (Tech. : Chasse). Les animaux apprivoisables (chevaux, dromadaires, &#233;l&#233;phants) peuvent &#234;tre captur&#233;s d&#232;s que leur domestication a &#233;t&#233; d&#233;couverte.
 
@@ -3068,7 +3068,7 @@ Kampf zu Land:
 
 10) Flucht: Jede besiegte Einheit besitzt die Chance zu fliehen. Fluchtbef&#246;rderungen erh&#246;hen die Chance zur Flucht. Siehe unten. Achtung: Einheiten mit Ladung (Streitwagen, Schiffe) verlieren dabei ihre geladenen Einheiten!
 
-11) Berittene Einheiten: siehe unten
+11) Berittene Einheiten: k&#246;nnen unter anderem vom Pferd absteigen und als Fu&#223;soldat k&#228;mpfen (kein Waldmalus), siehe unten
 
 12) Besiegte Tiere liefern Nahrung (ab Tech: Jagd). Domestizierbare Tiere (Pferde, Kamele, Elefanten) werden eingefangen sobald man ihre Domestizierung erforscht hat.
 
@@ -3208,7 +3208,7 @@ Unit&#224;-Classifica esperienza[\LINK]
 
 10) Fuga: ogni unit&#224; sconfitta ha la possibilit&#224; di fuggire. Le promozioni sulle fughe aumentano le possibilit&#224; di fuga. Vedi sotto. Attenzione: le unit&#224; (carri, navi) che fuggono durante la difesa perdono il loro carico!
 
-11) Unit&#224; montate: vedi sotto
+11) Unit&#224; montate: possono, tra le altre cose, scendere da cavallo e combattere come fanti (nessun malus nei boschi), vedi sotto
 
 12) Gli animali sconfitti forniscono cibo (da Tech: Hunting). Gli animali domestici (cavalli, cammelli, elefanti) vengono catturati non appena viene scoperta la relativa tecnologia di addomesticamento.
 
@@ -3345,7 +3345,7 @@ Batallas terrestres:
 
 10) Huir: Toda unidad derrotada tiene una oportunidad de huir. Las promociones de huida aumentan la posibilidad de escapar. Ver m&#225;s abajo. Precauci&#243;n: &#161;las unidades (carros, barcos) que huyen defensivamente pierden toda su carga!
 
-11) Unidades montadas: ver m&#225;s abajo.
+11) Unidades montadas: Pueden, entre otras cosas, desmontar del caballo y luchar como soldados de infanter&#237;a (sin penalizaci&#243;n en bosques). ver m&#225;s abajo.
 
 12) Animales derrotados provisionan comida (desde la tecnolog&#237;a: Caza). Animales domesticables (caballos, camellos, elefantes), son capturados tan pronto como su domesticaci&#243;n ha sido investigada.
 
@@ -17000,6 +17000,27 @@ Lista gr&#225;fica de unidades: consulte el &#237;ndice de PEDIA en Veteranos y 
 [ICON_BULLET] The wonder Stonehenge can only be created by Britons
 [ICON_BULLET] The wonder Fortress of Sarmizegetusa can only be created by Dacians
 
+[H1]Destroyed wonders[\H1]
+[ICON_BULLET] Earthquakes and comets can destroy world wonders. The Pyramids are earthquake-proof.
+[ICON_BULLET] After the destruction you can rebuild the wonder immediately for gold (half of its cost), sell the remains for the same amount (the wonder is lost forever) or leave the ruins standing.
+[ICON_BULLET] Ruins of a world wonder do not decay. The build order "Rebuild wonder" costs half the production of the wonder.
+[ICON_BULLET] If the city is conquered, the new owner can rebuild the wonder.
+[ICON_BULLET] Nobody else can ever build a destroyed world wonder anew.
+
+[H1]Destroyed buildings of antiquity[\H1]
+[ICON_BULLET] Palace of Knossos (Labyrinth of Minos): earthquake around 1700 BC, final destruction by fire around 1450 BC
+[ICON_BULLET] Temple of Artemis at Ephesus: arson by Herostratus 356 BC, plundered by the Goths 262 AD
+[ICON_BULLET] Temple of Apollo at Delphi: destroyed by an earthquake 373 BC
+[ICON_BULLET] Helike: the Greek city sank in an earthquake and a flood wave 373 BC
+[ICON_BULLET] Colossus of Rhodes: toppled by an earthquake around 226 BC
+[ICON_BULLET] Carthaginian war harbour: destroyed by Rome 146 BC
+[ICON_BULLET] Colossi of Memnon: damaged by an earthquake 27 BC
+[ICON_BULLET] Statue of Zeus at Olympia: taken to Constantinople, burned there 475 AD. The Temple of Zeus fell in earthquakes 522 and 551 AD
+[ICON_BULLET] Circus Maximus: last games 549 AD under the Gothic king Totila, then it fell into ruin
+[ICON_BULLET] Colosseum: damaged by earthquakes 847 and 1349 AD
+[ICON_BULLET] Lighthouse of Alexandria: destroyed by earthquakes 1303 and 1323 AD
+[ICON_BULLET] Mausoleum at Halicarnassus: damaged by earthquakes from the 12th century, dismantled by the Knights of St John 1494 to 1522
+
 [H1]National wonders[\H1]
 [ICON_BULLET] Some national wonders need certain resources.
 [ICON_BULLET] The palace can be transferred to another city with a Great General</English>
@@ -17009,6 +17030,27 @@ Lista gr&#225;fica de unidades: consulte el &#237;ndice de PEDIA en Veteranos y 
 [ICON_BULLET] Certaines merveilles n&#233;cessitent l'acc&#232;s &#224; une ressource sp&#233;cifique
 [ICON_BULLET] La merveille Stonehenge ne peut &#234;tre cr&#233;&#233;e que par les Bretons
 [ICON_BULLET] La merveille Forteresse de Sarmizegetusa ne peut &#234;tre cr&#233;&#233;e que par les Daces
+
+[H1]Merveilles d&#233;truites[\H1]
+[ICON_BULLET] Les tremblements de terre et les com&#232;tes peuvent d&#233;truire des merveilles du monde. Les pyramides r&#233;sistent aux s&#233;ismes.
+[ICON_BULLET] Apr&#232;s la destruction, on peut reconstruire la merveille imm&#233;diatement contre de l'or (la moiti&#233; de son co&#251;t), vendre les vestiges pour le m&#234;me montant (la merveille est perdue pour toujours) ou laisser les ruines.
+[ICON_BULLET] Les ruines d'une merveille du monde ne disparaissent pas. L'ordre de construction "Reconstruire la merveille" co&#251;te la moiti&#233; de la production de la merveille.
+[ICON_BULLET] Si la ville est conquise, le nouveau propri&#233;taire peut reconstruire la merveille.
+[ICON_BULLET] Personne d'autre ne peut jamais reconstruire une merveille du monde d&#233;truite.
+
+[H1]&#201;difices d&#233;truits de l'Antiquit&#233;[\H1]
+[ICON_BULLET] Palais de Cnossos (Labyrinthe de Minos) : tremblement de terre vers 1700 av. J.-C., destruction d&#233;finitive par le feu vers 1450 av. J.-C.
+[ICON_BULLET] Temple d'Art&#233;mis &#224; &#201;ph&#232;se : incendi&#233; par &#201;rostrate en 356 av. J.-C., pill&#233; par les Goths en 262 ap. J.-C.
+[ICON_BULLET] Temple d'Apollon &#224; Delphes : d&#233;truit par un tremblement de terre en 373 av. J.-C.
+[ICON_BULLET] H&#233;lice : la cit&#233; grecque a &#233;t&#233; engloutie par un s&#233;isme et un raz-de-mar&#233;e en 373 av. J.-C.
+[ICON_BULLET] Colosse de Rhodes : renvers&#233; par un tremblement de terre vers 226 av. J.-C.
+[ICON_BULLET] Port militaire de Carthage : d&#233;truit par Rome en 146 av. J.-C.
+[ICON_BULLET] Colosses de Memnon : endommag&#233;s par un tremblement de terre en 27 av. J.-C.
+[ICON_BULLET] Statue de Zeus &#224; Olympie : emport&#233;e &#224; Constantinople et br&#251;l&#233;e en 475 ap. J.-C. Le temple de Zeus s'est effondr&#233; lors des s&#233;ismes de 522 et 551 ap. J.-C.
+[ICON_BULLET] Circus Maximus : derniers jeux en 549 ap. J.-C. sous le roi goth Totila, puis abandon
+[ICON_BULLET] Colis&#233;e : endommag&#233; par les tremblements de terre de 847 et 1349 ap. J.-C.
+[ICON_BULLET] Phare d'Alexandrie : d&#233;truit par les tremblements de terre de 1303 et 1323 ap. J.-C.
+[ICON_BULLET] Mausol&#233;e d'Halicarnasse : endommag&#233; par des s&#233;ismes &#224; partir du XIIe si&#232;cle, d&#233;mont&#233; par les Hospitaliers de 1494 &#224; 1522
 
 [H1]Merveilles nationales[\H1]
 [ICON_BULLET] Certaines merveilles nationales n&#233;cessitent l'acc&#232;s &#224; une ressource sp&#233;cifique
@@ -17021,27 +17063,90 @@ Lista gr&#225;fica de unidades: consulte el &#237;ndice de PEDIA en Veteranos y 
 [ICON_BULLET] Das Wunder Stonehenge kann nur von Britonen erstellt werden
 [ICON_BULLET] Das Wunder Festung von Sarmizegetusa kann nur von Dakern erstellt werden
 
+[H1]Zerst&#246;rte Wunder[\H1]
+[ICON_BULLET] Erdbeben und Kometen k&#246;nnen Weltwunder zerst&#246;ren. Die Pyramiden sind erdbebensicher.
+[ICON_BULLET] Nach der Zerst&#246;rung kann man das Wunder sofort mit Gold wieder aufbauen (die H&#228;lfte der Baukosten), die Reste f&#252;r den gleichen Betrag verkaufen (das Wunder ist dann f&#252;r immer verloren) oder die Ruinen stehen lassen.
+[ICON_BULLET] Ruinen eines Weltwunders verfallen nicht. Der Bauauftrag "Weltwunder wieder aufbauen" kostet die H&#228;lfte der H&#228;mmer des Wunders.
+[ICON_BULLET] Wird die Stadt erobert, kann der neue Besitzer das Wunder wieder aufbauen.
+[ICON_BULLET] Ein zerst&#246;rtes Weltwunder kann sonst niemand neu errichten.
+
+[H1]Zerst&#246;rte Bauwerke der Antike[\H1]
+[ICON_BULLET] Palast von Knossos (Labyrinth des Minos): Erdbeben um 1700 v. Chr., endg&#252;ltige Zerst&#246;rung durch Brand um 1450 v. Chr.
+[ICON_BULLET] Artemistempel von Ephesos: Brandstiftung durch Herostratos 356 v. Chr., Pl&#252;nderung durch die Goten 262 n. Chr.
+[ICON_BULLET] Apollontempel von Delphi: durch ein Erdbeben 373 v. Chr. zerst&#246;rt
+[ICON_BULLET] Helike: Die griechische Stadt versank 373 v. Chr. nach Erdbeben und Flutwelle im Meer
+[ICON_BULLET] Koloss von Rhodos: durch ein Erdbeben um 226 v. Chr. umgest&#252;rzt
+[ICON_BULLET] Karthagischer Kriegshafen: 146 v. Chr. von Rom zerst&#246;rt
+[ICON_BULLET] Memnonkolosse: durch ein Erdbeben 27 v. Chr. besch&#228;digt
+[ICON_BULLET] Zeusstatue von Olympia: nach Konstantinopel gebracht und dort 475 n. Chr. verbrannt. Der Zeustempel st&#252;rzte bei Erdbeben 522 und 551 n. Chr. ein
+[ICON_BULLET] Circus Maximus: letzte Spiele 549 n. Chr. unter dem Gotenk&#246;nig Totila, danach verfallen
+[ICON_BULLET] Kolosseum: durch Erdbeben 847 und 1349 n. Chr. besch&#228;digt
+[ICON_BULLET] Leuchtturm von Alexandria: durch Erdbeben 1303 und 1323 n. Chr. zerst&#246;rt
+[ICON_BULLET] Mausoleum von Halikarnassos: ab dem 12. Jahrhundert durch Erdbeben besch&#228;digt, 1494 bis 1522 von den Johannitern abgetragen
+
 [H1]Nationale Wunder[\H1]
 [ICON_BULLET] Einige Nationalwunder ben&#246;tigen bestimmte Ressourcen.
 [ICON_BULLET] Der Palast kann mit einem Gro&#223;en General in eine andere Stadt versetzt werden
 		</German>
 		<Italian>
-H1] Miracolo [\H1]
-[ICON_BULLET] Alcuni miracoli richiedono una certa religione in citt&#224;.
-[ICON_BULLET] Alcuni miracoli hanno bisogno di alcune risorse.
+[H1]Meraviglie[\H1]
+[ICON_BULLET] Alcune meraviglie richiedono una certa religione in citt&#224;.
+[ICON_BULLET] Alcune meraviglie hanno bisogno di alcune risorse.
 [ICON_BULLET] La meraviglia di Stonehenge pu&#242; essere creata solo dai britannici
-[ICON_BULLET] La meraviglia Fortezza di Sarmizegetusa pu&#242; essere creata solo da Daci
+[ICON_BULLET] La meraviglia Fortezza di Sarmizegetusa pu&#242; essere creata solo dai Daci
 
-[H1] Nazionale Meraviglie [\H1]
-[ICON_BULLET] Alcuni meraviglie nazionali richiedono determinate risorse.
+[H1]Meraviglie distrutte[\H1]
+[ICON_BULLET] Terremoti e comete possono distruggere le meraviglie del mondo. Le piramidi resistono ai terremoti.
+[ICON_BULLET] Dopo la distruzione si pu&#242; ricostruire subito la meraviglia pagando oro (met&#224; del suo costo), vendere i resti per la stessa somma (la meraviglia &#232; persa per sempre) o lasciare le rovine.
+[ICON_BULLET] Le rovine di una meraviglia del mondo non scompaiono. L'ordine di costruzione "Ricostruire la meraviglia" costa met&#224; della produzione della meraviglia.
+[ICON_BULLET] Se la citt&#224; viene conquistata, il nuovo proprietario pu&#242; ricostruire la meraviglia.
+[ICON_BULLET] Nessun altro pu&#242; mai costruire di nuovo una meraviglia del mondo distrutta.
+
+[H1]Edifici distrutti dell'antichit&#224;[\H1]
+[ICON_BULLET] Palazzo di Cnosso (Labirinto di Minosse): terremoto intorno al 1700 a.C., distruzione definitiva da incendio intorno al 1450 a.C.
+[ICON_BULLET] Tempio di Artemide a Efeso: incendiato da Erostrato nel 356 a.C., saccheggiato dai Goti nel 262 d.C.
+[ICON_BULLET] Tempio di Apollo a Delfi: distrutto da un terremoto nel 373 a.C.
+[ICON_BULLET] Elice: la citt&#224; greca sprofond&#242; in mare dopo un terremoto e un maremoto nel 373 a.C.
+[ICON_BULLET] Colosso di Rodi: abbattuto da un terremoto intorno al 226 a.C.
+[ICON_BULLET] Porto militare di Cartagine: distrutto da Roma nel 146 a.C.
+[ICON_BULLET] Colossi di Memnone: danneggiati da un terremoto nel 27 a.C.
+[ICON_BULLET] Statua di Zeus a Olimpia: portata a Costantinopoli e l&#236; bruciata nel 475 d.C. Il tempio di Zeus croll&#242; nei terremoti del 522 e 551 d.C.
+[ICON_BULLET] Circo Massimo: ultimi giochi nel 549 d.C. sotto il re goto Totila, poi abbandonato
+[ICON_BULLET] Colosseo: danneggiato dai terremoti dell'847 e del 1349 d.C.
+[ICON_BULLET] Faro di Alessandria: distrutto dai terremoti del 1303 e del 1323 d.C.
+[ICON_BULLET] Mausoleo di Alicarnasso: danneggiato da terremoti dal XII secolo, smontato dai Cavalieri di San Giovanni dal 1494 al 1522
+
+[H1]Meraviglie nazionali[\H1]
+[ICON_BULLET] Alcune meraviglie nazionali richiedono determinate risorse.
 [ICON_BULLET] Il palazzo pu&#242; essere trasferito in un'altra citt&#224; con un Grande Generale.
 		</Italian>
 		<Spanish>
 [H1]Maravillas[\H1]
 [ICON_BULLET] Algunas maravillas necesitan que est&#233; presente una determinada religi&#243;n en la ciudad.
-[ICON_BULLET] Algunas maravilla necesitan determinados recursos.
+[ICON_BULLET] Algunas maravillas necesitan determinados recursos.
 [ICON_BULLET] La maravilla Stonehenge solo puede ser creada por Bretones
 [ICON_BULLET] La maravilla Fortaleza de Sarmizegetusa solo puede ser creada por Dacios
+
+[H1]Maravillas destruidas[\H1]
+[ICON_BULLET] Los terremotos y los cometas pueden destruir maravillas del mundo. Las pir&#225;mides resisten los terremotos.
+[ICON_BULLET] Tras la destrucci&#243;n se puede reconstruir la maravilla de inmediato con oro (la mitad de su coste), vender los restos por la misma cantidad (la maravilla se pierde para siempre) o dejar las ruinas.
+[ICON_BULLET] Las ruinas de una maravilla del mundo no desaparecen. La orden de construcci&#243;n "Reconstruir la maravilla" cuesta la mitad de la producci&#243;n de la maravilla.
+[ICON_BULLET] Si la ciudad es conquistada, el nuevo propietario puede reconstruir la maravilla.
+[ICON_BULLET] Nadie m&#225;s puede volver a construir una maravilla del mundo destruida.
+
+[H1]Edificios destruidos de la Antig&#252;edad[\H1]
+[ICON_BULLET] Palacio de Cnosos (Laberinto de Minos): terremoto hacia 1700 a.C., destrucci&#243;n definitiva por incendio hacia 1450 a.C.
+[ICON_BULLET] Templo de Artemisa en &#201;feso: incendiado por Er&#243;strato en 356 a.C., saqueado por los godos en 262 d.C.
+[ICON_BULLET] Templo de Apolo en Delfos: destruido por un terremoto en 373 a.C.
+[ICON_BULLET] H&#233;lice: la ciudad griega se hundi&#243; en el mar tras un terremoto y un maremoto en 373 a.C.
+[ICON_BULLET] Coloso de Rodas: derribado por un terremoto hacia 226 a.C.
+[ICON_BULLET] Puerto militar de Cartago: destruido por Roma en 146 a.C.
+[ICON_BULLET] Colosos de Memn&#243;n: da&#241;ados por un terremoto en 27 a.C.
+[ICON_BULLET] Estatua de Zeus en Olimpia: llevada a Constantinopla y quemada all&#237; en 475 d.C. El templo de Zeus se derrumb&#243; en los terremotos de 522 y 551 d.C.
+[ICON_BULLET] Circo M&#225;ximo: &#250;ltimos juegos en 549 d.C. bajo el rey godo Totila, despu&#233;s qued&#243; en ruinas
+[ICON_BULLET] Coliseo: da&#241;ado por los terremotos de 847 y 1349 d.C.
+[ICON_BULLET] Faro de Alejandr&#237;a: destruido por los terremotos de 1303 y 1323 d.C.
+[ICON_BULLET] Mausoleo de Halicarnaso: da&#241;ado por terremotos desde el siglo XII, desmontado por los Caballeros de San Juan de 1494 a 1522
 
 [H1]Maravillas Nacionales[\H1]
 [ICON_BULLET] Algunas maravillas nacionales requieren determinados recursos.

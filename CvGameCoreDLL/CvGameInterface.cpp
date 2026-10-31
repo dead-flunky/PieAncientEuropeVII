@@ -43,7 +43,7 @@ void CvGame::updateColoredPlots()
 	}
 
 	lResult = 0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "updateColoredPlots", NULL, &lResult);
+	PAE_PYCALL(PYGameModule, "updateColoredPlots", NULL, &lResult);
 	if (lResult == 1)
 	{
 		return;
@@ -75,16 +75,16 @@ void CvGame::updateColoredPlots()
 					}
 					if (bStartingPlot)
 					{
-						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 					}
 					else if (GET_PLAYER(getActivePlayer()).AI_isPlotCitySite(pLoopPlot))
 					{
-						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 					}
 
 					if (pLoopPlot->isRevealed(getActiveTeam(), false))
 					{
-						NiColorA color(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_WHITE")).getColor());
+						NiColorA color(GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_WHITE")).getColor());
 						color.a = 0.4f;
 						gDLL->getEngineIFace()->fillAreaBorderPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, AREA_BORDER_LAYER_CITY_RADIUS);
 					}
@@ -108,7 +108,7 @@ void CvGame::updateColoredPlots()
 
 					if (pLoopPlot != NULL)
 					{
-						NiColorA color(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_WHITE")).getColor());
+						NiColorA color(GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_WHITE")).getColor());
 						color.a = 0.7f;
 						gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_BASE);
 					}
@@ -130,7 +130,7 @@ void CvGame::updateColoredPlots()
 
 					if (pRallyPlot != NULL)
 					{
-						gDLL->getEngineIFace()->addColoredPlot(pRallyPlot->getX_INLINE(), pRallyPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_BASE);
+						gDLL->getEngineIFace()->addColoredPlot(pRallyPlot->getX_INLINE(), pRallyPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_YELLOW")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_BASE);
 					}
 				}
 			}
@@ -150,7 +150,7 @@ void CvGame::updateColoredPlots()
 					{
 						if (pLoopPlot->getWorkingCity() != NULL)
 						{
-							NiColorA color(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")/*(GC.getPlayerColorInfo(GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getPlayerColor()).getColorTypePrimary())*/).getColor());
+							NiColorA color(GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT")/*(GC.getPlayerColorInfo(GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getPlayerColor()).getColorTypePrimary())*/).getColor());
 							color.a = 1.0f;
 							gDLL->getEngineIFace()->fillAreaBorderPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, AREA_BORDER_LAYER_CITY_RADIUS);
 						}
@@ -188,7 +188,7 @@ void CvGame::updateColoredPlots()
 						{
 							if (plotDistance(pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iMaxAirRange)
 							{
-								NiColorA color(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW")).getColor());
+								NiColorA color(GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_YELLOW")).getColor());
 								color.a = 0.5f;
 								gDLL->getEngineIFace()->fillAreaBorderPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, AREA_BORDER_LAYER_RANGED);
 							}
@@ -212,7 +212,7 @@ void CvGame::updateColoredPlots()
 						{
 							if (pHeadSelectedUnit->plot()->canSeePlot(pTargetPlot, pHeadSelectedUnit->getTeam(), iRange, pHeadSelectedUnit->getFacingDirection(true)))
 							{
-								NiColorA color(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW")).getColor());
+								NiColorA color(GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_YELLOW")).getColor());
 								color.a = 0.5f;
 								gDLL->getEngineIFace()->fillAreaBorderPlot(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), color, AREA_BORDER_LAYER_RANGED);
 							}
@@ -237,19 +237,35 @@ void CvGame::updateColoredPlots()
 						if (pHeadSelectedUnit->AI_bestCityBuild(pCity, &pBestPlot))
 						{
 							FAssert(pBestPlot != NULL);
-							gDLL->getEngineIFace()->addColoredPlot(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+							gDLL->getEngineIFace()->addColoredPlot(pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 
 							if (pHeadSelectedUnit->AI_bestCityBuild(pCity, &pNextBestPlot, NULL, pBestPlot))
 							{
 								FAssert(pNextBestPlot != NULL);
-								gDLL->getEngineIFace()->addColoredPlot(pNextBestPlot->getX_INLINE(), pNextBestPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+								gDLL->getEngineIFace()->addColoredPlot(pNextBestPlot->getX_INLINE(), pNextBestPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 							}
 						}
 					}
 				}
 			}
 
-			iRange = 4;
+			// 7.19.2: nach dem Laden gilt bis zum Beginn der eigenen Runde die gespeicherte Liste der Stadtplaetze,
+			// deshalb beim ersten Auswaehlen eines Siedlers je Runde neu berechnen, nicht im Netzwerkspiel wegen Asynchronitaet
+			if (pHeadSelectedUnit->isFound() && !isNetworkMultiPlayer())
+			{
+				static int s_iFoundUpdateTurn = -1;
+				static int s_iFoundUpdatePlayer = -1;
+				CvPlayerAI& kFoundPlayer = GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE());
+				if (s_iFoundUpdateTurn != getGameTurn() || s_iFoundUpdatePlayer != (int)pHeadSelectedUnit->getOwnerINLINE())
+				{
+					s_iFoundUpdateTurn = getGameTurn();
+					s_iFoundUpdatePlayer = pHeadSelectedUnit->getOwnerINLINE();
+					kFoundPlayer.AI_updateFoundValues();
+				}
+			}
+
+			// 7.19.2: Siedler sehen Stadtplatz-Vorschlaege im groesseren Umkreis (vorher 4)
+			iRange = pHeadSelectedUnit->isFound() ? 7 : 4;
 
 			for (iDX = -(iRange); iDX <= iRange; iDX++)
 			{
@@ -265,7 +281,7 @@ void CvGame::updateColoredPlots()
 							{
 								if (GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).AI_isPlotCitySite(pLoopPlot))
 								{
-									gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+									gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 								}
 							}
 							if (plotDistance(pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iRange)
@@ -276,7 +292,7 @@ void CvGame::updateColoredPlots()
 									{
 										if (pLoopPlot->isRevealedGoody(pHeadSelectedUnit->getTeam()))
 										{
-											gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+											gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT")).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 										}
 									}
 								}
@@ -341,7 +357,7 @@ void CvGame::updateBlockadedPlots()
 
 		if (pLoopPlot->getBlockadedCount(getActiveTeam()) > 0 && pLoopPlot->isRevealed(getActiveTeam(), false))
 		{
-			NiColorA color(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString("COLOR_BLACK")).getColor());
+			NiColorA color(GC.getColorInfo((ColorTypes)PAE_INFO_TYPE("COLOR_BLACK")).getColor());
 			color.a = 0.35f;
 			gDLL->getEngineIFace()->fillAreaBorderPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), color, AREA_BORDER_LAYER_BLOCKADED);
 		}
@@ -844,7 +860,7 @@ void CvGame::selectionListMove(CvPlot* pPlot, bool bAlt, bool bShift, bool bCtrl
 	argsList.add(bShift);
 	argsList.add(bCtrl);
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotSelectionListMove", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "cannotSelectionListMove", argsList.makeFunctionArgs(), &lResult);
 	delete pyPlot;	// python fxn must not hold on to this pointer 
 	if (lResult == 1)
 	{
@@ -912,7 +928,7 @@ void CvGame::selectionListGameNetMessage(int eMessage, int iData2, int iData3, i
 	argsList.add(bAlt);
 	argsList.add(bShift);
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotSelectionListGameNetMessage", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "cannotSelectionListGameNetMessage", argsList.makeFunctionArgs(), &lResult);
 	if (lResult == 1)
 	{
 		return;
@@ -1050,7 +1066,7 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible, bool
 		argsList.add(iAction);
 		argsList.add(bTestVisible);
 		long lResult=0;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotHandleAction", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "cannotHandleAction", argsList.makeFunctionArgs(), &lResult);
 		delete pyPlot;	// python fxn must not hold on to this pointer 
 		if (lResult == 1)
 		{
@@ -1225,7 +1241,7 @@ bool CvGame::canDoControl(ControlTypes eControl) const
 	CyArgsList argsList;
 	argsList.add(eControl);
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotDoControl", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "cannotDoControl", argsList.makeFunctionArgs(), &lResult);
 	if (lResult == 1)
 	{
 		return false;
@@ -1601,7 +1617,7 @@ void CvGame::doControl(ControlTypes eControl)
 		break;
 
 	case CONTROL_OPTIONS_SCREEN:
-		gDLL->getPythonIFace()->callFunction("CvScreensInterface", "showOptionsScreen");
+		PAE_PYCALL("CvScreensInterface", "showOptionsScreen");
 		break;
 
 	case CONTROL_RETIRE:
@@ -1682,39 +1698,39 @@ void CvGame::doControl(ControlTypes eControl)
 		break;
 
 	case CONTROL_CIVILOPEDIA:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "pediaShow");
+		PAE_PYCALL(PYScreensModule, "pediaShow");
 		break;
 
 	case CONTROL_RELIGION_SCREEN:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showReligionScreen");
+		PAE_PYCALL(PYScreensModule, "showReligionScreen");
 		break;
 
 	case CONTROL_CORPORATION_SCREEN:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showCorporationScreen");
+		PAE_PYCALL(PYScreensModule, "showCorporationScreen");
 		break;
 
 	case CONTROL_CIVICS_SCREEN:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showCivicsScreen");
+		PAE_PYCALL(PYScreensModule, "showCivicsScreen");
 		break;
 
 	case CONTROL_FOREIGN_SCREEN:
 		{
 			CyArgsList argsList;
 			argsList.add(-1);
-			gDLL->getPythonIFace()->callFunction(PYScreensModule, "showForeignAdvisorScreen", argsList.makeFunctionArgs());
+			PAE_PYCALL(PYScreensModule, "showForeignAdvisorScreen", argsList.makeFunctionArgs());
 		}
 		break;
 
 	case CONTROL_FINANCIAL_SCREEN:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showFinanceAdvisor");
+		PAE_PYCALL(PYScreensModule, "showFinanceAdvisor");
 		break;
 
 	case CONTROL_MILITARY_SCREEN:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showMilitaryAdvisor");
+		PAE_PYCALL(PYScreensModule, "showMilitaryAdvisor");
 		break;
 
 	case CONTROL_TECH_CHOOSER:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showTechChooser");
+		PAE_PYCALL(PYScreensModule, "showTechChooser");
 		break;
 
 	case CONTROL_TURN_LOG:
@@ -1742,12 +1758,12 @@ void CvGame::doControl(ControlTypes eControl)
 		{
 			CyArgsList argsList;
 			argsList.add(-1);
-			gDLL->getPythonIFace()->callFunction(PYScreensModule, "showDomesticAdvisor", argsList.makeFunctionArgs());
+			PAE_PYCALL(PYScreensModule, "showDomesticAdvisor", argsList.makeFunctionArgs());
 		}
 		break;
 
 	case CONTROL_VICTORY_SCREEN:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showVictoryScreen");
+		PAE_PYCALL(PYScreensModule, "showVictoryScreen");
 		break;
 
 	case CONTROL_INFO:
@@ -1755,7 +1771,7 @@ void CvGame::doControl(ControlTypes eControl)
 			CyArgsList args;
 			args.add(0);
 			args.add(getGameState() == GAMESTATE_ON ? 0 : 1);
-			gDLL->getPythonIFace()->callFunction(PYScreensModule, "showInfoScreen", args.makeFunctionArgs());
+			PAE_PYCALL(PYScreensModule, "showInfoScreen", args.makeFunctionArgs());
 		}
 		break;
 
@@ -1787,7 +1803,7 @@ void CvGame::doControl(ControlTypes eControl)
 		{
 			CyArgsList args;
 			args.add(true);
-			gDLL->getPythonIFace()->callFunction(PYScreensModule, "showHallOfFame", args.makeFunctionArgs());
+			PAE_PYCALL(PYScreensModule, "showHallOfFame", args.makeFunctionArgs());
 		}
 		break;
 
@@ -1808,7 +1824,7 @@ void CvGame::doControl(ControlTypes eControl)
 		break;
 
 	case CONTROL_ESPIONAGE_SCREEN:
-		gDLL->getPythonIFace()->callFunction(PYScreensModule, "showEspionageAdvisor");
+		PAE_PYCALL(PYScreensModule, "showEspionageAdvisor");
 		break;
 
 	case CONTROL_FREE_COLONY:
@@ -2207,7 +2223,7 @@ CvPlot* CvGame::getNewHighlightPlot() const
 		bool bOK = false;
 		CyArgsList argsList;
 		argsList.add(0);
-		bOK = gDLL->getPythonIFace()->callFunction(PYScreensModule, "WorldBuilderGetHighlightPlot", argsList.makeFunctionArgs(), &coords);
+		bOK = PAE_PYCALL(PYScreensModule, "WorldBuilderGetHighlightPlot", argsList.makeFunctionArgs(), &coords);
 		if (bOK && coords.size())
 		{
 			pNewPlot = GC.getMap().plot(coords[0],coords[1]);
@@ -2230,7 +2246,7 @@ ColorTypes CvGame::getPlotHighlightColor(CvPlot* pPlot) const
 
 	if (pPlot != NULL)
 	{
-		eColor = (ColorTypes) GC.getInfoTypeForString("COLOR_GREEN");
+		eColor = (ColorTypes) PAE_INFO_TYPE("COLOR_GREEN");
 		if (!gDLL->GetWorldBuilderMode())
 		{
 			switch (gDLL->getInterfaceIFace()->getInterfaceMode())
@@ -2253,7 +2269,7 @@ ColorTypes CvGame::getPlotHighlightColor(CvPlot* pPlot) const
 					CyArgsList argsList;
 					argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlot));	// pass in plot class
 					long lResult = 0;
-					gDLL->getPythonIFace()->callFunction(PYGameModule, "canPickPlot", argsList.makeFunctionArgs(), &lResult);
+					PAE_PYCALL(PYGameModule, "canPickPlot", argsList.makeFunctionArgs(), &lResult);
 					delete pyPlot;	// python fxn must not hold on to this pointer 
 					if (lResult == 0)
 					{
@@ -2262,12 +2278,12 @@ ColorTypes CvGame::getPlotHighlightColor(CvPlot* pPlot) const
 				}
 				break;
 			case INTERFACEMODE_SAVE_PLOT_NIFS:
-				eColor = (ColorTypes) GC.getInfoTypeForString("COLOR_DARK_GREY");
+				eColor = (ColorTypes) PAE_INFO_TYPE("COLOR_DARK_GREY");
 				break;
 			default:
 				if (!gDLL->getInterfaceIFace()->getSelectionList()->canDoInterfaceModeAt(gDLL->getInterfaceIFace()->getInterfaceMode(), pPlot))
 				{
-					eColor = (ColorTypes) GC.getInfoTypeForString("COLOR_DARK_GREY");
+					eColor = (ColorTypes) PAE_INFO_TYPE("COLOR_DARK_GREY");
 				}
 				break;
 			}
@@ -2836,8 +2852,8 @@ void CvGame::handleDiplomacySetAIComment(DiploCommentTypes eComment) const
 {
 	PlayerTypes eOtherPlayer = (PlayerTypes) gDLL->getDiplomacyPlayer();
 	FAssert(eOtherPlayer != NO_PLAYER);
-	if (GC.getInfoTypeForString("AI_DIPLOCOMMENT_ACCEPT_ASK") == eComment || 
-		GC.getInfoTypeForString("AI_DIPLOCOMMENT_ACCEPT_DEMAND") == eComment)
+	if (PAE_INFO_TYPE("AI_DIPLOCOMMENT_ACCEPT_ASK") == eComment || 
+		PAE_INFO_TYPE("AI_DIPLOCOMMENT_ACCEPT_DEMAND") == eComment)
 	{
 		if (!GET_TEAM(getActiveTeam()).isAVassal() && !GET_TEAM(GET_PLAYER(eOtherPlayer).getTeam()).isAVassal())
 		{

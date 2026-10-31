@@ -21,9 +21,19 @@
 		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 	<Define>
-		<!-- PAE chance of removing unworked improvements 1:x (CvPlot.cpp) -->
+		<!-- PAE chance of removing unworked improvements 1:x (CvPlot.cpp), 7.19.2 von 33 auf 50 -->
 		<DefineName>PAE_UNWORKED_PLOT_REMOVE_CHANCE</DefineName>
-		<iDefineIntVal>33</iDefineIntVal>
+		<iDefineIntVal>50</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.19.2 KI stuermt eine Stadt ab dieser Siegchance in Prozent, darunter Bombard und Fernangriff, danach Rueckzug -->
+		<DefineName>PAE_AI_CITY_ATTACK</DefineName>
+		<iDefineIntVal>65</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.19.2 Klingelton zu Rundenbeginn des Menschen, AS2D_ALARM (kurzer Ton), AS2D_ALARM2 (langer Ton) -->
+		<DefineName>PAE_END_TURN_SOUND</DefineName>
+		<DefineTextVal>AS2D_ALARM2</DefineTextVal>
 	</Define>
 	<Define>
 		<!-- PAE chance of removing city ruins 1:x (CvCity.cpp) -->
@@ -39,5 +49,20 @@
 		<!-- PAE probabilty of Forest Fire 1:x (CvPlot.cpp) -->
 		<DefineName>PAE_FOREST_FIRE_SPREAD_CHANCE</DefineName>
 		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.19.2 KI Siegstrategie, ab dieser Aera Stufe 2, 3 ist Klassik -->
+		<DefineName>PAE_VICTORY_STAGE2_ERA</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.19.2 KI Siegstrategie, ab dieser Aera Stufe 3, 4 ist Spaetantike -->
+		<DefineName>PAE_VICTORY_STAGE3_ERA</DefineName>
+		<iDefineIntVal>4</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.19.2 KI Siegstrategie, so viele Runden nach globaler Katastrophe nur Stufe 1 -->
+		<DefineName>PAE_VICTORY_CUT_TURNS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
 </Civ4Defines>

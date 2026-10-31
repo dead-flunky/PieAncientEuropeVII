@@ -1453,7 +1453,7 @@ void CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 		if (isHuman())
 		{
 			long lResult=0;
-			gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "startHumansOnSameTile", NULL, &lResult);
+			PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "startHumansOnSameTile", NULL, &lResult);
 			if (lResult == 0)
 			{
 				if (!(GC.getUnitInfo(eUnit).isFound()))
@@ -1511,7 +1511,7 @@ int CvPlayer::startingPlotRange() const
 	iRange += std::min(((GC.getMapINLINE().getNumAreas() + 1) / 2), GC.getGameINLINE().countCivPlayersAlive());
 
 	long lResult=0;
-	if (gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "minStartingDistanceModifier", NULL, &lResult))
+	if (PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "minStartingDistanceModifier", NULL, &lResult))
 	{
 		iRange *= std::max<int>(0, (lResult + 100));
 		iRange /= 100;
@@ -1583,7 +1583,7 @@ int CvPlayer::findStartingArea() const
 	long result = -1;
 	CyArgsList argsList;
 	argsList.add(getID());		// pass in this players ID
-	if (gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "findStartingArea", argsList.makeFunctionArgs(), &result))
+	if (PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "findStartingArea", argsList.makeFunctionArgs(), &result))
 	{
 		if (!gDLL->getPythonIFace()->pythonUsingDefaultImpl()) // Python override
 		{
@@ -1643,7 +1643,7 @@ CvPlot* CvPlayer::findStartingPlot(bool bRandomize)
 	long result = -1;
 	CyArgsList argsList;
 	argsList.add(getID());		// pass in this players ID
-	if (gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "findStartingPlot", argsList.makeFunctionArgs(), &result))
+	if (PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "findStartingPlot", argsList.makeFunctionArgs(), &result))
 	{
 		if (!gDLL->getPythonIFace()->pythonUsingDefaultImpl()) // Python override
 		{
@@ -1918,7 +1918,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	if (bConquest)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_CAPTURED_CITY", pOldCity->getNameKey()).GetCString();
-		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
+		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_GREEN"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
 
 		szName.Format(L"%s (%s)", pOldCity->getName().GetCString(), GET_PLAYER(pOldCity->getOwnerINLINE()).getName());
 
@@ -1931,14 +1931,14 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 					if (pOldCity->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_CAPTURED_BY", szName.GetCString(), getCivilizationDescriptionKey());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
+						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
 					}
 				}
 			}
 		}
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_WAS_CAPTURED_BY", szName.GetCString(), getCivilizationDescriptionKey());
-		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), (ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT"));
 	}
 
 	iCaptureGold = 0;
@@ -1954,7 +1954,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		CyArgsList argsList;
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyOldCity));	// pass in plot class
 		
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "doCityCaptureGold", argsList.makeFunctionArgs(),&lCaptureGold);
+		PAE_PYCALL(PYGameModule, "doCityCaptureGold", argsList.makeFunctionArgs(),&lCaptureGold);
 
 		delete pyOldCity;	// python fxn must not hold on to this pointer 
 
@@ -2267,7 +2267,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		argsList.add(getID());	// Player ID
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
 		long lResult=0;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "canRazeCity", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "canRazeCity", argsList.makeFunctionArgs(), &lResult);
 		delete pyCity;	// python fxn must not hold on to this pointer 
 
 		if (lResult == 1)
@@ -2278,7 +2278,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 				if (iCaptureGold > 0)
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_PILLAGED_CITY", iCaptureGold, pNewCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), true, true);
+					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_GREEN"), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), true, true);
 				}
 
 				pNewCity->doTask(TASK_RAZE);
@@ -2671,7 +2671,7 @@ void CvPlayer::disbandUnit(bool bAnnounce)
 	if (pBestUnit != NULL)
 	{
 		swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_UNIT_DISBANDED_NO_MONEY", pBestUnit->getNameKey()).GetCString());
-		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITDISBANDED", MESSAGE_TYPE_MINOR_EVENT, pBestUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pBestUnit->getX_INLINE(), pBestUnit->getY_INLINE(), true, true);
+		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITDISBANDED", MESSAGE_TYPE_MINOR_EVENT, pBestUnit->getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pBestUnit->getX_INLINE(), pBestUnit->getY_INLINE(), true, true);
 
 		FAssert(!(pBestUnit->isGoldenAge()));
 
@@ -3047,6 +3047,12 @@ const wchar* CvPlayer::getCivilizationDescription(uint uiForm) const
 {
 	if( !(m_szCivDesc.empty()) )
 	{
+		// 7.19.2 Key mit grammatischer Form aufloesen
+		if (m_szCivDesc.find(L"TXT_KEY_") == 0)
+		{
+			m_szCivDescTemp = gDLL->getObjectText(CvString(m_szCivDesc).GetCString(), uiForm, true);
+			return m_szCivDescTemp;
+		}
 		return m_szCivDesc;
 	}
 	else if (GC.getInitCore().getCivDescription(getID(), uiForm).empty())
@@ -3081,6 +3087,12 @@ const wchar* CvPlayer::getCivilizationShortDescription(uint uiForm) const
 {
 	if( !(m_szCivShort.empty()) )
 	{
+		// 7.19.2 Key mit grammatischer Form aufloesen
+		if (m_szCivShort.find(L"TXT_KEY_") == 0)
+		{
+			m_szCivShortTemp = gDLL->getObjectText(CvString(m_szCivShort).GetCString(), uiForm, true);
+			return m_szCivShortTemp;
+		}
 		return m_szCivShort;
 	}
 	else if (GC.getInitCore().getCivShortDesc(getID(), uiForm).empty())
@@ -3115,6 +3127,12 @@ const wchar* CvPlayer::getCivilizationAdjective(uint uiForm) const
 {
 	if( !(m_szCivAdj.empty()) )
 	{
+		// 7.19.2 Key mit grammatischer Form aufloesen
+		if (m_szCivAdj.find(L"TXT_KEY_") == 0)
+		{
+			m_szCivAdjTemp = gDLL->getObjectText(CvString(m_szCivAdj).GetCString(), uiForm, true);
+			return m_szCivAdjTemp;
+		}
 		return m_szCivAdj;
 	}
 	else if (GC.getInitCore().getCivAdjective(getID(), uiForm).empty())
@@ -3262,6 +3280,11 @@ const TCHAR* CvPlayer::getUnitButton(UnitTypes eUnit) const
 
 void CvPlayer::doTurn()
 {
+#if PAE_PROFILE
+	char szPAEProfile[48]; // 7.19.2 Zeitmessung je Spieler
+	sprintf(szPAEProfile, "P%02d doTurn", (int)getID());
+	PAE_PROFILE_SCOPE_DYN(szPAEProfile);
+#endif
 
 	// ============================================================
 	// PAE Timecheck
@@ -3375,6 +3398,7 @@ void CvPlayer::doTurn()
 
 void CvPlayer::doTurnUnits()
 {
+	PAE_PROFILE_SCOPE("Spieler doTurnUnits"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	CvSelectionGroup* pLoopSelectionGroup;
@@ -3864,7 +3888,7 @@ int CvPlayer::calculateScore(bool bFinal, bool bVictory)
 	argsList.add((int) getID());
 	argsList.add(bFinal);
 	argsList.add(bVictory);
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "calculateScore", argsList.makeFunctionArgs(), &lScore);
+	PAE_PYCALL(PYGameModule, "calculateScore", argsList.makeFunctionArgs(), &lScore);
 
 	return ((int)lScore);
 }
@@ -4377,7 +4401,7 @@ void CvPlayer::contact(PlayerTypes ePlayer)
 		FAssert(pDiplo != NULL);
 		if (gDLL->ctrlKey())
 		{
-			pDiplo->setDiploComment((DiploCommentTypes)GC.getInfoTypeForString("AI_DIPLOCOMMENT_TRADING"));
+			pDiplo->setDiploComment((DiploCommentTypes)PAE_INFO_TYPE("AI_DIPLOCOMMENT_TRADING"));
 		}
 		gDLL->getInterfaceIFace()->setDiploQueue(pDiplo, GC.getGameINLINE().getActivePlayerInternal());
 	}
@@ -5302,7 +5326,7 @@ bool CvPlayer::canRaze(CvCity* pCity) const
 	argsList.add(getID());	// Player ID
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "canRazeCity", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "canRazeCity", argsList.makeFunctionArgs(), &lResult);
 	delete pyCity;	// python fxn must not hold on to this pointer 
 	if (lResult == 0)
 	{
@@ -5357,7 +5381,7 @@ void CvPlayer::raze(CvCity* pCity)
 	}
 
 	swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_DESTROYED_CITY", pCity->getNameKey()).GetCString());
-	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_GREEN"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -5368,14 +5392,14 @@ void CvPlayer::raze(CvCity* pCity)
 				if (pCity->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 				{
 					swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_CITY_HAS_BEEN_RAZED_BY", pCity->getNameKey(), getCivilizationDescriptionKey()).GetCString());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 				}
 			}
 		}
 	}
 
 	swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_CITY_RAZED_BY", pCity->getNameKey(), getCivilizationDescriptionKey()).GetCString());
-	GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, pCity->getX_INLINE(), pCity->getY_INLINE(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+	GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, pCity->getX_INLINE(), pCity->getY_INLINE(), (ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT"));
 
 	// Report this event
 	CvEventReporter::getInstance().cityRazed(pCity, getID());
@@ -5540,7 +5564,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 
 	if (!szBuffer.empty())
 	{
-		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getGoodyInfo(eGoody).getSound(), MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getImprovementArtInfo("ART_DEF_IMPROVEMENT_GOODY_HUT")->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getGoodyInfo(eGoody).getSound(), MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getImprovementArtInfo("ART_DEF_IMPROVEMENT_GOODY_HUT")->getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 
 	iRange = GC.getGoodyInfo(eGoody).getMapRange();
@@ -5654,14 +5678,14 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 		}
 		*/
 		// PAE
-		if (GC.getGoodyInfo(eGoody).getUnitClassType() == GC.getInfoTypeForString("UNITCLASS_AXEWARRIOR"))
+		if (GC.getGoodyInfo(eGoody).getUnitClassType() == PAE_INFO_TYPE("UNITCLASS_AXEWARRIOR"))
 		{
-			if (getCurrentEra() == 1) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_AXEMAN");
-			else if (getCurrentEra() == 2) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_AXEMAN2");
-			else if (getCurrentEra() == 3) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_GLADIATOR");
-			else if (getCurrentEra() == 4) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_WURFAXT");
-			else if (getCurrentEra() > 4)  eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_LIGHT_SWORDSMAN_MEDIEVAL");
-			else eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_AXEWARRIOR");
+			if (getCurrentEra() == 1) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_AXEMAN");
+			else if (getCurrentEra() == 2) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_AXEMAN2");
+			else if (getCurrentEra() == 3) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_GLADIATOR");
+			else if (getCurrentEra() == 4) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_WURFAXT");
+			else if (getCurrentEra() > 4)  eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_LIGHT_SWORDSMAN_MEDIEVAL");
+			else eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_AXEWARRIOR");
 		}
 		if (eUnit != NO_UNIT) initUnit(eUnit, pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		// PAE end
@@ -5676,12 +5700,12 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 		//eUnit = (UnitTypes)GC.getCivilizationInfo(GET_PLAYER(BARBARIAN_PLAYER).getCivilizationType()).getCivilizationUnits(GC.getGoodyInfo(eGoody).getBarbarianUnitClass());
 
 		// PAE
-		if (getCurrentEra() == 1) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_AXEMAN");
-		else if (getCurrentEra() == 2) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_AXEMAN2");
-		else if (getCurrentEra() == 3) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_GLADIATOR");
-		else if (getCurrentEra() == 4) eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_WURFAXT");
-		else if (getCurrentEra() > 4)  eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_LIGHT_SWORDSMAN_MEDIEVAL");
-		else eUnit = (UnitTypes)GC.getInfoTypeForString("UNIT_AXEWARRIOR");
+		if (getCurrentEra() == 1) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_AXEMAN");
+		else if (getCurrentEra() == 2) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_AXEMAN2");
+		else if (getCurrentEra() == 3) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_GLADIATOR");
+		else if (getCurrentEra() == 4) eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_WURFAXT");
+		else if (getCurrentEra() > 4)  eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_LIGHT_SWORDSMAN_MEDIEVAL");
+		else eUnit = (UnitTypes)PAE_INFO_TYPE("UNIT_AXEWARRIOR");
 		// PAE end
 
 		if (eUnit != NO_UNIT)
@@ -5735,7 +5759,7 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 	argsList.add(gDLL->getPythonIFace()->makePythonObject(&kGoodyUnit));
 
 	long result=0;
-	bool ok = gDLL->getPythonIFace()->callFunction(PYGameModule, "doGoody", argsList.makeFunctionArgs(), &result);
+	bool ok = PAE_PYCALL(PYGameModule, "doGoody", argsList.makeFunctionArgs(), &result);
 	if (ok && result)
 	{
 		return;
@@ -5786,7 +5810,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 		argsList.add((int)getID());
 		argsList.add(iX);
 		argsList.add(iY);
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotFoundCity", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "cannotFoundCity", argsList.makeFunctionArgs(), &lResult);
 
 		if (lResult == 1)
 		{
@@ -5871,7 +5895,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 			argsList2.add(iX);
 			argsList2.add(iY);
 			lResult=0;
-			gDLL->getPythonIFace()->callFunction(PYGameModule, "canFoundCitiesOnWater", argsList2.makeFunctionArgs(), &lResult);
+			PAE_PYCALL(PYGameModule, "canFoundCitiesOnWater", argsList2.makeFunctionArgs(), &lResult);
 
 			if (lResult == 1)
 			{
@@ -6009,6 +6033,12 @@ void CvPlayer::found(int iX, int iY)
 	}
 
 	CvEventReporter::getInstance().cityBuilt(pCity);
+
+	// 7.19.2: Stadtplaetze (Siedler-Vorschlaege) fuer Menschen gleich neu berechnen, nicht erst in der naechsten Runde
+	if (isHuman())
+	{
+		AI_updateFoundValues();
+	}
 }
 
 
@@ -6529,20 +6559,12 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 
 	iProductionNeeded += getUnitExtraCost(eUnitClass);
 
-	// Python cost modifier
-	if(GC.getUSE_GET_UNIT_COST_MOD_CALLBACK())
+	// 7.19.2 statt Python getUnitCostMod, Trait Aggressive macht Militaereinheiten 20 Prozent billiger
+	static TraitTypes eTraitAggressive = (TraitTypes)PAE_INFO_TYPE("TRAIT_AGGRESSIVE");
+	if (eTraitAggressive != NO_TRAIT && GC.getUnitInfo(eUnit).isMilitaryHappiness() && hasTrait(eTraitAggressive))
 	{
-		CyArgsList argsList;
-		argsList.add(getID());	// Player ID
-		argsList.add((int)eUnit);
-		long lResult=0;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "getUnitCostMod", argsList.makeFunctionArgs(), &lResult);
-
-		if (lResult > 1)
-		{
-			iProductionNeeded *= lResult;
-			iProductionNeeded /= 100;
-		}
+		iProductionNeeded *= 80;
+		iProductionNeeded /= 100;
 	}
 
 	return std::max(1, iProductionNeeded);
@@ -6843,6 +6865,7 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 
 bool CvPlayer::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra, bool bTestVisible) const
 {
+	PAE_PROFILE_SCOPE("Feld CvPlayer canBuild"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
 	if (!(pPlot->canBuild(eBuild, getID(), bTestVisible)))
@@ -7189,7 +7212,7 @@ int CvPlayer::calculatePreInflatedCosts() const
 	CyArgsList argsList;
 	argsList.add(getID());
 	long lResult;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "getExtraCost", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "getExtraCost", argsList.makeFunctionArgs(), &lResult);
 
 	return (calculateUnitCost() + calculateUnitSupply() + getTotalMaintenance() + getCivicUpkeep() + (int)lResult);
 }
@@ -7391,7 +7414,7 @@ bool CvPlayer::isResearch() const
 		long lResult;
 		argsList.add(getID());
 		lResult = 1;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "isPlayerResearch", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "isPlayerResearch", argsList.makeFunctionArgs(), &lResult);
 		if (lResult == 0)
 		{
 			return false;
@@ -7426,7 +7449,7 @@ bool CvPlayer::canEverResearch(TechTypes eTech) const
 		argsList.add(eTech);
 		argsList.add(false);
 		long lResult=0;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotResearch", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "cannotResearch", argsList.makeFunctionArgs(), &lResult);
 		if (lResult == 1)
 		{
 			return false;
@@ -7450,7 +7473,7 @@ bool CvPlayer::canResearch(TechTypes eTech, bool bTrade) const
 		argsList.add(eTech);
 		argsList.add(bTrade);
 		long lResult=0;
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "canResearch", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "canResearch", argsList.makeFunctionArgs(), &lResult);
 		if (lResult == 1)
 		{
 			return true;
@@ -7680,7 +7703,7 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		CyArgsList argsList;
 		argsList.add(getID());
 		argsList.add(eCivic);
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "canDoCivic", argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "canDoCivic", argsList.makeFunctionArgs(), &lResult);
 		if (lResult == 1)
 		{
 			return true;
@@ -7688,9 +7711,9 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 	}
 
 	// PAE TRAIT_IMPERIALIST
-	if (hasTrait((TraitTypes)(GC.getInfoTypeForString("TRAIT_IMPERIALIST")))) 
+	if (hasTrait((TraitTypes)(PAE_INFO_TYPE("TRAIT_IMPERIALIST")))) 
 	{
-		if (eCivic == (CivicTypes)(GC.getInfoTypeForString("CIVIC_IMPERATOR")) || eCivic == (CivicTypes)(GC.getInfoTypeForString("CIVIC_HERRSCHERKULT")))
+		if (eCivic == (CivicTypes)(PAE_INFO_TYPE("CIVIC_IMPERATOR")) || eCivic == (CivicTypes)(PAE_INFO_TYPE("CIVIC_HERRSCHERKULT")))
 			return true;
 	}
 
@@ -7704,7 +7727,7 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 		CyArgsList argsList2; // XXX
 		argsList2.add(getID());
 		argsList2.add(eCivic);
-		gDLL->getPythonIFace()->callFunction(PYGameModule, "cannotDoCivic", argsList2.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYGameModule, "cannotDoCivic", argsList2.makeFunctionArgs(), &lResult);
 		if (lResult == 1)
 		{
 			return false;
@@ -8653,7 +8676,7 @@ void CvPlayer::changeGoldenAgeTurns(int iChange)
 			if (isGoldenAge())
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_GOLDEN_AGE_BEGINS", getNameKey());
-				GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+				GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, -1, -1, (ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT"));
 
 				CvEventReporter::getInstance().goldenAge(getID());
 			}
@@ -8671,12 +8694,12 @@ void CvPlayer::changeGoldenAgeTurns(int iChange)
 						if (isGoldenAge())
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_GOLDEN_AGE_HAS_BEGUN", getNameKey());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getID()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGESTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getID()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGESTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT"));
 						}
 						else
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_GOLDEN_AGE_ENDED", getNameKey());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGEEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGEEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT"));
 						}
 					}
 				}
@@ -8755,11 +8778,11 @@ void CvPlayer::changeAnarchyTurns(int iChange)
 
 			if (isAnarchy())
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_HAS_BEGUN").GetCString(), "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+				gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_HAS_BEGUN").GetCString(), "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT"));
 			}
 			else
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_OVER").GetCString(), "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_OVER").GetCString(), "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT"));
 			}
 
 			if (getID() == GC.getGameINLINE().getActivePlayerInternal())
@@ -10375,7 +10398,7 @@ void CvPlayer::sendReminder()
 
 		// Now send our email via Python
 		long iResult;
-		bool bOK = gDLL->getPythonIFace()->callFunction(PYPitBossModule, "sendEmail", argsList.makeFunctionArgs(), &iResult);
+		bool bOK = PAE_PYCALL(PYPitBossModule, "sendEmail", argsList.makeFunctionArgs(), &iResult);
 
 		FAssertMsg( bOK, "Pitboss Python call to onSendEmail failed!" );
 		FAssertMsg( iResult == 0, "Pitboss Python fn onSendEmail encountered an error" );
@@ -10509,11 +10532,11 @@ void CvPlayer::setAlive(bool bNewValue)
 					{
 						if (GET_PLAYER((PlayerTypes)iI).isAlive())
 						{
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVDESTROYED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVDESTROYED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT"));
 						}
 					}
 
-					GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+					GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szBuffer, -1, -1, (ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT"));
 				}
 			}
 		}
@@ -10590,6 +10613,9 @@ void CvPlayer::setTurnActiveForPbem(bool bActive)
 	{
 		m_bTurnActive = bActive;
 		GC.getGameINLINE().changeNumGameTurnActive(isTurnActive() ? 1 : -1);
+
+		// 7.19.2 BBAI Gefahren-Cache
+		GC.getMapINLINE().invalidateIsActivePlayerNoDangerCache();
 	}
 }
 
@@ -10649,6 +10675,9 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 			}
 
 			GC.getGameINLINE().changeNumGameTurnActive(1);
+#if PAE_PROFILE
+			paeProfileTurnActive(getID(), true); // 7.19.2 Zeitmessung
+#endif
 
 			if (bDoTurn)
 			{
@@ -10735,6 +10764,9 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 			}
 
 			GC.getGameINLINE().changeNumGameTurnActive(-1);
+#if PAE_PROFILE
+			paeProfileTurnActive(getID(), false); // 7.19.2 Zeitmessung
+#endif
 
 			if (bDoTurn)
 			{
@@ -10863,6 +10895,9 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 		gDLL->getInterfaceIFace()->updateCursorType();
 
 		gDLL->getInterfaceIFace()->setDirty(Score_DIRTY_BIT, true);
+
+		// 7.19.2 BBAI Gefahren-Cache
+		GC.getMapINLINE().invalidateIsActivePlayerNoDangerCache();
 	}
 
 	/*
@@ -11006,7 +11041,7 @@ void CvPlayer::setStrike(bool bNewValue)
 		{
 			if (getID() == GC.getGameINLINE().getActivePlayerInternal())
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_UNITS_ON_STRIKE").GetCString(), "AS2D_STRIKE", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_UNITS_ON_STRIKE").GetCString(), "AS2D_STRIKE", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WARNING_TEXT"));
 
 				gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
 			}
@@ -11152,6 +11187,7 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 
 		eOldReligion = getLastStateReligion();
 		m_eLastStateReligion = eNewValue;
+		AI_updateBonusValue(); // 7.19.2 Bonuswerte neu
 
 		// religion visibility now part of espionage
 		//GC.getGameINLINE().updateCitySight(true, true);
@@ -12605,6 +12641,7 @@ void CvPlayer::setCivics(CivicOptionTypes eIndex, CivicTypes eNewValue)
 	if (eOldCivic != eNewValue)
 	{
 		m_paeCivics[eIndex] = eNewValue;
+		AI_updateBonusValue(); // 7.19.2 Bonuswerte neu
 
 		if (eOldCivic != NO_CIVIC)
 		{
@@ -13246,6 +13283,7 @@ CvCity* CvPlayer::getCity(int iID) const
 
 CvCity* CvPlayer::addCity()
 {
+	AI_updateBonusValue(); // 7.19.2 Bonuswerte neu
 	return(m_cities.add());
 }
 
@@ -13253,6 +13291,7 @@ CvCity* CvPlayer::addCity()
 void CvPlayer::deleteCity(int iID)
 {
 	m_cities.removeAt(iID);
+	AI_updateBonusValue(); // 7.19.2 Bonuswerte neu
 }
 
 
@@ -13678,7 +13717,7 @@ void CvPlayer::doGold()
 	CyArgsList argsList;
 	argsList.add(getID());
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "doGold", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "doGold", argsList.makeFunctionArgs(), &lResult);
 	if (lResult == 1)
 	{
 		return;
@@ -13737,7 +13776,7 @@ void CvPlayer::doResearch()
 	CyArgsList argsList;
 	argsList.add(getID());
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "doResearch", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "doResearch", argsList.makeFunctionArgs(), &lResult);
 	if (lResult == 1)
 	{
 		return;
@@ -14933,7 +14972,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 			iY = pPlot->getY_INLINE();
 		}
 
-		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_MISSION_PERFORMED"), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), iX, iY, true, true);
+		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_MISSION_PERFORMED"), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_GREEN"), iX, iY, true, true);
 	}
 	else if (getID() == GC.getGameINLINE().getActivePlayerInternal())
 	{
@@ -14962,7 +15001,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 
 		if (NO_PLAYER != eTargetPlayer)
 		{
-			gDLL->getInterfaceIFace()->addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), iX, iY, true, true);
+			gDLL->getInterfaceIFace()->addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), iX, iY, true, true);
 		}
 	}
 
@@ -16583,7 +16622,7 @@ void CvPlayer::doWarnings()
 							if (pNearestCity != NULL)
 							{	
 								swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_ENEMY_TROOPS_SPOTTED", pNearestCity->getNameKey()).GetCString());
-								gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
+								gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
 
 								iMaxCount--;
 							}
@@ -17725,7 +17764,7 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 		{
 			szReplayMessage = gDLL->getText("TXT_KEY_MISC_GP_BORN_FIELD", pGreatPeopleUnit->getName().GetCString());
 		}
-		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szReplayMessage, iX, iY, (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
+		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szReplayMessage, iX, iY, (ColorTypes)PAE_INFO_TYPE("COLOR_UNIT_TEXT"));
 	}
 
 	for (int iI = 0; iI < MAX_PLAYERS; iI++)
@@ -17734,12 +17773,12 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 		{
 			if (pPlot->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 			{
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szReplayMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, pGreatPeopleUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), iX, iY, true, true);
+				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szReplayMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, pGreatPeopleUnit->getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_UNIT_TEXT"), iX, iY, true, true);
 			}
 			else
 			{
 				CvWString szMessage = gDLL->getText("TXT_KEY_MISC_GP_BORN_SOMEWHERE", pGreatPeopleUnit->getName().GetCString());
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
+				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_UNIT_TEXT"));
 			}
 		}
 	}
@@ -17911,7 +17950,7 @@ void CvPlayer::setTriggerFired(const EventTriggeredData& kTriggeredData, bool bO
 		CyArgsList argsList;
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(&kTriggeredData));
 
-		gDLL->getPythonIFace()->callFunction(PYRandomEventModule, kTrigger.getPythonCallback(), argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYRandomEventModule, kTrigger.getPythonCallback(), argsList.makeFunctionArgs(), &lResult);
 	}
 
 	if (bAnnounce)
@@ -17943,7 +17982,7 @@ void CvPlayer::setTriggerFired(const EventTriggeredData& kTriggeredData, bool bO
 
 						if (bShowPlot)
 						{
-							gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
+							gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
 						}
 						else
 						{
@@ -17953,17 +17992,17 @@ void CvPlayer::setTriggerFired(const EventTriggeredData& kTriggeredData, bool bO
 				}
 			}
 
-			GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), kTriggeredData.m_szGlobalText, kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+			GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), kTriggeredData.m_szGlobalText, kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, (ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT"));
 		}
 		else if (!kTriggeredData.m_szText.empty())
 		{
 			if (kTrigger.isShowPlot() && NULL != pPlot && pPlot->isRevealed(getTeam(), false))
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
+				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
 			}
 			else
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
+				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"));
 			}
 		}
 	}
@@ -18401,7 +18440,7 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 		CyArgsList argsList;
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pTriggerData));
 
-		gDLL->getPythonIFace()->callFunction(PYRandomEventModule, kTrigger.getPythonCanDo(), argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYRandomEventModule, kTrigger.getPythonCanDo(), argsList.makeFunctionArgs(), &lResult);
 
 		if (0 == lResult)
 		{
@@ -18798,7 +18837,7 @@ bool CvPlayer::canDoEvent(EventTypes eEvent, const EventTriggeredData& kTriggere
 		argsList.add(eEvent);
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(&kTriggeredData));
 
-		gDLL->getPythonIFace()->callFunction(PYRandomEventModule, kEvent.getPythonCanDo(), argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYRandomEventModule, kEvent.getPythonCanDo(), argsList.makeFunctionArgs(), &lResult);
 
 		if (0 == lResult)
 		{
@@ -18888,7 +18927,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 						{
 							CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_PROGRESS_TOWARDS_TECH", iBeakers, GC.getTechInfo(eBestTech).getTextKeyWide());
 
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_TECH_TEXT"));
+							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_TECH_TEXT"));
 						}
 					}
 				}
@@ -19089,7 +19128,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 						if (NO_IMPROVEMENT != pPlot->getImprovementType() && !GC.getImprovementInfo(pPlot->getImprovementType()).isPermanent())
 						{
 							CvWString szBuffer = gDLL->getText("TXT_KEY_EVENT_CITY_IMPROVEMENT_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-							gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+							gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pPlot->getImprovementType()).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 							pPlot->setImprovementType(NO_IMPROVEMENT);
 							++iNumPillaged;
 							break;
@@ -19382,7 +19421,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 		argsList.add(eEvent);
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pTriggeredData));
 
-		gDLL->getPythonIFace()->callFunction(PYRandomEventModule, kEvent.getPythonCallback(), argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYRandomEventModule, kEvent.getPythonCallback(), argsList.makeFunctionArgs(), &lResult);
 	}
 
 	if (kEvent.getNumWorldNews() > 0)
@@ -19430,7 +19469,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 
 					if (bShowPlot)
 					{
-						gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
+						gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
 					}
 					else
 					{
@@ -19440,7 +19479,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 			}
 		}
 
-		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szGlobalText, pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szGlobalText, pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, (ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT"));
 	}
 
 	if (!CvWString(kEvent.getLocalInfoTextKey()).empty())
@@ -19465,11 +19504,11 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 
 			if (GC.getEventTriggerInfo(pTriggeredData->m_eTrigger).isShowPlot())
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
+				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
 			}
 			else
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
+				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"));
 			}
 
 	}
@@ -19819,7 +19858,7 @@ void CvPlayer::expireEvent(EventTypes eEvent, const EventTriggeredData& kTrigger
 
 		if (bFail)
 		{
-			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(GC.getEventInfo(eEvent).getQuestFailTextKey()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_RED"));
+			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(GC.getEventInfo(eEvent).getQuestFailTextKey()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_RED"));
 		}
 	}
 }
@@ -19836,7 +19875,7 @@ bool CvPlayer::checkExpireEvent(EventTypes eEvent, const EventTriggeredData& kTr
 		argsList.add(eEvent);
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(&kTriggeredData));
 
-		gDLL->getPythonIFace()->callFunction(PYRandomEventModule, kEvent.getPythonExpireCheck(), argsList.makeFunctionArgs(), &lResult);
+		PAE_PYCALL(PYRandomEventModule, kEvent.getPythonExpireCheck(), argsList.makeFunctionArgs(), &lResult);
 
 		if (0 != lResult)
 		{
@@ -20564,7 +20603,7 @@ bool CvPlayer::splitEmpire(int iAreaId)
 				}
 			}
 		}
-		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szMessage, -1, -1, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getID(), szMessage, -1, -1, (ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT"));
 
 		// remove leftover culture from old recycled player
 		for (int iPlot = 0; iPlot < GC.getMapINLINE().numPlotsINLINE(); ++iPlot)
@@ -20862,7 +20901,7 @@ void CvPlayer::launch(VictoryTypes eVictory)
 				szBuffer = gDLL->getText("TXT_KEY_VICTORY_TEAM_HAS_LAUNCHED", GET_TEAM(getTeam()).getName().GetCString());
 			}
 
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)i), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTURELEVEL", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getMiscArtInfo("SPACE_SHIP_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), plotX, plotY, true, true);
+			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)i), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTURELEVEL", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getMiscArtInfo("SPACE_SHIP_BUTTON")->getPath(), (ColorTypes)PAE_INFO_TYPE("COLOR_HIGHLIGHT_TEXT"), plotX, plotY, true, true);
 		}
 	}
 }

@@ -13761,6 +13761,13 @@ m_iNoTechTradeThreshold(0),
 m_iTechTradeKnownPercent(0),
 m_iMaxGoldTradePercent(0),
 m_iMaxGoldPerTurnTradePercent(0),
+m_iCultureVictoryWeight(0),
+m_iSpaceVictoryWeight(0),
+m_iConquestVictoryWeight(0),
+m_iDominationVictoryWeight(0),
+m_iDiplomacyVictoryWeight(0),
+m_iWonderVictoryWeight(0),
+m_iReligionVictoryWeight(0),
 m_iMaxWarRand(0),
 m_iMaxWarNearbyPowerRatio(0),
 m_iMaxWarDistantPowerRatio(0),
@@ -13929,7 +13936,43 @@ int CvLeaderHeadInfo::getMaxGoldTradePercent() const
 
 int CvLeaderHeadInfo::getMaxGoldPerTurnTradePercent() const
 {
-	return m_iMaxGoldPerTurnTradePercent; 
+	return m_iMaxGoldPerTurnTradePercent;
+}
+
+// 7.19.2 BBAI Siegstrategie, dazu PAE Wunder und Religion
+int CvLeaderHeadInfo::getCultureVictoryWeight() const
+{
+	return m_iCultureVictoryWeight;
+}
+
+int CvLeaderHeadInfo::getSpaceVictoryWeight() const
+{
+	return m_iSpaceVictoryWeight;
+}
+
+int CvLeaderHeadInfo::getConquestVictoryWeight() const
+{
+	return m_iConquestVictoryWeight;
+}
+
+int CvLeaderHeadInfo::getDominationVictoryWeight() const
+{
+	return m_iDominationVictoryWeight;
+}
+
+int CvLeaderHeadInfo::getDiplomacyVictoryWeight() const
+{
+	return m_iDiplomacyVictoryWeight;
+}
+
+int CvLeaderHeadInfo::getWonderVictoryWeight() const
+{
+	return m_iWonderVictoryWeight;
+}
+
+int CvLeaderHeadInfo::getReligionVictoryWeight() const
+{
+	return m_iReligionVictoryWeight;
 }
 
 int CvLeaderHeadInfo::getMaxWarRand() const
@@ -14377,6 +14420,13 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iTechTradeKnownPercent);
 	stream->Read(&m_iMaxGoldTradePercent);
 	stream->Read(&m_iMaxGoldPerTurnTradePercent);
+	stream->Read(&m_iCultureVictoryWeight);
+	stream->Read(&m_iSpaceVictoryWeight);
+	stream->Read(&m_iConquestVictoryWeight);
+	stream->Read(&m_iDominationVictoryWeight);
+	stream->Read(&m_iDiplomacyVictoryWeight);
+	stream->Read(&m_iWonderVictoryWeight);
+	stream->Read(&m_iReligionVictoryWeight);
 	stream->Read(&m_iMaxWarRand);
 	stream->Read(&m_iMaxWarNearbyPowerRatio);
 	stream->Read(&m_iMaxWarDistantPowerRatio);
@@ -14515,6 +14565,13 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iTechTradeKnownPercent);
 	stream->Write(m_iMaxGoldTradePercent);
 	stream->Write(m_iMaxGoldPerTurnTradePercent);
+	stream->Write(m_iCultureVictoryWeight);
+	stream->Write(m_iSpaceVictoryWeight);
+	stream->Write(m_iConquestVictoryWeight);
+	stream->Write(m_iDominationVictoryWeight);
+	stream->Write(m_iDiplomacyVictoryWeight);
+	stream->Write(m_iWonderVictoryWeight);
+	stream->Write(m_iReligionVictoryWeight);
 	stream->Write(m_iMaxWarRand);
 	stream->Write(m_iMaxWarNearbyPowerRatio);
 	stream->Write(m_iMaxWarDistantPowerRatio);
@@ -14626,6 +14683,14 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iTechTradeKnownPercent, "iTechTradeKnownPercent");
 	pXML->GetChildXmlValByName(&m_iMaxGoldTradePercent, "iMaxGoldTradePercent");
 	pXML->GetChildXmlValByName(&m_iMaxGoldPerTurnTradePercent, "iMaxGoldPerTurnTradePercent");
+	// 7.19.2 BBAI Siegstrategie, optional
+	pXML->GetChildXmlValByName(&m_iCultureVictoryWeight, "iCultureVictoryWeight", 0);
+	pXML->GetChildXmlValByName(&m_iSpaceVictoryWeight, "iSpaceVictoryWeight", 0);
+	pXML->GetChildXmlValByName(&m_iConquestVictoryWeight, "iConquestVictoryWeight", 0);
+	pXML->GetChildXmlValByName(&m_iDominationVictoryWeight, "iDominationVictoryWeight", 0);
+	pXML->GetChildXmlValByName(&m_iDiplomacyVictoryWeight, "iDiplomacyVictoryWeight", 0);
+	pXML->GetChildXmlValByName(&m_iWonderVictoryWeight, "iWonderVictoryWeight", 0);
+	pXML->GetChildXmlValByName(&m_iReligionVictoryWeight, "iReligionVictoryWeight", 0);
 	pXML->GetChildXmlValByName(&m_iMaxWarRand, "iMaxWarRand");
 	pXML->GetChildXmlValByName(&m_iMaxWarNearbyPowerRatio, "iMaxWarNearbyPowerRatio");
 	pXML->GetChildXmlValByName(&m_iMaxWarDistantPowerRatio, "iMaxWarDistantPowerRatio");

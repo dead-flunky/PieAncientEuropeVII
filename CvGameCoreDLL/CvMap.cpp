@@ -71,7 +71,7 @@ void CvMap::init(CvMapInitData* pInitInfo/*=NULL*/)
 		GC.getSeaLevelInfo(GC.getInitCore().getSeaLevel()).getDescription(),
 		GC.getInitCore().getNumCustomMapOptions()).c_str() );
 
-	gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "beforeInit");
+	PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "beforeInit");
 
 	//--------------------------------
 	// Init saved data
@@ -122,6 +122,8 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 	// Uninit class
 	uninit();
 
+	CvSelectionGroup::path_finder.Reset(); // 7.19.2 neue oder geladene Karte, Wege verwerfen
+
 	//
 	// set grid size
 	// initially set in terrain cell units
@@ -143,7 +145,7 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 			std::vector<int> out;
 			CyArgsList argsList;
 			argsList.add(GC.getInitCore().getWorldSize());
-			bool ok = gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "getGridSize", argsList.makeFunctionArgs(), &out);
+			bool ok = PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "getGridSize", argsList.makeFunctionArgs(), &out);
 
 			if (ok && !gDLL->getPythonIFace()->pythonUsingDefaultImpl() && out.size() == 2)
 			{
@@ -174,9 +176,9 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 		// Check map script for latitude override (map script beats ini file)
 
 		long resultTop = -1, resultBottom = -1;
-		bool okX = gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "getTopLatitude", NULL, &resultTop);
+		bool okX = PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "getTopLatitude", NULL, &resultTop);
 		bool overrideX = !gDLL->getPythonIFace()->pythonUsingDefaultImpl();
-		bool okY = gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "getBottomLatitude", NULL, &resultBottom);
+		bool okY = PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "getBottomLatitude", NULL, &resultBottom);
 		bool overrideY = !gDLL->getPythonIFace()->pythonUsingDefaultImpl();
 
 		if (okX && okY && overrideX && overrideY && resultTop != -1 && resultBottom != -1)
@@ -208,9 +210,9 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 		// Check map script for wrap override (map script beats ini file)
 
 		long resultX = -1, resultY = -1;
-		bool okX = gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "getWrapX", NULL, &resultX);
+		bool okX = PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "getWrapX", NULL, &resultX);
 		bool overrideX = !gDLL->getPythonIFace()->pythonUsingDefaultImpl();
-		bool okY = gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "getWrapY", NULL, &resultY);
+		bool okY = PAE_PYCALL(gDLL->getPythonIFace()->getMapScriptModule(), "getWrapY", NULL, &resultY);
 		bool overrideY = !gDLL->getPythonIFace()->pythonUsingDefaultImpl();
 
 		if (okX && okY && overrideX && overrideY && resultX != -1 && resultY != -1)
@@ -326,6 +328,7 @@ void CvMap::setAllPlotTypes(PlotTypes ePlotType)
 // XXX generalize these funcs? (macro?)
 void CvMap::doTurn()
 {
+	PAE_PROFILE_SCOPE("Karte doTurn"); // 7.19.2 Zeitmessung
 	PROFILE("CvMap::doTurn()")
 
 	int iI;
@@ -517,6 +520,29 @@ void CvMap::updateYield()
 	for (iI = 0; iI < numPlotsINLINE(); iI++)
 	{
 		plotByIndexINLINE(iI)->updateYield();
+	}
+}
+
+
+// 7.19.2 BBAI Gefahren-Cache
+void CvMap::invalidateIsActivePlayerNoDangerCache()
+{
+	PROFILE_FUNC();
+
+	for (int iI = 0; iI < numPlotsINLINE(); iI++)
+	{
+		plotByIndexINLINE(iI)->setActivePlayerSafeRangeCache(-1);
+	}
+}
+
+
+void CvMap::invalidateIsTeamBorderCache(TeamTypes eTeam)
+{
+	PROFILE_FUNC();
+
+	for (int iI = 0; iI < numPlotsINLINE(); iI++)
+	{
+		plotByIndexINLINE(iI)->setIsTeamBorderCache(eTeam, false);
 	}
 }
 
@@ -1363,7 +1389,7 @@ void CvMap::calculateAreas()
 			// BTS
 			//pArea->init(pArea->getID(), pLoopPlot->isWater());
 			// PAE
-			pArea->init(pArea->getID(), pLoopPlot->isWater() && pLoopPlot->getTerrainType() != (TerrainTypes)GC.getInfoTypeForString("TERRAIN_RIVER_FORD"));
+			pArea->init(pArea->getID(), pLoopPlot->isWater() && pLoopPlot->getTerrainType() != (TerrainTypes)PAE_INFO_TYPE("TERRAIN_RIVER_FORD"));
 
 			iArea = pArea->getID();
 

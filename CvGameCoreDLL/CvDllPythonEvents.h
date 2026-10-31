@@ -99,7 +99,7 @@ public:
 
 private:
 	bool preEvent();
-	bool postEvent(CyArgsList& eventData);
+	bool postEvent(CyArgsList& eventData, const char* szName = "onEvent"); // 7.19.2 Name fuer Zeitmessung
 };
 
 #endif

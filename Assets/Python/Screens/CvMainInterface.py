@@ -19,7 +19,8 @@ from CvPythonExtensions import (CyGlobalContext, CyArtFileMgr, CyTranslator,
 								CyGlobeLayerManager, YieldTypes,
 								EndTurnButtonStates, getClockText,
 								CultureLevelTypes, CityTabTypes, CyMap,
-								isWorldWonderClass, isTeamWonderClass, isNationalWonderClass)
+								isWorldWonderClass, isTeamWonderClass, isNationalWonderClass,
+								ChatTargetTypes)
 
 import CvUtil
 if not CvUtil.isPitbossHost():
@@ -226,6 +227,12 @@ class CvMainInterface:
 
 				# PAE Taxes Bar
 				self.bHideTaxes = False
+
+				# 7.19.2 Klingelton zu Rundenbeginn, nur fuer diese Sitzung
+				self.bEndTurnSound = False
+				self.bEndTurnWaiting = False
+				# 7.19.2 Hintergrundmusik mit Strg-M ausgeschaltet
+				self.bMusicOff = False
 
 				# PBMod
 				if PBMod:
@@ -606,10 +613,20 @@ class CvMainInterface:
 
 				# Three states for end turn button...
 				screen.setImageButton("EndTurnButton", "", xResolution - (iEndOfTurnButtonSize/2) - iEndOfTurnPosX, yResolution - (iEndOfTurnButtonSize/2) -
-															iEndOfTurnPosY, iEndOfTurnButtonSize, iEndOfTurnButtonSize, WidgetTypes.WIDGET_END_TURN, -1, -1)
+						iEndOfTurnPosY, iEndOfTurnButtonSize, iEndOfTurnButtonSize, WidgetTypes.WIDGET_END_TURN, -1, -1)
 				screen.setStyle("EndTurnButton", "Button_HUDEndTurn_Style")
 				screen.setEndTurnState("EndTurnButton", "Red")
 				screen.hide("EndTurnButton")
+
+				# 7.19.2 Schalter Klingelton zu Rundenbeginn, unter dem Rundenende-Knopf
+				screen.setImageButton("EndTurnSoundButton", self.getEndTurnSoundButton(), xResolution - (iEndOfTurnButtonSize/2) - iEndOfTurnPosX, yResolution - (iEndOfTurnButtonSize/2) -
+						iEndOfTurnPosY + iEndOfTurnButtonSize + 2, iEndOfTurnButtonSize, iEndOfTurnButtonSize, WidgetTypes.WIDGET_GENERAL, 10000, 3)
+				screen.hide("EndTurnSoundButton")
+
+				# 7.19.2 Knopf naechstes Zufallslied, unter dem Klingelton-Schalter
+				screen.setImageButton("NextMusicButton", self.getNextMusicButton(), xResolution - (iEndOfTurnButtonSize/2) - iEndOfTurnPosX, yResolution - (iEndOfTurnButtonSize/2) -
+						iEndOfTurnPosY + 2 * (iEndOfTurnButtonSize + 2), iEndOfTurnButtonSize, iEndOfTurnButtonSize, WidgetTypes.WIDGET_GENERAL, 10000, 4)
+				screen.hide("NextMusicButton")
 
 				# *********************************************************************************
 				# RESEARCH BUTTONS
@@ -1206,10 +1223,45 @@ class CvMainInterface:
 
 				return 0
 
+		# 7.19.2 Bild des Klingelton-Schalters
+		def getEndTurnSoundButton(self):
+				if self.bEndTurnSound:
+						return "Art/Interface/Buttons/Actions/EndTurnHorn_On.dds"
+				return "Art/Interface/Buttons/Actions/EndTurnHorn_Off.dds"
+
+		# 7.19.2 Bild des Musik-Knopfs
+		def getNextMusicButton(self):
+				if self.bMusicOff:
+						return "Art/Interface/Buttons/Actions/Sound_Off.dds"
+				return "Art/Interface/Buttons/Actions/Sound_On.dds"
+
+		# 7.19.2 Strg-M gedrueckt, aufgerufen aus CvEventManager.onKbdEvent
+		def toggleMusicOff(self):
+				self.bMusicOff = not self.bMusicOff
+				screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+				screen.changeImageButton("NextMusicButton", self.getNextMusicButton())
+
 		# Will update the end Turn Button
 		def updateEndTurnButton(self):
 				global g_eEndTurnButtonState
 				screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+				# 7.19.2 Klingelton, sobald der Mensch nach der Wartezeit wieder am Zug ist
+				# onBeginPlayerTurn passt nicht, das laeuft schon beim Klick auf Rundenende
+				iActivePlayer = gc.getGame().getActivePlayer()
+				if iActivePlayer != -1:
+						if not gc.getPlayer(iActivePlayer).isTurnActive():
+								self.bEndTurnWaiting = True
+						elif self.bEndTurnWaiting:
+								self.bEndTurnWaiting = False
+								if self.bEndTurnSound:
+										CyAudioGame().Play2DSound(gc.getDefineSTRING("PAE_END_TURN_SOUND"))
+				# 7.19.2 Klingelton-Schalter auch waehrend der KI-Runden zeigen
+				if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp():
+						screen.show("EndTurnSoundButton")
+						screen.show("NextMusicButton")
+				else:
+						screen.hide("EndTurnSoundButton")
+						screen.hide("NextMusicButton")
 				if CyInterface().shouldDisplayEndTurnButton() and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW:
 						eState = CyInterface().getEndTurnState()
 						bShow = False
@@ -1611,7 +1663,7 @@ class CvMainInterface:
 																szPAEPromotion = "Art/Interface/Buttons/Unitoverlay/PAE_unitoverlay_anker.dds"
 														elif pLoopUnit.isPromotionReady():
 																szPAEPromotion = "Art/Interface/Buttons/Unitoverlay/PAE_unitoverlay_promo.dds"
-														elif CvUtil.getScriptData(pLoopUnit, ["P", "t"]) == "RangPromoUp" and PAE_Unit.canUpgradeUnit(pLoopUnit) != -1:
+														elif CvUtil.getScriptData(pLoopUnit, ["P", "t"]) == "RangPromoUp" and PAE_Unit.canUpgradeRang(pLoopUnit):  # PAE 7.19.2: nur Rang-Ziele
 																szPAEPromotion = "Art/Interface/Buttons/Rang/button_rang_up.dds"
 												# -------------
 
@@ -2279,8 +2331,12 @@ class CvMainInterface:
 												# Veteran -> Eliteunit (netMessage 705) - Belobigung
 												# Auch in GameUtils fuer die KI aendern !
 												if pUnit.canMove() and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
-														if iUnitType not in L.LNoRankUnits:
-																iCivType = pUnit.getCivilizationType()
+														# PAE 7.19.2: Einheiten ohne Raenge (L.LNoRankUnits) nur, wenn es fuer sie eine ausdrueckliche Belobigung gibt (z. B. Schwerer Reiter -> Bucellarii)
+														bRankUnit = iUnitType not in L.LNoRankUnits
+														if bRankUnit or PAE_Unit.getUpgradeUnits(pUnit, True):
+																# PAE 7.19.2: bereits angezeigte Ziele (705 und 751 je Zieleinheit nur einmal)
+																lVeteranUnits = []
+																lRangUnits = []
 
 																# Veterans
 																if pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT4")):
@@ -2289,15 +2345,19 @@ class CvMainInterface:
 																		if iUnitType in L.LUnits4Praetorians:
 																				if not pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")):
 																						iNewUnit = gc.getInfoTypeForString("UNIT_PRAETORIAN")
-																						screen.appendMultiListButton( "BottomButtonContainer", gc.getUnitInfo(iNewUnit).getButton(), 0, WidgetTypes.WIDGET_GENERAL, 705, iNewUnit, False )
+																						# PAE 7.19.2: bOption = hier nicht erlaubt (Hauptstadt/Provinz notwendig)
+																						bNotHere = not PAE_Unit.isPromoPlotOK(pUnit, iNewUnit)
+																						screen.appendMultiListButton( "BottomButtonContainer", gc.getUnitInfo(iNewUnit).getButton(), 0, WidgetTypes.WIDGET_GENERAL, 705, iNewUnit, bNotHere )
 																						screen.show( "BottomButtonContainer" )
-																						screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
+																						if not bNotHere:
+																								screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
 																						iCount += 1
+																						lVeteranUnits.append(iNewUnit)
 
 																		# Rome: Roman Praetorians ->  Cohors Praetoria | Cohors Urbana | Equites LH gehen über XML
 
 																		# Allgemein Veteran -> Reservist
-																		if bCity:
+																		if bCity and bRankUnit:  # PAE 7.19.2: wie bisher nicht fuer L.LNoRankUnits
 																				if pCity.getOwner() == pUnit.getOwner():
 																						if pTeam.isHasTech(gc.getInfoTypeForString("TECH_RESERVISTEN")):
 																								screen.appendMultiListButton(
@@ -2308,84 +2368,49 @@ class CvMainInterface:
 																# if Veteran/Routiniert -> Elite / Reservist -----------------------
 
 																# 756: Legionaries koennen in Kastellen oder MilAks ausgebildet werden (Auxiliari nicht)
-																if pUnit.getUnitType() not in L.LUnitAuxiliar and CvUtil.getScriptData(pUnit, ["P", "t"]) != "RangPromoUp":
-																		if pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_1")) and not pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_10")) or \
-																			pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_1")) and not pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_RANG_ROM_LATE_11")):
-
-																				iBuilding1 = gc.getInfoTypeForString("BUILDING_MILITARY_ACADEMY")
-																				iBuilding2 = gc.getInfoTypeForString("BUILDING_BARRACKS")
-																				if bCity and pUnitOwner.getGold() > 25 and pCity.getOwner() == pUnit.getOwner() and (pCity.isHasBuilding(iBuilding1) or pCity.isHasBuilding(iBuilding2)):
-																						screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Actions/button_action_kastell.dds",
-																																0, WidgetTypes.WIDGET_GENERAL, 756, pUnit.getUnitType(), True)
-																						screen.show("BottomButtonContainer")
-																						screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
-																						iCount += 1
+																# PAE 7.19.2: gleiche Bedingungen wie die Ausfuehrung (PAE_Unit.canDoKastell), Legion bis Principales, ab 25 Gold
+																if pUnitOwner.getGold() >= 25 and PAE_Unit.canDoKastell(pUnit):
+																		screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Actions/button_action_kastell.dds",
+																																		0, WidgetTypes.WIDGET_GENERAL, 756, pUnit.getUnitType(), True)
+																		screen.show("BottomButtonContainer")
+																		screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
+																		iCount += 1
 
 																# Ende if PROMOTION_COMBAT4
 
 																# PAE RangPromoUp + Veteran + Elite Units
 																# statt iNewUnit = PAE_Unit.canUpgradeUnit(pUnit), wo nur eine Einheit geholt wird, können hier mehrere Upgrades angezeigt werden
-																# Gleicher CHECK ist in PAE_Unit.canUpgradeUnit()
-																eMounted = gc.getInfoTypeForString("UNITCOMBAT_MOUNTED")
-																eBonus = gc.getInfoTypeForString("BONUS_HORSE")
-																iCiv = iCivType
-																# Etrusker = Rom
-																if iCivType == gc.getInfoTypeForString("CIVILIZATION_ETRUSCANS"):
-																		iCiv = gc.getInfoTypeForString("CIVILIZATION_ROME")
-																# Griechen
-																if iCivType in L.LGreeks:
-																		iCiv = gc.getInfoTypeForString("CIVILIZATION_GREECE")
+																# PAE 7.19.2: gleicher Check wie bei der Ausfuehrung (PAE_Unit.getUpgradeUnits), die Buttons schicken die Zieleinheit mit (iData2)
+																bRangPromoUp = CvUtil.getScriptData(pUnit, ["P", "t"]) == "RangPromoUp"
+																# PAE 7.19.2: auch Ziele, fuer die nur Tech oder Pferde fehlen (ausgegraut, Info im Tooltip)
+																for (iNewUnit, iPromo) in PAE_Unit.getUpgradeUnits(pUnit, True):
+																		# PAE 7.19.2: Hauptstadtpflicht (L.LCapitalPromoUpUnits), Tech und Pferde fuer 705 und 751
+																		bNotHere = not PAE_Unit.isPromoReqOK(pUnit, iNewUnit) or not PAE_Unit.isPromoPlotOK(pUnit, iNewUnit)
 
-																for data in L.LRankUnits:
-																		iNewUnit = -1
-																		if iCiv == data[0]:
-																				# Praetorianer Check, im 2 Jhd. n. Chr. wurden Praetorianer abgeschafft
-																				if iUnitType in L.LPraetorians or data[1] in L.LPraetorians or data[2] in L.LPraetorians:
-																						if pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")):
-																								break
+																		# bei COMBAT4 und COMBAT5 Upgrades solls via Unit Button angezeigt werden (bOption = hier nicht erlaubt)
+																		if iPromo in L.LVeteranForbiddenPromos and iNewUnit not in lVeteranUnits:
+																				lVeteranUnits.append(iNewUnit)
+																				screen.appendMultiListButton("BottomButtonContainer", gc.getUnitInfo(iNewUnit).getButton(), 0, WidgetTypes.WIDGET_GENERAL, 705, iNewUnit, bNotHere)
+																				screen.show("BottomButtonContainer")
+																				if not bNotHere:
+																						screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
+																				iCount += 1
 
-																				if (iUnitType == data[1] 
-																							or data[1] == -1 and pUnit.getUnitCombatType() in L.LMeleeCombats
-																							or data[1] == -2 and pUnit.getUnitCombatType() == eMounted
-																						):
-																						# neue Unit darf nicht schwächer sein als die alte
-																						if gc.getUnitInfo(iUnitType).getCombat() > gc.getUnitInfo(data[2]).getCombat():
-																								break
-																						# bestimmte Promotion erforderlich
-																						if pUnit.isHasPromotion(data[3]):
-																								if pTeam.isHasTech(gc.getUnitInfo(data[2]).getPrereqAndTech()):
-																										iNewUnit = data[2]
-																										if gc.getUnitInfo(data[2]).getUnitCombatType() == eMounted and not pUnitOwner.hasBonus(eBonus):
-																												iNewUnit = -1
-
-																								# PAE RangPromoUp + Veteran + Elite Units
-																								#iNewUnit = PAE_Unit.canUpgradeUnit(pUnit)
-																								if iNewUnit != -1:
-
-																										# bei COMBAT4 und COMBAT5 Upgrades solls via Unit Button angezeigt werden
-																										if data[3] in L.LVeteranForbiddenPromos:
-																												screen.appendMultiListButton("BottomButtonContainer", gc.getUnitInfo(iNewUnit).getButton(), 0,
-																																										 WidgetTypes.WIDGET_GENERAL, 705, iNewUnit, False)
-																												screen.show("BottomButtonContainer")
-																												screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
-																												iCount += 1
-
-																										# PAE Unit Rang Promos
-																										if CvUtil.getScriptData(pUnit, ["P", "t"]) == "RangPromoUp":
-																												# Belobigung fuer die meisten Einheiten immer und ueberall erlauben
-																												bUnitPromoCapital = False
-																												if iNewUnit in L.LCapitalPromoUpUnits:
-																														bUnitPromoCapital = True
-																												if pUnitOwner.getGold() < 30 or bUnitPromoCapital and not bCapital:
-																														# 698: Reine INFO in CvGameUtils (wird nicht im CvEventManager ausgeführt
-																														screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Rang/button_rang_up.dds", 0, WidgetTypes.WIDGET_GENERAL, 698, pUnit.getID(), bUnitPromoCapital)
-																														screen.show("BottomButtonContainer")
-																												else:
-																														# 751 wird als INFO in CvGameUtils angezeigt und im CvEventManager ausgeführt
-																														screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Rang/button_rang_up.dds", 0, WidgetTypes.WIDGET_GENERAL, 751, pUnit.getID(), bUnitPromoCapital)
-																														screen.show("BottomButtonContainer")
-																														screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
-																												iCount += 1
+																		# PAE Unit Rang Promos (PAE 7.19.2: nur Rang-Ziele, Veteranen-Ziele haben den Button 705)
+																		if bRangPromoUp and iPromo not in L.LVeteranForbiddenPromos and iNewUnit not in lRangUnits:
+																				lRangUnits.append(iNewUnit)
+																				# Belobigung fuer die meisten Einheiten immer und ueberall erlauben
+																				bUnitPromoCapital = iNewUnit in L.LCapitalPromoUpUnits
+																				if pUnitOwner.getGold() < 30 or bNotHere:
+																						# 698: Reine INFO in CvGameUtils (wird nicht im CvEventManager ausgeführt
+																						screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Rang/button_rang_up.dds", 0, WidgetTypes.WIDGET_GENERAL, 698, iNewUnit, bUnitPromoCapital)
+																						screen.show("BottomButtonContainer")
+																				else:
+																						# 751 wird als INFO in CvGameUtils angezeigt und im CvEventManager ausgeführt
+																						screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Rang/button_rang_up.dds", 0, WidgetTypes.WIDGET_GENERAL, 751, iNewUnit, bUnitPromoCapital)
+																						screen.show("BottomButtonContainer")
+																						screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
+																				iCount += 1
 																# end LRankUnits
 
 												# end if can move (Routiniert, Veteran, Elite) and Domain Land
@@ -2629,6 +2654,11 @@ class CvMainInterface:
 																screen.show("BottomButtonContainer")
 																if pPlot.getOwner() == pUnit.getOwner():
 																		screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
+																iCount += 1
+														# 7.19.2 kein Regierungssitz: deaktivierter Button mit Hinweis
+														elif pPlot.isCity() and pPlot.getOwner() == pUnit.getOwner():
+																screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Actions/button_action_goldkarren.dds", 0, WidgetTypes.WIDGET_GENERAL, 677, 3, True)
+																screen.show("BottomButtonContainer")
 																iCount += 1
 
 												# Katapulte/Catapults (Stein, Feuer, Kadaver)
@@ -7342,6 +7372,25 @@ class CvMainInterface:
 								self.updatePercentButtons()
 								return 1
 
+						# 7.19.2 Klingelton zu Rundenbeginn an/aus
+						if inputClass.getFunctionName() == "EndTurnSoundButton":
+								self.bEndTurnSound = not self.bEndTurnSound
+								screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+								screen.changeImageButton("EndTurnSoundButton", self.getEndTurnSoundButton())
+								return 1
+
+						# 7.19.2 Naechstes Zufallslied wie zweimal Strg-M, ist die Musik aus, nur einschalten
+						if inputClass.getFunctionName() == "NextMusicButton":
+								if self.bMusicOff:
+										self.bMusicOff = False
+										CyInterface().toggleMusicOn()
+								else:
+										CyInterface().toggleMusicOn()
+										CyInterface().toggleMusicOn()
+								screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+								screen.changeImageButton("NextMusicButton", self.getNextMusicButton())
+								return 1
+
 				# Field of View
 				elif inputClass.getNotifyCode() == NotifyCode.NOTIFY_SLIDER_NEWSTOP:
 						if bFieldOfView:
@@ -7439,7 +7488,7 @@ class CvMainInterface:
 										# ID 676 vergeben durch freie Unit durch Tech (Kulte)
 
 										# Goldkarren
-										elif iData1 == 677:
+										elif iData1 == 677 and iData2 != 3:
 												if iData2 == 1:
 														CyAudioGame().Play2DSound('AS2D_WELOVEKING')
 												CyMessageControl().sendModNetMessage(677, iData2, -1, iOwner, iUnitID)
@@ -7505,7 +7554,8 @@ class CvMainInterface:
 										# ID 698 INFO text RankPromoUp
 										elif iData1 == 698:
 												CyAudioGame().Play2DSound('AS2D_ERROR')
-												CyMessageControl().sendModNetMessage(698, -1, -1, iOwner, iUnitID)
+												# PAE 7.19.2: iData2 = Zieleinheit, Grund fuer die Meldung mitschicken
+												CyMessageControl().sendModNetMessage(698, PAE_Unit.getPromoInfoReason(pHeadSelectedUnit, iData2, True), iData2, iOwner, iUnitID)
 
 										# ID 699 Kauf einer Edlen Ruestung
 										elif iData1 == 699 and bOption:
@@ -7530,9 +7580,15 @@ class CvMainInterface:
 										# ID 705 Update Veteran Einheit zu neuer Elite Einheit
 										# Bsp: Principes or Hastati Veterans -> Triarii
 										elif iData1 == 705:
-												CyAudioGame().Play2DSound("AS2D_IF_LEVELUP")
-												CyAudioGame().Play2DSound("AS2D_WELOVEKING")
-												CyMessageControl().sendModNetMessage(705, 0, iData2, iOwner, iUnitID)
+												# PAE 7.19.2: bOption = hier nicht erlaubt (Hauptstadt/Provinz notwendig)
+												if bOption:
+														CyAudioGame().Play2DSound("AS2D_ERROR")
+														# Meldung wie bei 698 (CvEventManager)
+														CyMessageControl().sendModNetMessage(698, PAE_Unit.getPromoInfoReason(pHeadSelectedUnit, iData2, False), iData2, iOwner, iUnitID)
+												else:
+														CyAudioGame().Play2DSound("AS2D_IF_LEVELUP")
+														CyAudioGame().Play2DSound("AS2D_WELOVEKING")
+														CyMessageControl().sendModNetMessage(705, 0, iData2, iOwner, iUnitID)
 
 										# ID 706 PopUp Renegade City (keep or raze)
 
@@ -7600,10 +7656,7 @@ class CvMainInterface:
 											# Beginn (kein button gedrueckt)
 											if iData2 == 0:
 												CyMessageControl().sendModNetMessage(726, 0, 0, iOwner, iUnitID)
-											# Auswahl
-											elif iData2 == 1:
-												# iData3 == iButtonID
-												CyMessageControl().sendModNetMessage(726, 1, iData3, iOwner, iUnitID)
+											# Auswahl kommt ueber CvScreensInterface
 
 										# ID 727
 										# iData2: Nahrung an Stadt liefern
@@ -7712,7 +7765,8 @@ class CvMainInterface:
 														CyAudioGame().Play2DSound("AS2D_COINS")
 														CyAudioGame().Play2DSound("AS2D_IF_LEVELUP")
 														CyAudioGame().Play2DSound("AS2D_WELOVEKING")
-														CyMessageControl().sendModNetMessage(iData1, -1, -1, iOwner, iUnitID)
+														# PAE 7.19.2: iData2 = Zieleinheit
+														CyMessageControl().sendModNetMessage(iData1, iData2, -1, iOwner, iUnitID)
 
 										# iData2 0: Bless units (Hagia Sophia)
 										# iData2 1,2: Rhetorik, Sklavenopfer

@@ -77,6 +77,7 @@ import PAE_Trade
 import PAE_Cultivation
 import PAE_Unit
 import PAE_City
+import PAE_FreeLeader
 
 gc = CyGlobalContext()
 
@@ -1774,6 +1775,31 @@ def popupTradeChooseBonus4Cultivation(argsList):
 		lGoods = PAE_Cultivation.getCollectableGoods4Cultivation(pUnit)
 		if iButtonId < len(lGoods):  # Otherwise: Cancel button
 				CyMessageControl().sendModNetMessage(739, lGoods[iButtonId], 0, iUnitOwner, iUnitId)
+
+# 7.19.2 Freie Leaderwahl in Szenarien
+def popupFreeLeader(argsList):
+		iButtonId = argsList[0]
+		iPlayer = argsList[1]
+		lLeaders = PAE_FreeLeader.getLeaderChoices(iPlayer)
+		iLeader = -1
+		if iButtonId >= 0 and iButtonId < len(lLeaders):
+				iLeader = lLeaders[iButtonId]
+		# auch ohne Wahl senden, damit DawnOfMan kommt
+		CyMessageControl().sendModNetMessage(777, iLeader, -1, iPlayer, -1)
+
+# 7.19.2 Wunderruinen, ohne Goldknopf verschieben sich die Knoepfe um eins
+def popupWonderRuins(argsList):
+		iButtonId = argsList[0]
+		iCityID = argsList[1]
+		iWonder = argsList[2]
+		bGold = argsList[3]
+		if iButtonId < 0:
+				return
+		iChoice = iButtonId
+		if not bGold:
+				iChoice += 1
+		if iChoice < 2:
+				CyMessageControl().sendModNetMessage(778, iCityID, iWonder, gc.getGame().getActivePlayer(), iChoice)
 
 # Called when player has selected civ to trade with. Next step: Select city.
 def popupTradeRouteChooseCiv(argsList):

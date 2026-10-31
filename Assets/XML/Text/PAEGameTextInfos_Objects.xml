@@ -2109,7 +2109,7 @@
 		<English>Akkadian</English>
 		<French><Text>akkadien:akkadienne:akkadiens:akkadiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>akkadisch:akkadischen:akkadische:akkadischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>acadio:acadi:acadia:acadie</Text><Gender>Male:Female</Gender><Plural>0:1</Plural></Italian>
+		<Italian><Text>accadico:accadica:accadici:accadiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>acadio:acadia:acadios:acadias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2157,7 +2157,7 @@
 		<English>Assyrian</English>
 		<French><Text>assyrien:assyrienne:assyriens:assyriennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Assyrisch:assyrischen:assyrische:assyrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>assirio:assiri:assiria:assirie</Text><Gender>Male:Female</Gender><Plural>0:1</Plural></Italian>
+		<Italian><Text>assiro:assira:assiri:assire</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>asirio:asiria:asirios:asirias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2181,8 +2181,8 @@
 		<English>Athenian</English>
 		<French><Text>ath&#233;nien:ath&#233;nienne:ath&#233;niens:ath&#233;niennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Athenisch:athenischen:athenische:athenischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>ateniese:ateniesa:ateniesi:ateniese</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>ateniense:atenienses</Text><Plural>0:1</Plural></Spanish>
+		<Italian><Text>ateniese:ateniese:ateniesi:ateniesi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>ateniense:ateniense:atenienses:atenienses</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ATHENS_DESC</Tag>
@@ -2205,7 +2205,7 @@
 		<English>Babylonian</English>
 		<French><Text>babylonien:babylonienne:babyloniens:babyloniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Babylonisch:babylonischen:babylonische:babylonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>babiloneso:bablionesa:babilonesi:babilonese</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:11</Plural></Italian>
+		<Italian><Text>babilonese:babilonese:babilonesi:babilonesi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>babilonio:babilonia:babilonios:babilonias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2421,7 +2421,7 @@
 		<English>Germanic</English>
 		<French><Text>germain:germaine:germains:germaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>germanisch:germanischen:germanische:germanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>germanico:germanica:germanici</Text><Gender>Male:Female:Neuter</Gender><Plural>0:0:1</Plural></Italian>
+		<Italian><Text>germanico:germanica:germanici:germaniche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>germ&#225;nico:germ&#225;nica:germ&#225;nicos:germ&#225;nicas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2573,7 +2573,7 @@
 		<English>Indian</English>
 		<French><Text>indien:indienne:indiens:indiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Indisch:indischen:indische:indischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>indiano:indiani:indiana:indiane</Text><Gender>Male:Female</Gender><Plural>0:1</Plural></Italian>
+		<Italian><Text>indiano:indiana:indiani:indiane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>indio:india:indios:indias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2621,7 +2621,7 @@
 		<English>Libyan</English>
 		<French><Text>libyen:libyenne:libyens:libyennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Libysch:libyschen:libysche:libyscher</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>libio:libi:libia:libie</Text><Gender>Male:Female</Gender><Plural>0:1</Plural></Italian>
+		<Italian><Text>libico:libica:libici:libiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>libio:libia:libios:libias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2643,10 +2643,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LOWER_EGYPT_ADJECTIVE</Tag>
 		<English>Lower Egyptian</English>
-		<French><Text>bas-&#233;gyptien:bas-&#233;gyptienne:bas-&#233;gyptiens:bas-&#233;gyptiennes</Text><Gender>Male:Male:Female:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>unter&#228;gyptisch/e/r</German>
-		<Italian>basso egiziano</Italian>
-		<Spanish>bajo egipcio</Spanish>
+		<French><Text>bas-&#233;gyptien:bas-&#233;gyptienne:bas-&#233;gyptiens:bas-&#233;gyptiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>unter&#228;gyptisch:unter&#228;gyptischen:unter&#228;gyptische:unter&#228;gyptischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>basso egiziano:basso egiziana:basso egiziani:basso egiziane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>bajo egipcio:bajo egipcia:bajo egipcios:bajo egipcias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_LOWER_EGYPT_DESC</Tag>
@@ -2669,7 +2669,7 @@
 		<English>Lydian</English>
 		<French><Text>lydien:lydienne:lydiens:lydiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Lydisch:lydischen:lydische:lydischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>lidio:lidi:lidia:lidie</Text><Gender>Male:Female</Gender><Plural>0:1</Plural></Italian>
+		<Italian><Text>lidio:lidia:lidi:lidie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>lidio:lidia:lidios:lidias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -2909,7 +2909,7 @@
 		<English>Roman</English>
 		<French><Text>romain:romaine:romains:romaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>R&#246;misch:r&#246;mischen:r&#246;mische:r&#246;mischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian><Text>Romano:Romana:Romani:Romane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:1</Plural></Italian>
+		<Italian><Text>romano:romana:romani:romane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>romano:romana:romanos:romanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -3003,7 +3003,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_SKYTHEN_ADJECTIVE</Tag>
 		<English>Scythian</English>
-		<French><Text>scythe:scythe:scythes:scythes</Text><Gender>MMale:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<French><Text>scythe:scythe:scythes:scythes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Skythisch:skythischen:skythische:skythischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>scita:scita:sciti:scite</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>escita:escita:escitas:escitas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
@@ -3100,7 +3100,7 @@
 		<Tag>TXT_KEY_CIV_THRAKER_ADJECTIVE</Tag>
 		<English>Thracian</English>
 		<French><Text>thrace:thrace:thraces:thraces</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>Thrakisch:thrakischen:thrakische:thrakischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:1</Plural></German>
+		<German><Text>thrakisch:thrakischen:thrakische:thrakischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>tracio:tracia:traci:tracie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>tracio:tracia:tracios:tracias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
@@ -3124,9 +3124,9 @@
 		<Tag>TXT_KEY_CIV_UPPER_EGYPT_ADJECTIVE</Tag>
 		<English>Upper Egyptian</English>
 		<French><Text>haut-&#233;gyptien:haut-&#233;gyptienne:haut-&#233;gyptiens:haut-&#233;gyptiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German>ober&#228;gyptisch/e/r</German>
-		<Italian>alto egiziano</Italian>
-		<Spanish>alto egipicio</Spanish>
+		<German><Text>ober&#228;gyptisch:ober&#228;gyptischen:ober&#228;gyptische:ober&#228;gyptischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>alto egiziano:alto egiziana:alto egiziani:alto egiziane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>alto egipcio:alto egipcia:alto egipcios:alto egipcias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_UPPER_EGYPT_DESC</Tag>
@@ -6381,7 +6381,7 @@
 		<English>egyptian religious</English>
 		<French><Text>h&#233;liopolitain:h&#233;liopolitaine:h&#233;liopolitains:h&#233;liopolitaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>&#196;gyptisch religi&#246;s:&#228;gyptisch religi&#246;sen:&#228;gyptisch religi&#246;se:&#228;gyptisch religi&#246;ser</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>religione egizia</Italian>
+		<Italian><Text>religioso egizio:religiosa egizia:religiosi egizi:religiose egizie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>religioso egipcio:religiosa egipcia:religiosos egipcios:religiosas egipcias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -6397,7 +6397,7 @@
 		<English>greek religious</English>
 		<French><Text>olympien:olympienne:olympiens:olympiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Griechisch religi&#246;s:griechisch religi&#246;sen:griechisch religi&#246;se:griechisch religi&#246;ser</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>religione greca</Italian>
+		<Italian><Text>religioso greco:religiosa greca:religiosi greci:religiose greche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>religioso griego:religiosa griega:religiosos griegos:religiosas griegas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -6413,8 +6413,8 @@
 		<English>nordic religious</English>
 		<French><Text>scandinave:scandinave:scandinaves:scandinaves</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Nordisch religi&#246;s:nordisch religi&#246;sen:nordisch religi&#246;se:nordisch religi&#246;ser</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>religione nordica</Italian>
-		<Spanish><Text>religioso n&#243;rdico:religioso n&#243;rdica:religiosos n&#243;rdicos:religiosas n&#243;rdicas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Italian><Text>religioso nordico:religiosa nordica:religiosi nordici:religiose nordiche</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>religioso n&#243;rdico:religiosa n&#243;rdica:religiosos n&#243;rdicos:religiosas n&#243;rdicas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RELIGION_PHOEN</Tag>
@@ -6427,9 +6427,9 @@
 	<TEXT>
 		<Tag>TXT_KEY_TECH_RELIGION_PHOEN_ADJ</Tag>
 		<English>phoenizic religious</English>
-		<French><Text>m&#233;sopotamien:m&#233;sopotamienne:m&#233;sopotamiens:m&#233;sopotamiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<French><Text>ph&#233;nicien:ph&#233;nicienne:ph&#233;niciens:ph&#233;niciennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Ph&#246;nizisch religi&#246;s:ph&#246;nizisch religi&#246;sen:ph&#246;nizisch religi&#246;se:ph&#246;nizisch religi&#246;ser</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>religione fenicia</Italian>
+		<Italian><Text>religioso fenicio:religiosa fenicia:religiosi fenici:religiose fenicie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>religioso fenicio:religiosa fenicia:religiosos fenicios:religiosas fenicias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -6445,7 +6445,7 @@
 		<English>roman religious</English>
 		<French><Text>romain:romaine:romains:romaines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>R&#246;misch religi&#246;s:r&#246;misch religi&#246;sen:r&#246;misch religi&#246;se:r&#246;misch religi&#246;ser</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>religione romana</Italian>
+		<Italian><Text>religioso romano:religiosa romana:religiosi romani:religiose romane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>religioso romano:religiosa romana:religiosos romanos:religiosas romanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
@@ -6461,7 +6461,7 @@
 		<English>Sumerian religious</English>
 		<French><Text>sum&#233;rien:sum&#233;rienne:sum&#233;riens:sum&#233;riennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>Sumerisch religi&#246;s:sumerisch religi&#246;sen:sumerisch religi&#246;se:sumerisch religi&#246;ser</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>religione sumera</Italian>
+		<Italian><Text>religioso sumero:religiosa sumera:religiosi sumeri:religiose sumere</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>religioso sumerio:religiosa sumeria:religiosos sumerios:religiosas sumerias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>

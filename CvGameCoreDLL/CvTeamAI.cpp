@@ -963,6 +963,24 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam) const
 		iValue *= (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 6 : 4);
 	}
 
+	// 7.19.2 BBAI Siegstrategie, Teams kurz vor dem Sieg aufhalten
+	if (GET_TEAM(eTeam).AI_isAnyMemberDoVictoryStrategyLevel4())
+	{
+		iValue *= 3;
+	}
+	else if (GET_TEAM(eTeam).AI_isAnyMemberDoVictoryStrategyLevel3())
+	{
+		iValue *= 3;
+		iValue /= 2;
+	}
+
+	// 7.19.2 Wundersieg, Besitzer der Siegwunder sind lohnende Ziele
+	if (AI_isAnyMemberDoVictoryStrategy(AI_VICTORY_WONDER2))
+	{
+		iValue *= 100 + 25 * GET_TEAM(eTeam).AI_getVictoryWonderCount() * (AI_isAnyMemberDoVictoryStrategy(AI_VICTORY_WONDER3) ? 2 : 1);
+		iValue /= 100;
+	}
+
 	switch (AI_getAttitude(eTeam))
 	{
 	case ATTITUDE_FURIOUS:
@@ -997,11 +1015,11 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam) const
 		{
 			if  (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 			{
-				if  (GET_PLAYER((PlayerTypes)iI).AI_isDoStrategy(AI_STRATEGY_CULTURE3))
+				if  (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE3))
 				{
 					iMaxCultureVictoryAdjustment = std::max(iMaxCultureVictoryAdjustment, 8);
 				}
-				else if  (GET_PLAYER((PlayerTypes)iI).AI_isDoStrategy(AI_STRATEGY_CULTURE2))
+				else if  (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 				{
 					iMaxCultureVictoryAdjustment = std::max(iMaxCultureVictoryAdjustment, 3);
 				}
@@ -1294,6 +1312,12 @@ DenialTypes CvTeamAI::AI_techTrade(TechTypes eTech, TeamTypes eTeam) const
 	}
 
 	eAttitude = AI_getAttitude(eTeam);
+
+	// 7.19.2 BBAI keine Technik fuer Teams kurz vor dem Sieg
+	if (eAttitude < ATTITUDE_FRIENDLY && GET_TEAM(eTeam).AI_isAnyMemberDoVictoryStrategyLevel4())
+	{
+		return DENIAL_VICTORY;
+	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -3089,6 +3113,7 @@ int CvTeamAI::AI_noWarAttitudeProb(AttitudeTypes eAttitude) const
 	int iProb;
 	int iCount;
 	int iI;
+	int iVictoryStrategyAdjust = 0;
 
 	iProb = 0;
 	iCount = 0;
@@ -3101,6 +3126,16 @@ int CvTeamAI::AI_noWarAttitudeProb(AttitudeTypes eAttitude) const
 			{
 				iProb += GC.getLeaderHeadInfo(GET_PLAYER((PlayerTypes)iI).getPersonalityType()).getNoWarAttitudeProb(eAttitude);
 				iCount++;
+
+				// 7.19.2 BBAI kurz vor dem Sieg auch gegen Freunde
+				if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4))
+				{
+					iVictoryStrategyAdjust += 30;
+				}
+				else if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(AI_VICTORY_DOMINATION4))
+				{
+					iVictoryStrategyAdjust += 20;
+				}
 			}
 		}
 	}
@@ -3108,9 +3143,79 @@ int CvTeamAI::AI_noWarAttitudeProb(AttitudeTypes eAttitude) const
 	if (iCount > 1)
 	{
 		iProb /= iCount;
+		iVictoryStrategyAdjust /= iCount;
 	}
 
+	iProb = std::max(0, iProb - iVictoryStrategyAdjust);
+
 	return iProb;
+}
+
+// 7.19.2 BBAI Siegstrategie, Abfragen fuer das ganze Team
+bool CvTeamAI::AI_isAnyMemberDoVictoryStrategy(int iVictoryStrategy) const
+{
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(iVictoryStrategy))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+bool CvTeamAI::AI_isAnyMemberDoVictoryStrategyLevel4() const
+{
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategyLevel4())
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+bool CvTeamAI::AI_isAnyMemberDoVictoryStrategyLevel3() const
+{
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
+		{
+			if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategyLevel3())
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+// 7.19.2 Anzahl Siegwunder dieses Teams, Gebaeudeklassen mit VictoryThreshold
+int CvTeamAI::AI_getVictoryWonderCount() const
+{
+	int iCount = 0;
+	for (int iI = 0; iI < GC.getNumVictoryInfos(); iI++)
+	{
+		if (GC.getGameINLINE().isVictoryValid((VictoryTypes)iI))
+		{
+			for (int iJ = 0; iJ < GC.getNumBuildingClassInfos(); iJ++)
+			{
+				int iThreshold = GC.getBuildingClassInfo((BuildingClassTypes)iJ).getVictoryThreshold((VictoryTypes)iI);
+				if (iThreshold > 0 && getBuildingClassCount((BuildingClassTypes)iJ) >= iThreshold)
+				{
+					iCount++;
+				}
+			}
+		}
+	}
+	return iCount;
 }
 
 
@@ -3201,7 +3306,7 @@ void CvTeamAI::AI_doWar()
 	CyArgsList argsList;
 	argsList.add(getID());
 	long lResult=0;
-	gDLL->getPythonIFace()->callFunction(PYGameModule, "AI_doWar", argsList.makeFunctionArgs(), &lResult);
+	PAE_PYCALL(PYGameModule, "AI_doWar", argsList.makeFunctionArgs(), &lResult);
 	if (lResult == 1)
 	{
 		return;
@@ -3395,6 +3500,8 @@ void CvTeamAI::AI_doWar()
 		int iDaggerCount = 0;
 		int iGetBetterUnitsCount = 0;
 		bool bFinalWar = false;
+		bool bConq2 = false;
+		bool bDom3 = false;
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if (GET_PLAYER((PlayerTypes)iI).isAlive())
@@ -3414,6 +3521,20 @@ void CvTeamAI::AI_doWar()
 					if (GET_PLAYER((PlayerTypes)iI).AI_isDoStrategy(AI_STRATEGY_FINAL_WAR))
 					{
 						bFinalWar = true;
+					}
+
+					// 7.19.2 BBAI Siegstrategie
+					if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST4 | AI_VICTORY_DOMINATION4))
+					{
+						bAggressive = true;
+					}
+					if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(AI_VICTORY_CONQUEST2))
+					{
+						bConq2 = true;
+					}
+					if (GET_PLAYER((PlayerTypes)iI).AI_isDoVictoryStrategy(AI_VICTORY_DOMINATION3))
+					{
+						bDom3 = true;
 					}
 					
 					if (GET_PLAYER((PlayerTypes)iI).AI_isFinancialTrouble())
@@ -3449,6 +3570,18 @@ void CvTeamAI::AI_doWar()
 	    int iWarRandThreshold = iHighUnitSpendingPercent * (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 4 : 2);
 	    iWarRandThreshold /= 3;
 	    iWarRandThreshold += GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 1 : 0;
+
+		// 7.19.2 BBAI Siegstrategie, oefter Krieg bei Eroberung und Dominanz
+		if (bDom3)
+		{
+			iWarRandThreshold = iWarRandThreshold * 3 + 2;
+			iDogpileWarRand /= 3;
+		}
+		else if (bConq2)
+		{
+			iWarRandThreshold = iWarRandThreshold * 2 + 1;
+			iDogpileWarRand /= 2;
+		}
 		
 		// we oppose war if half the non-dagger teammates in financial trouble
 		bool bFinancesOpposeWar = false;

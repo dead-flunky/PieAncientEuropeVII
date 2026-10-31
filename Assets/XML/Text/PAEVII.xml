@@ -329,6 +329,22 @@
 		<Spanish>Con la transici&#243;n a una religi&#243;n estatal polite&#237;sta, la base del impuesto de capitaci&#243;n ya no existe en %s1_city. Por lo tanto, el Sala fiscal fue clausurado.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REPAIR_WONDER</Tag>
+		<English>Rebuild wonder</English>
+		<French>Reconstruire la merveille</French>
+		<German>Weltwunder rekonstruieren</German>
+		<Italian>Ricostruire la meraviglia</Italian>
+		<Spanish>Reconstruir la maravilla</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_REPAIR_WONDER_HELP</Tag>
+		<English>[ICON_BULLET] Rebuilds a destroyed world wonder in this city[NEWLINE][ICON_BULLET] Costs half the [ICON_PRODUCTION] of the wonder</English>
+		<French>[ICON_BULLET] Reconstruit une merveille du monde d&#233;truite dans cette ville[NEWLINE][ICON_BULLET] Co&#251;te la moiti&#233; des [ICON_PRODUCTION] de la merveille</French>
+		<German>[ICON_BULLET] Baut ein zerst&#246;rtes Weltwunder dieser Stadt wieder auf[NEWLINE][ICON_BULLET] Kostet halb so viele [ICON_PRODUCTION] wie das Wunder</German>
+		<Italian>[ICON_BULLET] Ricostruisce una meraviglia del mondo distrutta in questa citt&#224;[NEWLINE][ICON_BULLET] Costa la met&#224; dei [ICON_PRODUCTION] della meraviglia</Italian>
+		<Spanish>[ICON_BULLET] Reconstruye una maravilla del mundo destruida en esta ciudad[NEWLINE][ICON_BULLET] Cuesta la mitad de [ICON_PRODUCTION] de la maravilla</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SCHULE_ARIAN</Tag>
 		<English>Arian School</English>
 		<French>&#201;cole arienne</French>
@@ -713,6 +729,14 @@ Scuola di retorica
 		<Spanish>El edificio %s1_building ha quedado destruido.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_NO_WAR_6</Tag>
+		<English>Give the young warriors extra pay to take their minds off things. (-30 [ICON_GOLD])</English>
+		<French>Donnez une solde suppl&#233;mentaire aux jeunes guerriers pour qu'ils pensent &#224; autre chose. (-30 [ICON_GOLD])</French>
+		<German>Gebt den jungen Kriegern einen Extra-Sold, damit sie auf andere Gedanken kommen. (-30 [ICON_GOLD])</German>
+		<Italian>Date ai giovani guerrieri una paga extra, cos&#236; che pensino ad altro. (-30 [ICON_GOLD])</Italian>
+		<Spanish>Dad a los j&#243;venes guerreros una paga extra para que piensen en otra cosa. (-30 [ICON_GOLD])</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_FEATURE_FLAMES</Tag>
 		<English>Wildfire</English>
 		<French>feu de v&#233;g&#233;tation</French>
@@ -735,6 +759,14 @@ Scuola di retorica
 		<German>Ein verheerender Waldbrand w&#252;tet nahe der Stadt %s1!</German>
 		<Italian>Un devastante incendio boschivo sta infuriando vicino alla citt&#224; di %s1!</Italian>
 		<Spanish>&#161;Un devastador incendio forestal arrasa cerca de la ciudad de %s1!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_FOREST_FIRE_START</Tag>
+		<English>The dry summer started a forest fire near %s1.</English>
+		<French>L'&#233;t&#233; sec a provoqu&#233; un incendie de for&#234;t pr&#232;s de %s1.</French>
+		<German>Der trockene Sommer lie&#223; einen Waldbrand bei %s1 entstehen.</German>
+		<Italian>L'estate secca ha provocato un incendio boschivo vicino a %s1.</Italian>
+		<Spanish>El verano seco provoc&#243; un incendio forestal cerca de %s1.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_FOREST_NEW</Tag>
@@ -778,11 +810,11 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_NO_PAE_COMBAT</Tag>
-		<English>No combat rounds (Standard BTS: Until death)</English>
-		<French>Pas de tours de combat (Norme BTS: Jusqu'&#224; la mort)</French>
-		<German>Keine Kampfrunden (Standard BTS: Bis zum Tod)</German>
-		<Italian>Nessun turni di combattimento (Standard BTS: Fino alla morte)</Italian>
-		<Spanish>No hay turnos de combate (Est&#225;ndar BTS: Hasta la muerte)</Spanish>
+		<English>No combat rounds (Standard BTS, until death)</English>
+		<French>Pas de tours de combat (Norme BTS, jusqu'&#224; la mort)</French>
+		<German>Keine Kampfrunden (Standard BTS, bis zum Tod)</German>
+		<Italian>Nessun turni di combattimento (Standard BTS, fino alla morte)</Italian>
+		<Spanish>No hay turnos de combate (Est&#225;ndar BTS, hasta la muerte)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_NO_PAE_COMBAT_HELP</Tag>
@@ -943,6 +975,22 @@ Scuola di retorica
 		<German>Erforschte Technologien</German>
 		<Italian>Tecnologie ricercate</Italian>
 		<Spanish>Tecnolog&#237;as investigadas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INFO_TRADEPOST_BARBARIANS_MORE</Tag>
+		<English>One of your trading posts was overrun and plundered by barbarians.</English>
+		<French>L'un de vos comptoirs commerciaux a &#233;t&#233; submerg&#233; et pill&#233; par les barbares.</French>
+		<German>Einer Eurer Handelsposten wurde von Barbaren &#252;berrannt und gepl&#252;ndert.</German>
+		<Italian>Una delle vostre stazioni commerciali &#232; stata travolta e saccheggiata dai barbari.</Italian>
+		<Spanish>Uno de vuestros puestos comerciales ha sido arrasado y saqueado por los b&#225;rbaros.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INFO_TRADEPOST_BARBARIANS_ONE</Tag>
+		<English>Your trading post was overrun and plundered by barbarians.</English>
+		<French>Votre comptoir commercial a &#233;t&#233; submerg&#233; et pill&#233; par les barbares.</French>
+		<German>Euer Handelsposten wurde von Barbaren &#252;berrannt und gepl&#252;ndert.</German>
+		<Italian>La vostra stazione commerciale &#232; stata travolta e saccheggiata dai barbari.</Italian>
+		<Spanish>Vuestro puesto comercial ha sido arrasado y saqueado por los b&#225;rbaros.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KONZIL0_1</Tag>
@@ -1873,6 +1921,14 @@ Scuola di retorica
 		<Spanish>Has elegido un enfoque. Ahora te toca a ti decidir cu&#225;l de estos enfoques determinar&#225; el futuro de tu imperio.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_UNIT_DROWNED_ICE</Tag>
+		<English>The ice has melted and your unit %s1 has drowned!</English>
+		<French>La glace a fondu et votre unit&#233; %s1 s'est noy&#233;e !</French>
+		<German>Das Eis ist geschmolzen und Eure Einheit %s1 ertrunken!</German>
+		<Italian>Il ghiaccio si &#232; sciolto e la vostra unit&#224; %s1 &#232; annegata!</Italian>
+		<Spanish>&#161;El hielo se ha derretido y vuestra unidad %s1 se ha ahogado!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_UNIT_ESCAPE</Tag>
 		<English>Our %s1 barely escaped from combat with a %s2!</English>
 		<French>Notre unit&#233; (%s1) a pu s'&#233;chapper de justesse (contre %s2)!</French>
@@ -1945,6 +2001,14 @@ Scuola di retorica
 		<Spanish>[H1]&#161;Un general se vuelve rebelde![\H1]</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_WONDER_REPAIRED</Tag>
+		<English>The wonder %s1 in %s2 has been rebuilt!</English>
+		<French>La merveille %s1 &#224; %s2 a &#233;t&#233; reconstruite !</French>
+		<German>Das Weltwunder %s1 in %s2 wurde wieder aufgebaut!</German>
+		<Italian>La meraviglia %s1 a %s2 &#232; stata ricostruita!</Italian>
+		<Spanish>&#161;La maravilla %s1 en %s2 ha sido reconstruida!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_FEAT_GROWTHPERCENT</Tag>
 		<English>Spreads to neighboring fields: %d1%%</English>
 		<French>Se propage aux champs voisins : %d1%%</French>
@@ -1967,6 +2031,14 @@ Scuola di retorica
 		<German>Liefert einer umliegenden Stadt +%d1%%[ICON_HEALTHY]</German>
 		<Italian>Consegna in una citt&#224; circostante +%d1%%[ICON_HEALTHY]</Italian>
 		<Spanish>Entrega a una ciudad circundante +%d1%%[ICON_HEALTHY]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_LOST_WONDER_PROD_CONVERTED_PAE</Tag>
+		<English>%s1_CityName can no longer work on %s2_BldgName. The lost [ICON_PRODUCTION] is converted into %d3_NumGold[ICON_GOLD] and %d4_NumProd[ICON_PRODUCTION] for the next build!</English>
+		<French>%s1_CityName ne peut plus poursuivre la construction de %s2_BldgName. La [ICON_PRODUCTION] perdue est convertie en %d3_NumGold[ICON_GOLD] et %d4_NumProd[ICON_PRODUCTION] pour la prochaine construction !</French>
+		<German>Die Stadt %s1_CityName kann die Arbeiten an %s2_BldgName nicht fortsetzen. Die verlorene [ICON_PRODUCTION] wird in %d3_NumGold[ICON_GOLD] und %d4_NumProd[ICON_PRODUCTION] f&#252;r den n&#228;chsten Bau umgewandelt!</German>
+		<Italian>%s1_CityName non pu&#242; pi&#249; lavorare su %s2_BldgName. La [ICON_PRODUCTION] perduta viene convertita in %d3_NumGold[ICON_GOLD] e %d4_NumProd[ICON_PRODUCTION] per la prossima costruzione!</Italian>
+		<Spanish>%s1_CityName ya no puede trabajar en %s2_BldgName. La [ICON_PRODUCTION] perdida se convierte en %d3_NumGold[ICON_GOLD] y %d4_NumProd[ICON_PRODUCTION] para la siguiente construcci&#243;n.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_PIRACY_COASTALVILLAGE</Tag>
@@ -1993,12 +2065,36 @@ Scuola di retorica
 		<Spanish>[COLOR_NEGATIVE_TEXT](da&#241;ado)[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PAE_END_TURN_SOUND</Tag>
+		<English>Ringtone when it is your turn again (on/off)</English>
+		<French>Sonnerie lorsque c'est &#224; nouveau votre tour (activer/d&#233;sactiver)</French>
+		<German>Klingelton, wenn Ihr wieder am Zug seid (ein/aus)</German>
+		<Italian>Suoneria quando tocca di nuovo a voi (attiva/disattiva)</Italian>
+		<Spanish>Aviso sonoro cuando vuelva a ser vuestro turno (activar/desactivar)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PAE_HURT</Tag>
 		<English>[COLOR_NEGATIVE_TEXT](hurt)[COLOR_REVERT]</English>
 		<French>[COLOR_NEGATIVE_TEXT](bless&#233;)[COLOR_REVERT]</French>
 		<German>[COLOR_NEGATIVE_TEXT](verletzt)[COLOR_REVERT]</German>
 		<Italian>[COLOR_NEGATIVE_TEXT](ferito)[COLOR_REVERT]</Italian>
 		<Spanish>[COLOR_NEGATIVE_TEXT](herido)[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_NEXT_MUSIC</Tag>
+		<English>Play the next random song</English>
+		<French>Jouer le prochain morceau al&#233;atoire</French>
+		<German>N&#228;chstes Zufallslied abspielen</German>
+		<Italian>Riproduci il prossimo brano casuale</Italian>
+		<Spanish>Reproducir la siguiente canci&#243;n aleatoria</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_MUSIC_OFF</Tag>
+		<English>Background music is off (Ctrl-M). Click to turn it back on</English>
+		<French>La musique de fond est d&#233;sactiv&#233;e (Ctrl-M). Cliquez pour la r&#233;activer</French>
+		<German>Hintergrundmusik ist aus (Strg-M). Klicken zum Einschalten</German>
+		<Italian>La musica di sottofondo &#232; disattivata (Ctrl-M). Clicca per riattivarla</Italian>
+		<Spanish>La m&#250;sica de fondo est&#225; desactivada (Ctrl-M). Haz clic para volver a activarla</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_CAN_CONSTRUCT</Tag>
@@ -2103,6 +2199,14 @@ Scuola di retorica
 		<German>Elefanten haben sich in unmittelbarer Umgebung Eurer Grenzen niedergelassen.</German>
 		<Italian>Gli elefanti si sono insediati nelle immediate vicinanze dei vostri confini.</Italian>
 		<Spanish>Los elefantes se han asentado en las inmediaciones de sus fronteras.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_FREE_LEADER</Tag>
+		<English>Choose the leader of %s1_CivName:</English>
+		<French>Choisissez le dirigeant de %s1_CivName :</French>
+		<German>W&#228;hlt den Herrscher von %s1_CivName:</German>
+		<Italian>Scegliete il capo di %s1_CivName:</Italian>
+		<Spanish>Elegid al l&#237;der de %s1_CivName:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_GO2CITY</Tag>
@@ -2255,6 +2359,46 @@ Scuola di retorica
 		<German>Gebt ihm die Summe, die er verlangt.</German>
 		<Italian>Dategli la cifra che chiede.</Italian>
 		<Spanish>Dale la cantidad que pide.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_WONDER_DESTROYED</Tag>
+		<English>A devastating natural disaster has destroyed the magnificent %s1. Its influence reached far beyond the borders of %s2.</English>
+		<French>Une terrible catastrophe naturelle a d&#233;truit le magnifique &#233;difice %s1. Son influence s'&#233;tendait bien au-del&#224; des fronti&#232;res de %s2.</French>
+		<German>Eine verheerende Naturkatastrophe hat das gro&#223;artige Bauwerk %s1 zerst&#246;rt. Sein Einfluss ging weit &#252;ber die Grenzen von %s2 hinaus.</German>
+		<Italian>Una devastante catastrofe naturale ha distrutto il magnifico edificio %s1. La sua influenza si estendeva ben oltre i confini di %s2.</Italian>
+		<Spanish>Una devastadora cat&#225;strofe natural ha destruido la magn&#237;fica obra %s1. Su influencia llegaba mucho m&#225;s all&#225; de las fronteras de %s2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_WONDER_DESTROYED_ERDBEBEN</Tag>
+		<English>The devastating earthquake has destroyed the magnificent %s1. Its influence reached far beyond the borders of %s2.</English>
+		<French>Le terrible tremblement de terre a d&#233;truit le magnifique &#233;difice %s1. Son influence s'&#233;tendait bien au-del&#224; des fronti&#232;res de %s2.</French>
+		<German>Das verheerende Erdbeben hat das gro&#223;artige Bauwerk %s1 zerst&#246;rt. Sein Einfluss ging weit &#252;ber die Grenzen von %s2 hinaus.</German>
+		<Italian>Il devastante terremoto ha distrutto il magnifico edificio %s1. La sua influenza si estendeva ben oltre i confini di %s2.</Italian>
+		<Spanish>El devastador terremoto ha destruido la magn&#237;fica obra %s1. Su influencia llegaba mucho m&#225;s all&#225; de las fronteras de %s2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_WONDER_REBUILD_GOLD</Tag>
+		<English>Rebuild it, whatever the cost. (-%d1 [ICON_GOLD])</English>
+		<French>Reconstruisez-le, co&#251;te que co&#251;te. (-%d1 [ICON_GOLD])</French>
+		<German>Baut es wieder auf, koste es, was es wolle. (-%d1 [ICON_GOLD])</German>
+		<Italian>Ricostruitelo, costi quel che costi. (-%d1 [ICON_GOLD])</Italian>
+		<Spanish>Reconstruidlo, cueste lo que cueste. (-%d1 [ICON_GOLD])</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_WONDER_RUINS</Tag>
+		<English>Let us rebuild it together. (build order)</English>
+		<French>Reconstruisons-le ensemble. (ordre de construction)</French>
+		<German>Lasst es uns gemeinsam wieder aufbauen. (Bauauftrag)</German>
+		<Italian>Ricostruiamolo insieme. (ordine di costruzione)</Italian>
+		<Spanish>Reconstruy&#225;moslo juntos. (orden de construcci&#243;n)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_WONDER_SELL</Tag>
+		<English>Leave it and sell the remains to local builders. (+%d1 [ICON_GOLD])</English>
+		<French>Laissez-le et vendez les vestiges aux b&#226;tisseurs locaux. (+%d1 [ICON_GOLD])</French>
+		<German>Lasst es und verkauft die Geb&#228;udereste an hiesige Baumeister. (+%d1 [ICON_GOLD])</German>
+		<Italian>Lasciatelo e vendete i resti ai costruttori locali. (+%d1 [ICON_GOLD])</Italian>
+		<Spanish>Dejadlo y vended los restos a los constructores locales. (+%d1 [ICON_GOLD])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_ANGST_SEA</Tag>
@@ -2833,6 +2977,22 @@ Scuola di retorica
 		<Spanish>Drom&#243;n</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_RANG_OFFICER</Tag>
+		<English>Sesh-Mesha</English>
+		<French>Sesh-Mesha</French>
+		<German>Sesch-Mescha</German>
+		<Italian>Sesh-Mesha</Italian>
+		<Spanish>Sesh-Mesha</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EGYPT_RANG_OFFICER_PEDIA</Tag>
+		<English>The Sesh-Mesha (zs ms, army scribe) was the first officer rank above the overseer of 500. He kept the muster rolls and the supplies of the troops and could rise to overseer of troops, overseer of fortresses and finally to vizier (Tjati).[NEWLINE][NEWLINE]Egyptian and Nubian Khopesh warriors become Sesh-Mesha at rank 5. They keep fighting and can earn the ranks up to Sab-Tjati in battle. At rank 10 they become chariot commanders (Tjati).</English>
+		<French>Le Sesh-Mesha (zs ms, scribe de l'arm&#233;e) &#233;tait le premier grade d'officier au-dessus du chef des 500. Il tenait les registres et le ravitaillement des troupes et pouvait devenir chef des troupes, chef des forteresses et enfin vizir (Tjati).[NEWLINE][NEWLINE]Les guerriers Khopesh &#233;gyptiens et nubiens deviennent Sesh-Mesha au rang 5. Ils continuent &#224; combattre et peuvent gagner les rangs jusqu'au Sab-Tjati au combat. Au rang 10, ils deviennent commandants de chars (Tjati).</French>
+		<German>Der Sesch-Mescha (zs ms, Heeresschreiber) war der erste Offiziersrang &#252;ber dem Vorsteher der 500. Er f&#252;hrte die Musterungslisten und die Versorgung der Truppen und konnte zum Vorsteher der Truppen, Vorsteher der Festungen und schlie&#223;lich zum Wesir (Tjati) aufsteigen.[NEWLINE][NEWLINE]&#196;gyptische und nubische Chepesch-K&#228;mpfer werden mit Rang 5 zum Sesch-Mescha. Sie k&#228;mpfen weiter und k&#246;nnen sich die R&#228;nge bis zum Sab-Tjati im Kampf verdienen. Mit Rang 10 werden sie zum Streitwagenkommandanten (Tjati).</German>
+		<Italian>Il Sesh-Mesha (zs ms, scriba dell'esercito) era il primo grado di ufficiale sopra il capo dei 500. Teneva i ruoli e i rifornimenti delle truppe e poteva salire a capo delle truppe, capo delle fortezze e infine a visir (Tjati).[NEWLINE][NEWLINE]I guerrieri Khopesh egiziani e nubiani diventano Sesh-Mesha al rango 5. Continuano a combattere e possono guadagnare in battaglia i ranghi fino al Sab-Tjati. Al rango 10 diventano comandanti di carri (Tjati).</Italian>
+		<Spanish>El Sesh-Mesha (zs ms, escriba del ej&#233;rcito) era el primer rango de oficial por encima del supervisor de 500. Llevaba los registros y el abastecimiento de las tropas y pod&#237;a ascender a supervisor de tropas, supervisor de fortalezas y finalmente a visir (Tjati).[NEWLINE][NEWLINE]Los guerreros Khopesh egipcios y nubios se convierten en Sesh-Mesha con el rango 5. Siguen combatiendo y pueden ganar en batalla los rangos hasta Sab-Tjati. Con el rango 10 se convierten en comandantes de carros (Tjati).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_ELEFANT_SWAP_HELP</Tag>
 		<English>[ICON_BULLET]Trained elephants can switch between being work elephants and war elephants at any time.</English>
 		<French>[ICON_BULLET]Les &#233;l&#233;phants dress&#233;s peuvent, &#224; tout moment, passer du statut d'&#233;l&#233;phant de travail &#224; celui d'&#233;l&#233;phant de guerre.</French>
@@ -3111,21 +3271,5 @@ Scuola di retorica
 		<German>nach</German>
 		<Italian>a</Italian>
 		<Spanish>a</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_EGYPT_RANG_OFFICER</Tag>
-		<English>Sesh-Mesha</English>
-		<French>Sesh-Mesha</French>
-		<German>Sesch-Mescha</German>
-		<Italian>Sesh-Mesha</Italian>
-		<Spanish>Sesh-Mesha</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_UNIT_EGYPT_RANG_OFFICER_PEDIA</Tag>
-		<English>The Sesh-Mesha (zs ms, army scribe) was the first officer rank above the overseer of 500. He kept the muster rolls and the supplies of the troops and could rise to overseer of troops, overseer of fortresses and finally to vizier (Tjati).[NEWLINE][NEWLINE]Egyptian and Nubian Khopesh warriors become Sesh-Mesha at rank 5. They keep fighting and can earn the ranks up to Sab-Tjati in battle. At rank 10 they become chariot commanders (Tjati).</English>
-		<French>Le Sesh-Mesha (zs ms, scribe de l'arm&#233;e) &#233;tait le premier grade d'officier au-dessus du chef des 500. Il tenait les registres et le ravitaillement des troupes et pouvait devenir chef des troupes, chef des forteresses et enfin vizir (Tjati).[NEWLINE][NEWLINE]Les guerriers Khopesh &#233;gyptiens et nubiens deviennent Sesh-Mesha au rang 5. Ils continuent &#224; combattre et peuvent gagner les rangs jusqu'au Sab-Tjati au combat. Au rang 10, ils deviennent commandants de chars (Tjati).</French>
-		<German>Der Sesch-Mescha (zs ms, Heeresschreiber) war der erste Offiziersrang &#252;ber dem Vorsteher der 500. Er f&#252;hrte die Musterungslisten und die Versorgung der Truppen und konnte zum Vorsteher der Truppen, Vorsteher der Festungen und schlie&#223;lich zum Wesir (Tjati) aufsteigen.[NEWLINE][NEWLINE]&#196;gyptische und nubische Chepesch-K&#228;mpfer werden mit Rang 5 zum Sesch-Mescha. Sie k&#228;mpfen weiter und k&#246;nnen sich die R&#228;nge bis zum Sab-Tjati im Kampf verdienen. Mit Rang 10 werden sie zum Streitwagenkommandanten (Tjati).</German>
-		<Italian>Il Sesh-Mesha (zs ms, scriba dell'esercito) era il primo grado di ufficiale sopra il capo dei 500. Teneva i ruoli e i rifornimenti delle truppe e poteva salire a capo delle truppe, capo delle fortezze e infine a visir (Tjati).[NEWLINE][NEWLINE]I guerrieri Khopesh egiziani e nubiani diventano Sesh-Mesha al rango 5. Continuano a combattere e possono guadagnare in battaglia i ranghi fino al Sab-Tjati. Al rango 10 diventano comandanti di carri (Tjati).</Italian>
-		<Spanish>El Sesh-Mesha (zs ms, escriba del ej&#233;rcito) era el primer rango de oficial por encima del supervisor de 500. Llevaba los registros y el abastecimiento de las tropas y pod&#237;a ascender a supervisor de tropas, supervisor de fortalezas y finalmente a visir (Tjati).[NEWLINE][NEWLINE]Los guerreros Khopesh egipcios y nubios se convierten en Sesh-Mesha con el rango 5. Siguen combatiendo y pueden ganar en batalla los rangos hasta Sab-Tjati. Con el rango 10 se convierten en comandantes de carros (Tjati).</Spanish>
 	</TEXT>
 </Civ4GameText>

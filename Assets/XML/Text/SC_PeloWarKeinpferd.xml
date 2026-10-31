@@ -28,9 +28,9 @@
 		<Tag>TXT_KEY_CIV_ARGOS_ADJECTIVE</Tag>
 		<English>Argivian</English>
 		<French><Text>argien:argienne:argiens:argiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>argivisch:argivischen:argivische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
-		<Italian>argivo</Italian>
-		<Spanish>argivo</Spanish>
+		<German><Text>argivisch:argivischen:argivische:argivischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>argivo:argiva:argivi:argive</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>argivo:argiva:argivos:argivas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ARGOS_DESC</Tag>
@@ -75,8 +75,8 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_EPIDAMNOS_ADJECTIVE</Tag>
 		<English>Epidamnian</English>
-		<French><Text>&#201;pidamnien:&#201;pidamnienne:&#201;pidamniens:&#201;pidamniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>epidamnisch:epidamnischen:epidamnisches:epidamnischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<French><Text>&#233;pidamnien:&#233;pidamnienne:&#233;pidamniens:&#233;pidamniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>epidamnisch:epidamnischen:epidamnische:epidamnischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>epidamno:epidamna:epidamni:epidamne</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
 		<Spanish><Text>epidamno:epidamna:epidamnos:epidamnas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
@@ -119,10 +119,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_KORKYRA_ADJECTIVE</Tag>
 		<English>Corcyran</English>
-		<French>corcyre</French>
+		<French><Text>corcyr&#233;en:corcyr&#233;enne:corcyr&#233;ens:corcyr&#233;ennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
 		<German><Text>korkyrisch:korkyrischen:korkyrische:korkyrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
-		<Italian>corcyro</Italian>
-		<Spanish>corciro</Spanish>
+		<Italian><Text>corcirese:corcirese:corciresi:corciresi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>corcirense:corcirense:corcirenses:corcirenses</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_KORKYRA_DESC</Tag>
