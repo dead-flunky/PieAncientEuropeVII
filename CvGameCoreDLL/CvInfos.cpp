@@ -4137,11 +4137,14 @@ void CvUnitInfo::updateArtDefineButton()
 
 const CvArtInfoUnit* CvUnitInfo::getArtInfo(int i, EraTypes eEra, UnitArtStyleTypes eStyle) const
 {
-	if ((eEra > GC.getNumEraInfos() / 2) && !CvString(getLateArtDefineTag(i, eStyle)).empty())
+	// 7.20 Late-Grafik ab Spaetantike, Middle-Grafik ab Klassik
+	const int iLateEra = PAE_INFO_TYPE("ERA_LATE_ANTIQUITY");
+	const int iMiddleEra = PAE_INFO_TYPE("ERA_CLASSICAL");
+	if (iLateEra != NO_ERA && eEra >= iLateEra && !CvString(getLateArtDefineTag(i, eStyle)).empty())
 	{
 		return ARTFILEMGR.getUnitArtInfo(getLateArtDefineTag(i, eStyle));
 	}
-	else if ((eEra > GC.getNumEraInfos() / 4) && !CvString(getMiddleArtDefineTag(i, eStyle)).empty())
+	else if (iMiddleEra != NO_ERA && eEra >= iMiddleEra && !CvString(getMiddleArtDefineTag(i, eStyle)).empty())
 	{
 		return ARTFILEMGR.getUnitArtInfo(getMiddleArtDefineTag(i, eStyle));
 	}

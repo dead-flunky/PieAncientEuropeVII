@@ -2183,7 +2183,8 @@ class CvGameUtils:
 						if pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT4")):
 								# LEGION zu Praetorians
 								if iUnitType in L.LUnits4Praetorians:
-										if not pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")):
+										# 7.20: Praetorianer erst mit Berufssoldaten
+										if not pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")) and pTeam.isHasTech(gc.getInfoTypeForString("TECH_BERUFSSOLDATEN")):
 												if pOwner.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_PRAETORIAN")) == 0:
 														if pOwner.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_LEGION_TRIBUN")):
 																if (pOwner.getUnitClassCount(gc.getInfoTypeForString("UNITCLASS_LEGION_CENTURIO")) or 
@@ -2735,7 +2736,7 @@ class CvGameUtils:
 																if pAnchor is None:
 																		pAnchor = pNewUnit
 																else:
-																		pNewUnit.joinGroup(pAnchor.getGroup())
+																		pNewUnit.joinGroup(pAnchor.getGroup(), False, True)
 										if bHeadChanged:
 												return True
 

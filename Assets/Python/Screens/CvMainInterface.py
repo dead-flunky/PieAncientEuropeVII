@@ -2341,18 +2341,7 @@ class CvMainInterface:
 																# Veterans
 																if pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT4")):
 
-																		# LEGION zu Praetorians
-																		if iUnitType in L.LUnits4Praetorians:
-																				if not pTeam.isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")):
-																						iNewUnit = gc.getInfoTypeForString("UNIT_PRAETORIAN")
-																						# PAE 7.19.2: bOption = hier nicht erlaubt (Hauptstadt/Provinz notwendig)
-																						bNotHere = not PAE_Unit.isPromoPlotOK(pUnit, iNewUnit)
-																						screen.appendMultiListButton( "BottomButtonContainer", gc.getUnitInfo(iNewUnit).getButton(), 0, WidgetTypes.WIDGET_GENERAL, 705, iNewUnit, bNotHere )
-																						screen.show( "BottomButtonContainer" )
-																						if not bNotHere:
-																								screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
-																						iCount += 1
-																						lVeteranUnits.append(iNewUnit)
+																		# 7.20: Legion zu Praetorianer kommt aus der Schleife unten (L.LRankUnits, mit Tech-Pruefung)
 
 																		# Rome: Roman Praetorians ->  Cohors Praetoria | Cohors Urbana | Equites LH gehen über XML
 

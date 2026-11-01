@@ -1074,6 +1074,15 @@ CySelectionGroup* CyUnit::getGroup()
 	return m_pUnit ? new CySelectionGroup( m_pUnit->getGroup() ) : NULL;
 }
 
+// PAE 7.19.2 join group from Python
+void CyUnit::joinGroup(CySelectionGroup* pSelectionGroup, bool bRemoveSelected, bool bRejoin)
+{
+	if (m_pUnit)
+	{
+		m_pUnit->joinGroup(pSelectionGroup ? pSelectionGroup->getSelectionGroup() : NULL, bRemoveSelected, bRejoin);
+	}
+}
+
 int CyUnit::getHotKeyNumber()
 {
 	return m_pUnit ? m_pUnit->getHotKeyNumber() : -1;

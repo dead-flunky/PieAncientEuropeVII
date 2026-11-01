@@ -128,9 +128,9 @@
 		</TerrainArtInfo>
 		<TerrainArtInfo>
 			<Type>ART_DEF_TERRAIN_SWAMP</Type>
-			<Path>Art/Terrain/textures/SwampBLEND.dds</Path>
-			<Grid>Art/Terrain/textures/SwampGRIDS.dds</Grid>
-			<Detail>Art/Terrain/textures/SwampDETAIL.dds</Detail>
+			<Path>Art/Terrain/Textures/SwampBLEND.dds</Path>
+			<Grid>Art/Terrain/Textures/SwampGRIDS.dds</Grid>
+			<Detail>Art/Terrain/Textures/SwampDETAIL.dds</Detail>
 			<Button>Art/Interface/Buttons/TerrainFeatures/button_swamp.dds</Button>
 			<LayerOrder>6</LayerOrder>
 			<AlphaShader>0</AlphaShader>
@@ -296,7 +296,7 @@
 		</TerrainArtInfo>
 		<TerrainArtInfo>
 			<Type>ART_DEF_TERRAIN_RIVER_FORD</Type>
-			<Path>Art/Terrain/Textures/riverblend.dds</Path>
+			<Path>Art/Terrain/Textures/RiverFordBlend.dds</Path>
 			<Grid>Art/Terrain/Textures/CoastGrids.dds</Grid>
 			<Detail>Art/Terrain/Textures/furt.dds</Detail>
 			<Button>,Art/Interface/Buttons/BaseTerrain/Coast.dds,Art/Interface/Buttons/BaseTerrain_TerrainFeatures_Atlas.dds,1,1</Button>

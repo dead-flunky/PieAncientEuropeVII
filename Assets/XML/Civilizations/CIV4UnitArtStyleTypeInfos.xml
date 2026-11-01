@@ -576,7 +576,7 @@
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_AXEMAN2</UnitType>
-					<UnitMeshGroup><EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN_IBERIA_2</EarlyArtDefineTag></UnitMeshGroup>
+					<UnitMeshGroup><EarlyArtDefineTag>ART_DEF_UNIT_AXEMAN2_MACEDON</EarlyArtDefineTag></UnitMeshGroup>
 				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_SCHILDTRAEGER</UnitType>

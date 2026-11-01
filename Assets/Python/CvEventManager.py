@@ -3652,7 +3652,9 @@ class CvEventManager:
 							bUnitFlucht, pLoserFlucht = PAE_Unit.flee(pLoser, pWinner, iWinnerDamage)
 							if bUnitFlucht and pLoserFlucht is not None:
 									PAE_Unit.doUnitGetsPromo(pLoserFlucht, pWinner, pLoserPlot, False, bWinnerAnimal)
-									pWinner.changeExperience(-1, -1, 0, 0, 0) # Gewinner soll um 1 XP weniger bekommen als normal
+									# 7.20: kein Abzug am XP-Limit gegen Barbaren oder Tiere, dort gab der Kampf 0 XP
+									if pWinner.getExperience() < pLoser.maxXPValue():
+											pWinner.changeExperience(-1, -1, 0, 0, 0) # Gewinner soll um 1 XP weniger bekommen als normal
 							else:
 									# Feature: Wenn die Generalseinheit stirbt, ist in jeder Stadt Civil War! (GG Great General dies)
 									# Richtet sich nach der Anzahl der lebenden Generals

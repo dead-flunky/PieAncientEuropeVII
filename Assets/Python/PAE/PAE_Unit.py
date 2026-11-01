@@ -146,8 +146,9 @@ def onUnitMoveOnSea(pUnit):
 		#    pUnit.changeMoves(iCargo*10)
 
 		# Workboats sink in unknown terrain (neutral or from other team): Chance 1:8
+		# 7.20: Team statt Besitzer pruefen
 		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_WORKBOAT"):
-				if pPlot.getOwner() != pUnit.getOwner():
+				if pPlot.getTeam() != pUnit.getTeam():
 						if CvUtil.myRandom(8, "WorkboatSink") == 1:
 								if gc.getPlayer(pUnit.getOwner()).isHuman():
 										CyInterface().addMessage(pUnit.getOwner(), True, 15, CyTranslator().getText("TXT_KEY_MESSAGE_SINKING_SHIP", (pUnit.getName(),)),
@@ -1065,11 +1066,7 @@ def canUpgradeVeteran(pUnit, iNewUnit):
 				return False
 		if not isPromoPlotOK(pUnit, iNewUnit):
 				return False
-		# LEGION zu Praetorians
-		if iNewUnit == gc.getInfoTypeForString("UNIT_PRAETORIAN") and pUnit.getUnitType() in L.LUnits4Praetorians:
-				if pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT4")):
-						if not gc.getTeam(pUnit.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_GRENZHEER")):
-								return True
+		# 7.20: Legion zu Praetorianer ueber L.LRankUnits, mit Tech-Pruefung
 		for (iUnitLoop, iPromo) in getUpgradeUnits(pUnit):
 				if iUnitLoop == iNewUnit and iPromo in L.LVeteranForbiddenPromos:
 						return True

@@ -1,4 +1,4 @@
-# PAE – (Stand 7.19.2b) => alle Kommentare mit 7.19.2 bezeichnen
+# PAE – (Stand 7.20) => alle Kommentare mit 7.20 bezeichnen
 
 Ziel: Bestes Spielerlebnis, verbesserte KI, optimierte Codes, Erweiterungen nach Pierres (Pie) Ideen
 

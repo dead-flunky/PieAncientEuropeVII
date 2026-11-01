@@ -269,6 +269,7 @@ public:
 	bool isInGroup();
 	bool isGroupHead();
 	CySelectionGroup* getGroup();
+	void joinGroup(CySelectionGroup* pSelectionGroup, bool bRemoveSelected, bool bRejoin); // PAE 7.19.2
 
 	int getHotKeyNumber();
 	void setHotKeyNumber(int iNewValue);
