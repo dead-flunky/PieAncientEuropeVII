@@ -8992,32 +8992,62 @@ void CvPlot::doFeature()
 
 
 		// PAE Waldbrand / Forest Fire
+		// 7.21: jedes Nachbarfeld wuerfelt einzeln, Wald und dichter Wald auf Ebene oder Grasland
+		// Chance in Promille bei normaler Geschwindigkeit, umgerechnet ueber GrowthPercent wie die Brenndauer
+		// so steckt ein Brand im Schnitt knapp ein Feld an, unabhaengig von der Spielgeschwindigkeit
 		FeatureTypes eForestFire = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST_FIRE");
 		if (getFeatureType() == eForestFire)
 		{
-			if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("PAE_FOREST_FIRE_SPREAD_CHANCE"), "Forest Fire") == 0)
+			FeatureTypes eForest = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST");
+			FeatureTypes eDenseForest = (FeatureTypes)PAE_INFO_TYPE("FEATURE_DICHTERWALD");
+			TerrainTypes ePlains = (TerrainTypes)PAE_INFO_TYPE("TERRAIN_PLAINS");
+			TerrainTypes eGrass = (TerrainTypes)PAE_INFO_TYPE("TERRAIN_GRASS");
+			int iGrowthPercent = std::max(1, GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent());
+
+			for (iJ = 0; iJ < NUM_CARDINALDIRECTION_TYPES; iJ++)
 			{
-				FeatureTypes eForest = (FeatureTypes)PAE_INFO_TYPE("FEATURE_FOREST");
-				for (iJ = 0; iJ < NUM_CARDINALDIRECTION_TYPES; iJ++)
+				pLoopPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), ((CardinalDirectionTypes)iJ));
+				if (pLoopPlot == NULL)
 				{
-					pLoopPlot = plotCardinalDirection(getX_INLINE(), getY_INLINE(), ((CardinalDirectionTypes)iJ));
-					if (pLoopPlot != NULL)
+					continue;
+				}
+
+				FeatureTypes eLoopFeature = pLoopPlot->getFeatureType();
+				if (eLoopFeature != eForest && eLoopFeature != eDenseForest)
+				{
+					continue;
+				}
+
+				int iChance = 0;
+				if (pLoopPlot->getTerrainType() == ePlains)
+				{
+					iChance = GC.getDefineINT("PAE_FOREST_FIRE_SPREAD_PLAINS");
+				}
+				else if (pLoopPlot->getTerrainType() == eGrass)
+				{
+					iChance = GC.getDefineINT("PAE_FOREST_FIRE_SPREAD_GRASS");
+				}
+				if (iChance <= 0)
+				{
+					continue;
+				}
+				if (eLoopFeature == eDenseForest)
+				{
+					iChance += GC.getDefineINT("PAE_FOREST_FIRE_SPREAD_DENSE");
+				}
+				iChance = (iChance * 100) / iGrowthPercent;
+
+				if (GC.getGameINLINE().getSorenRandNum(1000, "Forest Fire") < iChance)
+				{
+					pLoopPlot->setFeatureType(eForestFire);
+
+					if (pLoopPlot->isOwned())
 					{
-						if (pLoopPlot->getFeatureType() == eForest)
+						pCity = GC.getMapINLINE().findCity(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pLoopPlot->getOwnerINLINE(), NO_TEAM, false);
+						if (pCity != NULL)
 						{
-							if (pLoopPlot->getTerrainType() == (TerrainTypes)PAE_INFO_TYPE("TERRAIN_PLAINS"))
-							{
-								pLoopPlot->setFeatureType(eForestFire);
-
-								pCity = GC.getMapINLINE().findCity(getX_INLINE(), getY_INLINE(), getOwnerINLINE(), NO_TEAM, false);
-								if (pCity != NULL)
-								{
-									szBuffer = gDLL->getText("TXT_KEY_FEATURE_FOREST_FIRE_NEAR_CITY", pCity->getNameKey());
-									gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATURE_FOREST_FIRE", MESSAGE_TYPE_INFO, GC.getFeatureInfo(eForestFire).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
-								}
-
-								break;
-							}
+							szBuffer = gDLL->getText("TXT_KEY_FEATURE_FOREST_FIRE_NEAR_CITY", pCity->getNameKey());
+							gDLL->getInterfaceIFace()->addMessage(pLoopPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, "AS2D_FEATURE_FOREST_FIRE", MESSAGE_TYPE_INFO, GC.getFeatureInfo(eForestFire).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
 						}
 					}
 				}

@@ -132,6 +132,13 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_BEWAFFNUNG</PrereqTech>
 					<iTime>300</iTime>
@@ -232,6 +239,13 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_BEWAFFNUNG</PrereqTech>
 					<iTime>300</iTime>
@@ -294,6 +308,13 @@
 					<bRemove>0</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>0</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_BEWAFFNUNG</PrereqTech>
 					<iTime>300</iTime>
@@ -353,6 +374,13 @@
 					<PrereqTech>TECH_FENCES</PrereqTech>
 					<iTime>100</iTime>
 					<iProduction>10</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -475,6 +503,13 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_BEWAFFNUNG</PrereqTech>
 					<iTime>300</iTime>
@@ -537,6 +572,13 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_BEWAFFNUNG</PrereqTech>
 					<iTime>300</iTime>
@@ -596,6 +638,13 @@
 					<PrereqTech>TECH_FENCES</PrereqTech>
 					<iTime>100</iTime>
 					<iProduction>10</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -756,6 +805,13 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>1</iTime>
+					<iProduction>0</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<PrereqTech>TECH_BEWAFFNUNG</PrereqTech>
 					<iTime>1</iTime>
@@ -815,6 +871,13 @@
 					<PrereqTech>TECH_FENCES</PrereqTech>
 					<iTime>100</iTime>
 					<iProduction>10</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
@@ -1099,6 +1162,13 @@
 					<PrereqTech>TECH_FENCES</PrereqTech>
 					<iTime>100</iTime>
 					<iProduction>10</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+				<FeatureStruct>
+					<FeatureType>FEATURE_FOREST_FIRE</FeatureType>
+					<PrereqTech>TECH_FENCES</PrereqTech>
+					<iTime>100</iTime>
+					<iProduction>0</iProduction>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>

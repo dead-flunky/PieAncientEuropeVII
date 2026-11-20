@@ -5421,11 +5421,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_TECH_UNIT_1</Tag>
-		<English>[ICON_BULLET]Two free cultists of this cult.</English>
-		<French>[ICON_BULLET]Deux unit&#233;s gratuites de ce culte</French>
-		<German>[ICON_BULLET]Zwei freie Anh&#228;nger dieses Kults.</German>
-		<Italian>[ICON_BULLET]Due cultisti gratuito di questo culto.</Italian>
-		<Spanish>[ICON_BULLET]Dos seguidores gratis de este culto.</Spanish>
+		<English>[ICON_BULLET]A free cultist of this cult.</English>
+		<French>[ICON_BULLET]Une unit&#233; gratuite de ce culte.</French>
+		<German>[ICON_BULLET]Ein freier Anh&#228;nger dieses Kults.</German>
+		<Italian>[ICON_BULLET]Un cultista gratuito di questo culto.</Italian>
+		<Spanish>[ICON_BULLET]Un seguidor gratis de este culto.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_TECH_UNIT_2</Tag>

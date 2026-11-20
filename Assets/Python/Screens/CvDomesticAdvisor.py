@@ -14,6 +14,7 @@ if not CvUtil.isPitbossHost():
 import CvScreenEnums
 import PAE_Cultivation
 import PAE_Vassal
+import PAE_City
 #import PAE_Lists as L <= geht hier nicht ;(
 
 # TODO remove
@@ -48,6 +49,7 @@ class CvDomesticAdvisor:
 				self.WIDGET_ID = "DomesticScreenWidget"
 				self.nWidgetCount = 0
 				self.iActiveTab = 1
+				self.lTabWidgets = []
 
 		# Screen construction function
 
@@ -61,7 +63,8 @@ class CvDomesticAdvisor:
 				self.nScreenWidth = screen.getXResolution() - 30
 				self.nScreenHeight = screen.getYResolution() - 210
 				self.nTableWidth = self.nScreenWidth - 85  # 35
-				if self.iActiveTab in [2,4,5]:
+				# PAE 7.21: Seite 7 beginnt wie 2, 4 und 5 bei Y 61
+				if self.iActiveTab in [2,4,5,7]:
 						self.nTableHeight = self.nScreenHeight - 125
 				else:
 						self.nTableHeight = self.nScreenHeight - 85
@@ -101,89 +104,32 @@ class CvDomesticAdvisor:
 				# PAE: Page 3 for Cultivation
 				# PAE: Page 4 for Specialists
 				# PAE: Page 5 for Great Generals
-				self.Y_TAB1 = 135
-				self.Y_TAB2 = 205
-				self.Y_TAB3 = 275
-				self.Y_TAB4 = 345
-				self.Y_TAB5 = 415
-				self.Y_TAB6 = 485
+				# PAE 7.21: Reiter als Schleife, 7. Reiter Gefahren, Abstand 62 statt 70 (passt auch bei 768 Pixel Hoehe)
 				self.X_TABS = 40
-				self.TEXT_TAB1 = u"<font=1>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_TAB1", ()) + u"</font>"
-				self.TEXT_TAB2 = u"<font=1>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_TAB2", ()) + u"</font>"
-				self.TEXT_TAB3 = u"<font=1>" + localText.getText("TXT_KEY_TECH_KULTIVIERUNG", ()) + u"</font>"
-				self.TEXT_TAB4 = u"<font=1>" + localText.getText("TXT_KEY_LABEL_SPECIALISTS", ()) + u"</font>"
-				self.TEXT_TAB5 = u"<font=1>" + localText.getText("TXT_KEY_LABEL_GENERALS", ()) + u"</font>"
-				self.TEXT_TAB6 = u"<font=1>" + localText.getText("TXT_KEY_LABEL_BUILDING_PROMO", ()) + u"</font>"
-				self.TEXT_TAB1_YELLOW = u"<font=1>" + localText.getColorText("TXT_KEY_DOMESTIC_ADVISOR_TAB1", (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
-				self.TEXT_TAB2_YELLOW = u"<font=1>" + localText.getColorText("TXT_KEY_DOMESTIC_ADVISOR_TAB2", (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
-				self.TEXT_TAB3_YELLOW = u"<font=1>" + localText.getColorText("TXT_KEY_TECH_KULTIVIERUNG", (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
-				self.TEXT_TAB4_YELLOW = u"<font=1>" + localText.getColorText("TXT_KEY_LABEL_SPECIALISTS", (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
-				self.TEXT_TAB5_YELLOW = u"<font=1>" + localText.getColorText("TXT_KEY_LABEL_GENERALS", (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
-				self.TEXT_TAB6_YELLOW = u"<font=1>" + localText.getColorText("TXT_KEY_LABEL_BUILDING_PROMO", (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
+				lTabKeys = ["TXT_KEY_DOMESTIC_ADVISOR_TAB1", "TXT_KEY_DOMESTIC_ADVISOR_TAB2", "TXT_KEY_TECH_KULTIVIERUNG",
+						"TXT_KEY_LABEL_SPECIALISTS", "TXT_KEY_LABEL_GENERALS", "TXT_KEY_LABEL_BUILDING_PROMO", "TXT_KEY_DOMESTIC_ADVISOR_TAB_DANGER"]
+				lTabButtons = ["Art/Interface/Buttons/Actions/button_emigrant.dds",
+						gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_SLAVE")).getButton(),
+						"Art/Interface/Buttons/Actions/button_bonusverbreitung.dds",
+						gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_ENGINEER")).getButton(),
+						gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_GREAT_GENERAL")).getButton(),
+						gc.getPromotionInfo(gc.getInfoTypeForString("PROMOTION_COMBAT5")).getButton(),
+						"Art/Interface/Buttons/Actions/button_stadtbrand.dds"]
 
 				self.deleteAllWidgets()
 
-				self.szTab1a = self.getNextWidgetName()
-				self.szTab1b = self.getNextWidgetName()
-				self.szTab2a = self.getNextWidgetName()
-				self.szTab2b = self.getNextWidgetName()
-				self.szTab3a = self.getNextWidgetName()
-				self.szTab3b = self.getNextWidgetName()
-				self.szTab4a = self.getNextWidgetName()
-				self.szTab4b = self.getNextWidgetName()
-				self.szTab5a = self.getNextWidgetName()
-				self.szTab5b = self.getNextWidgetName()
-				self.szTab6a = self.getNextWidgetName()
-				self.szTab6b = self.getNextWidgetName()
-				screen.setImageButton(self.szTab1a, "Art/Interface/Buttons/Actions/button_emigrant.dds", 18, 90, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				screen.setImageButton(self.szTab2a, gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_SLAVE")).getButton(), 18, 160, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				screen.setImageButton(self.szTab3a, "Art/Interface/Buttons/Actions/button_bonusverbreitung.dds", 18, 230, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				screen.setImageButton(self.szTab4a, gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_ENGINEER")).getButton(), 18, 300, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				screen.setImageButton(self.szTab5a, gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_GREAT_GENERAL")).getButton(), 18, 370, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				screen.setImageButton(self.szTab6a, gc.getPromotionInfo(gc.getInfoTypeForString("PROMOTION_COMBAT5")).getButton(), 18, 440, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				# Draw Tab buttons and tabs
-				if (self.iActiveTab == 1):
-						screen.setText(self.szTab1b, "", self.TEXT_TAB1_YELLOW, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB1, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab2b, "", self.TEXT_TAB2, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab3b, "", self.TEXT_TAB3, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB3, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab4b, "", self.TEXT_TAB4, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab5b, "", self.TEXT_TAB5, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB5, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab6b, "", self.TEXT_TAB6, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB6, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				elif (self.iActiveTab == 2):
-						screen.setText(self.szTab1b, "", self.TEXT_TAB1, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB1, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab2b, "", self.TEXT_TAB2_YELLOW, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab3b, "", self.TEXT_TAB3, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB3, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab4b, "", self.TEXT_TAB4, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab5b, "", self.TEXT_TAB5, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB5, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab6b, "", self.TEXT_TAB6, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB6, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				elif (self.iActiveTab == 3):
-						screen.setText(self.szTab1b, "", self.TEXT_TAB1, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB1, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab2b, "", self.TEXT_TAB2, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab3b, "", self.TEXT_TAB3_YELLOW, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB3, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab4b, "", self.TEXT_TAB4, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab5b, "", self.TEXT_TAB5, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB5, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab6b, "", self.TEXT_TAB6, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB6, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				elif (self.iActiveTab == 4):
-						screen.setText(self.szTab1b, "", self.TEXT_TAB1, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB1, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab2b, "", self.TEXT_TAB2, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab3b, "", self.TEXT_TAB3, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB3, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab4b, "", self.TEXT_TAB4_YELLOW, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab5b, "", self.TEXT_TAB5, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB5, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab6b, "", self.TEXT_TAB6, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB6, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				elif (self.iActiveTab == 5):
-						screen.setText(self.szTab1b, "", self.TEXT_TAB1, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB1, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab2b, "", self.TEXT_TAB2, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab3b, "", self.TEXT_TAB3, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB3, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab4b, "", self.TEXT_TAB4, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab5b, "", self.TEXT_TAB5_YELLOW, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB5, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab6b, "", self.TEXT_TAB6, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB6, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				elif (self.iActiveTab == 6):
-						screen.setText(self.szTab1b, "", self.TEXT_TAB1, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB1, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab2b, "", self.TEXT_TAB2, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab3b, "", self.TEXT_TAB3, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB3, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab4b, "", self.TEXT_TAB4, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB4, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab5b, "", self.TEXT_TAB5, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB5, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.szTab6b, "", self.TEXT_TAB6_YELLOW, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, self.Y_TAB6, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				self.lTabWidgets = []
+				for iTab in range(len(lTabKeys)):
+						szTabA = self.getNextWidgetName()
+						szTabB = self.getNextWidgetName()
+						self.lTabWidgets.append((szTabA, szTabB))
+						iY = 90 + 62 * iTab
+						screen.setImageButton(szTabA, lTabButtons[iTab], 18, iY, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
+						if self.iActiveTab == iTab + 1:
+								szText = u"<font=1>" + localText.getColorText(lTabKeys[iTab], (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
+						else:
+								szText = u"<font=1>" + localText.getText(lTabKeys[iTab], ()) + u"</font>"
+						screen.setText(szTabB, "", szText, CvUtil.FONT_CENTER_JUSTIFY, self.X_TABS, iY + 45, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 				bCanLiberate = False
 				(loopCity, iter) = player.firstCity(False)
@@ -215,7 +161,9 @@ class CvDomesticAdvisor:
 				screen.moveToFront("Background")
 
 				# Build the table
-				if (self.iActiveTab == 6):
+				if (self.iActiveTab == 7):
+						screen.addTableControlGFC("CityListBackground", 13, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+				elif (self.iActiveTab == 6):
 						screen.addTableControlGFC("CityListBackground", 12, 78, 61, self.nTableWidth, self.nTableHeight - 50, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				elif (self.iActiveTab == 5):
 						screen.addTableControlGFC("CityListBackground", 12, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
@@ -239,7 +187,9 @@ class CvDomesticAdvisor:
 						screen.appendTableRow("CityListBackground")
 						if (loopCity.getName() in self.listSelectedCities):
 								screen.selectRow("CityListBackground", i, True)
-						if (self.iActiveTab == 6):
+						if (self.iActiveTab == 7):
+								self.updateTable7(loopCity, i)
+						elif (self.iActiveTab == 6):
 								self.updateTable6(loopCity, i)
 						elif (self.iActiveTab == 5):
 								self.updateTable5(loopCity, i)
@@ -254,7 +204,9 @@ class CvDomesticAdvisor:
 						i += 1
 						(loopCity, iter) = player.nextCity(iter, False)
 
-				if (self.iActiveTab == 6):
+				if (self.iActiveTab == 7):
+						self.drawHeaders7()
+				elif (self.iActiveTab == 6):
 						self.drawHeaders6()
 				elif (self.iActiveTab == 5):
 						self.drawHeaders5()
@@ -529,7 +481,10 @@ class CvDomesticAdvisor:
 
 				screen.setTableText("CityListBackground", 20, i, szText, "", WidgetTypes.WIDGET_GENERAL, 749, 20, CvUtil.FONT_LEFT_JUSTIFY)
 
-				# PAE: City Growth (Stadtwachstum): aktiv/active or inaktiv/inactive
+				screen.setTableText("CityListBackground", 21, i, self.getGrowthText(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+		# PAE: City Growth (Stadtwachstum): aktiv/active or inaktiv/inactive (Seite 1 und 7)
+		def getGrowthText(self, pLoopCity):
 				if (pLoopCity.AI_isEmphasize(5)):
 						szText = localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH2", ())
 						szText = localText.getText("TXT_KEY_COLOR_NEGATIVE", ()) + szText + localText.getText("TXT_KEY_COLOR_REVERT", ())
@@ -540,8 +495,7 @@ class CvDomesticAdvisor:
 								szText += u" (0)"
 						else:
 								szText += u" (%d)" % int(float(pLoopCity.growthThreshold()) / float(pLoopCity.foodDifference(True)))
-
-				screen.setTableText("CityListBackground", 21, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				return szText
 
 		# ################### PAGE 2 ###### Slave Buildings ##########
 
@@ -1226,11 +1180,12 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				MarginX = (56 * self.nTableWidth) / self.nNormalizedTableWidth
-				ColWidth = (56 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.21: 10 Spalten fuellen die Tabellenbreite
+				ColWidth = self.getFillColWidth(10)
+				MarginX = ColWidth
 				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
 				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth + (ColWidth - ButtonSize) / 2
-				
+
 				player = gc.getPlayer(gc.getGame().getActivePlayer())
 
 				# Get the screen and the player
@@ -1342,11 +1297,12 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				MarginX = (56 * self.nTableWidth) / self.nNormalizedTableWidth
-				ColWidth = (56 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.21: 10 Spalten fuellen die Tabellenbreite
+				ColWidth = self.getFillColWidth(10)
+				MarginX = ColWidth
 				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
 				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth + (ColWidth - ButtonSize) / 2
-				
+
 				player = gc.getPlayer(gc.getGame().getActivePlayer())
 
 				# Available Building Promo Units
@@ -1451,6 +1407,158 @@ class CvDomesticAdvisor:
 								szText = localText.getText("TXT_KEY_COLOR_GRAY", ()) + u"0" + localText.getText("TXT_KEY_COLOR_REVERT", ())
 						screen.setTableInt("CityListBackground", 3+n, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 						n += 1
+
+
+		# ################### PAGE 7 ###### Gefahren (PAE 7.21) ######
+
+		def drawHeaders7(self):
+				screen = self.getScreen()
+				W = self.nTableWidth
+				N = self.nNormalizedTableWidth
+				lCols = [
+						(u"", 20),
+						(localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()), 120),
+						(u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), 35),
+						(localText.getText("TXT_KEY_DA_DANGER_REVOLT", ()), 170),
+						(u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR), 55),
+						(u"%c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), 55),
+						(u"%c " % CyGame().getSymbolID(FontSymbols.RELIGION_CHAR) + localText.getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 75),
+						(localText.getText("TXT_KEY_DA_DANGER_FOREIGN", ()), 75),
+						(localText.getText("TXT_KEY_DA_DANGER_EMIGRATION", ()), 75),
+						(localText.getText("TXT_KEY_DA_DANGER_FIRE", ()), 75),
+						(localText.getText("TXT_KEY_DA_DANGER_SUPPLY", ()), 75),
+						(u"%c " % CyGame().getSymbolID(FontSymbols.EATEN_FOOD_CHAR) + localText.getText("TXT_KEY_DA_DANGER_HUNGER", ()), 65),
+						(localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()), 70)
+				]
+				# Buttons mittig ueber den Spalten: Spalte, Bild, Widget, Data1
+				iUnitEmigrant = gc.getInfoTypeForString("UNIT_EMIGRANT")
+				iUnitSupply = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
+				dButtons = {
+						7: ("Art/Interface/Buttons/Process/ProcessCulture.dds", WidgetTypes.WIDGET_GENERAL, -1),
+						8: (gc.getUnitInfo(iUnitEmigrant).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitEmigrant),
+						9: ("Art/Interface/Buttons/Actions/button_stadtbrand.dds", WidgetTypes.WIDGET_GENERAL, -1),
+						10: (gc.getUnitInfo(iUnitSupply).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitSupply)
+				}
+				ButtonSize = 46
+				iX = 78
+				for iCol in range(len(lCols)):
+						szText, iWidth = lCols[iCol]
+						iWidth = (iWidth * W) / N
+						if szText:
+								szText = u"<font=2>" + szText + u"</font>"
+						screen.setTableColumnHeader("CityListBackground", iCol, szText, iWidth)
+						if iCol in dButtons:
+								szButton, eWidget, iData = dButtons[iCol]
+								screen.setImageButton(self.getNextWidgetName(), szButton, iX + (iWidth - ButtonSize) / 2, 12, ButtonSize, ButtonSize, eWidget, iData, -1)
+						iX += iWidth
+
+		# Breite je Spalte, wenn iCols gleiche Spalten neben Status 20 und Name 120 die Tabelle fuellen
+		# 15 Pixel Rand fuer den Rollbalken, nie schmaler als die alten 56
+		def getFillColWidth(self, iCols):
+				W = self.nTableWidth
+				N = self.nNormalizedTableWidth
+				iWidth = (W - (20 * W) / N - (120 * W) / N - 15) / iCols
+				return max(iWidth, (56 * W) / N)
+
+		# Text farbig: 0 grau, 1 orange, 2 rot, 3 gruen, sonst normal
+		def getDangerText(self, szText, iState):
+				if iState == 0:
+						return localText.getText("TXT_KEY_COLOR_GRAY", ()) + szText + localText.getText("TXT_KEY_COLOR_REVERT", ())
+				if iState == 1:
+						return localText.changeTextColor(szText, gc.getInfoTypeForString("COLOR_PLAYER_ORANGE_TEXT"))
+				if iState == 3:
+						return localText.getText("TXT_KEY_COLOR_POSITIVE", ()) + szText + localText.getText("TXT_KEY_COLOR_REVERT", ())
+				if iState == 2:
+						return localText.changeTextColor(szText, gc.getInfoTypeForString("COLOR_RED"))
+				return szText
+
+		def updateTable7(self, pLoopCity, i):
+				screen = self.getScreen()
+				iOwner = pLoopCity.getOwner()
+
+				# City status (button), Name, Pop
+				screen.setTableText("CityListBackground", 0, i, "", self.getButtonCityStatus(pLoopCity), WidgetTypes.WIDGET_ZOOM_CITY, iOwner, pLoopCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableText("CityListBackground", 1, i, self.getCityName(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 2, i, unicode(pLoopCity.getPopulation()), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
+				# Revolte: gleicher Text wie der Balken im Stadtbildschirm, ohne Brand (eigene Spalte)
+				szText, iState = PAE_City.getRevoltStatus(pLoopCity, False)
+				screen.setTableText("CityListBackground", 3, i, self.getDangerText(szText, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
+				# Zufrieden/Unzufrieden und Gesund/Ungesund: gruen, orange wenn gleich, rot wenn schlechter
+				self.setDangerRatio(4, i, pLoopCity.happyLevel(), pLoopCity.unhappyLevel(0))
+				self.setDangerRatio(5, i, pLoopCity.goodHealth(), pLoopCity.badHealth(False))
+
+				# Religionen vorhanden/erlaubt
+				iAnz, iMax = PAE_City.getCityReligionCount(pLoopCity)
+				if iAnz > iMax:
+						iState = 2
+				elif iAnz == 0:
+						iState = 0
+				else:
+						iState = -1
+				screen.setTableText("CityListBackground", 6, i, self.getDangerText(u"%d/%d" % (iAnz, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+				# Fremdkultur in Prozent
+				iValue = 100 - pLoopCity.plot().calculateCulturePercent(iOwner)
+				if iValue >= 50:
+						iState = 2
+				elif iValue >= 20:
+						iState = 1
+				elif iValue <= 0:
+						iState = 0
+				else:
+						iState = -1
+				screen.setTableInt("CityListBackground", 7, i, self.getDangerText(u"%d%%" % max(0, iValue), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+				# Auswanderung in Prozent
+				szText, iValue = PAE_City.getEmigrationStatus(pLoopCity)
+				if iValue > 5:
+						iState = 2
+				elif iValue > 0:
+						iState = 1
+				else:
+						iState = 0
+				screen.setTableInt("CityListBackground", 8, i, self.getDangerText(u"%d%%" % iValue, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+				# Brandgefahr als Stufe
+				iLevel = PAE_City.getCityFireLevel(pLoopCity)
+				iState = [0, -1, 1, 2, 2][iLevel]
+				screen.setTableText("CityListBackground", 9, i, self.getDangerText(PAE_City.getCityFireLevelText(pLoopCity), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
+				# Versorgung: Einheiten/versorgbar
+				iMax, iUnits = PAE_City.getSupplyStatus(pLoopCity)
+				if iUnits > iMax:
+						iState = 2
+				else:
+						iState = -1
+				screen.setTableText("CityListBackground", 10, i, self.getDangerText(u"%d/%d" % (iUnits, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+				# Hunger: Runden bis die Stadt schrumpft
+				iDiff = pLoopCity.foodDifference(True)
+				if iDiff < 0:
+						iTurns = pLoopCity.getFood() / (-iDiff) + 1
+						if iTurns <= 3:
+								iState = 2
+						else:
+								iState = 1
+						screen.setTableInt("CityListBackground", 11, i, self.getDangerText(u"%d" % iTurns, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				else:
+						screen.setTableText("CityListBackground", 11, i, self.getDangerText(u"-", 0), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+				# Wachstum wie Seite 1
+				screen.setTableText("CityListBackground", 12, i, self.getGrowthText(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+		# Gut/Schlecht in eine Zelle
+		def setDangerRatio(self, iCol, i, iGood, iBad):
+				if iBad > iGood:
+						iState = 2
+				elif iBad >= iGood - 1:
+						iState = 1
+				else:
+						iState = 3
+				szText = self.getDangerText(u"%d/%d" % (iGood, iBad), iState)
+				self.getScreen().setTableText("CityListBackground", iCol, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 
 		# ################### END PAGES ###################################
@@ -1627,23 +1735,8 @@ class CvDomesticAdvisor:
 						if (inputClass.getFunctionName() == "DomesticSplit"):
 								screen = self.getScreen()
 								screen.hideScreen()
-						elif (szWidgetName == self.szTab1a or szWidgetName == self.szTab1b):
-								self.iActiveTab = 1
-								self.interfaceScreen()
-						elif (szWidgetName == self.szTab2a or szWidgetName == self.szTab2b):
-								self.iActiveTab = 2
-								self.interfaceScreen()
-						elif (szWidgetName == self.szTab3a or szWidgetName == self.szTab3b):
-								self.iActiveTab = 3
-								self.interfaceScreen()
-						elif (szWidgetName == self.szTab4a or szWidgetName == self.szTab4b):
-								self.iActiveTab = 4
-								self.interfaceScreen()
-						elif (szWidgetName == self.szTab5a or szWidgetName == self.szTab5b):
-								self.iActiveTab = 5
-								self.interfaceScreen()
-						elif (szWidgetName == self.szTab6a or szWidgetName == self.szTab6b):
-								self.iActiveTab = 6
+						elif self.getTabFromWidget(szWidgetName) > 0:
+								self.iActiveTab = self.getTabFromWidget(szWidgetName)
 								self.interfaceScreen()
 						elif inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL:
 								if inputClass.getData1() == 764:
@@ -1671,6 +1764,13 @@ class CvDomesticAdvisor:
 
 				return 0
 
+		# PAE 7.21: Nummer des angeklickten Reiters, 0 wenn kein Reiter
+		def getTabFromWidget(self, szWidgetName):
+				for iTab in range(len(self.lTabWidgets)):
+						if szWidgetName in self.lTabWidgets[iTab]:
+								return iTab + 1
+				return 0
+
 		def updateAppropriateCitySelection(self):
 				nCities = gc.getPlayer(gc.getGame().getActivePlayer()).getNumCities()
 				screen = self.getScreen()
@@ -1690,7 +1790,10 @@ class CvDomesticAdvisor:
 						(loopCity, iter) = player.firstCity(False)
 						while loopCity:
 								# if not loopCity.isNone() and loopCity.getOwner() == player.getID(): #only valid cities
-								if (self.iActiveTab == 6):
+								# PAE 7.21: Seite 7 fehlte, sonst ueberschreibt Seite 1 die Zellen
+								if (self.iActiveTab == 7):
+										self.updateTable7(loopCity, i)
+								elif (self.iActiveTab == 6):
 										self.updateTable6(loopCity, i)
 								elif (self.iActiveTab == 5):
 										self.updateTable5(loopCity, i)

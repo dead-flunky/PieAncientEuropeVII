@@ -46,9 +46,19 @@
 		<iDefineIntVal>120</iDefineIntVal>
 	</Define>
 	<Define>
-		<!-- PAE probabilty of Forest Fire 1:x (CvPlot.cpp) -->
-		<DefineName>PAE_FOREST_FIRE_SPREAD_CHANCE</DefineName>
-		<iDefineIntVal>3</iDefineIntVal>
+		<!-- 7.21 Waldbrand: Chance in Promille je Runde und Nachbarfeld bei normaler Geschwindigkeit, Wald auf Ebene (CvPlot.cpp) -->
+		<DefineName>PAE_FOREST_FIRE_SPREAD_PLAINS</DefineName>
+		<iDefineIntVal>60</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.21 Waldbrand: wie oben, Wald auf Grasland -->
+		<DefineName>PAE_FOREST_FIRE_SPREAD_GRASS</DefineName>
+		<iDefineIntVal>40</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.21 Waldbrand: Zuschlag fuer dichten Wald -->
+		<DefineName>PAE_FOREST_FIRE_SPREAD_DENSE</DefineName>
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
 		<!-- 7.19.2 KI Siegstrategie, ab dieser Aera Stufe 2, 3 ist Klassik -->

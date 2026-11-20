@@ -1602,11 +1602,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_REMOVE_DENSE_FOREST</Tag>
-		<English>Remove [LINK=FEATURE_FOREST_BURNT]Dense Forest[\LINK]</English>
-		<French>D&#233;fricher la [LINK=FEATURE_FOREST_BURNT]for&#234;t dense[\LINK]</French>
-		<German>[LINK=FEATURE_FOREST_BURNT]Dichten Wald[\LINK] abholzen</German>
-		<Italian>Rimuovi [LINK=FEATURE_FOREST_BURNT]Foresta Fitta[\LINK]</Italian>
-		<Spanish>Quitar [LINK=FEATURE_FOREST_BURNT]bosque denso[\LINK]</Spanish>
+		<English>Remove [LINK=FEATURE_DICHTERWALD]Dense Forest[\LINK]</English>
+		<French>D&#233;fricher la [LINK=FEATURE_DICHTERWALD]for&#234;t dense[\LINK]</French>
+		<German>[LINK=FEATURE_DICHTERWALD]Dichten Wald[\LINK] abholzen</German>
+		<Italian>Rimuovi [LINK=FEATURE_DICHTERWALD]Foresta Fitta[\LINK]</Italian>
+		<Spanish>Quitar [LINK=FEATURE_DICHTERWALD]bosque denso[\LINK]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_REMOVE_FOREST_BURNT</Tag>
@@ -1762,11 +1762,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_RANG_PROMO_UP3</Tag>
-		<English>Officers must be promoted in the capital or a city with a provincial palace</English>
-		<French>Les agents doivent &#234;tre promu dans la capitale ou dans une ville dot&#233;e d'un palais provincial</French>
-		<German>Offiziere m&#252;ssen in der Hauptstadt oder einer Stadt mit Provinzpalast bef&#246;rdert werden</German>
-		<Italian>Gli agenti devono essere promosso nella capitale o in una citt&#224; con palazzo di provincia</Italian>
-		<Spanish>Los oficiales deben estar promocionarse en la capital o en una ciudad con palacio provincial</Spanish>
+		<English>Officers must be promoted in the capital or in a city with a Provincial Palace or Praefectura</English>
+		<French>Les officiers doivent &#234;tre promus dans la capitale ou dans une ville dot&#233;e d'un palais provincial ou d'une Praefectura</French>
+		<German>Offiziere m&#252;ssen in der Hauptstadt oder einer Stadt mit Provinzpalast oder Praefectura bef&#246;rdert werden</German>
+		<Italian>Gli ufficiali devono essere promossi nella capitale o in una citt&#224; con un Palazzo della Provincia o una Praefectura</Italian>
+		<Spanish>Los oficiales deben ser promocionados en la capital o en una ciudad con Palacio Provincial o Praefectura</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_RANG_PROMO_UP4</Tag>
@@ -2394,11 +2394,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_UNIT_LEGION</Tag>
-		<English>Special abilities:[NEWLINE][ICON_BULLET] Legionnaires possess military ranks. They advance one rank with each battle. In cities with a [COLOR_BUILDING_TEXT]Military Academy[COLOR_REVERT] or [COLOR_BUILDING_TEXT]Training Camp[COLOR_REVERT], they can be trained up to the Optio level (cost: 25 [ICON_GOLD]). In order to be recognized as a sergeant / officer, they must be promoted in the capital or in a city with provincial palace[NEWLINE][ICON_BULLET] Veterans ranked as Immunes may be appointed to [COLOR_UNIT_TEXT]Praetorians[COLOR_REVERT]</English>
-		<French>Capacit&#233;s sp&#233;ciales :[NEWLINE][ICON_BULLET] Les l&#233;gionnaires poss&#232;dent des grades militaires. Ils progressent d'un grade &#224; chaque bataille. Dans les villes dot&#233;es d'une [COLOR_BUILDING_TEXT]acad&#233;mie militaire[COLOR_REVERT] ou d'un [COLOR_BUILDING_TEXT]camp d'entra&#238;nement[COLOR_REVERT], ils peuvent &#234;tre form&#233;s jusqu'au niveau Optio (co&#251;t : 25 [ICON_GOLD]). Afin d'&#234;tre reconnu comme sergent / officier, ils doivent &#234;tre promus dans la capitale ou dans une ville avec un palais provincial[NEWLINE][ICON_BULLET] Les v&#233;t&#233;rans class&#233;s Immunes peuvent &#234;tre nomm&#233;s [COLOR_UNIT_TEXT]pr&#233;toriens[COLOR_REVERT]</French>
-		<German>Spezialf&#228;higkeiten:[NEWLINE][ICON_BULLET] Legion&#228;re besitzen Milit&#228;rr&#228;nge. Bei jedem Kampf steigen sie einen Rang h&#246;her auf. In St&#228;dten mit [COLOR_BUILDING_TEXT]Milit&#228;rakademie[COLOR_REVERT] oder [COLOR_BUILDING_TEXT]Ausbildungslager[COLOR_REVERT] k&#246;nnen sie bis zum Optio ausgebildet werden (Kosten: 25 [ICON_GOLD]). Um als Unteroffizier/Offizier anerkannt zu werden, m&#252;ssen sie in der Hauptstadt oder einer Stadt mit Provinzpalast belobigt werden.[NEWLINE][ICON_BULLET] Veteranen mit Rang eines Immunes k&#246;nnen zu [COLOR_UNIT_TEXT]Pr&#228;torianer[COLOR_REVERT] ernannt werden</German>
-		<Italian>Abilit&#224; speciali:[NEWLINE][ICON_BULLET] I legionari possiedono gradi militari. Avanzano di un grado a ogni battaglia. Nelle citt&#224; dotate di [COLOR_BUILDING_TEXT]Accademia militare[COLOR_REVERT] o [COLOR_BUILDING_TEXT]Campo di addestramento[COLOR_REVERT], possono essere addestrati fino al livello Optio (costo: 25 [ICON_GOLD]). Per essere riconosciuti come sergenti / ufficiali, devono essere promossi nella capitale o in una citt&#224; con un palazzo della provincia.[NEWLINE][ICON_BULLET] I veterani classificati come Immunes possono essere nominati tra i [COLOR_UNIT_TEXT]pretoriani[COLOR_REVERT]</Italian>
-		<Spanish>Habilidades especiales:[NEWLINE][ICON_BULLET] Los legionarios poseen rangos militares. Ascienden un rango con cada batalla. En las ciudades con una [COLOR_BUILDING_TEXT]Academia Militar[COLOR_REVERT] o [COLOR_BUILDING_TEXT]Campo de Entrenamiento[COLOR_REVERT], pueden ser entrenados hasta el nivel Optio (coste: 25 [ICON_GOLD]). Para ser reconocidos como sargentos/oficiales, deben ser promocionados en la capital o en una ciudad con palacio provincial.[NEWLINE][ICON_BULLET] Veteranos clasificados como Immunes pueden ser designados a [COLOR_UNIT_TEXT]pretorianos[COLOR_REVERT]</Spanish>
+		<English>Special abilities:[NEWLINE][ICON_BULLET] Legionnaires possess military ranks. They advance one rank with each battle. In cities with a [COLOR_BUILDING_TEXT]Military Academy[COLOR_REVERT] or [COLOR_BUILDING_TEXT]Training Camp[COLOR_REVERT], they can be trained up to the Optio level (cost: 25 [ICON_GOLD]). In order to be recognized as a sergeant / officer, they must be promoted in the capital or in a city with a Provincial Palace or Praefectura[NEWLINE][ICON_BULLET] Veterans may be appointed to [COLOR_UNIT_TEXT]Praetorians[COLOR_REVERT]</English>
+		<French>Capacit&#233;s sp&#233;ciales :[NEWLINE][ICON_BULLET] Les l&#233;gionnaires poss&#232;dent des grades militaires. Ils progressent d'un grade &#224; chaque bataille. Dans les villes dot&#233;es d'une [COLOR_BUILDING_TEXT]acad&#233;mie militaire[COLOR_REVERT] ou d'un [COLOR_BUILDING_TEXT]camp d'entra&#238;nement[COLOR_REVERT], ils peuvent &#234;tre form&#233;s jusqu'au niveau Optio (co&#251;t : 25 [ICON_GOLD]). Afin d'&#234;tre reconnus comme sergent / officier, ils doivent &#234;tre promus dans la capitale ou dans une ville dot&#233;e d'un palais provincial ou d'une Praefectura[NEWLINE][ICON_BULLET] Les v&#233;t&#233;rans peuvent &#234;tre nomm&#233;s [COLOR_UNIT_TEXT]pr&#233;toriens[COLOR_REVERT]</French>
+		<German>Spezialf&#228;higkeiten:[NEWLINE][ICON_BULLET] Legion&#228;re besitzen Milit&#228;rr&#228;nge. Bei jedem Kampf steigen sie einen Rang h&#246;her auf. In St&#228;dten mit [COLOR_BUILDING_TEXT]Milit&#228;rakademie[COLOR_REVERT] oder [COLOR_BUILDING_TEXT]Ausbildungslager[COLOR_REVERT] k&#246;nnen sie bis zum Optio ausgebildet werden (Kosten: 25 [ICON_GOLD]). Um als Unteroffizier/Offizier anerkannt zu werden, m&#252;ssen sie in der Hauptstadt oder einer Stadt mit Provinzpalast oder Praefectura belobigt werden.[NEWLINE][ICON_BULLET] Veteranen k&#246;nnen zu [COLOR_UNIT_TEXT]Pr&#228;torianern[COLOR_REVERT] ernannt werden</German>
+		<Italian>Abilit&#224; speciali:[NEWLINE][ICON_BULLET] I legionari possiedono gradi militari. Avanzano di un grado a ogni battaglia. Nelle citt&#224; dotate di [COLOR_BUILDING_TEXT]Accademia militare[COLOR_REVERT] o [COLOR_BUILDING_TEXT]Campo di addestramento[COLOR_REVERT], possono essere addestrati fino al livello Optio (costo: 25 [ICON_GOLD]). Per essere riconosciuti come sergenti / ufficiali, devono essere promossi nella capitale o in una citt&#224; con un Palazzo della Provincia o una Praefectura.[NEWLINE][ICON_BULLET] I veterani possono essere nominati tra i [COLOR_UNIT_TEXT]pretoriani[COLOR_REVERT]</Italian>
+		<Spanish>Habilidades especiales:[NEWLINE][ICON_BULLET] Los legionarios poseen rangos militares. Ascienden un rango con cada batalla. En las ciudades con una [COLOR_BUILDING_TEXT]Academia Militar[COLOR_REVERT] o [COLOR_BUILDING_TEXT]Campo de Entrenamiento[COLOR_REVERT], pueden ser entrenados hasta el nivel Optio (coste: 25 [ICON_GOLD]). Para ser reconocidos como sargentos/oficiales, deben ser promocionados en la capital o en una ciudad con Palacio Provincial o Praefectura.[NEWLINE][ICON_BULLET] Los veteranos pueden ser designados [COLOR_UNIT_TEXT]pretorianos[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HELP_UNIT_PRAETORIAN</Tag>
@@ -5130,11 +5130,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FUROR1_HELP</Tag>
-		<English>[ICON_BULLET]30% chance of suicide</English>
-		<French>[ICON_BULLET]Probabilit&#233; de suicide 30%</French>
-		<German>[ICON_BULLET]30% Chance auf Selbstmord</German>
-		<Italian>[ICON_BULLET]Probabilit&#224; del 30% di suicidio</Italian>
-		<Spanish>[ICON_BULLET]Probabilidad del 30% de suicidio</Spanish>
+		<English>[ICON_BULLET]After a victory: chance of death = 30% of the damage taken</English>
+		<French>[ICON_BULLET]Apr&#232;s une victoire : risque de mort = 30% des d&#233;g&#226;ts subis</French>
+		<German>[ICON_BULLET]Nach einem Sieg: Todeschance = 30% des erlittenen Schadens</German>
+		<Italian>[ICON_BULLET]Dopo una vittoria: probabilit&#224; di morte = 30% dei danni subiti</Italian>
+		<Spanish>[ICON_BULLET]Tras una victoria: probabilidad de muerte = 30% del da&#241;o sufrido</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FUROR2</Tag>
@@ -5146,11 +5146,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FUROR2_HELP</Tag>
-		<English>[ICON_BULLET]20% chance of suicide</English>
-		<French>[ICON_BULLET]Probabilit&#233; de suicide 20%</French>
-		<German>[ICON_BULLET]20% Chance auf Selbstmord</German>
-		<Italian>[ICON_BULLET]Probabilit&#224; del 20% di suicidio</Italian>
-		<Spanish>[ICON_BULLET]Probabilidad del 20% de suicidio</Spanish>
+		<English>[ICON_BULLET]After a victory: chance of death = 20% of the damage taken</English>
+		<French>[ICON_BULLET]Apr&#232;s une victoire : risque de mort = 20% des d&#233;g&#226;ts subis</French>
+		<German>[ICON_BULLET]Nach einem Sieg: Todeschance = 20% des erlittenen Schadens</German>
+		<Italian>[ICON_BULLET]Dopo una vittoria: probabilit&#224; di morte = 20% dei danni subiti</Italian>
+		<Spanish>[ICON_BULLET]Tras una victoria: probabilidad de muerte = 20% del da&#241;o sufrido</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FUROR3</Tag>
@@ -5162,11 +5162,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FUROR3_HELP</Tag>
-		<English>[ICON_BULLET]10% chance of suicide</English>
-		<French>[ICON_BULLET]Probabilit&#233; de suicide 10%</French>
-		<German>[ICON_BULLET]10% Chance auf Selbstmord</German>
-		<Italian>[ICON_BULLET]Probabilit&#224; del 10% di suicidio</Italian>
-		<Spanish>[ICON_BULLET]Probabilidad del 10% de suicidio</Spanish>
+		<English>[ICON_BULLET]After a victory: chance of death = 10% of the damage taken</English>
+		<French>[ICON_BULLET]Apr&#232;s une victoire : risque de mort = 10% des d&#233;g&#226;ts subis</French>
+		<German>[ICON_BULLET]Nach einem Sieg: Todeschance = 10% des erlittenen Schadens</German>
+		<Italian>[ICON_BULLET]Dopo una vittoria: probabilit&#224; di morte = 10% dei danni subiti</Italian>
+		<Spanish>[ICON_BULLET]Tras una victoria: probabilidad de muerte = 10% del da&#241;o sufrido</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_JUNGLE1</Tag>

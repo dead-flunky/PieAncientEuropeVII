@@ -1292,7 +1292,7 @@ void CvCityAI::AI_chooseProduction()
 			int iStartAttackStackRand = 0;
 			if (pArea->getCitiesPerPlayer(BARBARIAN_PLAYER))
 			{
-				iStartAttackStackRand += 15;
+				iStartAttackStackRand += 30; // 7.21: BTS 15
 			}
 			if ((pArea->getNumCities() - iNumCitiesInArea) > 0)
 			{
@@ -4612,7 +4612,26 @@ int CvCityAI::AI_minDefenders()
 	int iEra = GET_PLAYER(getOwnerINLINE()).getCurrentEra();
 	if (iEra > 0) iDefenders++;
 	if (iEra > 2 && isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())) iDefenders++;
-	if (getPopulation() >= 6) iDefenders++;
+	// 7.21: ab Bronzezeit schon ab Pop 4, vorher ab Pop 6
+	if (getPopulation() >= ((iEra > 0) ? 4 : 6)) iDefenders++;
+	// 7.21: Grenzstadt: fremdes Gebiet im Umkreis von 3 Feldern
+	if (iEra > 0)
+	{
+		bool bBorder = false;
+		for (int iDX = -3; iDX <= 3 && !bBorder; iDX++)
+		{
+			for (int iDY = -3; iDY <= 3; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isOwned() && pLoopPlot->getTeam() != getTeam())
+				{
+					bBorder = true;
+					break;
+				}
+			}
+		}
+		if (bBorder) iDefenders++;
+	}
 
 	// PAE: mindestens so viele Verteidiger wie iBarbarianDefenders des Schwierigkeitsgrads (CIV4HandicapInfo.xml)
 	iDefenders = std::max(iDefenders, GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getBarbarianInitialDefenders());

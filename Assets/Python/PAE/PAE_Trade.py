@@ -450,7 +450,14 @@ def getPlotTradingRoad(pSource, pDest):
 						iBestX = iDestX
 						iBestY = iDestY
 						pBest = None
+						# 7.21: besuchte Felder merken, sonst Endlosschleife am Flussufer
+						# Flussfelder sind Wasser und werden ausgelassen, der Weg laeuft aber ueber die Furt
+						lVisited = [(iBestX, iBestY)]
+						iSteps = 0
 						while iBestX != iSourceX or iBestY != iSourceY:
+								iSteps += 1
+								if iSteps > CyMap().getGridWidth() + CyMap().getGridHeight():
+										return None
 								i = 0
 								j = 0
 								iBest = 0
@@ -546,6 +553,10 @@ def getPlotTradingRoad(pSource, pDest):
 
 								iBestX = pBest.getX()
 								iBestY = pBest.getY()
+								# 7.21: kein Fortschritt, Strasse endet am Fluss
+								if (iBestX, iBestY) in lVisited:
+										return None
+								lVisited.append((iBestX, iBestY))
 						# while end
 		return None
 
@@ -639,8 +650,10 @@ def setPath2City(iPlayer, pSource):
 																		if loopPlot.isHills():
 																				h[2] = 1
 
+						# 7.21: kein Nachbarfeld moeglich, zB nur Fluss und Berge
+						# continue lief hier endlos, weil sich die Quelle nie aendert
 						if pBest == None:
-								continue
+								return
 
 						# Plots mit Hills ausnehmen
 						if not ((p[0] == None or h[0]) and (p[1] == None or h[1]) and (p[2] == None or h[2])) or not (not h[0] and not h[1] and not h[2]):
@@ -973,6 +986,10 @@ def calculateBonusSellingPrice(pUnit, pCity, bCalcOnly, iBonus2=-1):
 		return iSum
 
 def calcBonusProfit(pCityFrom, pCityTo, iBonus, pUnit):
+		return _calcBonusProfit(pCityFrom, pCityTo, iBonus, pUnit.getOwner(), pUnit.getUnitType())
+
+# PAE 7.21: ohne Einheit nutzbar (KI-Routenwahl vor dem Bau eines Haendlers)
+def _calcBonusProfit(pCityFrom, pCityTo, iBonus, iMerchant, iUnitType):
 		if iBonus == -1:
 			return 0
 		iBasis = getBonusValue(iBonus) # Grundwert
@@ -995,7 +1012,7 @@ def calcBonusProfit(pCityFrom, pCityTo, iBonus, pUnit):
 		# Wunderbonus
 		iModifier += pCityTo.getNumWorldWonders() * 10
 		# Furious = 0, Annoyed = 1, Cautious = 2, Pleased = 3, Friendly = 4
-		iMerchant = pUnit.getOwner() # PAE 7.14 (instead iSeller)
+		# PAE 7.14: Haendler-Besitzer statt iSeller
 		if iMerchant != iBuyer: iModifier += 5 * gc.getPlayer(iMerchant).AI_getAttitude(iBuyer)
 
 		# Zwischensumme
@@ -1011,7 +1028,7 @@ def calcBonusProfit(pCityFrom, pCityTo, iBonus, pUnit):
 		iSellValue -= iKorruption
 
 		# Karren oder Karawane bringen mehr Gewinn
-		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_TRADE_MERCHANT") or pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_CARAVAN"):
+		if iUnitType == gc.getInfoTypeForString("UNIT_TRADE_MERCHANT") or iUnitType == gc.getInfoTypeForString("UNIT_CARAVAN"):
 			iSellValue = int(iSellValue * 1.25)
 
 		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Karren/Caravan",iSellValue)), None, 2, None, ColorTypes(10), 0, 0, False, False)
@@ -1604,13 +1621,17 @@ def doAutomateMerchant(pUnit):
 # Weist der Einheit eine moeglichst kurze Handelsroute zu, die moeglichst so verlaeuft, dass an beiden Stationen ein Luxusgut eingeladen wird
 
 
+# PAE 7.21: KI-Handelsrouten nach Gewinn, Gefahr und Handelsstrasse
+iAITradeMaxDistance = 15  # Wie weit die KI einen Haendler max. schickt
+iAITradeMaxPerRoute = 2  # Haendler je gleicher Route
+iAITradeMaxRoadBuilders = 2  # Haendler auf Routen ohne fertige Handelsstrasse
+iAITradeMinProfit = 5  # Mindestgewinn fuer Hin- und Rueckweg zusammen
+iAITradeStrategicBonus = 20  # Zuschlag fuer fehlende strategische Ressource in die eigene Stadt
+
+
 def doAssignTradeRoute_AI(pUnit):
-		# iHumanPlayer = -1 (Needed for test messages, otherwise unnecessary)
 		iPlayer = pUnit.getOwner()
 		pPlayer = gc.getPlayer(iPlayer)
-		pTeam = gc.getTeam(pPlayer.getTeam())
-		pUnitPlot = pUnit.plot()
-		bWater = pUnit.getDomainType() == DomainTypes.DOMAIN_SEA
 
 		if pPlayer.getGold() < 50:
 				return False
@@ -1619,154 +1640,221 @@ def doAssignTradeRoute_AI(pUnit):
 		if bTradeRouteActive:
 				return False
 
-		# friedliche Nachbarn raussuchen
+		bWater = pUnit.getDomainType() == DomainTypes.DOMAIN_SEA
+		lRoute = findTradeRoute_AI(iPlayer, pUnit.plot(), bWater, pUnit.getUnitType(), pUnit)
+		# PAE 7.21: ohne lohnende Route kein Handel mehr ins Blaue
+		if lRoute is None:
+				return False
+		pBestPlayerCity, pBestNeighborCity, eBonus1, eBonus2 = lRoute
+
+		CvUtil.addScriptData(pUnit, "autX1", pBestPlayerCity.getX())
+		CvUtil.addScriptData(pUnit, "autY1", pBestPlayerCity.getY())
+		CvUtil.addScriptData(pUnit, "x", pBestPlayerCity.getX())
+		CvUtil.addScriptData(pUnit, "y", pBestPlayerCity.getY())
+		CvUtil.addScriptData(pUnit, "autX2", pBestNeighborCity.getX())
+		CvUtil.addScriptData(pUnit, "autY2", pBestNeighborCity.getY())
+		CvUtil.addScriptData(pUnit, "autB1", eBonus1)  # bonus bought in city 1, -1 = leer
+		CvUtil.addScriptData(pUnit, "autB2", eBonus2)  # bonus bought in city 2, -1 = leer
+		CvUtil.addScriptData(pUnit, "autA", 1)
+
+		pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pBestPlayerCity.getX(), pBestPlayerCity.getY(), 1, False, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+		return True
+
+
+# Sucht die beste Route zwischen einer eigenen und einer Nachbarstadt mit Durchreiserecht
+# Wertung: Gewinn je Feld, fertige Handelsstrasse +50 %
+# Ohne fertige Handelsstrasse nur wenige Haendler (Strassenbau), keine Gefahr am Weg
+# Rueckgabe [pEigeneStadt, pNachbarstadt, eBonus1, eBonus2] oder None
+def findTradeRoute_AI(iPlayer, pStartPlot, bWater, iUnitType, pIgnoreUnit=None):
+		pPlayer = gc.getPlayer(iPlayer)
+		pTeam = gc.getTeam(pPlayer.getTeam())
+
+		# friedliche Nachbarn, nach Abstand der Hauptstadt, max. 5
 		lNeighbors = []
-		iRange = gc.getMAX_PLAYERS()
-		for iLoopPlayer in range(iRange):
+		for iLoopPlayer in range(gc.getMAX_CIV_PLAYERS()):
 				pLoopPlayer = gc.getPlayer(iLoopPlayer)
-				if pLoopPlayer.isAlive() and iLoopPlayer != iPlayer:
-						if pTeam.isHasMet(pLoopPlayer.getTeam()):
-								if pTeam.isOpenBorders(pLoopPlayer.getTeam()):
-										# widerspricht ohnehin open borders
-										# if not pTeam.isAtWar(pLoopPlayer.getTeam()):
-										# Distanz mittels Abstand zur Hauptstadt herausfinden
-										(loopCity, pIter) = pLoopPlayer.firstCity(False)
-										while loopCity:
-												if not loopCity.isNone() and loopCity.getOwner() == iLoopPlayer:  # only valid cities
-														if loopCity.isCapital():
-																if bWater:
-																		iDistance = plotDistance(pUnitPlot.getX(), pUnitPlot.getY(), loopCity.getX(), loopCity.getY()) - 1
-																else:
-																		iDistance = CyMap().calculatePathDistance(pUnitPlot, loopCity.plot())
+				if not pLoopPlayer.isAlive() or iLoopPlayer == iPlayer:
+						continue
+				iLoopTeam = pLoopPlayer.getTeam()
+				if not pTeam.isHasMet(iLoopTeam) or not pTeam.isOpenBorders(iLoopTeam) or pTeam.isAtWar(iLoopTeam):
+						continue
+				pCapital = pLoopPlayer.getCapitalCity()
+				if pCapital is None or pCapital.isNone():
+						continue
+				lNeighbors.append([plotDistance(pStartPlot.getX(), pStartPlot.getY(), pCapital.getX(), pCapital.getY()), iLoopPlayer])
+		if not lNeighbors:
+				return None
+		lNeighbors.sort()
+		lNeighbors = lNeighbors[:5]
 
-																if iDistance != -1:
-																		lNeighbors.append([iDistance, iLoopPlayer])
-												(loopCity, pIter) = pLoopPlayer.nextCity(pIter, False)
-										# if not pLoopPlayer.getCity(0).isNone():
-												# iDistance = CyMap().calculatePathDistance(pUnitPlot, pLoopPlayer.getCity(0).plot())
-												# if iDistance != -1:
-												# lNeighbors.append([iDistance, iLoopPlayer])
+		dRoutes, iRoadBuilders = _getMerchantRoutes_AI(iPlayer, pIgnoreUnit)
 
-		lNeighbors.sort()  # sort by distance
-		lNeighbors = lNeighbors[:5]  # only check max. 5 neighbors
-		# Liste aller Staedte des Spielers mit verfuegbaren Luxusguetern. Staedte ohne Luxusgut ausgelassen.
-		lPlayerLuxuryCities = _getPlayerLuxuryCities(iPlayer)
-		iMaxDistance = 15  # Wie weit die KI einen Haendler max. schickt
-		iMinDistance = -1
-		bBothDirections = False
-		pBestPlayerCity = None
-		pBestNeighborCity = None
-		for [iDistance, iNeighbor] in lNeighbors:
-				lNeighborLuxuryCities = _getPlayerLuxuryCities(iNeighbor)
-				# Sucht nach Paar von Staedten, zwischen denen Luxushandel moeglich ist, mit min. Distanz.
-				# Routen, bei denen in beiden Staedten Luxus eingekauft werden kann, der in der anderen Stadt wieder verkauft
-				# werden kann (=> Bonus NICHT in beiden Staedten), werden bevorzugt (dann ist bBothDirections = True).
-				# Sonst wird eine Route gewaehlt, bei der der Haendler nur in eine Richtung handelt (andere Richtung Leertransport)
-				for [pNeighborCity, lNeighborCityLuxury] in lNeighborLuxuryCities:
-						for [pPlayerCity, lPlayerCityLuxury] in lPlayerLuxuryCities:
-								pCityPlotPlayer = pPlayerCity.plot()
-								pCityPlotNeighbor = pNeighborCity.plot()
-								# Handelsstrasse existiert schon => andere Route waehlen
-								if getPlotTradingRoad(pCityPlotPlayer, pCityPlotNeighbor) is None:
+		lOwnCities = []
+		for loopCity in CvUtil.getCities(pPlayer):
+				if bWater and not loopCity.isCoastal(4):
+						continue
+				lOwnCities.append([loopCity, getCitySaleableGoods(loopCity, -1)])
+
+		lBest = None
+		iBestScore = 0
+		for [iDummy, iNeighbor] in lNeighbors:
+				for pNeighborCity in CvUtil.getCities(gc.getPlayer(iNeighbor)):
+						if bWater and not pNeighborCity.isCoastal(4):
+								continue
+						pNeighborPlot = pNeighborCity.plot()
+						lNeighborGoods = None
+						for [pCity, lGoods] in lOwnCities:
+								pCityPlot = pCity.plot()
+								if not bWater and pCityPlot.getArea() != pNeighborPlot.getArea():
+										continue
+								iDistance = plotDistance(pCity.getX(), pCity.getY(), pNeighborCity.getX(), pNeighborCity.getY()) - 1
+								if iDistance > iAITradeMaxDistance:
+										continue
+								if dRoutes.get(_getRouteKey(pCity.getX(), pCity.getY(), pNeighborCity.getX(), pNeighborCity.getY()), 0) >= iAITradeMaxPerRoute:
 										continue
 
-								# PAE: Schiffe nur zwischen Kuestenstaedten (der Landweg sagt bei Schiffen nichts)
-								if bWater and (not pPlayerCity.isCoastal(4) or not pNeighborCity.isCoastal(4)):
+								# Gewinn je Richtung, Ware nur wenn sie etwas bringt
+								if lNeighborGoods is None:
+										lNeighborGoods = getCitySaleableGoods(pNeighborCity, -1)
+								eBonus1, iProfit1 = _getBestBonus_AI(pCity, pNeighborCity, lGoods, iPlayer, iUnitType)
+								eBonus2, iProfit2 = _getBestBonus_AI(pNeighborCity, pCity, lNeighborGoods, iPlayer, iUnitType)
+								iProfit = iProfit1 + iProfit2
+								if iProfit < max(iAITradeMinProfit, iDistance):
 										continue
 
-								if bWater and pNeighborCity.isCoastal(4):
-										iDistance = plotDistance(pCityPlotPlayer.getX(), pCityPlotPlayer.getY(), pCityPlotNeighbor.getX(), pCityPlotNeighbor.getY()) - 1
-								else:
-										iDistance = CyMap().calculatePathDistance(pCityPlotPlayer, pCityPlotNeighbor)
+								# fertige Handelsstrasse (nur Landweg)
+								bRoad = False
+								if not bWater:
+										bRoad = getPlotTradingRoad(pCityPlot, pNeighborPlot) is None
+										if not bRoad and iRoadBuilders >= iAITradeMaxRoadBuilders:
+												continue
 
-								if iDistance == -1 or iDistance > iMaxDistance:
+								# Luftlinie ist der kuerzeste Weg, besser kann die Wertung nicht werden
+								iFactor = 100
+								if bRoad:
+										iFactor = 150
+								if iProfit * iFactor / max(1, iDistance) <= iBestScore:
 										continue
 
-								#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "Keine Handelsstrasse", None, 2, None, ColorTypes(8), pUnit.getX(), pUnit.getY(), False, False)
-								bDirection1 = False
-								bDirection2 = False
-								for eBonus in lNeighborCityLuxury:
-										if not pPlayerCity.hasBonus(eBonus):
-												bDirection1 = True
-												break
-								for eBonus in lPlayerCityLuxury:
-										if not pNeighborCity.hasBonus(eBonus):
-												bDirection2 = True
-												break
+								if not bWater:
+										iDistance = CyMap().calculatePathDistance(pCityPlot, pNeighborPlot)
+										if iDistance == -1 or iDistance > iAITradeMaxDistance:
+												continue
+										if iProfit < max(iAITradeMinProfit, iDistance):
+												continue
+										# Tiere und Barbaren am Weg: ohne Strasse gar keine, mit Strasse hoechstens eine
+										iDanger = _getRouteDanger_AI(iPlayer, pCityPlot, pNeighborPlot)
+										if iDanger > 1 or iDanger > 0 and not bRoad:
+												continue
 
-								#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "iDistance != -1", None, 2, None, ColorTypes(8), pUnit.getX(), pUnit.getY(), False, False)
-								if bDirection1 and bDirection2:
-										if iMinDistance == -1 or iDistance < iMinDistance or not bBothDirections:
-												bBothDirections = True
-												iMinDistance = iDistance
-												pBestPlayerCity = pPlayerCity
-												pBestNeighborCity = pNeighborCity
-												# Wenn Route, die in beide Richtungen funktioniert, gefunden wurde, abbrechen (spart Rechenzeit)
-												# Route ist zwar ggf. nicht optimal, aber gut genug (beide Richtungen, Abstand <= iMaxDistance)
-												break
-								elif (bDirection1 or bDirection2) and not bBothDirections:
-										if iMinDistance == -1 or iDistance < iMinDistance:
-												iMinDistance = iDistance
-												pBestPlayerCity = pPlayerCity
-												pBestNeighborCity = pNeighborCity
-						# Wenn Route, die in beide Richtungen funktioniert, gefunden wurde, abbrechen (spart Rechenzeit)
-						# Route ist zwar ggf. nicht optimal, aber gut genug (beide Richtungen, Abstand <= iMaxDistance)
-						if bBothDirections:
-								break
-				if bBothDirections:
-						break
+								iScore = iProfit * iFactor / max(1, iDistance)
+								if iScore > iBestScore:
+										iBestScore = iScore
+										lBest = [pCity, pNeighborCity, eBonus1, eBonus2]
+		return lBest
 
-		# Wenn KI keine Stadt findet, weil sie schon alles hat, dann auf zur groessten Stadt
-		if pBestPlayerCity is None:
-				pBestPlayerCity = _getBestCity4Trade(pUnit, iPlayer)
-		if pBestNeighborCity is None:
-				for [iDistance, iNeighbor] in lNeighbors:
-						pBestNeighborCity = _getBestCity4Trade(pUnit, iNeighbor)
-						break
 
-		if pBestPlayerCity != None and pBestNeighborCity != None:
+# Ware mit dem hoechsten Wert von pCityFrom nach pCityTo, sonst [-1, 0]
+# Wert = Gewinn inkl. echtem Einkaufspreis
+# Strategische Ressource, die der KI fehlt und in die eigene Stadt geht: Zuschlag, auch bei kleinem Gewinn
+def _getBestBonus_AI(pCityFrom, pCityTo, lGoods, iPlayer, iUnitType):
+		pPlayer = gc.getPlayer(iPlayer)
+		bOwnImport = pCityTo.getOwner() == iPlayer
+		eBest = -1
+		iBest = 0
+		for eBonus in lGoods:
+				iProfit = _calcBonusProfit(pCityFrom, pCityTo, eBonus, iPlayer, iUnitType)
+				iBasic = checkBonusImport(pCityFrom, eBonus, getBonusValue(eBonus))
+				iProfit -= _calculateBonusBuyingPrice(eBonus, iPlayer, pCityFrom.getOwner(), pCityFrom.plot()) - iBasic
+				if bOwnImport and eBonus in L.LBonusStrategic and not pPlayer.hasBonus(eBonus):
+						iProfit += iAITradeStrategicBonus
+				if iProfit > iBest:
+						iBest = iProfit
+						eBest = eBonus
+		return [eBest, iBest]
 
-				# PAE: Schiffe brauchen zwei Kuestenstaedte, der Landweg zaehlt nur fuer Landeinheiten
-				if bWater:
-						if not pBestPlayerCity.isCoastal(4) or not pBestNeighborCity.isCoastal(4):
-								return False
-				elif CyMap().calculatePathDistance(pBestPlayerCity.plot(), pBestNeighborCity.plot()) == -1:
-						return False
 
-				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "Stadt gefunden " + pBestPlayerCity.getName()+" nach "+pBestNeighborCity.getName(), None, 2, None, ColorTypes(10), 0, 0, False, False)
-				lPlayerLuxuries = _getCityLuxuries(pBestPlayerCity)
-				lNeighborLuxuries = _getCityLuxuries(pBestNeighborCity)
-				lBonus1 = []
-				lBonus2 = []
-				for eBonus in lPlayerLuxuries:
-						if not pBestNeighborCity.hasBonus(eBonus):
-								lBonus1.append(eBonus)
-				for eBonus in lNeighborLuxuries:
-						if not pBestPlayerCity.hasBonus(eBonus):
-								lBonus2.append(eBonus)
+# Gleicher Schluessel fuer A-B und B-A
+def _getRouteKey(iX1, iY1, iX2, iY2):
+		if (iX1, iY1) < (iX2, iY2):
+				return (iX1, iY1, iX2, iY2)
+		return (iX2, iY2, iX1, iY1)
 
-				if not lBonus1:
-						lBonus1 = getCitySaleableGoods(pBestPlayerCity, -1)
-				eBonus1 = lBonus1[CvUtil.myRandom(len(lBonus1), "get any bonus 4 trade")]
-				if not lBonus2:
-						lBonus2 = getCitySaleableGoods(pBestNeighborCity, -1)
-				eBonus2 = lBonus2[CvUtil.myRandom(len(lBonus2), "get any bonus 4 trade")]
 
-				CvUtil.addScriptData(pUnit, "autX1", pBestPlayerCity.getX())
-				CvUtil.addScriptData(pUnit, "autY1", pBestPlayerCity.getY())
-				CvUtil.addScriptData(pUnit, "x", pBestPlayerCity.getX())
-				CvUtil.addScriptData(pUnit, "y", pBestPlayerCity.getY())
-				CvUtil.addScriptData(pUnit, "autX2", pBestNeighborCity.getX())
-				CvUtil.addScriptData(pUnit, "autY2", pBestNeighborCity.getY())
-				CvUtil.addScriptData(pUnit, "autB1", eBonus1)  # bonus bought in city 1
-				CvUtil.addScriptData(pUnit, "autB2", eBonus2)  # bonus bought in city 2
-				CvUtil.addScriptData(pUnit, "autA", 1)
+# Zaehlt Haendler je Route und Haendler auf Routen ohne fertige Handelsstrasse
+def _getMerchantRoutes_AI(iPlayer, pIgnoreUnit):
+		dRoutes = {}
+		iRoadBuilders = 0
+		pPlayer = gc.getPlayer(iPlayer)
+		(loopUnit, pIter) = pPlayer.firstUnit(False)
+		while loopUnit:
+				if loopUnit.getUnitType() in L.LTradeUnits and int(CvUtil.getScriptData(loopUnit, ["autA", "t"], 0)):
+						if pIgnoreUnit is None or loopUnit.getID() != pIgnoreUnit.getID():
+								iX1 = CvUtil.getScriptData(loopUnit, ["autX1"], -1)
+								iY1 = CvUtil.getScriptData(loopUnit, ["autY1"], -1)
+								iX2 = CvUtil.getScriptData(loopUnit, ["autX2"], -1)
+								iY2 = CvUtil.getScriptData(loopUnit, ["autY2"], -1)
+								if iX1 != -1 and iX2 != -1:
+										tKey = _getRouteKey(iX1, iY1, iX2, iY2)
+										dRoutes[tKey] = dRoutes.get(tKey, 0) + 1
+										if loopUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
+												if getPlotTradingRoad(CyMap().plot(iX1, iY1), CyMap().plot(iX2, iY2)) is not None:
+														iRoadBuilders += 1
+				(loopUnit, pIter) = pPlayer.nextUnit(pIter, False)
+		return dRoutes, iRoadBuilders
 
-				#pUnit.getGroup().pushMoveToMission(pBestPlayerCity.getX(), pBestPlayerCity.getY())
-				pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pBestPlayerCity.getX(), pBestPlayerCity.getY(), 1, False, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
-				return True
 
+# Felder entlang der Luftlinie (mit Nachbarfeldern) mit sichtbaren feindlichen Einheiten, Tiere und Barbaren eingeschlossen
+def _getRouteDanger_AI(iPlayer, pPlot1, pPlot2):
+		iX1 = pPlot1.getX()
+		iY1 = pPlot1.getY()
+		iDX = pPlot2.getX() - iX1
+		iDY = pPlot2.getY() - iY1
+		pMap = CyMap()
+		if pMap.isWrapX():
+				iW = pMap.getGridWidth()
+				if iDX > iW / 2:
+						iDX -= iW
+				elif iDX < -iW / 2:
+						iDX += iW
+		if pMap.isWrapY():
+				iH = pMap.getGridHeight()
+				if iDY > iH / 2:
+						iDY -= iH
+				elif iDY < -iH / 2:
+						iDY += iH
+		iSteps = max(abs(iDX), abs(iDY))
+		dChecked = {}
+		iDanger = 0
+		for k in range(1, iSteps):
+				iStepX = int(round(float(iDX * k) / iSteps))
+				iStepY = int(round(float(iDY * k) / iSteps))
+				for ex in range(-1, 2):
+						for ey in range(-1, 2):
+								pLoopPlot = plotXY(iX1, iY1, iStepX + ex, iStepY + ey)
+								if pLoopPlot is None or pLoopPlot.isNone() or pLoopPlot.isCity():
+										continue
+								tKey = (pLoopPlot.getX(), pLoopPlot.getY())
+								if tKey in dChecked:
+										continue
+								dChecked[tKey] = 1
+								if pLoopPlot.isVisibleEnemyUnit(iPlayer):
+										iDanger += 1
+		return iDanger
+
+
+# KI: Haendler ohne Route vorhanden oder schon in Produktion
+def hasIdleMerchant_AI(pPlayer):
+		(loopUnit, pIter) = pPlayer.firstUnit(False)
+		while loopUnit:
+				if loopUnit.getUnitType() in L.LTradeUnits and not int(CvUtil.getScriptData(loopUnit, ["autA", "t"], 0)):
+						return True
+				(loopUnit, pIter) = pPlayer.nextUnit(pIter, False)
+		for loopCity in CvUtil.getCities(pPlayer):
+				if loopCity.getProductionUnit() in L.LTradeUnits:
+						return True
 		return False
+
 
 # Returns list of iPlayer's cities and the luxuries in their reach (saleable). Cities without luxuries are skipped.
 # e.g. returns [ [pCity1, [3, 34, 7]], [pCity2, [3, 7, 13] ]

@@ -2350,7 +2350,27 @@ void CvUnitAI::AI_attackCityMove()
 			bHuntBarbs = true;
 		}
 	}
-	bool bReadyToAttack = ((getGroup()->getNumUnits() >= (bHuntBarbs ? 3 : AI_stackOfDoomExtra())));
+	// 7.21: Barbarenstaedte haben in PAE mindestens 3 Verteidiger, Stapel braucht deren Zahl plus 2, mindestens 5
+	int iBarbStack = 3;
+	if (bHuntBarbs)
+	{
+		iBarbStack = 5;
+		int iBestDist = MAX_INT;
+		int iLoopBarb;
+		for (CvCity* pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).firstCity(&iLoopBarb); pBarbCity != NULL; pBarbCity = GET_PLAYER(BARBARIAN_PLAYER).nextCity(&iLoopBarb))
+		{
+			if (pBarbCity->area() == area() && pBarbCity->isRevealed(getTeam(), false))
+			{
+				int iDist = plotDistance(getX_INLINE(), getY_INLINE(), pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE());
+				if (iDist < iBestDist)
+				{
+					iBestDist = iDist;
+					iBarbStack = std::max(5, pBarbCity->plot()->getNumDefenders(BARBARIAN_PLAYER) + 2);
+				}
+			}
+		}
+	}
+	bool bReadyToAttack = ((getGroup()->getNumUnits() >= (bHuntBarbs ? iBarbStack : AI_stackOfDoomExtra())));
 	if (plot()->getOwnerINLINE() == getOwnerINLINE())
 	{
 		if (!bLandWar)
@@ -7762,7 +7782,8 @@ bool CvUnitAI::AI_guardFort(bool bSearch)
 	if (plot()->getOwnerINLINE() == getOwnerINLINE())
 	{
 		ImprovementTypes eImprovement = plot()->getImprovementType();
-		if (eImprovement != NO_IMPROVEMENT)
+		// 7.21: Handelsposten im eigenen Stadtradius nicht bewachen, er wird ueberbaut
+		if (eImprovement != NO_IMPROVEMENT && !(eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_HANDELSPOSTEN") && plot()->getWorkingCity() != NULL))
 		{
 			if (GC.getImprovementInfo(eImprovement).isActsAsCity())
 			{
@@ -7793,7 +7814,8 @@ bool CvUnitAI::AI_guardFort(bool bSearch)
 			if (pLoopPlot->getOwnerINLINE() == getOwnerINLINE())
 			{
 				ImprovementTypes eImprovement = pLoopPlot->getImprovementType();
-				if (eImprovement != NO_IMPROVEMENT)
+				// 7.21: Handelsposten im eigenen Stadtradius nicht bewachen
+				if (eImprovement != NO_IMPROVEMENT && !(eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_HANDELSPOSTEN") && pLoopPlot->getWorkingCity() != NULL))
 				{
 					if (GC.getImprovementInfo(eImprovement).isActsAsCity())
 					{
@@ -14128,6 +14150,11 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
                         if (eImprovement == NO_IMPROVEMENT)
                         {
                             bDoImprove = true;
+                        }
+                        // 7.21: Handelsposten im eigenen Stadtradius durch eine echte Modernisierung ersetzen
+                        else if (eImprovement == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_HANDELSPOSTEN") && pLoopPlot->getWorkingCity() != NULL)
+                        {
+                        	bDoImprove = true;
                         }
                         else if (GC.getImprovementInfo(eImprovement).isActsAsCity() || GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eNonObsoleteBonus))
                         {

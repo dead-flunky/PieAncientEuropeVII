@@ -483,27 +483,8 @@ def canTriggerCityFire(argsList):
 		if city.plot().getLatitude() <= 0:
 			return False
 
-		iCityPop = city.getPopulation()
-		iChance = 0
-		# Feuerwehr: immer 90% Schutz
-		if city.isHasBuilding(gc.getInfoTypeForString("BUILDING_FEUERWEHR")):
-			iChance = 9
-		# Aquaedukt: immer 80% Schutz
-		elif city.isHasBuilding(gc.getInfoTypeForString("BUILDING_AQUEDUCT")):
-			iChance = 8
-		# Bewässerung: 50% Schutz
-		#elif (
-		#	city.isHasBuilding(gc.getInfoTypeForString("BUILDING_LEVEE")) or
-		#	city.isHasBuilding(gc.getInfoTypeForString("BUILDING_QANAT")) or
-		#	city.isHasBuilding(gc.getInfoTypeForString("BUILDING_LEVEE2"))
-		#	):
-		#	iChance = 5
-		# Zisterne: 50% Schutz +/- 10% je nach Pop
-		elif city.isHasBuilding(gc.getInfoTypeForString("BUILDING_ZISTERNE")):
-			iChance += 11 - iCityPop
-		# Brunnen: 50% Schutz +/- 10% je nach Pop
-		elif city.isHasBuilding(gc.getInfoTypeForString("BUILDING_BRUNNEN")):
-			iChance += 8 - iCityPop
+		# 7.21: Brandschutz aus PAE_City, gleiche Formel wie Anzeige und Stadtbrand
+		iChance = PAE_City.getCityFireProtection(city)
 
 		if iChance < gc.getGame().getSorenRandNum(10, "City Fire in RandomEventInterface") + 1:
 			return True

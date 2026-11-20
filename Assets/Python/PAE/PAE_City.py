@@ -3393,14 +3393,9 @@ def doStadtseuche(pCity):
 
 # diese Checks sind auch in CvRandomEventInterface.py (canTriggerCityFire) definiert !!
 # und in CvMainInterface bei Brandgefahr/Stadtbrand
-# Diese Funktion wird aktiviert, sobald es schon einen Stadtbrand gibt und die Auswirkungen dessen
-def doStadtbrand(pCity):
-		iBuilding = gc.getInfoTypeForString("BUILDING_FIRE")
-		iPlayer = pCity.getOwner()
-		pPlayer = gc.getPlayer(iPlayer)
+# 7.21: Brandschutz in Zehnteln, gemeinsam fuer Ereignis, Stadtbrand und Anzeige
+def getCityFireProtection(pCity):
 		iCityPop = pCity.getPopulation()
-
-		# Brand verhindern
 		iChance = 0
 		# Feuerwehr: 90% Schutz
 		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_FEUERWEHR")):
@@ -3421,6 +3416,294 @@ def doStadtbrand(pCity):
 		# Brunnen: 50% Schutz +/- 10% je nach Pop
 		elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BRUNNEN")):
 			iChance += 8 - iCityPop
+		return iChance
+
+
+# 7.21: Brandgefahr in Prozent fuer die Anzeige, wie canTriggerCityFire
+# Ereignis erst ab Pop 3 (iMinPopulation) und nicht am Aequator
+def getCityFireChance(pCity):
+		if pCity is None or pCity.isNone():
+				return 0
+		if pCity.getPopulation() < 3 or pCity.plot().getLatitude() <= 0:
+				return 0
+		return max(0, min(100, (10 - getCityFireProtection(pCity)) * 10))
+
+
+# 7.21: Stufe der Brandgefahr: 0 keine, 1 gering, 2 mittel, 3 hoch, 4 sehr hoch
+def getCityFireLevel(pCity):
+		iChance = getCityFireChance(pCity)
+		if iChance <= 0:
+				return 0
+		if iChance < 30:
+				return 1
+		if iChance <= 60:
+				return 2
+		if iChance <= 90:
+				return 3
+		return 4
+
+
+def getCityFireLevelText(pCity):
+		return CyTranslator().getText("TXT_KEY_PAE_FIRE_LEVEL_" + str(getCityFireLevel(pCity)), ())
+
+
+# 7.21: Schutz der einzelnen Gebaeude in Prozent, gleiche Werte wie getCityFireProtection
+# Reihenfolge = Rangfolge, es zaehlt nur das erste vorhandene
+def getCityFireBuildings(pCity):
+		iCityPop = pCity.getPopulation()
+		return [
+				(gc.getInfoTypeForString("BUILDING_FEUERWEHR"), 90, False),
+				(gc.getInfoTypeForString("BUILDING_AQUEDUCT"), 80, False),
+				(gc.getInfoTypeForString("BUILDING_ZISTERNE"), max(0, min(100, (11 - iCityPop) * 10)), True),
+				(gc.getInfoTypeForString("BUILDING_BRUNNEN"), max(0, min(100, (8 - iCityPop) * 10)), True)
+		]
+
+
+# 7.21: Tooltip der Brandgefahr in der Stadtnamensleiste (Widget 749/21)
+def getCityFireHelp(pCity):
+		szText = CyTranslator().getText("TXT_KEY_MAIN_CITY_FIRE_DANGER", (getCityFireLevelText(pCity),))
+		if pCity.getPopulation() < 3:
+				szText += "\n" + CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_SMALL", ())
+				return szText
+		lBuildings = getCityFireBuildings(pCity)
+		lBuilt = []
+		lMissing = []
+		iBest = 0
+		for iBuilding, iProtect, bPop in lBuildings:
+				if iBuilding == -1:
+						continue
+				if pCity.isHasBuilding(iBuilding):
+						if not lBuilt:
+								iBest = iProtect
+						lBuilt.append((iBuilding, iProtect, bPop))
+				else:
+						lMissing.append((iBuilding, iProtect, bPop))
+
+		szText += "\n\n" + CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_BUILT", ())
+		if not lBuilt:
+				szText += "\n" + CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_NONE", ())
+		for iBuilding, iProtect, bPop in lBuilt:
+				szText += "\n" + _getCityFireHelpLine(iBuilding, iProtect, bPop)
+		if len(lBuilt) > 1:
+				szText += "\n" + CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_BEST", ())
+
+		# nur Gebaeude, die mehr schuetzen wuerden als der jetzige Schutz
+		lBetter = [x for x in lMissing if x[1] > iBest]
+		if lBetter:
+				szText += "\n\n" + CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_MISSING", ())
+				for iBuilding, iProtect, bPop in lBetter:
+						szText += "\n" + _getCityFireHelpLine(iBuilding, iProtect, bPop)
+
+		szText += "\n\n" + CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_NOTE", ())
+		return szText
+
+
+def _getCityFireHelpLine(iBuilding, iProtect, bPop):
+		szName = gc.getBuildingInfo(iBuilding).getDescription()
+		if bPop:
+				return CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_BUILDING_POP", (szName, iProtect))
+		return CyTranslator().getText("TXT_KEY_PAE_FIRE_HELP_BUILDING", (szName, iProtect))
+
+
+# 7.21: Revolte-Status einer Stadt, gemeinsam fuer Stadtbildschirm und F1-Gefahrenseite
+# Rueckgabe (Text, Stufe): Stufe 0 keine Gefahr, 1 Warnung (gelb), 2 Gefahr (rot)
+# bFire: Brandgefahr ab Stufe hoch einbeziehen (Stadtbildschirm), die F1-Seite hat eine eigene Spalte
+def getRevoltStatus(pCity, bFire=True):
+		localText = CyTranslator()
+		pPlot = pCity.plot()
+		iPlayer = pCity.getOwner()
+		pPlayer = gc.getPlayer(iPlayer)
+		iCitySlaves = pCity.getFreeSpecialistCount(gc.getInfoTypeForString("SPECIALIST_SLAVE")) + pCity.getFreeSpecialistCount(
+				gc.getInfoTypeForString("SPECIALIST_SLAVE_FOOD")) + pCity.getFreeSpecialistCount(gc.getInfoTypeForString("SPECIALIST_SLAVE_PROD"))
+		iCityGlads = pCity.getFreeSpecialistCount(gc.getInfoTypeForString("SPECIALIST_GLADIATOR"))
+		iCityPop = pCity.getPopulation()
+		pTeam = gc.getTeam(pPlayer.getTeam())
+
+		bRevoltWarning = False
+		szBuffer = ""
+
+		if pCity.isDisorder():
+				szBuffer = localText.getText("TXT_KEY_ANGER_RESISTANCE", ()).upper()
+		elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
+				szBuffer = localText.getText("TXT_KEY_CONCEPT_CIVIL_WAR", ()).upper()
+		elif pCity.goodHealth() < pCity.badHealth(0) and iCityPop > 4:
+				if iCityPop > 8:
+						szBuffer = localText.getText("TXT_KEY_MAIN_UNHEALTHY_PEST", (CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), ()))
+				else:
+						szBuffer = localText.getText("TXT_KEY_MAIN_UNHEALTHY_LEPRA", (CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), ()))
+		elif iCityGlads + iCitySlaves > iCityPop:
+				if iCityGlads > iCitySlaves:
+						szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_GLADS", (CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR), ()))
+				else:
+						szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_SLAVES", (CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR), ()))
+
+		# Freudenhaus (PAE 7.0)
+		elif iCityPop > 5 and not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BORDELL")) and pTeam.isHasTech(gc.getInfoTypeForString("TECH_SYNKRETISMUS")):
+				szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_BORDELL", (CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR), ()))
+
+		# Fremde Kultur
+		elif pCity.findHighestCulture() != iPlayer and pCity.findHighestCulture() != gc.getBARBARIAN_PLAYER():
+				if pCity.getCulturePercentAnger() / 60 > 0:
+						szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_NATIONALITY", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), (pCity.getCulturePercentAnger() / 60)))
+
+		else:
+				iForeignCulture = 0
+				if pCity.getOriginalOwner() != iPlayer and pCity.getOriginalOwner() != gc.getBARBARIAN_PLAYER() and gc.getPlayer(pCity.getOriginalOwner()).isAlive():
+						iForeignCulture = pPlot.calculateCulturePercent(pCity.getOriginalOwner())
+
+				if iForeignCulture > 19:
+						# Chance Kultur/10 - 1% pro Einheit
+						iChance = int(iForeignCulture/10) - pPlot.getNumDefenders(iPlayer)
+						if iChance > 0:
+								szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_ALTE_HEIMAT", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), (iChance)))
+
+				iTaxesLimit = getTaxesLimit(pPlayer)
+				if szBuffer == "":
+						iRel = pPlayer.getStateReligion()
+						# Is grad Anarchie?
+						if pPlayer.getAnarchyTurns() > 0:
+								szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_ANARCHY", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
+						# Keine Reli oder Staatsreligion
+						elif iRel != -1 and not pCity.isHasReligion(iRel) and not pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_HENOTHEISM")) and not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STADT")):
+								szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_RELIGION", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
+						# Unhappiness
+						elif pCity.unhappyLevel(0) > pCity.happyLevel():
+								szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_UNHAPPY", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
+
+				# Zu viele Religionen
+				if szBuffer == "":
+						iAnz1, iAnz2 = getCityReligionCount(pCity)
+						if iAnz1 > iAnz2:
+								szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_RELIGION_LIMIT", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
+
+				# Hohe Steuern
+				if szBuffer == "" and pPlayer.getCommercePercent(0) > iTaxesLimit:
+						iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5)
+						# Pro Happy Citizen 5% Nachlass
+						iChance = iChance - pCity.happyLevel() + pCity.unhappyLevel(0)
+						if iChance > 0:
+								szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_TAXES", (gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar(), (iChance)))
+
+				if szBuffer != "" and iCityPop < 4:
+						bRevoltWarning = True
+
+		if szBuffer != "":
+				if bRevoltWarning:
+						return (szBuffer, 1)
+				return (szBuffer, 2)
+
+		# Brandgefahr/Stadtbrand (PAE 7.8), 7.21: ab Stufe hoch mit dem naechsten fehlenden Gebaeude
+		if bFire and getCityFireLevel(pCity) >= 3:
+				if not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BRUNNEN")) and not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_ZISTERNE")):
+						szBuffer = localText.getText("TXT_KEY_MAIN_BRANDGEFAHR_1", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
+				elif not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_ZISTERNE")):
+						szBuffer = localText.getText("TXT_KEY_MAIN_BRANDGEFAHR_2", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
+				else:
+						szBuffer = localText.getText("TXT_KEY_MAIN_BRANDGEFAHR_3", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
+				return (szBuffer, 1)
+
+		return (localText.getText("TXT_KEY_MAIN_NO_DANGER", (CyGame().getSymbolID(FontSymbols.HAPPY_CHAR), ())), 0)
+
+
+# 7.21: Religionen einer Stadt (vorhanden, erlaubt), Grenze wie bei der Revolte
+def getCityReligionCount(pCity):
+		if pCity.getPopulation() > 11:
+				iMax = 3
+		elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STADT")):
+				iMax = 2
+		else:
+				iMax = 1
+		iAnz = 0
+		for j in range(gc.getNumReligionInfos()):
+				if pCity.isHasReligion(j):
+						iAnz += 1
+		return (iAnz, iMax)
+
+
+# 7.21: Auswanderung (Text, Chance in Prozent), Reihenfolge und Chancen wie in doEmigrantSpawn
+def getEmigrationStatus(pCity):
+		localText = CyTranslator()
+		iPlayer = pCity.getOwner()
+		pPlayer = gc.getPlayer(iPlayer)
+		pTeam = gc.getTeam(pPlayer.getTeam())
+		iChance = 0
+		if iPlayer == gc.getBARBARIAN_PLAYER():
+				szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_AB_1", ("",))
+		elif not pTeam.isHasTech(gc.getInfoTypeForString("TECH_COLONIZATION")):
+				szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_AB_2", ("",))
+		elif pCity.getPopulation() < 4:
+				szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_AB_3", ("",))
+		else:
+				iCityUnhappy = pCity.unhappyLevel(0) - pCity.happyLevel()
+				iCityUnhealthy = pCity.badHealth(False) - pCity.goodHealth()
+				if iCityUnhappy > 0 or iCityUnhealthy > 0:
+						if iCityUnhappy < 0:
+								iCityUnhappy = 0
+						if iCityUnhealthy < 0:
+								iCityUnhealthy = 0
+						iChance = (iCityUnhappy + iCityUnhealthy) * 4
+						if iCityUnhappy > 0 and iCityUnhealthy > 0:
+								szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_1", ("", iChance))
+						elif iCityUnhappy > 0:
+								szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_2", ("", iChance))
+						else:
+								szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_3", ("", iChance))
+				elif pPlayer.getAnarchyTurns() > 0:
+						iChance = 3
+						szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_4", ("", 3))
+				elif pPlayer.getStateReligion() != -1 and not pCity.isHasReligion(pPlayer.getStateReligion()):
+						iChance = 3
+						szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_5", ("", 3))
+				else:
+						iTaxesLimit = getTaxesLimit(pPlayer)
+						iTax = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5) - pCity.happyLevel() + pCity.unhappyLevel(0)
+						if pPlayer.getCommercePercent(0) > iTaxesLimit and iTax > 0:
+								iChance = iTax
+								szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_6", ("", iChance))
+						else:
+								szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_NO_DANGER", ("",))
+		return (szBuffer, iChance)
+
+
+# 7.21: Versorgung (versorgbare Einheiten, Einheiten in der Stadt)
+def getSupplyStatus(pCity):
+		return (max(pCity.getYieldRate(0), 5), pCity.plot().getNumDefenders(pCity.getOwner()))
+
+
+# 7.21: Grenzstadt = im Umkreis von 3 Feldern liegt Gebiet eines anderen Teams (auch Barbaren)
+def isBorderCity(pCity):
+		iTeam = pCity.getTeam()
+		iX = pCity.getX()
+		iY = pCity.getY()
+		for i in range(-3, 4):
+				for j in range(-3, 4):
+						loopPlot = plotXY(iX, iY, i, j)
+						if loopPlot is None or loopPlot.isNone():
+								continue
+						if loopPlot.isOwned() and loopPlot.getTeam() != iTeam:
+								return True
+		return False
+
+
+# 7.21: Grenzstaedte eines Spielers, je Runde zwischengespeichert (cannotTrain wird sehr oft aufgerufen)
+_dBorderCities = {}
+def getBorderCities(iPlayer):
+		tKey = (iPlayer, gc.getGame().getGameTurn())
+		if _dBorderCities.get("key") != tKey:
+				_dBorderCities.clear()
+				_dBorderCities["key"] = tKey
+				_dBorderCities["cities"] = [loopCity.getID() for loopCity in CvUtil.getCities(gc.getPlayer(iPlayer)) if isBorderCity(loopCity)]
+		return _dBorderCities["cities"]
+
+
+# Diese Funktion wird aktiviert, sobald es schon einen Stadtbrand gibt und die Auswirkungen dessen
+def doStadtbrand(pCity):
+		iBuilding = gc.getInfoTypeForString("BUILDING_FIRE")
+		iPlayer = pCity.getOwner()
+		pPlayer = gc.getPlayer(iPlayer)
+
+		# Brand verhindern
+		iChance = getCityFireProtection(pCity)
 
 		# Brandchance per turn
 		if iChance < gc.getGame().getSorenRandNum(10, "City Fire in PAE_City") + 1:
@@ -4498,7 +4781,10 @@ def removeSwamp(pCity, sText):
 						if loopPlot is not None and not loopPlot.isNone():
 								if loopPlot.getTerrainType() == terrain_swamp:
 										loopPlot.setTerrainType(terrain_grass, 1, 1)
-										loopPlot.setImprovementType(-1)
+										# 7.21: Modernisierung nur entfernen, wenn sie auf Grasland nicht erlaubt ist
+										iImp = loopPlot.getImprovementType()
+										if iImp != -1 and not loopPlot.canHaveImprovement(iImp, pPlayer.getTeam(), True):
+												loopPlot.setImprovementType(-1)
 										bFeatSwamp = True
 		if bFeatSwamp and pPlayer.isHuman():
 				CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText(sText, (pCity.getName(),)), None, 2, None, ColorTypes(14), iX, iY, False, False)
@@ -4827,9 +5113,10 @@ def doStartCivilWar(pCity, iChance):
 				doCivilWarHarmUnits(pCity)
 				
 				# PAE 7.1: Stadtmauerverteidigung halbieren
-				iDefense = pCity.getDefenseDamage()
+				# PAE 7.21: verbleibende Verteidigung halbieren, vorher wurde repariert
+				iDefense = gc.getMAX_CITY_DEFENSE_DAMAGE() - pCity.getDefenseDamage()
 				iDamage = iDefense / 2
-				pCity.changeDefenseDamage(-iDamage)
+				pCity.changeDefenseDamage(iDamage)
 
 				# Die Einheiten gewinnen gegen Pop
 				if CvUtil.myRandom(2, "iRandCityCivilWarPop-1") == 1:

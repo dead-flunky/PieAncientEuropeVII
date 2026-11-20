@@ -6683,6 +6683,12 @@ void CvGame::createBarbarianUnits()
 										}
 									}
 
+									// 7.21: Einheit muss das Feld befahren koennen, zB Papyrusboot nicht auf der Kueste
+									if (bValid && kUnit.getTerrainImpassable(pPlot->getTerrainType()))
+									{
+										bValid = false;
+									}
+
 									if (bValid)
 									{
 										if (!GET_PLAYER(BARBARIAN_PLAYER).canTrain(eLoopUnit))

@@ -1853,6 +1853,7 @@ LConstantTags = (
 
 SSpecialBuildings = set()
 SSpecialUnits = set()
+LUnitHealer = []  # 7.21: Heiler (UNITCOMBAT_HEALER) ohne Versorgungskarren
 LStrategicBonusBuildings = []
 LBonusBuildingsCity = []
 LBonusBuildings3x3 = []
@@ -1860,7 +1861,7 @@ LPalisadeFeatures = []
 sScenarioName = ""
 
 def initConstants():
-		global SSpecialBuildings, SSpecialUnits, sScenarioName
+		global SSpecialBuildings, SSpecialUnits, sScenarioName, LUnitHealer
 		global LStrategicBonusBuildings, LBonusBuildingsCity, LBonusBuildings3x3, LPalisadeFeatures
 
 		dGlobals = globals()
@@ -1881,8 +1882,13 @@ def initConstants():
 				BUILDING_GOLDSCHMIED, BUILDING_GUSS_IRON, BUILDING_PALISADE, BUILDING_REL_STEUER,
 				BUILDING_BAUSCHUTT, BUILDING_REPAIR_WONDER])
 
+		# 7.21: Heiler fuer KI-Verteilung und Baulimit
+		iHealerCombat = gc.getInfoTypeForString("UNITCOMBAT_HEALER")
+		iSupplyWagon = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
+		LUnitHealer = [i for i in range(gc.getNumUnitInfos()) if gc.getUnitInfo(i).getUnitCombatType() == iHealerCombat and i != iSupplyWagon]
+
 		# Alle Einheiten mit Sonderregel in cannotTrain -> alle anderen sofort "baubar"
-		SSpecialUnits = set(LTradeUnits + LRammen + [UNIT_EMIGRANT, UNIT_SETTLER])
+		SSpecialUnits = set(LTradeUnits + LRammen + LUnitHealer + [UNIT_EMIGRANT, UNIT_SETTLER])
 
 		# Szenarioname steht in der Karte (Plot 0,0) und ändert sich während des Spiels nicht
 		import CvUtil

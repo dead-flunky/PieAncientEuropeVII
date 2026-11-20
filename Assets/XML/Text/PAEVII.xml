@@ -721,6 +721,62 @@ Scuola di retorica
 		<Spanish><Text>&#193;rabes</Text><Gender>Male</Gender><Plural>1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_DA_DANGER_EMIGRATION</Tag>
+		<English>Emigration</English>
+		<French>&#201;migration</French>
+		<German>Auswanderung</German>
+		<Italian>Emigrazione</Italian>
+		<Spanish>Emigraci&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DA_DANGER_FIRE</Tag>
+		<English>Fire</English>
+		<French>Incendie</French>
+		<German>Brand</German>
+		<Italian>Incendio</Italian>
+		<Spanish>Incendio</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DA_DANGER_FOREIGN</Tag>
+		<English>Foreign</English>
+		<French>&#201;tranger</French>
+		<German>Fremdkultur</German>
+		<Italian>Stranieri</Italian>
+		<Spanish>Extranjeros</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DA_DANGER_HUNGER</Tag>
+		<English>Starvation</English>
+		<French>Famine</French>
+		<German>Hunger</German>
+		<Italian>Fame</Italian>
+		<Spanish>Hambre</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DA_DANGER_REVOLT</Tag>
+		<English>Unrest</English>
+		<French>Troubles</French>
+		<German>Aufruhr</German>
+		<Italian>Disordini</Italian>
+		<Spanish>Disturbios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DA_DANGER_SUPPLY</Tag>
+		<English>Supply</English>
+		<French>Ravitaillement</French>
+		<German>Versorgung</German>
+		<Italian>Rifornimento</Italian>
+		<Spanish>Suministro</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_ADVISOR_TAB_DANGER</Tag>
+		<English>Dangers</English>
+		<French>Dangers</French>
+		<German>Gefahren</German>
+		<Italian>Pericoli</Italian>
+		<Spanish>Peligros</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_CITY_BUILDING_DESTROYED</Tag>
 		<English>Your %s1_building has been destroyed.</English>
 		<French>Votre b&#226;timent %s1_building a &#233;t&#233; d&#233;truit.</French>
@@ -759,14 +815,6 @@ Scuola di retorica
 		<German>Ein verheerender Waldbrand w&#252;tet nahe der Stadt %s1!</German>
 		<Italian>Un devastante incendio boschivo sta infuriando vicino alla citt&#224; di %s1!</Italian>
 		<Spanish>&#161;Un devastador incendio forestal arrasa cerca de la ciudad de %s1!</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MESSAGE_FOREST_FIRE_START</Tag>
-		<English>The dry summer started a forest fire near %s1.</English>
-		<French>L'&#233;t&#233; sec a provoqu&#233; un incendie de for&#234;t pr&#232;s de %s1.</French>
-		<German>Der trockene Sommer lie&#223; einen Waldbrand bei %s1 entstehen.</German>
-		<Italian>L'estate secca ha provocato un incendio boschivo vicino a %s1.</Italian>
-		<Spanish>El verano seco provoc&#243; un incendio forestal cerca de %s1.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FEATURE_FOREST_NEW</Tag>
@@ -1321,6 +1369,14 @@ Scuola di retorica
 		<Spanish>%F1 Defensa: %d2/%d3</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MAIN_CITY_FIRE_DANGER</Tag>
+		<English>Fire hazard: %s1</English>
+		<French>Risque d'incendie : %s1</French>
+		<German>Brandgefahr: %s1</German>
+		<Italian>Pericolo di incendio: %s1</Italian>
+		<Spanish>Peligro de incendio: %s1</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MAIN_EMIGRATE_DANGER_4</Tag>
 		<English>Emigration (anarchy) %d2%%</English>
 		<French>&#201;migration (anarchie) %d2%%</French>
@@ -1423,6 +1479,14 @@ Scuola di retorica
 		<German>EINE GLOBALE KATASTROPHE!</German>
 		<Italian>UNA CATASTROFE GLOBALE!</Italian>
 		<Spanish>&#161;UNA CAT&#193;STROFE GLOBAL!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_FOREST_FIRE_START</Tag>
+		<English>The dry summer started a forest fire near %s1.</English>
+		<French>L'&#233;t&#233; sec a provoqu&#233; un incendie de for&#234;t pr&#232;s de %s1.</French>
+		<German>Der trockene Sommer lie&#223; einen Waldbrand bei %s1 entstehen.</German>
+		<Italian>L'estate secca ha provocato un incendio boschivo vicino a %s1.</Italian>
+		<Spanish>El verano seco provoc&#243; un incendio forestal cerca de %s1.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_HERESY_BUILDINGS_1</Tag>
@@ -2073,6 +2137,110 @@ Scuola di retorica
 		<Spanish>Aviso sonoro cuando vuelva a ser vuestro turno (activar/desactivar)</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_BEST</Tag>
+		<English>Only the best protection counts.</English>
+		<French>Seule la meilleure protection compte.</French>
+		<German>Es z&#228;hlt nur der beste Schutz.</German>
+		<Italian>Conta solo la protezione migliore.</Italian>
+		<Spanish>Solo cuenta la mejor protecci&#243;n.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_BUILDING</Tag>
+		<English>[ICON_BULLET]%s1: %d2%% protection</English>
+		<French>[ICON_BULLET]%s1 : %d2%% de protection</French>
+		<German>[ICON_BULLET]%s1: %d2%% Schutz</German>
+		<Italian>[ICON_BULLET]%s1: %d2%% di protezione</Italian>
+		<Spanish>[ICON_BULLET]%s1: %d2%% de protecci&#243;n</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_BUILDING_POP</Tag>
+		<English>[ICON_BULLET]%s1: %d2%% protection (decreases with population)</English>
+		<French>[ICON_BULLET]%s1 : %d2%% de protection (diminue avec la population)</French>
+		<German>[ICON_BULLET]%s1: %d2%% Schutz (sinkt mit der Einwohnerzahl)</German>
+		<Italian>[ICON_BULLET]%s1: %d2%% di protezione (diminuisce con la popolazione)</Italian>
+		<Spanish>[ICON_BULLET]%s1: %d2%% de protecci&#243;n (disminuye con la poblaci&#243;n)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_BUILT</Tag>
+		<English>Fire protection in the city:</English>
+		<French>Protection contre l'incendie dans la ville :</French>
+		<German>Brandschutz in der Stadt:</German>
+		<Italian>Protezione antincendio in citt&#224;:</Italian>
+		<Spanish>Protecci&#243;n contra incendios en la ciudad:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_MISSING</Tag>
+		<English>Better protection from:</English>
+		<French>Meilleure protection gr&#226;ce &#224; :</French>
+		<German>Besserer Schutz durch:</German>
+		<Italian>Protezione migliore con:</Italian>
+		<Spanish>Mejor protecci&#243;n con:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_NONE</Tag>
+		<English>[ICON_BULLET]none</English>
+		<French>[ICON_BULLET]aucune</French>
+		<German>[ICON_BULLET]keiner</German>
+		<Italian>[ICON_BULLET]nessuna</Italian>
+		<Spanish>[ICON_BULLET]ninguna</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_NOTE</Tag>
+		<English>A city fire only starts through a rare random event. The level shows how likely the city is to be affected then.</English>
+		<French>Un incendie ne se d&#233;clare que lors d'un rare &#233;v&#233;nement al&#233;atoire. Le niveau indique la probabilit&#233; que la ville soit alors touch&#233;e.</French>
+		<German>Ein Stadtbrand entsteht nur durch ein seltenes Zufallsereignis. Die Stufe zeigt, wie wahrscheinlich die Stadt dann betroffen ist.</German>
+		<Italian>Un incendio scoppia solo durante un raro evento casuale. Il livello indica quanto &#232; probabile che la citt&#224; ne venga colpita.</Italian>
+		<Spanish>Un incendio solo se produce durante un raro evento aleatorio. El nivel indica la probabilidad de que la ciudad resulte afectada.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_HELP_SMALL</Tag>
+		<English>Cities below 3 population do not catch fire.</English>
+		<French>Les villes de moins de 3 habitants ne br&#251;lent pas.</French>
+		<German>Unter 3 Einwohnern gibt es keine Stadtbr&#228;nde.</German>
+		<Italian>Le citt&#224; con meno di 3 abitanti non bruciano.</Italian>
+		<Spanish>Las ciudades con menos de 3 habitantes no se incendian.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_LEVEL_0</Tag>
+		<English>none</English>
+		<French>aucun</French>
+		<German>keine</German>
+		<Italian>nessuno</Italian>
+		<Spanish>ninguno</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_LEVEL_1</Tag>
+		<English>low</English>
+		<French>faible</French>
+		<German>gering</German>
+		<Italian>basso</Italian>
+		<Spanish>bajo</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_LEVEL_2</Tag>
+		<English>medium</English>
+		<French>moyen</French>
+		<German>mittel</German>
+		<Italian>medio</Italian>
+		<Spanish>medio</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_LEVEL_3</Tag>
+		<English>high</English>
+		<French>&#233;lev&#233;</French>
+		<German>hoch</German>
+		<Italian>alto</Italian>
+		<Spanish>alto</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_FIRE_LEVEL_4</Tag>
+		<English>very high</English>
+		<French>tr&#232;s &#233;lev&#233;</French>
+		<German>sehr hoch</German>
+		<Italian>molto alto</Italian>
+		<Spanish>muy alto</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PAE_HURT</Tag>
 		<English>[COLOR_NEGATIVE_TEXT](hurt)[COLOR_REVERT]</English>
 		<French>[COLOR_NEGATIVE_TEXT](bless&#233;)[COLOR_REVERT]</French>
@@ -2081,20 +2249,20 @@ Scuola di retorica
 		<Spanish>[COLOR_NEGATIVE_TEXT](herido)[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_PAE_NEXT_MUSIC</Tag>
-		<English>Play the next random song</English>
-		<French>Jouer le prochain morceau al&#233;atoire</French>
-		<German>N&#228;chstes Zufallslied abspielen</German>
-		<Italian>Riproduci il prossimo brano casuale</Italian>
-		<Spanish>Reproducir la siguiente canci&#243;n aleatoria</Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_PAE_MUSIC_OFF</Tag>
 		<English>Background music is off (Ctrl-M). Click to turn it back on</English>
 		<French>La musique de fond est d&#233;sactiv&#233;e (Ctrl-M). Cliquez pour la r&#233;activer</French>
 		<German>Hintergrundmusik ist aus (Strg-M). Klicken zum Einschalten</German>
 		<Italian>La musica di sottofondo &#232; disattivata (Ctrl-M). Clicca per riattivarla</Italian>
 		<Spanish>La m&#250;sica de fondo est&#225; desactivada (Ctrl-M). Haz clic para volver a activarla</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_NEXT_MUSIC</Tag>
+		<English>Play the next random song</English>
+		<French>Jouer le prochain morceau al&#233;atoire</French>
+		<German>N&#228;chstes Zufallslied abspielen</German>
+		<Italian>Riproduci il prossimo brano casuale</Italian>
+		<Spanish>Reproducir la siguiente canci&#243;n aleatoria</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_CAN_CONSTRUCT</Tag>

@@ -903,6 +903,18 @@ class CvGameUtils:
 						if not PAE_Trade.canCreateTradeUnit(pPlayer, pCity):
 								return True
 
+				# 7.21: KI baut Heiler nur fuer Grenzstaedte, hoechstens einen je Grenzstadt (Unterhalt)
+				if eUnit in L.LUnitHealer:
+						pPlayer = gc.getPlayer(pCity.getOwner())
+						if not pPlayer.isHuman() and not pPlayer.isBarbarian():
+								if not PAE_City.isBorderCity(pCity):
+										return True
+								iAnz = 0
+								for iHealer in L.LUnitHealer:
+										iAnz += pPlayer.getUnitClassCountPlusMaking(gc.getUnitInfo(iHealer).getUnitClassType())
+								if iAnz >= len(PAE_City.getBorderCities(pCity.getOwner())):
+										return True
+
 				# PAE Emigrants
 				if eUnit == L.UNIT_EMIGRANT:
 						if pCity.getPopulation() < 6:
@@ -1579,18 +1591,21 @@ class CvGameUtils:
 						if pCity.getPopulation() > 5:
 								if pPlayer.getGold() < 500:
 										if pPlayer.calculateGoldRate() < 5:
-												if CvUtil.myRandom(2, "ai_build_merchant") == 1:
+												# PAE 7.21: nur ein Haendler gleichzeitig ohne Route und nur wenn eine lohnende Route existiert
+												if CvUtil.myRandom(2, "ai_build_merchant") == 1 and not PAE_Trade.hasIdleMerchant_AI(pPlayer):
 														iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_TRADE_MERCHANTMAN"))
-														if pCity.canTrain(iUnit, 0, 0):
-																pCity.pushOrder(OrderTypes.ORDER_TRAIN, iUnit, -1, False, False, True, False)
-																return True
+														if iUnit != -1 and pCity.canTrain(iUnit, 0, 0):
+																if PAE_Trade.findTradeRoute_AI(iOwner, pCity.plot(), True, iUnit) is not None:
+																		pCity.pushOrder(OrderTypes.ORDER_TRAIN, iUnit, -1, False, False, True, False)
+																		return True
 														iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_TRADE_MERCHANT"))
-														if pCity.canTrain(iUnit, 0, 0):
+														if iUnit != -1 and pCity.canTrain(iUnit, 0, 0):
 																pArea = pCity.area()
 																if pArea.getNumCities() > 1:
 																		if pArea.getNumTiles() > pArea.getNumOwnedTiles() * 2:
-																				pCity.pushOrder(OrderTypes.ORDER_TRAIN, iUnit, -1, False, False, True, False)
-																				return True
+																				if PAE_Trade.findTradeRoute_AI(iOwner, pCity.plot(), False, iUnit) is not None:
+																						pCity.pushOrder(OrderTypes.ORDER_TRAIN, iUnit, -1, False, False, True, False)
+																						return True
 
 						# Sonstige spezielle Einheiten
 						iRand = CvUtil.myRandom(10, "ai_build_div")
@@ -1625,6 +1640,12 @@ class CvGameUtils:
 								for iUnit in lUnit:
 										# PAE 7.19.2: fuer jede Einheit neu pruefen (vorher wurde nach der ersten vorhandenen Einheit keine weitere mehr gebaut)
 										bUnit = False
+										# 7.21: im Krieg mehr Versorgungskarren fuer Angriffsstacks, je 4 Staedte einer
+										if iUnit == eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SUPPLY_WAGON")) and pTeam.getAtWarCount(True) > 0:
+												if pCity.canTrain(iUnit, 0, 0) and pPlayer.getUnitClassCountPlusMaking(gc.getInfoTypeForString("UNITCLASS_SUPPLY_WAGON")) < max(1, pPlayer.getNumCities() / 4):
+														pCity.pushOrder(OrderTypes.ORDER_TRAIN, iUnit, -1, False, False, True, False)
+														return True
+												continue
 										if pCity.canTrain(iUnit, 0, 0):
 												# if there is a Unit, don't Build one
 												(pUnit, pIter) = pPlayer.firstUnit(False)
@@ -1814,6 +1835,15 @@ class CvGameUtils:
 														# Zuege immer verbrauchen (auch wenn kein Weg gefunden wurde), sonst ruft die DLL AI_update erneut auf
 														pUnit.finishMoves()
 														return True
+
+						# 7.21: Angriffsstack in eigener Stadt nimmt einen freien Versorgungskarren mit, sonst einen ueberzaehligen Heiler
+						if iOwner != iBarbarianPlayer and pPlot.isCity() and pPlot.getOwner() == iOwner:
+								self.doAttackStackTakeHealer_AI(pUnit, pPlot)
+
+						# 7.21: Heiler stehen in Grenzstaedten, je Stadt einer
+						if iUnitType in L.LUnitHealer and iOwner != iBarbarianPlayer and not pUnit.isCargo() and not pPlot.isWater():
+								if self.doHealerCity_AI(pUnit, pPlot, pOwner):
+										return True
 
 						# 7.19.2: Versorgungskarren, der keinem Stack angehoert: je Stadt hoechstens einer, keine Reserve.
 						# Ueberzaehlige fahren zur naechsten eigenen Stadt ohne Karren; gibt es keine, wird der Karren aufgeloest.
@@ -3870,6 +3900,12 @@ class CvGameUtils:
 										sText += nl + u"%c " % gc.getReligionInfo(gc.getInfoTypeForString("RELIGION_GREEK")).getChar() + CyTranslator().getText("TXT_KEY_INFO_DOMESTIC_ADVISOR_5", ())
 										sText += nl + u"%c " % gc.getReligionInfo(gc.getInfoTypeForString("RELIGION_NORDIC")).getChar() + CyTranslator().getText("TXT_KEY_INFO_DOMESTIC_ADVISOR_6", ())
 										return sText
+								# 7.21: Brandgefahr in der Stadtnamensleiste
+								elif iData2 == 21:
+										pCity = CyInterface().getHeadSelectedCity()
+										if pCity is not None and not pCity.isNone():
+												return PAE_City.getCityFireHelp(pCity)
+										return u""
 
 
 						# -------------------------------------
@@ -4431,6 +4467,93 @@ class CvGameUtils:
 				if not pUnit.isDead():
 						pUnit.finishMoves()
 				return True
+
+		# 7.21: freie Heiler eines Spielers auf einem Feld (allein in ihrer Gruppe), ohne pExclude
+		def getFreeHealers(self, pPlot, iOwner, pExclude=None):
+				lHealers = []
+				for k in range(pPlot.getNumUnits()):
+						loopUnit = pPlot.getUnit(k)
+						if loopUnit.getOwner() != iOwner or loopUnit.getUnitType() not in L.LUnitHealer:
+								continue
+						if pExclude is not None and loopUnit.getID() == pExclude.getID():
+								continue
+						if loopUnit.getGroup().getNumUnits() == 1:
+								lHealers.append(loopUnit)
+				return lHealers
+
+		# 7.21: Heiler: einer je Grenzstadt, ueberzaehlige warten in einer Stadt auf einen Angriffsstack
+		def doHealerCity_AI(self, pUnit, pPlot, pOwner):
+				if pUnit.getGroup().getNumUnits() > 1:
+						return False
+				iOwner = pUnit.getOwner()
+				lBorder = PAE_City.getBorderCities(iOwner)
+				# in einer Grenzstadt ohne anderen Heiler mit kleinerer ID: bleiben
+				if pPlot.isCity() and pPlot.getOwner() == iOwner and pPlot.getPlotCity().getID() in lBorder:
+						bFirst = True
+						for loopUnit in self.getFreeHealers(pPlot, iOwner, pUnit):
+								if loopUnit.getID() < pUnit.getID():
+										bFirst = False
+										break
+						if bFirst:
+								pUnit.getGroup().pushMission(MissionTypes.MISSION_SKIP, 0, 0, 0, False, False, MissionAITypes.NO_MISSIONAI, pPlot, pUnit)
+								pUnit.finishMoves()
+								return True
+				# naechste Grenzstadt ohne Heiler, sonst naechste eigene Stadt
+				iX = pUnit.getX()
+				iY = pUnit.getY()
+				pTarget = None
+				pNearest = None
+				iBestDist = -1
+				iNearDist = -1
+				for loopCity in CvUtil.getCities(pOwner):
+						if loopCity.plot().getArea() != pPlot.getArea():
+								continue
+						iDist = plotDistance(iX, iY, loopCity.getX(), loopCity.getY())
+						if iNearDist == -1 or iDist < iNearDist:
+								iNearDist = iDist
+								pNearest = loopCity
+						if loopCity.getID() in lBorder and not self.getFreeHealers(loopCity.plot(), iOwner, pUnit):
+								if iBestDist == -1 or iDist < iBestDist:
+										iBestDist = iDist
+										pTarget = loopCity
+				if pTarget is None:
+						pTarget = pNearest
+				if pTarget is None:
+						return False
+				if pUnit.atPlot(pTarget.plot()):
+						pUnit.getGroup().pushMission(MissionTypes.MISSION_SKIP, 0, 0, 0, False, False, MissionAITypes.NO_MISSIONAI, pPlot, pUnit)
+				else:
+						pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pTarget.getX(), pTarget.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pTarget.plot(), pUnit)
+				if not pUnit.isDead():
+						pUnit.finishMoves()
+				return True
+
+		# 7.21: Angriffsstack (Kopf, ab 4 Einheiten) ohne Heiler nimmt in der Stadt einen freien Versorgungskarren mit,
+		# sonst einen Heiler, wenn danach noch einer in der Stadt bleibt
+		def doAttackStackTakeHealer_AI(self, pUnit, pPlot):
+				pGroup = pUnit.getGroup()
+				if pGroup.getNumUnits() < 4:
+						return
+				if pUnit.getUnitAIType() not in (UnitAITypes.UNITAI_ATTACK_CITY, UnitAITypes.UNITAI_ATTACK, UnitAITypes.UNITAI_COLLATERAL):
+						return
+				iWagon = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
+				for i in range(pGroup.getNumUnits()):
+						loopUnit = pGroup.getUnitAt(i)
+						if loopUnit.getUnitType() == iWagon or loopUnit.getUnitType() in L.LUnitHealer:
+								return
+				iOwner = pUnit.getOwner()
+				pTake = None
+				for k in range(pPlot.getNumUnits()):
+						loopUnit = pPlot.getUnit(k)
+						if loopUnit.getOwner() == iOwner and loopUnit.getUnitType() == iWagon and loopUnit.getGroup().getNumUnits() == 1 and not loopUnit.isCargo():
+								pTake = loopUnit
+								break
+				if pTake is None:
+						lHealers = self.getFreeHealers(pPlot, iOwner)
+						if len(lHealers) > 1:
+								pTake = lHealers[-1]
+				if pTake is not None:
+						pTake.joinGroup(pGroup, False, True)
 
 		# 7.19.2: steht auf dem Feld ein anderer eigener Versorgungskarren, der keinem Stack angehoert?
 		# bLowerID: nur Karren mit kleinerer ID zaehlen (so bleibt von mehreren in einer Stadt genau der erste)

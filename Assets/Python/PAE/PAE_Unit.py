@@ -3541,9 +3541,10 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 											PAE_City.doCivilWarHarmUnits(loopCity)
 											
 											# PAE 7.1: Stadtmauerverteidigung dezimieren
-											iDefense = loopCity.getDefenseDamage()
+											# PAE 7.21: 2/3 der verbleibenden Verteidigung abziehen, vorher wurde repariert
+											iDefense = gc.getMAX_CITY_DEFENSE_DAMAGE() - loopCity.getDefenseDamage()
 											iDamage = int(iDefense * 2 / 3)
-											loopCity.changeDefenseDamage(-iDamage)
+											loopCity.changeDefenseDamage(iDamage)
 
 								# Civil War (ab PAE 6.3.2)
 								PAE_City.doStartCivilWar(loopCity, 33)
@@ -4111,6 +4112,11 @@ def renegade(pWinner, pLoser):
 						if iNumCargoSpace <= iNumCargoUnits:
 								bUnitRenegades = False
 
+		# 7.21: Schiff entsteht auf dem Feld des Siegers, dort muss es fahren koennen (zB Papyrusboot nicht auf der Kueste)
+		if bUnitRenegades and pLoser.getDomainType() == DomainTypes.DOMAIN_SEA:
+				if gc.getUnitInfo(iLoserUnitType).getTerrainImpassable(pWinner.plot().getTerrainType()):
+						bUnitRenegades = False
+
 		if bUnitRenegades:
 				# if pLoser.isHasPromotion(iPromoSurrender): iRandMax = 0 #100%
 				iUnitRenegadeChance = 30  # 30%
@@ -4461,7 +4467,11 @@ def huntingCity(pUnit):
 								if loopPlot.isCity() and loopPlot.getOwner() in lTeamPlayer:
 										iPopCheck = loopPlot.getPlotCity().getPopulation()
 										iDist = plotDistance(loopPlot.getX(), loopPlot.getY(), iX, iY)
-										if iCityPop == 0 or (iCityPop > iPopCheck or iCityDist > iDist):
+										# 7.21: gleicher Radius wie Info-Knopf (huntingDistance), Ecken des Quadrats lagen ausserhalb
+										if iDist > iDistance:
+												continue
+										# 7.21: naechste Stadt, bei gleicher Entfernung die kleinere (vorher von der Reihenfolge abhaengig)
+										if pPlot is None or iDist < iCityDist or (iDist == iCityDist and iPopCheck < iCityPop):
 												pPlot = loopPlot
 												iCityPop = iPopCheck
 												iCityDist = iDist

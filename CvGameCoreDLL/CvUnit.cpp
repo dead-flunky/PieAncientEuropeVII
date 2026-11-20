@@ -7356,7 +7356,8 @@ bool CvUnit::build(BuildTypes eBuild)
 			if (ePlotOwner != NO_PLAYER && GET_PLAYER(ePlotOwner).getTeam() != getTeam())
 			{
 				// 7.19.2 nur lebende KI-Besitzer
-				if (!isBarbarian() && !GET_PLAYER(getOwnerINLINE()).isMinorCiv() && !GET_PLAYER(ePlotOwner).isBarbarian() && !GET_PLAYER(ePlotOwner).isMinorCiv() && GET_PLAYER(ePlotOwner).isAlive() && !GET_PLAYER(ePlotOwner).isHuman())
+				if (!isBarbarian() && !GET_PLAYER(getOwnerINLINE()).isMinorCiv() && !GET_PLAYER(ePlotOwner).isBarbarian() && !GET_PLAYER(ePlotOwner).isMinorCiv() && GET_PLAYER(ePlotOwner).isAlive() && !GET_PLAYER(ePlotOwner).isHuman()
+					&& !atWar(getTeam(), GET_PLAYER(ePlotOwner).getTeam())) // 7.21 nicht im Krieg
 				{
 					if (GC.getGameINLINE().getSorenRandNum(2, "AI_changeMemoryCount on building a route") == 1)
 					{

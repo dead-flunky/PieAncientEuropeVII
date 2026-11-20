@@ -2266,13 +2266,8 @@ class CvMainInterface:
 														#								iCount += 1
 
 														# Info Button (range of cities)
-														bOK = False
-														(loopCity, pIter) = pUnitOwner.firstCity(False)
-														while loopCity:
-																if PAE_Unit.huntingDistance(loopCity.plot(), pPlot):
-																		bOK = True
-																		break
-																(loopCity, pIter) = pUnitOwner.nextCity(pIter, False)
+														# 7.21: gleiche Pruefung wie bei der Beute (auch Team- und Vasallenstaedte)
+														bOK = PAE_Unit.huntingCity(pUnit) is not None
 
 														if bCity:
 																screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Actions/button_info.dds", 0, WidgetTypes.WIDGET_GENERAL, 721, 7, False)
@@ -4610,6 +4605,8 @@ class CvMainInterface:
 				screen.hide("NationalityText")
 				screen.hide("NationalityBar")
 				screen.hide("DefenseText")
+				screen.hide("PAE_FireText")
+				screen.hide("PAE_FireIcon")
 				screen.hide("CityScrollMinus")
 				screen.hide("CityScrollPlus")
 				screen.hide("CityNameText")
@@ -4891,7 +4888,7 @@ class CvMainInterface:
 
 								screen.addTableControlGFC("TradeRouteTable", 3, 10, 187, 238, 98, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD)
 								screen.setStyle("TradeRouteTable", "Table_City_Style")
-								screen.addTableControlGFC("BuildingListTable", 3, 10, 317, 238, yResolution - 642, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD)  # nur yResolution: +16 pro Balken
+								screen.addTableControlGFC("BuildingListTable", 3, 10, 317, 238, yResolution - 652, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD)  # nur yResolution: +16 pro Balken, 7.21: -10 damit der Revoltebalken frei bleibt
 								screen.setStyle("BuildingListTable", "Table_City_Style")
 
 								screen.setTableColumnHeader("TradeRouteTable", 0, u"", 108)
@@ -5463,117 +5460,16 @@ class CvMainInterface:
 								pTeam = gc.getTeam(iTeam)
 
 								# Revolten-Gefahrenanzeige und -texte (City Statusbar)
-								bRevoltDanger = False
-								bRevoltWarning = False
-								szBuffer = ""
-
-								if pCity.isDisorder():
-										szBuffer = localText.getText("TXT_KEY_ANGER_RESISTANCE", ()).upper()
-								elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
-										szBuffer = localText.getText("TXT_KEY_CONCEPT_CIVIL_WAR", ()).upper()
-								elif pCity.goodHealth() < pCity.badHealth(0) and iCityPop > 4:
-										if iCityPop > 8:
-												szBuffer = localText.getText("TXT_KEY_MAIN_UNHEALTHY_PEST", (CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), ()))
-										else:
-												szBuffer = localText.getText("TXT_KEY_MAIN_UNHEALTHY_LEPRA", (CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), ()))
-								elif iCityGlads + iCitySlaves > iCityPop:
-										if iCityGlads > iCitySlaves:
-												szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_GLADS", (CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR), ()))
-										else:
-												szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_SLAVES", (CyGame().getSymbolID(FontSymbols.STRENGTH_CHAR), ()))
-
-								# Freudenhaus (PAE 7.0)
-								elif iCityPop > 5 and not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BORDELL")) and pTeam.isHasTech(gc.getInfoTypeForString("TECH_SYNKRETISMUS")):
-										szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_BORDELL", (CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR), ()))
-
-								# Fremde Kultur
-								elif pCity.findHighestCulture() != iPlayer and pCity.findHighestCulture() != gc.getBARBARIAN_PLAYER():
-										if pCity.getCulturePercentAnger() / 60 > 0:
-												szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_NATIONALITY", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), (pCity.getCulturePercentAnger() / 60)))
-
-								else:
-										iForeignCulture = 0
-										if pCity.getOriginalOwner() != iPlayer and pCity.getOriginalOwner() != gc.getBARBARIAN_PLAYER() and gc.getPlayer(pCity.getOriginalOwner()).isAlive():
-												iForeignCulture = pCity.plot().calculateCulturePercent(pCity.getOriginalOwner())
-
-										if iForeignCulture > 19:
-												# Chance Kultur/10 - 1% pro Einheit
-												iChance = int(iForeignCulture/10) - pPlot.getNumDefenders(iPlayer)
-												if iChance > 0:
-														szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_ALTE_HEIMAT", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), (iChance)))
-
-										if szBuffer == "":
-												iRel = pPlayer.getStateReligion()
-												iTaxesLimit = PAE_City.getTaxesLimit(pPlayer)
-												# Is grad Anarchie?
-												if pPlayer.getAnarchyTurns() > 0:
-														szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_ANARCHY", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
-												# Keine Reli oder Staatsreligion
-												elif iRel != -1 and not pCity.isHasReligion(iRel) and not pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_HENOTHEISM")) and not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STADT")):
-														szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_RELIGION", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
-												# Unhappiness
-												elif pCity.unhappyLevel(0) > pCity.happyLevel():
-														szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_UNHAPPY", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
-
-										# Zu viele Religionen
-										if szBuffer == "":
-												if pCity.getPopulation() > 11: iAnz2 = 3
-												elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STADT")): iAnz2 = 2
-												else: iAnz2 = 1
-
-												iAnz1 = 0
-												for j in range(gc.getNumReligionInfos()):
-													if pCity.isHasReligion(j): iAnz1 += 1
-												if iAnz1 > iAnz2:
-														szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_RELIGION_LIMIT", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
-
-										# Hohe Steuern
-										if szBuffer == "" and pPlayer.getCommercePercent(0) > iTaxesLimit:
-												iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5)
-												# Pro Happy Citizen 5% Nachlass
-												iChance = iChance - pCity.happyLevel() + pCity.unhappyLevel(0)
-												if iChance > 0:
-														szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_TAXES", (gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar(), (iChance)))
-
-										if szBuffer != "" and iCityPop < 4:
-												bRevoltWarning = True
-
-								if szBuffer != "":
-										bRevoltDanger = True
-
-								# Brandgefahr/Stadtbrand (PAE 7.8)
-								bBrandgefahr = False
-								if szBuffer == "" and iCityPop > 2 and not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_FEUERWEHR")):
-										if iCityPop < 18:
-											if not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_AQUEDUCT")):
-												if iCityPop >= 12:
-													szBuffer = localText.getText("TXT_KEY_MAIN_BRANDGEFAHR_3", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
-													bBrandgefahr = True
-												else:
-													#if (not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_LEVEE")) and
-													#	 not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_QANAT")) and
-													#	 not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_LEVEE2"))
-													#):
-													if not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_ZISTERNE")):
-														if iCityPop >= 6:
-															szBuffer = localText.getText("TXT_KEY_MAIN_BRANDGEFAHR_2", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
-															bBrandgefahr = True
-														else:
-															if not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BRUNNEN")):
-																szBuffer = localText.getText("TXT_KEY_MAIN_BRANDGEFAHR_1", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), ()))
-																bBrandgefahr = True
-
-								if szBuffer == "":
-										szBuffer = localText.getText("TXT_KEY_MAIN_NO_DANGER", (CyGame().getSymbolID(FontSymbols.HAPPY_CHAR), ()))
+								# 7.21: Berechnung in PAE_City.getRevoltStatus, auch fuer die F1-Gefahrenseite
+								szBuffer, iRevoltState = PAE_City.getRevoltStatus(pCity)
 
 								screen.setLabel("PAE_RevoltText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, 125, yResolution - 327, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 								screen.setHitTest("PAE_RevoltText", HitTestTypes.HITTEST_NOHIT)
 								screen.show("PAE_RevoltText")
 
-
-								if bRevoltWarning or bBrandgefahr:
+								if iRevoltState == 1:
 										screen.setStackedBarColorsRGB("PAE_RevoltBar", 0, 255, 255, 0, 100)  # yellow/orange
-								elif bRevoltDanger:
+								elif iRevoltState == 2:
 										screen.setStackedBarColorsRGB("PAE_RevoltBar", 0, 255, 0, 0, 100)  # red
 								else:
 										screen.setStackedBarColorsRGB("PAE_RevoltBar", 0, 0, 255, 0, 100)  # green
@@ -5583,43 +5479,8 @@ class CvMainInterface:
 
 
 								# Emigration Bar / Emigrant -----------------------------------
-								iTech = gc.getInfoTypeForString("TECH_COLONIZATION")
-								iChance = 0
-
-								if iPlayer == gc.getBARBARIAN_PLAYER():
-										szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_AB_1", ("",))
-								elif not pTeam.isHasTech(iTech):
-										szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_AB_2", ("",))
-								elif iCityPop < 4:
-										szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_AB_3", ("",))
-								else:
-										iCityUnhappy = pCity.unhappyLevel(0) - pCity.happyLevel()
-										iCityUnhealthy = pCity.badHealth(False) - pCity.goodHealth()
-										# Reihenfolge und Chancen wie in PAE_City.doEmigrantSpawn
-										if iCityUnhappy > 0 or iCityUnhealthy > 0:
-												if iCityUnhappy < 0:
-														iCityUnhappy = 0
-												if iCityUnhealthy < 0:
-														iCityUnhealthy = 0
-												iChance = (iCityUnhappy + iCityUnhealthy) * 4  # * iCityPop
-
-												if iCityUnhappy > 0 and iCityUnhealthy > 0:
-														szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_1", ("", iChance))
-												elif iCityUnhappy > 0:
-														szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_2", ("", iChance))
-												else:
-														szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_3", ("", iChance))
-										elif pPlayer.getAnarchyTurns() > 0:
-												szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_4", ("", 3))
-										elif pPlayer.getStateReligion() != -1 and not pCity.isHasReligion(pPlayer.getStateReligion()):
-												szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_5", ("", 3))
-										else:
-												iTaxesLimit = PAE_City.getTaxesLimit(pPlayer)
-												iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5) - pCity.happyLevel() + pCity.unhappyLevel(0)
-												if pPlayer.getCommercePercent(0) > iTaxesLimit and iChance > 0:
-														szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_6", ("", iChance))
-												else:
-														szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_NO_DANGER", ("",))
+								# 7.21: Berechnung in PAE_City.getEmigrationStatus
+								szBuffer, iChance = PAE_City.getEmigrationStatus(pCity)
 
 								screen.setLabel("PAE_EmigrationText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, 125, yResolution - 303, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 								screen.setHitTest("PAE_EmigrationText", HitTestTypes.HITTEST_NOHIT)
@@ -5642,13 +5503,13 @@ class CvMainInterface:
 								# Supply Bar / City supply of units ---------------------------
 								# PAE V: Food Prod * 2 (capital: * 3)
 								#iCityFoodDifference = pCity.foodDifference(True)
-								iCityUnits = pPlot.getNumDefenders(iPlayer)
+								# 7.21: Berechnung in PAE_City.getSupplyStatus
+								iCityMaintainUnits, iCityUnits = PAE_City.getSupplyStatus(pCity)
 								# iCityPop
 
 								#if pCity.isCapital(): iFactor = 3
 								# else: iFactor = 2
 								#iFactor = 1
-								iCityMaintainUnits = max(pCity.getYieldRate(0), 5)  # + pCity.getCorporationYield(0) #* iFactor
 								# for i in range(gc.getNumCorporationInfos()):
 								#  iCityMaintainUnits += pCity.getCorporationYieldByCorporation(0, i)
 
@@ -5923,6 +5784,8 @@ class CvMainInterface:
 								screen.show("NationalityBar")
 
 								iDefenseModifier = pHeadSelectedCity.getDefenseModifier(False)
+								# 7.21: rechter Rand fuer die Brandgefahr, links neben der Verteidigung
+								iFireRight = xResolution - 270
 
 								if iDefenseModifier != 0:
 										szBuffer = localText.getText("TXT_KEY_MAIN_CITY_DEFENSE", (CyGame().getSymbolID(FontSymbols.DEFENSE_CHAR), iDefenseModifier, pHeadSelectedCity.getTotalDefense(False)))
@@ -5935,6 +5798,16 @@ class CvMainInterface:
 										szNewBuffer = szNewBuffer + "</font>"
 										screen.setLabel("DefenseText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, xResolution - 270, 40, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_DEFENSE, -1, -1)
 										screen.show("DefenseText")
+										# determineWidth misst die kleine Schrift etwa 15 Prozent zu breit
+										iFireRight = xResolution - 270 - CyInterface().determineWidth(szBuffer) * 85 / 100 - 15
+
+								# 7.21: Brandgefahr in der Stadtnamensleiste: Flamme und Stufe, Tooltip ueber Widget 749/21
+								szBuffer = localText.getText("TXT_KEY_MAIN_CITY_FIRE_DANGER", (PAE_City.getCityFireLevelText(pHeadSelectedCity),))
+								screen.setLabel("PAE_FireText", "Background", szBuffer, CvUtil.FONT_RIGHT_JUSTIFY, iFireRight, 40, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, 749, 21)
+								screen.show("PAE_FireText")
+								iFireIconX = iFireRight - CyInterface().determineWidth(szBuffer) * 88 / 100 - 19
+								screen.addDDSGFC("PAE_FireIcon", "Art/Interface/Buttons/Actions/icon_brandgefahr.dds", iFireIconX, 40, 16, 16, WidgetTypes.WIDGET_GENERAL, 749, 21)
+								screen.show("PAE_FireIcon")
 
 								if pHeadSelectedCity.getCultureLevel != CultureLevelTypes.NO_CULTURELEVEL:
 										iRate = pHeadSelectedCity.getCommerceRateTimes100(CommerceTypes.COMMERCE_CULTURE)
