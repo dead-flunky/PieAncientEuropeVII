@@ -636,6 +636,33 @@ public:
 	int getBaseCommerceRate(CommerceTypes eIndex) const;												// Exposed to Python
 	int getBaseCommerceRateTimes100(CommerceTypes eIndex) const;												// Exposed to Python
 	int getTotalCommerceRateModifier(CommerceTypes eIndex) const;								// Exposed to Python
+
+	// 7.22 BUG Hilfen aus PAE VI: zusaetzliche Wirkung eines Gebaeudes oder Spezialisten
+	int getAdditionalGreatPeopleRateByBuilding(BuildingTypes eBuilding) const;
+	int getAdditionalBaseGreatPeopleRateByBuilding(BuildingTypes eBuilding) const;
+	int getAdditionalGreatPeopleRateModifierByBuilding(BuildingTypes eBuilding) const;
+	int getAdditionalGreatPeopleRateBySpecialist(SpecialistTypes eSpecialist, int iChange = 1) const;
+	int getAdditionalBaseGreatPeopleRateBySpecialist(SpecialistTypes eSpecialist, int iChange = 1) const;
+	int getSavedMaintenanceTimes100ByBuilding(BuildingTypes eBuilding) const;
+	int getAdditionalAngryPopuplation(int iGood, int iBad) const;
+	int getAdditionalSpoiledFood(int iGood, int iBad) const;
+	int getAdditionalStarvation(int iSpoiledFood) const;
+	int getAdditionalHappinessByBuilding(BuildingTypes eBuilding, int& iGood, int& iBad) const;
+	int getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, int& iBad) const;
+	int getAdditionalDefenseByBuilding(BuildingTypes eBuilding) const;
+	int getAdditionalYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalYieldBySpecialist(YieldTypes eIndex, SpecialistTypes eSpecialist, int iChange = 1) const;
+	int getAdditionalBaseYieldRateBySpecialist(YieldTypes eIndex, SpecialistTypes eSpecialist, int iChange = 1) const;
+	int getAdditionalCommerceTimes100ByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalBaseCommerceRateByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalCommerceRateModifierByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalCommerceRateModifierByBuildingImpl(CommerceTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalCommerceTimes100BySpecialist(CommerceTypes eIndex, SpecialistTypes eSpecialist, int iChange = 1) const;
+	int getAdditionalBaseCommerceRateBySpecialist(CommerceTypes eIndex, SpecialistTypes eSpecialist, int iChange = 1) const;
+	int getAdditionalBaseCommerceRateBySpecialistImpl(CommerceTypes eIndex, SpecialistTypes eSpecialist, int iChange = 1) const;
 	void updateCommerce(CommerceTypes eIndex);
 	void updateCommerce();
 
@@ -714,6 +741,9 @@ public:
 	// Script data needs to be a narrow string for pickling in Python
 	std::string getScriptData() const;																						// Exposed to Python
 	void setScriptData(std::string szNewValue);															// Exposed to Python
+	// PAE 7.22: Bonus des Handels-Sonderauftrags aus ScriptData tsb
+	BonusTypes getSpecialOrderBonus() const;
+	int getSpecialOrderTurn() const;
 
 	int getFreeBonus(BonusTypes eIndex) const;																		// Exposed to Python
 	void changeFreeBonus(BonusTypes eIndex, int iChange);																		// Exposed to Python

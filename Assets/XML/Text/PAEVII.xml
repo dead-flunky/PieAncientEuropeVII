@@ -9,6 +9,14 @@
 		<Spanish>[COLOR_HIGHLIGHT_TEXT]Deja tierra quemada[COLOR_REVERT][NEWLINE][ICON_BULLET]Crea un bosque quemado[NEWLINE][ICON_BULLET]Destruye la modernizaci&#243;n[NEWLINE][ICON_BULLET]La unidad no pierde puntos de movimiento</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ACTUAL_EFFECTS</Tag>
+		<English>Actual effects</English>
+		<French>Effets r&#233;els</French>
+		<German>Tats&#228;chliche Wirkung</German>
+		<Italian>Effetti reali</Italian>
+		<Spanish>Efectos reales</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_7WONDERS_HELP</Tag>
 		<English>[ICON_BULLET]This Great Building is one of the 7 Wonders of the Ancient World (Wonder Victory)</English>
 		<French>[ICON_BULLET]Ce b&#226;timent est l'une des 7 merveilles du monde antique (Merveille de la Victoire)</French>
@@ -521,6 +529,14 @@ Scuola di retorica
 		<Spanish>Peaje de la ciudad</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STATUS_HELP</Tag>
+		<English>[ICON_BULLET]This is a passive building and shows the current status of this city.</English>
+		<French>[ICON_BULLET]Ceci est un b&#226;timent passif qui indique le statut actuel de cette ville.</French>
+		<German>[ICON_BULLET]Dies ist ein passives Geb&#228;ude und zeigt den aktuellen Status dieser Stadt an.</German>
+		<Italian>[ICON_BULLET]Questo &#232; un edificio passivo e indica lo stato attuale di questa citt&#224;.</Italian>
+		<Spanish>[ICON_BULLET]Este es un edificio pasivo y muestra el estado actual de esta ciudad.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TEPE</Tag>
 		<English>G&#246;bekli Tepe</English>
 		<French>G&#246;bekli Tepe</French>
@@ -697,6 +713,14 @@ Scuola di retorica
 		<Spanish>%d1 [ICON_FOOD] por turnoCrecimiento: %d2/%d3 [ICON_FOOD] (%d4 [NUM4:turno:turnos])</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CITY_BAR_TRADE_SPECIAL</Tag>
+		<English>[ICON_BULLET]Special order: the city requires %s1_bonus (%d2_turns [NUM2:turn:turns] left).</English>
+		<French>[ICON_BULLET]Commande sp&#233;ciale : la ville d&#233;sire %s1_bonus (encore %d2_turns [NUM2:tour:tours]).</French>
+		<German>[ICON_BULLET]Spezialauftrag: Die Stadt verlangt nach %s1_bonus (%d2_turns [NUM2:Runde verbleibt:Runden verbleiben]).</German>
+		<Italian>[ICON_BULLET]Ordine speciale: la citt&#224; richiede %s1_bonus (ancora %d2_turns [NUM2:turno:turni]).</Italian>
+		<Spanish>[ICON_BULLET]Orden especial: la ciudad requiere %s1_bonus (quedan %d2_turns [NUM2:turno:turnos]).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FREE_MILITARY_UNITS</Tag>
 		<English>[ICON_BULLET]%D1_Num Free Military Units (%d2%% of pop)</English>
 		<French>[ICON_BULLET]%D1_Num unit&#233;s militaires gratuites (%d2%% de la pop)</French>
@@ -730,9 +754,9 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DA_DANGER_FIRE</Tag>
-		<English>Fire</English>
-		<French>Incendie</French>
-		<German>Brand</German>
+		<English>Fire hazard</English>
+		<French>Risque feu</French>
+		<German>Brandgefahr</German>
 		<Italian>Incendio</Italian>
 		<Spanish>Incendio</Spanish>
 	</TEXT>
@@ -1945,6 +1969,22 @@ Scuola di retorica
 		<Spanish>&#161;Tu profeta ha hecho f&#233;rtil esta tierra! &#161;Que nuestro reino viva largo y pr&#243;spero!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TRADE_ROUTE_HEAL</Tag>
+		<English>%s1_unit is wounded and heals in %s2_city before continuing the trade route.</English>
+		<French>%s1_unit est bless&#233; et se soigne &#224; %s2_city avant de poursuivre la route commerciale.</French>
+		<German>%s1_unit ist verletzt und heilt in %s2_city, bevor die Handelsroute weitergeht.</German>
+		<Italian>%s1_unit &#232; ferito e si cura a %s2_city prima di proseguire la rotta commerciale.</Italian>
+		<Spanish>%s1_unit est&#225; herido y se cura en %s2_city antes de continuar la ruta comercial.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TRADE_ROUTE_WAKE</Tag>
+		<English>%s1_unit has reached %s2_city and awaits orders.</English>
+		<French>%s1_unit a atteint %s2_city et attend des ordres.</French>
+		<German>%s1_unit hat %s2_city erreicht und wartet auf Befehle.</German>
+		<Italian>%s1_unit ha raggiunto %s2_city e attende ordini.</Italian>
+		<Spanish>%s1_unit ha llegado a %s2_city y espera &#243;rdenes.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_TRAIT3_POPUP1</Tag>
 		<English>After decades of rule, a new circle of influential figures has formed at your court.[NEWLINE][NEWLINE]Strategists, priests, scholars, and treasurers are all vying to help shape the future direction of the empire.[NEWLINE][NEWLINE]You recognize that the time has come to organize this circle and establish a new focus:</English>
 		<French>Apr&#232;s des d&#233;cennies de r&#232;gne, un nouveau cercle de personnalit&#233;s influentes s'est form&#233; &#224; votre cour.[NEWLINE][NEWLINE]Strat&#232;ges, pr&#234;tres, &#233;rudits et tr&#233;soriers rivalisent pour contribuer &#224; fa&#231;onner l'avenir de l'empire.[NEWLINE][NEWLINE]Vous comprenez que le moment est venu d'organiser ce cercle et de d&#233;finir une nouvelle orientation :</French>
@@ -2119,6 +2159,30 @@ Scuola di retorica
 		<German>Ein neuer See ist durch den gewaltigen Einschlag entstanden.</German>
 		<Italian>Un nuovo lago &#232; stato creato dall'enorme impatto.</Italian>
 		<Spanish>El enorme impacto cre&#243; un nuevo lago.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_NO_BONUS_WAKE</Tag>
+		<English>None, wake up at destination</English>
+		<French>N&#233;ant, r&#233;veil &#224; destination</French>
+		<German>Keines, am Ziel aufwachen</German>
+		<Italian>Nessuna, sveglia a destinazione</Italian>
+		<Spanish>Ninguno, despertar en el destino</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_BUILDING_NEVER_CAPTURE</Tag>
+		<English>[ICON_BULLET]Lost when the city changes owner (except by trade)</English>
+		<French>[ICON_BULLET]Perdu si la ville change de propri&#233;taire (sauf par &#233;change)</French>
+		<German>[ICON_BULLET]Geht verloren, wenn die Stadt den Besitzer wechselt (au&#223;er durch Handel)</German>
+		<Italian>[ICON_BULLET]Perso se la citt&#224; cambia proprietario (tranne tramite scambio)</Italian>
+		<Spanish>[ICON_BULLET]Se pierde si la ciudad cambia de due&#241;o (salvo por intercambio)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_BUILDING_SORT</Tag>
+		<English>Sort buildings with %s1 to the top[NEWLINE]Click again to undo the sorting.</English>
+		<French>Trier en haut les b&#226;timents avec %s1[NEWLINE]Cliquez &#224; nouveau pour annuler le tri.</French>
+		<German>Geb&#228;ude mit %s1 nach oben sortieren[NEWLINE]Erneut klicken hebt die Sortierung auf.</German>
+		<Italian>Ordina in alto gli edifici con %s1[NEWLINE]Clicca di nuovo per annullare l'ordinamento.</Italian>
+		<Spanish>Ordenar arriba los edificios con %s1[NEWLINE]Haz clic de nuevo para deshacer la ordenaci&#243;n.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PAE_DAMAGED</Tag>
@@ -2471,6 +2535,22 @@ Scuola di retorica
 		<German>Das Geb&#228;ude %s1 in %s2 wurde f&#252;r %d3 [ICON_GOLD] und %d4 [ICON_PRODUCTION] verwertet.</German>
 		<Italian>L'edificio %s1 in %s2 &#232; stato utilizzato per %d3 [ICON_GOLD] e %d4 [ICON_PRODUCTION].</Italian>
 		<Spanish>El edificio %s1 en %s2 se utiliz&#243; para %d3 [ICON_GOLD] y %d4 [ICON_PRODUCTION].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_TRADE_ROUTE_CONTINUE</Tag>
+		<English>Continue trade route unchanged</English>
+		<French>Poursuivre la route commerciale sans changement</French>
+		<German>Handelsroute unver&#228;ndert fortsetzen</German>
+		<Italian>Continua la rotta commerciale invariata</Italian>
+		<Spanish>Continuar la ruta comercial sin cambios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_TRADE_ROUTE_WAKE</Tag>
+		<English>%s1_unit has reached %s2_city. The trade route is paused. What next?</English>
+		<French>%s1_unit a atteint %s2_city. La route commerciale est en pause. Que faire ?</French>
+		<German>%s1_unit hat %s2_city erreicht. Die Handelsroute ist angehalten. Wie geht es weiter?</German>
+		<Italian>%s1_unit ha raggiunto %s2_city. La rotta commerciale &#232; in pausa. Come procedere?</Italian>
+		<Spanish>%s1_unit ha llegado a %s2_city. La ruta comercial est&#225; en pausa. &#191;C&#243;mo continuar?</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_USURPATOR_1</Tag>
@@ -3103,6 +3183,22 @@ Scuola di retorica
 		<German>Handelsst&#228;dte</German>
 		<Italian>Citt&#224; commerciali</Italian>
 		<Spanish>Ciudades comerciales</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ROUTE_HEAL_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Heal first[COLOR_REVERT][NEWLINE]With checkmark: a wounded merchant stays in the next city of the route until healed and then continues the trade route. Without: the goods come first. Click to switch on or off.</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]Se soigner d'abord[COLOR_REVERT][NEWLINE]Coch&#233; : un marchand bless&#233; reste dans la prochaine ville de la route jusqu'&#224; sa gu&#233;rison, puis poursuit la route commerciale. Sinon, la marchandise passe en premier. Cliquer pour activer ou d&#233;sactiver.</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Zuerst heilen[COLOR_REVERT][NEWLINE]Mit H&#228;kchen bleibt ein verletzter H&#228;ndler in der n&#228;chsten Stadt der Route, bis er geheilt ist, und setzt dann die Handelsroute fort. Ohne H&#228;kchen geht die Ware vor. Klick schaltet ein oder aus.</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Prima guarire[COLOR_REVERT][NEWLINE]Con la spunta un mercante ferito resta nella prossima citt&#224; della rotta finch&#233; non &#232; guarito, poi prosegue la rotta commerciale. Senza, la merce ha la precedenza. Clic per attivare o disattivare.</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Curarse primero[COLOR_REVERT][NEWLINE]Con la marca un comerciante herido se queda en la pr&#243;xima ciudad de la ruta hasta curarse y luego contin&#250;a la ruta comercial. Sin ella, la mercanc&#237;a va primero. Clic para activar o desactivar.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ROUTE_WAKE_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Wake up at destination[COLOR_REVERT][NEWLINE]With checkmark: the merchant stops in the second city of the route and waits for orders. Click to switch on or off.</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]R&#233;veil &#224; destination[COLOR_REVERT][NEWLINE]Coch&#233; : le marchand s'arr&#234;te dans la deuxi&#232;me ville de la route et attend des ordres. Cliquer pour activer ou d&#233;sactiver.</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Am Ziel aufwachen[COLOR_REVERT][NEWLINE]Mit H&#228;kchen h&#228;lt der H&#228;ndler in der zweiten Stadt der Route an und wartet auf Befehle. Klick schaltet ein oder aus.</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Sveglia a destinazione[COLOR_REVERT][NEWLINE]Con la spunta il mercante si ferma nella seconda citt&#224; della rotta e attende ordini. Clic per attivare o disattivare.</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Despertar en el destino[COLOR_REVERT][NEWLINE]Con la marca el comerciante se detiene en la segunda ciudad de la ruta y espera &#243;rdenes. Clic para activar o desactivar.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_ARABIAN_SAIF</Tag>

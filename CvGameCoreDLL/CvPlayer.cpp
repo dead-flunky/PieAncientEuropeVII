@@ -7297,6 +7297,44 @@ int CvPlayer::calculateResearchModifier(TechTypes eTech) const
 	int iKnownCount = 0;
 	int iPossibleKnownCount = 0;
 
+	// 7.22: Tech Diffusion aus BBAI, nur bekannte Teams zaehlen, offene Grenzen staerker
+	if (GC.getDefineINT("TECH_DIFFUSION_ENABLE") != 0)
+	{
+		const CvTeam& kOurTeam = GET_TEAM(getTeam());
+		double dKnownExp = 0.0;
+		for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+		{
+			TeamTypes eLoopTeam = (TeamTypes)iI;
+			if (eLoopTeam != getTeam() && GET_TEAM(eLoopTeam).isAlive() && GET_TEAM(eLoopTeam).isHasTech(eTech) && kOurTeam.isHasMet(eLoopTeam))
+			{
+				dKnownExp += 0.5;
+				if (kOurTeam.isOpenBorders(eLoopTeam) || GET_TEAM(eLoopTeam).isVassal(getTeam()))
+				{
+					dKnownExp += 1.5;
+				}
+				else if (kOurTeam.isAtWar(eLoopTeam) || kOurTeam.isVassal(eLoopTeam))
+				{
+					dKnownExp += 0.5;
+				}
+			}
+		}
+
+		if (dKnownExp > 0.0)
+		{
+			int iDiffMod = GC.getDefineINT("TECH_DIFFUSION_KNOWN_TEAM_MODIFIER");
+			iModifier += iDiffMod - (int)(iDiffMod * pow(0.85, dKnownExp) + 0.5);
+
+			// weit zurueckliegende Teams holen schneller auf
+			int iTechScorePercent = kOurTeam.getBestKnownTechScorePercent();
+			int iWelfareThreshold = GC.getDefineINT("TECH_DIFFUSION_WELFARE_THRESHOLD");
+			if (iTechScorePercent < iWelfareThreshold)
+			{
+				iModifier += (GC.getDefineINT("TECH_DIFFUSION_WELFARE_MODIFIER") * GC.getGameINLINE().getCurrentEra() * (iWelfareThreshold - iTechScorePercent)) / 200;
+			}
+		}
+	}
+	else
+	{
 	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
 	{
 		if (GET_TEAM((TeamTypes)iI).isAlive())
@@ -7316,6 +7354,7 @@ int CvPlayer::calculateResearchModifier(TechTypes eTech) const
 	if (iPossibleKnownCount > 0)
 	{
 		iModifier += (GC.getDefineINT("TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER") * iKnownCount) / iPossibleKnownCount;
+	}
 	}
 
 	int iPossiblePaths = 0;
@@ -22355,15 +22394,72 @@ void CvPlayer::getTradeLayerColors(std::vector<NiColorA>& aColors, std::vector<C
 		}
 	}
 
-	CvRandom kRandom;
-	kRandom.init(42);
+	// 7.22: feste kraeftige Farben statt Zufall, Hauptstadtgruppe zuerst
+	// Deckkraft nach Wegart, damit Strassen auch herausgezoomt sichtbar sind
+	static const float aafPalette[][3] =
+	{
+		{1.00f, 0.15f, 0.10f},	// rot
+		{0.10f, 0.45f, 1.00f},	// blau
+		{1.00f, 0.85f, 0.00f},	// gelb
+		{0.10f, 0.85f, 0.20f},	// gruen
+		{1.00f, 0.00f, 0.85f},	// magenta
+		{1.00f, 0.50f, 0.00f},	// orange
+		{0.00f, 0.95f, 0.95f},	// tuerkis
+		{0.60f, 0.20f, 1.00f},	// violett
+		{0.65f, 1.00f, 0.00f},	// hellgruen
+		{1.00f, 1.00f, 1.00f},	// weiss
+	};
+	const int iNumPalette = sizeof(aafPalette) / sizeof(aafPalette[0]);
+
+	std::vector<int> aiGroupOrder;
+	CvCity* pCapital = getCapitalCity();
+	int iCapitalGroup = -1;
+	if (pCapital != NULL && pCapital->plot()->getPlotGroup(getID()) != NULL)
+	{
+		iCapitalGroup = pCapital->plot()->getPlotGroup(getID())->getID();
+		if (mapPlotGroups.find(iCapitalGroup) != mapPlotGroups.end())
+		{
+			aiGroupOrder.push_back(iCapitalGroup);
+		}
+	}
 	for (PlotGroupMap::iterator it = mapPlotGroups.begin(); it != mapPlotGroups.end(); ++it)
 	{
-		NiColorA kColor(kRandom.getFloat(), kRandom.getFloat(), kRandom.getFloat(), 0.8f);
-		std::vector<int>& aPlots = it->second;
+		if (it->first != iCapitalGroup)
+		{
+			aiGroupOrder.push_back(it->first);
+		}
+	}
+
+	for (size_t iGroup = 0; iGroup < aiGroupOrder.size(); ++iGroup)
+	{
+		const float* pfColor = aafPalette[iGroup % iNumPalette];
+		std::vector<int>& aPlots = mapPlotGroups[aiGroupOrder[iGroup]];
 		for (size_t i = 0; i < aPlots.size(); ++i)
 		{
-			aColors[aPlots[i]] = kColor;
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(aPlots[i]);
+			float fAlpha;
+			if (pLoopPlot->isCity())
+			{
+				fAlpha = 1.0f;
+			}
+			else
+			{
+				RouteTypes eRoute = pLoopPlot->getRevealedRouteType(getTeam(), false);
+				if (eRoute != NO_ROUTE)
+				{
+					// Pfad 1 bis Roemerstrasse 5
+					fAlpha = std::min(0.95f, 0.35f + 0.12f * GC.getRouteInfo(eRoute).getValue());
+				}
+				else if (pLoopPlot->isWater())
+				{
+					fAlpha = 0.12f;
+				}
+				else
+				{
+					fAlpha = 0.22f;
+				}
+			}
+			aColors[aPlots[i]] = NiColorA(pfColor[0], pfColor[1], pfColor[2], fAlpha);
 		}
 	}
 }

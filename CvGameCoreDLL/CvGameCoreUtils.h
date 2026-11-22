@@ -268,6 +268,8 @@ bool isLimitedProject(ProjectTypes eProject);													// Exposed to Python
 __int64 getBinomialCoefficient(int iN, int iK);
 //int getCombatOdds(CvUnit* pAttacker, CvUnit* pDefender);							// Exposed to Python (BTS)
 int getCombatOdds(CvUnit* pAttacker, CvUnit* pDefender, int iAttackerExtraDamage = 0);	// Exposed to Python (PAE: iAttackerExtraDamage = Abwehrschuss)
+// 7.22 Lead From Behind: Siegchance 0-1000 aus vorberechneten Werten, mit Tabelle
+int LFBgetCombatOdds(int iAttackerLowFS, int iAttackerHighFS, int iDefenderLowFS, int iDefenderHighFS, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds);
 
 int getEspionageModifier(TeamTypes eOurTeam, TeamTypes eTargetTeam);							// Exposed to Python
 

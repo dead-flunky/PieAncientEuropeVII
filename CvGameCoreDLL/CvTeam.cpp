@@ -2501,6 +2501,33 @@ int CvTeam::getResearchLeft(TechTypes eTech) const
 	return std::max(0, (getResearchCost(eTech) - getResearchProgress(eTech)));
 }
 
+// 7.22: aus BBAI, eigener Techscore in Prozent des besten bekannten
+int CvTeam::getBestKnownTechScorePercent() const
+{
+	int iOurTechScore = 0;
+	int iBestKnownTechScore = 0;
+
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive())
+		{
+			if (kLoopPlayer.getTeam() == getID())
+			{
+				iOurTechScore = std::max(iOurTechScore, kLoopPlayer.getTechScore());
+			}
+			else if (isHasMet(kLoopPlayer.getTeam()))
+			{
+				iBestKnownTechScore = std::max(iBestKnownTechScore, kLoopPlayer.getTechScore());
+			}
+		}
+	}
+
+	iBestKnownTechScore = std::max(iBestKnownTechScore, iOurTechScore);
+
+	return ((100 * iOurTechScore) / std::max(iBestKnownTechScore, 1));
+}
+
 
 bool CvTeam::hasHolyCity(ReligionTypes eReligion) const
 {

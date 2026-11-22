@@ -1388,7 +1388,10 @@ class BonusBalancer:
 				self.map = CyMap()
 
 				self.resourcesToBalance = ('BONUS_COAL', 'BONUS_COPPER', 'BONUS_HORSE', 'BONUS_IRON')
-				self.resourcesToEliminate = ('BONUS_MARBLE')
+				# PAE 7.22: Marmor bleibt auf der Karte
+				self.resourcesToEliminate = ()
+				# PAE 7.22: verschiedene Luxusressourcen im Stadtradius jedes Startplatzes
+				self.iLuxuryTarget = 2
 
 		def isSkipBonus(self, iBonusType):
 				type_string = self.gc.getBonusInfo(iBonusType).getType()
@@ -1424,6 +1427,14 @@ class BonusBalancer:
 
 		def normalizeAddExtras(self):
 
+				# PAE 7.22: Luxus-Kandidaten, Glueck und bNormalize, keine Balance-Ressourcen
+				lLuxury = []
+				for iBonus in range(self.gc.getNumBonusInfos()):
+						pInfo = self.gc.getBonusInfo(iBonus)
+						if pInfo.getHappiness() > 0 and pInfo.isNormalize() and not self.isSkipBonus(iBonus):
+								lLuxury.append(iBonus)
+				dice = self.gc.getGame().getMapRand()
+
 				for i in range(self.gc.getMAX_CIV_PLAYERS()):
 						if (self.gc.getPlayer(i).isAlive()):
 								start_plot = self.gc.getPlayer(i).getStartingPlot()  # returns a CyPlot
@@ -1453,3 +1464,39 @@ class BonusBalancer:
 																				resources_placed.append(type_string)
 																				# print "placed", type_string, "on pass", pass_num
 																				break  # go to the next bonus
+
+
+								# PAE 7.22: Luxus im Stadtradius auffuellen, nur verschiedene Sorten zaehlen
+								lHave = []
+								lFree = []
+								for dx in range(-2, 3):
+										for dy in range(-2, 3):
+												if (dx == 0 and dy == 0) or (abs(dx) == 2 and abs(dy) == 2):
+														continue
+												pLoopPlot = plotXY(startx, starty, dx, dy)
+												if pLoopPlot.isNone():
+														continue
+												iBonus = pLoopPlot.getBonusType(-1)
+												if iBonus == -1:
+														lFree.append(pLoopPlot)
+												elif self.gc.getBonusInfo(iBonus).getHappiness() > 0 and iBonus not in lHave:
+														lHave.append(iBonus)
+								# Reihenfolge mischen
+								for iJ in range(len(lFree) - 1, 0, -1):
+										iK = dice.get(iJ + 1, "BonusBalancer shuffle")
+										lFree[iJ], lFree[iK] = lFree[iK], lFree[iJ]
+								for pass_num in range(3):
+										for pLoopPlot in lFree:
+												if len(lHave) >= self.iLuxuryTarget:
+														break
+												if pLoopPlot.getBonusType(-1) != -1:
+														continue
+												lCand = []
+												for iBonus in lLuxury:
+														if iBonus not in lHave and pLoopPlot.canHaveBonus(iBonus, True):
+																if self.isBonusValid(iBonus, pLoopPlot, pass_num >= 1, pass_num >= 2, pass_num >= 2):
+																		lCand.append(iBonus)
+												if lCand:
+														iBonus = lCand[dice.get(len(lCand), "BonusBalancer luxury")]
+														pLoopPlot.setBonusType(iBonus)
+														lHave.append(iBonus)

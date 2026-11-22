@@ -754,6 +754,79 @@
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
+		<!-- 7.22 BBAI Tech Diffusion: 1 = an, 0 = BTS mit TECH_COST_TOTAL_KNOWN_TEAM_MODIFIER -->
+		<DefineName>TECH_DIFFUSION_ENABLE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Hoechstbonus in Prozent, bekannte Teams mit der Tech: Kontakt 0.5, Krieg 1, offene Grenzen 2, Bonus = Wert * (1 - 0.85^Summe) -->
+		<DefineName>TECH_DIFFUSION_KNOWN_TEAM_MODIFIER</DefineName>
+		<iDefineIntVal>90</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Aufholhilfe unter diesem Prozent des besten bekannten Techscores -->
+		<DefineName>TECH_DIFFUSION_WELFARE_THRESHOLD</DefineName>
+		<iDefineIntVal>88</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Aufholhilfe: Wert * Aera * Rueckstand / 200 -->
+		<DefineName>TECH_DIFFUSION_WELFARE_MODIFIER</DefineName>
+		<iDefineIntVal>30</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.22 Lead From Behind: Verteidiger und Angreifer nach Siegchance und Wert der Einheit, 0 = BTS -->
+		<DefineName>LFB_ENABLE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Wert einer Einheit mit General, PAE VI: 6 statt 3 -->
+		<DefineName>LFB_BASEDONGENERAL</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Wert je Erfahrungsstufe -->
+		<DefineName>LFB_BASEDONEXPERIENCE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Wert einer begrenzten Einheit, PAE VI: 1 statt 3 -->
+		<DefineName>LFB_BASEDONLIMITED</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Wert einer Einheit mit Heilung im Feld -->
+		<DefineName>LFB_BASEDONHEALER</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Abzug je Verteidigungsbefoerderung, die auf dem Feld wirkt, damit diese Einheiten auch verteidigen -->
+		<DefineName>LFB_DEFENSIVEADJUSTMENT</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>LFB_USESLIDINGSCALE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- Staerke der Wertanpassung: Wert * NUMERATOR / DENOMINATOR -->
+		<DefineName>LFB_ADJUSTNUMERATOR</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<DefineName>LFB_ADJUSTDENOMINATOR</DefineName>
+		<iDefineIntVal>6</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 1 = echte Siegchance per Tabelle, 0 = nur Staerkevergleich -->
+		<DefineName>LFB_USECOMBATODDS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.22 BUG: Listen der baubaren Gebaeude mit ihrer Wirkung in den Stadt-Hovers Produktion, Kommerz, Grosse Persoenlichkeiten, Gesundheit, Zufriedenheit, Unterhalt; 0 = aus -->
+		<DefineName>PAE_BUILDING_ADDITIONAL_HOVER</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
 		<DefineName>PEACE_TREATY_LENGTH</DefineName>
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>

@@ -1471,6 +1471,8 @@ void CvGame::normalizeRemoveBadTerrain()
 void CvGame::normalizeAddFoodBonuses()
 {
 	bool bIgnoreLatitude = pythonIsBonusIgnoreLatitudes();
+	// PAE 7.22: Reittiere wie Esel Pferd Kamel zaehlen nicht als Nahrungsressource
+	int iMountClass = GC.getInfoTypeForString("BONUSCLASS_GENERAL");
 
 	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 	{
@@ -1493,7 +1495,7 @@ void CvGame::normalizeAddFoodBonuses()
 
 						if (eBonus != NO_BONUS)
 						{
-							if (GC.getBonusInfo(eBonus).getYieldChange(YIELD_FOOD) > 0)
+							if (GC.getBonusInfo(eBonus).getYieldChange(YIELD_FOOD) > 0 && GC.getBonusInfo(eBonus).getBonusClassType() != iMountClass)
 							{
 								if ((GC.getBonusInfo(eBonus).getTechCityTrade() == NO_TECH) || (GC.getTechInfo((TechTypes)(GC.getBonusInfo(eBonus).getTechCityTrade())).getEra() <= getStartEra()))
 								{
@@ -1540,33 +1542,29 @@ void CvGame::normalizeAddFoodBonuses()
 						{
 							if (pLoopPlot->getBonusType() == NO_BONUS)
 							{
+								// PAE 7.22: zufaellig unter allen passenden Nahrungsressourcen, ohne Reittiere wie Esel Pferd Kamel
+								std::vector<BonusTypes> aeBonus;
 								for (int iK = 0; iK < GC.getNumBonusInfos(); iK++)
 								{
-									if (GC.getBonusInfo((BonusTypes)iK).isNormalize())
+									CvBonusInfo& kBonus = GC.getBonusInfo((BonusTypes)iK);
+									if (kBonus.isNormalize() && kBonus.getYieldChange(YIELD_FOOD) > 0 && kBonus.getBonusClassType() != iMountClass)
 									{
-										if (GC.getBonusInfo((BonusTypes)iK).getYieldChange(YIELD_FOOD) > 0)
+										if ((kBonus.getTechCityTrade() == NO_TECH) || (GC.getTechInfo((TechTypes)kBonus.getTechCityTrade()).getEra() <= getStartEra()))
 										{
-											if ((GC.getBonusInfo((BonusTypes)iK).getTechCityTrade() == NO_TECH) || (GC.getTechInfo((TechTypes)(GC.getBonusInfo((BonusTypes)iK).getTechCityTrade())).getEra() <= getStartEra()))
+											if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasTech((TechTypes)kBonus.getTechReveal()))
 											{
-												if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasTech((TechTypes)(GC.getBonusInfo((BonusTypes)iK).getTechReveal())))
+												if (pLoopPlot->canHaveBonus((BonusTypes)iK, bIgnoreLatitude))
 												{
-													if (pLoopPlot->canHaveBonus(((BonusTypes)iK), bIgnoreLatitude))
-													{
-														pLoopPlot->setBonusType((BonusTypes)iK);
-														if (pLoopPlot->isWater())
-														{
-															iFoodBonus += 2;
-														}
-														else
-														{
-															iFoodBonus += 3;
-														}
-														break;
-													}
+													aeBonus.push_back((BonusTypes)iK);
 												}
 											}
 										}
 									}
+								}
+								if (!aeBonus.empty())
+								{
+									pLoopPlot->setBonusType(aeBonus[getMapRandNum((int)aeBonus.size(), "Normalize Food Bonus")]);
+									iFoodBonus += pLoopPlot->isWater() ? 2 : 3;
 								}
 							}
 						}
@@ -1835,30 +1833,31 @@ void CvGame::normalizeAddExtras()
 								{
 									if (pLoopPlot->getBonusType() == NO_BONUS)
 									{
+										// PAE 7.22: zufaellig unter allen passenden Ressourcen statt der ersten der Liste
+										std::vector<BonusTypes> aeBonus;
 										for (int iK = 0; iK < GC.getNumBonusInfos(); iK++)
 										{
-											if (GC.getBonusInfo((BonusTypes)iK).isNormalize())
+											CvBonusInfo& kBonus = GC.getBonusInfo((BonusTypes)iK);
+											if (kBonus.isNormalize() && kBonus.getYieldChange(YIELD_FOOD) >= 0 && kBonus.getYieldChange(YIELD_PRODUCTION) >= 0)
 											{
-											    //???no bonuses with negative yields?
-												if ((GC.getBonusInfo((BonusTypes)iK).getYieldChange(YIELD_FOOD) >= 0) &&
-													  (GC.getBonusInfo((BonusTypes)iK).getYieldChange(YIELD_PRODUCTION) >= 0))
+												if ((kBonus.getTechCityTrade() == NO_TECH) || (GC.getTechInfo((TechTypes)kBonus.getTechCityTrade()).getEra() <= getStartEra()))
 												{
-													if ((GC.getBonusInfo((BonusTypes)iK).getTechCityTrade() == NO_TECH) || (GC.getTechInfo((TechTypes)(GC.getBonusInfo((BonusTypes)iK).getTechCityTrade())).getEra() <= getStartEra()))
+													if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasTech((TechTypes)kBonus.getTechReveal()))
 													{
-														if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasTech((TechTypes)(GC.getBonusInfo((BonusTypes)iK).getTechReveal())))
+														if ((iPass == 0) ? CvMapGenerator::GetInstance().canPlaceBonusAt((BonusTypes)iK, pLoopPlot->getX(), pLoopPlot->getY(), bIgnoreLatitude) : pLoopPlot->canHaveBonus((BonusTypes)iK, bIgnoreLatitude))
 														{
-															if ((iPass == 0) ? CvMapGenerator::GetInstance().canPlaceBonusAt(((BonusTypes)iK), pLoopPlot->getX(), pLoopPlot->getY(), bIgnoreLatitude) : pLoopPlot->canHaveBonus(((BonusTypes)iK), bIgnoreLatitude))
-															{
-																pLoopPlot->setBonusType((BonusTypes)iK);
-																iCoastFoodCount += bCoast ? 1 : 0;
-																iOceanFoodCount += bOcean ? 1 : 0;
-																iOtherCount += !(bCoast || bOcean) ? 1 : 0;
-																break;
-															}
+															aeBonus.push_back((BonusTypes)iK);
 														}
 													}
 												}
 											}
+										}
+										if (!aeBonus.empty())
+										{
+											pLoopPlot->setBonusType(aeBonus[getMapRandNum((int)aeBonus.size(), "Normalize Extras Bonus")]);
+											iCoastFoodCount += bCoast ? 1 : 0;
+											iOceanFoodCount += bOcean ? 1 : 0;
+											iOtherCount += !(bCoast || bOcean) ? 1 : 0;
 										}
 										
 										if (bLandBias && !pLoopPlot->isWater() && pLoopPlot->getBonusType() == NO_BONUS)
@@ -1870,25 +1869,25 @@ void CvGame::normalizeAddExtras()
 												{
 												pLoopPlot->setFeatureType(NO_FEATURE);
 
-													for (iK = 0; iK < GC.getNumBonusInfos(); iK++)
+													std::vector<BonusTypes> aeBonusFeature;
+													for (int iK = 0; iK < GC.getNumBonusInfos(); iK++)
 													{
-														if (GC.getBonusInfo((BonusTypes)iK).isNormalize())
+														CvBonusInfo& kBonus = GC.getBonusInfo((BonusTypes)iK);
+														if (kBonus.isNormalize() && kBonus.getYieldChange(YIELD_FOOD) >= 0 && kBonus.getYieldChange(YIELD_PRODUCTION) >= 0)
 														{
-															//???no bonuses with negative yields?
-															if ((GC.getBonusInfo((BonusTypes)iK).getYieldChange(YIELD_FOOD) >= 0) &&
-																  (GC.getBonusInfo((BonusTypes)iK).getYieldChange(YIELD_PRODUCTION) >= 0))
+															if ((kBonus.getTechCityTrade() == NO_TECH) || (GC.getTechInfo((TechTypes)kBonus.getTechCityTrade()).getEra() <= getStartEra()))
 															{
-																if ((GC.getBonusInfo((BonusTypes)iK).getTechCityTrade() == NO_TECH) || (GC.getTechInfo((TechTypes)(GC.getBonusInfo((BonusTypes)iK).getTechCityTrade())).getEra() <= getStartEra()))
+																if ((iPass == 0) ? CvMapGenerator::GetInstance().canPlaceBonusAt((BonusTypes)iK, pLoopPlot->getX(), pLoopPlot->getY(), bIgnoreLatitude) : pLoopPlot->canHaveBonus((BonusTypes)iK, bIgnoreLatitude))
 																{
-																	if ((iPass == 0) ? CvMapGenerator::GetInstance().canPlaceBonusAt(((BonusTypes)iK), pLoopPlot->getX(), pLoopPlot->getY(), bIgnoreLatitude) : pLoopPlot->canHaveBonus(((BonusTypes)iK), bIgnoreLatitude))
-																	{
-																		pLoopPlot->setBonusType((BonusTypes)iK);
-																		iOtherCount++;
-																		break;
-																	}
+																	aeBonusFeature.push_back((BonusTypes)iK);
 																}
 															}
 														}
+													}
+													if (!aeBonusFeature.empty())
+													{
+														pLoopPlot->setBonusType(aeBonusFeature[getMapRandNum((int)aeBonusFeature.size(), "Normalize Extras Bonus")]);
+														iOtherCount++;
 													}
 												}
 											}										
@@ -6540,6 +6539,70 @@ void CvGame::createBarbarianCities()
 }
 
 
+// PAE 7.22: Ressource fuer Barbaren-Einheit im Umkreis von 3 Feldern oder in einer Barbarenstadt
+static bool isBarbRawBonusNear(const CvPlot* pPlot, BonusTypes eBonus)
+{
+	if (eBonus == NO_BONUS)
+	{
+		return false;
+	}
+	if (GET_PLAYER(BARBARIAN_PLAYER).getNumAvailableBonuses(eBonus) > 0)
+	{
+		return true;
+	}
+	for (int iDX = -3; iDX <= 3; iDX++)
+	{
+		for (int iDY = -3; iDY <= 3; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && pLoopPlot->getBonusType() == eBonus)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+// Bronze und Schmiedeeisen liegen nie auf der Karte: fuer Barbaren reicht Kupfer bzw. Eisen
+static bool isBarbBonusNear(const CvPlot* pPlot, BonusTypes eBonus)
+{
+	if (isBarbRawBonusNear(pPlot, eBonus))
+	{
+		return true;
+	}
+	if (eBonus == (BonusTypes)PAE_INFO_TYPE("BONUS_BRONZE"))
+	{
+		return isBarbRawBonusNear(pPlot, (BonusTypes)PAE_INFO_TYPE("BONUS_COPPER"));
+	}
+	if (eBonus == (BonusTypes)PAE_INFO_TYPE("BONUS_IRON2"))
+	{
+		return isBarbRawBonusNear(pPlot, (BonusTypes)PAE_INFO_TYPE("BONUS_IRON"));
+	}
+	return false;
+}
+
+static bool isBarbUnitBonusNear(const CvPlot* pPlot, const CvUnitInfo& kUnit)
+{
+	if (kUnit.getPrereqAndBonus() != NO_BONUS && !isBarbBonusNear(pPlot, (BonusTypes)kUnit.getPrereqAndBonus()))
+	{
+		return false;
+	}
+	bool bRequires = false;
+	for (int i = 0; i < GC.getNUM_UNIT_PREREQ_OR_BONUSES(); ++i)
+	{
+		if (kUnit.getPrereqOrBonuses(i) != NO_BONUS)
+		{
+			bRequires = true;
+			if (isBarbBonusNear(pPlot, (BonusTypes)kUnit.getPrereqOrBonuses(i)))
+			{
+				return true;
+			}
+		}
+	}
+	return !bRequires;
+}
+
 void CvGame::createBarbarianUnits()
 {
 	// CvUnit* pLoopUnit; // PAE disabled, not necessary anymore
@@ -6734,6 +6797,12 @@ void CvGame::createBarbarianUnits()
 										{
 											bValid = false;
 										}
+									}
+
+									// PAE 7.22: Ressourcen muessen in der Naehe des Feldes liegen oder in einer Barbarenstadt verfuegbar sein
+									if (bValid && !isBarbUnitBonusNear(pPlot, kUnit))
+									{
+										bValid = false;
 									}
 
 									if (bValid)

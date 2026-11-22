@@ -209,14 +209,19 @@ class CvTechChooser:
 						elif gc.getPlayer(self.iCivSelected).canEverResearch(i):
 								# Dieses Farbschema ist 2x in dieser Datei enthalten (ca. Zeile 1060)!!!
 								iEra = gc.getTechInfo(i).getEra()
-								if iEra == 4:
+								# PAE 7.22 Farben je Aera verschoben
+								if iEra == 5:
 										screen.setPanelColor(szTechRecord, 170, 110, 50)  # braun
-								elif iEra == 3:
+								elif iEra == 4:
 										screen.setPanelColor(szTechRecord, 165, 30, 185)  # purpur
+								elif iEra == 3:
+										screen.setPanelColor(szTechRecord, 125, 135, 180)  # hellblau
 								elif iEra == 2:
-										screen.setPanelColor(szTechRecord, 100, 104, 160)  # blau
-								elif iEra == 1 or iEra == 5:
+										screen.setPanelColor(szTechRecord, 82, 86, 90)  # eisengrau
+								elif iEra == 1:
 										screen.setPanelColor(szTechRecord, 255, 170, 0)  # orange
+								elif iEra == 0:
+										screen.setPanelColor(szTechRecord, 200, 170, 90)  # lehmgelb
 								else:
 										screen.setPanelColor(szTechRecord, 140, 140, 140)  # grau
 								self.aiCurrentState.append(CIV_NO_RESEARCH)
@@ -1264,14 +1269,19 @@ class CvTechChooser:
 										screen.setPanelColor(szTechRecord, 104, 158, 165)
 								elif (gc.getPlayer(self.iCivSelected).canEverResearch(i)):
 										iEra = gc.getTechInfo(i).getEra()
-										if iEra == 4:
+										# PAE 7.22 Farben je Aera verschoben
+										if iEra == 5:
 												screen.setPanelColor(szTechRecord, 170, 110, 50)  # braun
-										elif iEra == 3:
+										elif iEra == 4:
 												screen.setPanelColor(szTechRecord, 165, 30, 185)  # purpur
+										elif iEra == 3:
+												screen.setPanelColor(szTechRecord, 125, 135, 180)  # hellblau
 										elif iEra == 2:
-												screen.setPanelColor(szTechRecord, 100, 104, 160)  # blau
+												screen.setPanelColor(szTechRecord, 82, 86, 90)  # eisengrau
 										elif iEra == 1:
 												screen.setPanelColor(szTechRecord, 255, 170, 0)  # orange
+										elif iEra == 0:
+												screen.setPanelColor(szTechRecord, 200, 170, 90)  # lehmgelb
 										else:
 												screen.setPanelColor(szTechRecord, 140, 140, 140)  # grau
 								else:

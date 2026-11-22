@@ -5500,6 +5500,14 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<Spanish>[ICON_TRADE] &#161;Se podr&#237;a completar una orden especial!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CITY_BAR_TRADE_SPECIAL</Tag>
+		<English>[ICON_BULLET]Special order: the city requires %s1_bonus (%d2_turns [NUM2:turn:turns] left).</English>
+		<French>[ICON_BULLET]Commande sp&#233;ciale : la ville d&#233;sire %s1_bonus (encore %d2_turns [NUM2:tour:tours]).</French>
+		<German>[ICON_BULLET]Spezialauftrag: Die Stadt verlangt nach %s1_bonus (%d2_turns [NUM2:Runde verbleibt:Runden verbleiben]).</German>
+		<Italian>[ICON_BULLET]Ordine speciale: la citt&#224; richiede %s1_bonus (ancora %d2_turns [NUM2:turno:turni]).</Italian>
+		<Spanish>[ICON_BULLET]Orden especial: la ciudad requiere %s1_bonus (quedan %d2_turns [NUM2:turno:turnos]).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_TRADE_SPECIAL_5</Tag>
 		<English>[ICON_TRADE] Very pleased, some adventurous inhabitants join your generous empire.</English>
 		<French>[ICON_TRADE] D'audacieux habitants rejoignent votre empire, tr&#232;s satisfaits de sa prodigalit&#233;.</French>

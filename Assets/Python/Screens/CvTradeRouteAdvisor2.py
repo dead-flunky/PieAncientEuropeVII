@@ -175,7 +175,8 @@ class CvTradeRouteAdvisor2:
 								pUnit = lHandelseinheiten[j]
 								bTradeRouteActive = int(CvUtil.getScriptData(pUnit, ["autA"], 0))
 
-								screen.addPanel("PanelBG_"+str(i), u"", u"", True, False, 40, iY, 935, 51, PanelStyles.PANEL_STYLE_MAIN_BLACK25)
+								# 7.22: breiter fuer Knopf am Ziel aufwachen
+								screen.addPanel("PanelBG_"+str(i), u"", u"", True, False, 40, iY, 975, 51, PanelStyles.PANEL_STYLE_MAIN_BLACK25)
 								iY += 4
 
 								# Button unit
@@ -293,6 +294,15 @@ class CvTradeRouteAdvisor2:
 										# Cancel Button
 										screen.setImageButton("L15_"+str(i), ArtFileMgr.getInterfaceArtInfo("INTERFACE_TRADE_AUTO_STOP").getPath(),
 																					920, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, 748, pUnit.getID())
+										# 7.22: Umschalter am Ziel aufwachen 779 und zuerst heilen 780, Haekchen wenn aktiv
+										sHeal = gc.getMissionInfo(gc.getInfoTypeForString("MISSION_HEAL")).getButton()
+										lToggles = [("L17_", "L18_", "Art/Interface/Buttons/Actions/Wake.dds", "autW", 779, -2), ("L19_", "L20_", sHeal, "autH", 780, 23)]
+										for (sBtn, sChk, sArt, sKey, iWidget, iOffY) in lToggles:
+												screen.setImageButton(sBtn+str(i), sArt, 976, iY+iOffY, 24, 24, WidgetTypes.WIDGET_GENERAL, iWidget, pUnit.getID())
+												screen.deleteWidget(sChk+str(i))
+												if int(CvUtil.getScriptData(pUnit, [sKey], 0)):
+														screen.addDDSGFC(sChk+str(i), ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CHECK").getPath(),
+																				988, iY+iOffY+10, 14, 14, WidgetTypes.WIDGET_GENERAL, iWidget, pUnit.getID())
 								else:
 										szText = localText.getText("TXT_KEY_TRADE_ADVISOR_INFO3", ())
 										screen.setLabel("L6_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, 920+BUTTON_SIZE, iY+14, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -539,6 +549,14 @@ class CvTradeRouteAdvisor2:
 												CyCamera().JustLookAtPlot(pUnit.plot())
 												CyInterface().selectUnit(pUnit, True, True, True)
 												self.hideScreen()
+												return
+										# 7.22: am Ziel aufwachen bzw. zuerst heilen umschalten
+										elif inputClass.getData1() in (779, 780):
+												iAction = 0
+												if inputClass.getData1() == 780:
+														iAction = 2
+												CyMessageControl().sendModNetMessage(779, iAction, -1, CyGame().getActivePlayer(), inputClass.getData2())
+												self.interfaceScreen()
 												return
 
 								elif self.iActiveTab == 2 and inputClass.getData1() != -1 and inputClass.getData2() != -1:

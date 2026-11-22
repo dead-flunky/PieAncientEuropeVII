@@ -66,6 +66,10 @@ public:
 
 	int AI_startWarVal(TeamTypes eTeam) const;
 	int AI_endWarVal(TeamTypes eTeam) const;
+	bool AI_isHegemonThreat(TeamTypes eTeam) const; // 7.22 uebermaechtiges Reich
+	bool AI_isAnyMemberOverstretched() const; // 7.22
+	bool AI_isVassalWantsFreedom(TeamTypes eMaster) const; // 7.22 KI-Vasall will abfallen
+	bool AI_isVassalRevolt(TeamTypes eMaster) const; // 7.22 Abfall mit Kriegserklaerung
 
 	int AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const;
 	DenialTypes AI_techTrade(TechTypes eTech, TeamTypes eTeam) const;

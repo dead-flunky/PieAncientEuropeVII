@@ -500,6 +500,12 @@ CvUnit* CvSelectionGroupAI::AI_getBestGroupAttacker(const CvPlot* pPlot, bool bP
 							}
 						}
 
+						// 7.22 Lead From Behind: Siegchance nach Wert der Einheit anpassen, Zuschlaege von oben bleiben erhalten
+						if (GC.getLFBEnable())
+						{
+							iValue = pLoopUnit->LFBgetValueAdjustedOdds(iOdds * 10, false) + (iValue - iOdds) * 10;
+						}
+
 						// if non-human, prefer the last unit that has the best value (so as to avoid splitting the group)
 						if (iValue > iBestValue || (!bIsHuman && iValue > 0 && iValue == iBestValue))
 						{
@@ -512,7 +518,7 @@ CvUnit* CvSelectionGroupAI::AI_getBestGroupAttacker(const CvPlot* pPlot, bool bP
 			}
 		}
 	}
-	
+
 	iUnitOdds = iBestOdds;
 	return pBestUnit;
 }

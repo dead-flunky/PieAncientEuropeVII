@@ -2769,6 +2769,7 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 	CvUnit* pBestUnit;
 
 	pBestUnit = NULL;
+	int iBestUnitRank = -1; // 7.22 Lead From Behind
 
 	pUnitNode = headUnitNode();
 
@@ -2793,7 +2794,7 @@ CvUnit* CvPlot::getBestDefender(PlayerTypes eOwner, PlayerTypes eAttackingPlayer
 							{
 								if ((pAttacker == NULL) || (pAttacker->getDomainType() != DOMAIN_AIR) || (pLoopUnit->getDamage() < pAttacker->airCombatLimit()))
 								{
-									if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker))
+									if (pLoopUnit->isBetterDefenderThan(pBestUnit, pAttacker, &iBestUnitRank))
 									{
 										pBestUnit = pLoopUnit;
 									}

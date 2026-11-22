@@ -1621,7 +1621,7 @@ void CvGameTextMgr::setPlotListHelp(CvWStringBuffer &szString, CvPlot* pPlot, bo
 
 
 	CvUnit* pLoopUnit;
-	static const uint iMaxNumUnits = 15; // PAE 10, BTS: 15
+	static const uint iMaxNumUnits = 8; // PAE 7.22 ab 8 Einheiten zusammenfassen, BTS 15
 	static std::vector<CvUnit*> apUnits;
 	static std::vector<int> aiUnitNumbers;
 	static std::vector<int> aiUnitStrength;
@@ -3809,6 +3809,20 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		szString.append(CvWString::format(L": %d", pPlot->getNumUnits()));
 	}
 
+	// PAE 7.22: Handels-Sonderauftrag einer fremden Stadt ganz unten
+	CvCity* pSpecialCity = pPlot->getPlotCity();
+	if (pSpecialCity != NULL && pSpecialCity->getTeam() != GC.getGameINLINE().getActiveTeam())
+	{
+		BonusTypes eSpecialBonus = pSpecialCity->getSpecialOrderBonus();
+		if (eSpecialBonus != NO_BONUS)
+		{
+			int iSpecialTurns = std::max(1, pSpecialCity->getSpecialOrderTurn() - GC.getGameINLINE().getGameTurn() + 1);
+			szString.append(NEWLINE);
+			szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_CYAN")));
+			szString.append(gDLL->getText("TXT_KEY_CITY_BAR_TRADE_SPECIAL", GC.getBonusInfo(eSpecialBonus).getTextKeyWide(), iSpecialTurns));
+			szString.append(CvWString::format(ENDCOLR));
+		}
+	}
 }
 
 
@@ -4702,6 +4716,12 @@ void CvGameTextMgr::parseSpecialistHelp(CvWStringBuffer &szHelpString, Specialis
 		{
 			szHelpString.append(NEWLINE);
 			szHelpString.append(gDLL->getText("TXT_KEY_SPECIALIST_BIRTH_RATE", GC.getSpecialistInfo(eSpecialist).getGreatPeopleRateChange()));
+		}
+
+		// 7.22 BUG: tatsaechliche Wirkung eines weiteren Spezialisten in der eigenen Stadt
+		if (pCity != NULL && !bCivilopediaText && pCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+		{
+			setSpecialistNetEffectsHelp(szHelpString, eSpecialist, pCity);
 		}
 
 		if (!CvWString(GC.getSpecialistInfo(eSpecialist).getHelp()).empty() && !bCivilopediaText)
@@ -7516,6 +7536,13 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_REDUCES_MAINTENANCE"));
 	}
 
+	// PAE 7.22 Hinweis: geht beim Besitzerwechsel verloren, ausser durch Handel
+	if (kBuilding.isNeverCapture())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_PAE_BUILDING_NEVER_CAPTURE"));
+	}
+
 	if (kBuilding.isGoldenAge())
 	{
 		szBuffer.append(NEWLINE);
@@ -8239,6 +8266,12 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 			}
 			else
 			{
+				// 7.22 BUG: tatsaechliche Wirkung in der eigenen Stadt
+				if (pCity->getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+				{
+					setBuildingNetEffectsHelp(szBuffer, eBuilding, pCity);
+				}
+
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_NUM_TURNS", pCity->getProductionTurnsLeft(eBuilding, ((gDLL->ctrlKey() || !(gDLL->shiftKey())) ? 0 : pCity->getOrderQueueLength()))));
 
@@ -11988,6 +12021,11 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 	if (city.getCurrentProductionDifference(false, true) == 0)
 	{
+		// 7.22 BUG: Gebaeude mit zusaetzlicher Produktion
+		if (isBuildingAdditionalHover(city))
+		{
+			setBuildingAdditionalYieldHelp(szBuffer, city, YIELD_PRODUCTION, DOUBLE_SEPARATOR_NOLF);
+		}
 		return;
 	}
 
@@ -12216,6 +12254,11 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_FINAL_YIELD", iModProduction));
 	szBuffer.append(NEWLINE);
 
+	// 7.22 BUG: Gebaeude mit zusaetzlicher Produktion
+	if (isBuildingAdditionalHover(city))
+	{
+		setBuildingAdditionalYieldHelp(szBuffer, city, YIELD_PRODUCTION, DOUBLE_SEPARATOR_NOLF);
+	}
 }
 
 
@@ -12379,6 +12422,11 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 {
 	if (NO_COMMERCE == eCommerceType || 0 == city.getCommerceRateTimes100(eCommerceType))
 	{
+		// 7.22 BUG: Gebaeude mit zusaetzlichem Kommerz
+		if (NO_COMMERCE != eCommerceType && NO_PLAYER != city.getOwnerINLINE() && isBuildingAdditionalHover(city))
+		{
+			setBuildingAdditionalCommerceHelp(szBuffer, city, eCommerceType, DOUBLE_SEPARATOR_NOLF);
+		}
 		return;
 	}
 	CvCommerceInfo& info = GC.getCommerceInfo(eCommerceType);
@@ -12569,6 +12617,12 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 	CvWString szYield = CvWString::format(L"%d.%02d", iModYield/100, iModYield%100);
 	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_COMMERCE_FINAL_YIELD_FLOAT", info.getTextKeyWide(), szYield.GetCString(), info.getChar()));
 	szBuffer.append(NEWLINE);
+
+	// 7.22 BUG: Gebaeude mit zusaetzlichem Kommerz
+	if (isBuildingAdditionalHover(city))
+	{
+		setBuildingAdditionalCommerceHelp(szBuffer, city, eCommerceType, DOUBLE_SEPARATOR_NOLF);
+	}
 }
 
 void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldTypes eYieldType)
@@ -12847,6 +12901,11 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 
 	if (city.getGreatPeopleRate() == 0)
 	{
+		// 7.22 BUG: Gebaeude mit zusaetzlichen Punkten fuer Grosse Persoenlichkeiten
+		if (isBuildingAdditionalHover(city))
+		{
+			setBuildingAdditionalGreatPeopleHelp(szBuffer, city, DOUBLE_SEPARATOR);
+		}
 		return;
 	}
 
@@ -12951,6 +13010,12 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 
 	szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_GREATPEOPLE_FINAL", iModGreatPeople));
 	szBuffer.append(NEWLINE);
+
+	// 7.22 BUG: Gebaeude mit zusaetzlichen Punkten fuer Grosse Persoenlichkeiten
+	if (isBuildingAdditionalHover(city))
+	{
+		setBuildingAdditionalGreatPeopleHelp(szBuffer, city, DOUBLE_SEPARATOR_NOLF);
+	}
 }
 
 
@@ -13072,6 +13137,26 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 			if (iDefenseModifier != 0)
 			{
 				szBuffer.append(CvWString::format(L" %c:%s%d%%", gDLL->getSymbolID(DEFENSE_CHAR), ((iDefenseModifier > 0) ? "+" : ""), iDefenseModifier));
+			}
+		}
+	}
+
+	// PAE 7.22: fremde Stadt mit Handels-Sonderauftrag zeigt ganz rechts das gesuchte Bonusgut
+	if (pCity->getTeam() != GC.getGameINLINE().getActiveTeam())
+	{
+		BonusTypes eSpecialBonus = pCity->getSpecialOrderBonus();
+		if (eSpecialBonus != NO_BONUS)
+		{
+			// Die EXE zeichnet im Banner das Zeichen von Bonus i mit dem Bild an Platz i der Bonusreihe,
+			// daher das Zeichen des Bonus nehmen, dessen Nummer dem FontButtonIndex entspricht
+			int iFontIndex = GC.getBonusInfo(eSpecialBonus).getArtInfo()->getFontButtonIndex();
+			if (iFontIndex >= 0 && iFontIndex < GC.getNumBonusInfos())
+			{
+				szBuffer.append(CvWString::format(L"  %c", GC.getBonusInfo((BonusTypes)iFontIndex).getChar()));
+			}
+			else
+			{
+				szBuffer.append(CvWString::format(L"  %c", gDLL->getSymbolID(TRADE_CHAR)));
 			}
 		}
 	}
@@ -15378,4 +15463,448 @@ void CvGameTextMgr::getCorporationDataForWB(bool bHeadquarters, std::vector<CvWB
 		}
 		mapCorporationData.push_back(CvWBData(i, strDescription, kInfo.getButton()));
 	}
+}
+
+
+// 7.22: BUG Hilfen aus PAE VI, tatsaechliche und zusaetzliche Wirkung von Gebaeuden und Spezialisten
+
+// Listen der baubaren Gebaeude in den Stadt-Hovers, Schalter PAE_BUILDING_ADDITIONAL_HOVER
+bool CvGameTextMgr::isBuildingAdditionalHover(const CvCity& city) const
+{
+	return (GC.getDefineINT("PAE_BUILDING_ADDITIONAL_HOVER") != 0 && city.getOwnerINLINE() == GC.getGameINLINE().getActivePlayer());
+}
+
+bool CvGameTextMgr::setResumableYieldChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, const int* piYieldChange, bool bPercent, bool bNewLine, bool bStarted)
+{
+	CvWString szTempBuffer;
+
+	for (int iI = 0; iI < NUM_YIELD_TYPES; ++iI)
+	{
+		if (piYieldChange[iI] != 0)
+		{
+			if (!bStarted)
+			{
+				szTempBuffer.clear();
+				if (bNewLine)
+				{
+					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+				}
+				szTempBuffer += CvWString::format(L"%s%s%s%d%s%c", szStart.GetCString(), szSpace.GetCString(), piYieldChange[iI] > 0 ? L"+" : L"", piYieldChange[iI], bPercent ? L"%" : L"", GC.getYieldInfo((YieldTypes)iI).getChar());
+			}
+			else
+			{
+				szTempBuffer.Format(L", %s%d%s%c", piYieldChange[iI] > 0 ? L"+" : L"", piYieldChange[iI], bPercent ? L"%" : L"", GC.getYieldInfo((YieldTypes)iI).getChar());
+			}
+			szBuffer.append(szTempBuffer);
+			bStarted = true;
+		}
+	}
+
+	if (bStarted)
+	{
+		szBuffer.append(szEnd);
+	}
+
+	return bStarted;
+}
+
+// Kommerz mal 100 mit zwei Nachkommastellen
+bool CvGameTextMgr::setResumableCommerceTimes100ChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, const int* piCommerceChange, bool bNewLine, bool bStarted)
+{
+	CvWString szTempBuffer;
+
+	for (int iI = 0; iI < NUM_COMMERCE_TYPES; ++iI)
+	{
+		int iChange = piCommerceChange[iI];
+		if (iChange != 0)
+		{
+			if (!bStarted)
+			{
+				szTempBuffer.clear();
+				if (bNewLine)
+				{
+					szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+				}
+				szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
+				bStarted = true;
+			}
+			else
+			{
+				szTempBuffer = L", ";
+			}
+			szBuffer.append(szTempBuffer);
+			appendTimes100Value(szBuffer, iChange, GC.getCommerceInfo((CommerceTypes)iI).getChar());
+		}
+	}
+
+	if (bStarted)
+	{
+		szBuffer.append(szEnd);
+	}
+
+	return bStarted;
+}
+
+bool CvGameTextMgr::setResumableGoodBadChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, int iGood, int iGoodSymbol, int iBad, int iBadSymbol, bool bPercent, bool bNewLine, bool bStarted)
+{
+	bStarted = setResumableValueChangeHelp(szBuffer, szStart, szSpace, szEnd, iGood, iGoodSymbol, bPercent, bNewLine, bStarted);
+	bStarted = setResumableValueChangeHelp(szBuffer, szStart, szSpace, szEnd, iBad, iBadSymbol, bPercent, bNewLine, bStarted);
+	return bStarted;
+}
+
+bool CvGameTextMgr::setResumableValueChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, int iValue, int iSymbol, bool bPercent, bool bNewLine, bool bStarted)
+{
+	CvWString szTempBuffer;
+
+	if (iValue != 0)
+	{
+		if (!bStarted)
+		{
+			if (bNewLine)
+			{
+				szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+			}
+			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
+		}
+		else
+		{
+			szTempBuffer = L", ";
+		}
+		szBuffer.append(szTempBuffer);
+
+		szTempBuffer.Format(L"%+d%s%c", iValue, bPercent ? L"%" : L"", iSymbol);
+		szBuffer.append(szTempBuffer);
+
+		bStarted = true;
+	}
+
+	return bStarted;
+}
+
+bool CvGameTextMgr::setResumableValueTimes100ChangeHelp(CvWStringBuffer &szBuffer, const CvWString& szStart, const CvWString& szSpace, const CvWString& szEnd, int iValue, int iSymbol, bool bNewLine, bool bStarted)
+{
+	CvWString szTempBuffer;
+
+	if (iValue != 0)
+	{
+		if (!bStarted)
+		{
+			if (bNewLine)
+			{
+				szTempBuffer.Format(L"\n%c", gDLL->getSymbolID(BULLET_CHAR));
+			}
+			szTempBuffer += CvWString::format(L"%s%s", szStart.GetCString(), szSpace.GetCString());
+		}
+		else
+		{
+			szTempBuffer = L", ";
+		}
+		szBuffer.append(szTempBuffer);
+		appendTimes100Value(szBuffer, iValue, iSymbol);
+
+		bStarted = true;
+	}
+
+	return bStarted;
+}
+
+// Wert mal 100 als +1.25 mit Symbol
+void CvGameTextMgr::appendTimes100Value(CvWStringBuffer &szBuffer, int iValue, int iSymbol)
+{
+	CvWString szTempBuffer;
+	if (iValue % 100 == 0)
+	{
+		szTempBuffer.Format(L"%+d%c", iValue / 100, iSymbol);
+	}
+	else
+	{
+		szBuffer.append(iValue >= 0 ? L"+" : L"-");
+		int iAbs = (iValue < 0) ? -iValue : iValue;
+		szTempBuffer.Format(L"%d.%02d%c", iAbs / 100, iAbs % 100, iSymbol);
+	}
+	szBuffer.append(szTempBuffer);
+}
+
+// tatsaechliche Wirkung eines Gebaeudes in dieser Stadt, grau in Klammern
+void CvGameTextMgr::setBuildingNetEffectsHelp(CvWStringBuffer &szBuffer, BuildingTypes eBuilding, CvCity* pCity)
+{
+	if (NULL == pCity)
+	{
+		return;
+	}
+
+	bool bStarted = false;
+	CvWString szStart;
+	szStart.Format(L"\n" SETCOLR L"(%s", TEXT_COLOR("COLOR_LIGHT_GREY"), gDLL->getText("TXT_KEY_ACTUAL_EFFECTS").GetCString());
+
+	int iDefense = pCity->getAdditionalDefenseByBuilding(eBuilding);
+	bStarted = setResumableValueChangeHelp(szBuffer, szStart, L": ", L"", iDefense, gDLL->getSymbolID(DEFENSE_CHAR), true, false, bStarted);
+
+	int iGood = 0;
+	int iBad = 0;
+	pCity->getAdditionalHappinessByBuilding(eBuilding, iGood, iBad);
+	bStarted = setResumableGoodBadChangeHelp(szBuffer, szStart, L": ", L"", iGood, gDLL->getSymbolID(HAPPY_CHAR), iBad, gDLL->getSymbolID(UNHAPPY_CHAR), false, false, bStarted);
+
+	iGood = 0;
+	iBad = 0;
+	pCity->getAdditionalHealthByBuilding(eBuilding, iGood, iBad);
+	bStarted = setResumableGoodBadChangeHelp(szBuffer, szStart, L": ", L"", iGood, gDLL->getSymbolID(HEALTHY_CHAR), iBad, gDLL->getSymbolID(UNHEALTHY_CHAR), false, false, bStarted);
+
+	int aiYields[NUM_YIELD_TYPES];
+	for (int iI = 0; iI < NUM_YIELD_TYPES; ++iI)
+	{
+		aiYields[iI] = pCity->getAdditionalYieldByBuilding((YieldTypes)iI, eBuilding);
+	}
+	bStarted = setResumableYieldChangeHelp(szBuffer, szStart, L": ", L"", aiYields, false, false, bStarted);
+
+	int aiCommerces[NUM_COMMERCE_TYPES];
+	for (int iI = 0; iI < NUM_COMMERCE_TYPES; ++iI)
+	{
+		aiCommerces[iI] = pCity->getAdditionalCommerceTimes100ByBuilding((CommerceTypes)iI, eBuilding);
+	}
+	// gesparter Unterhalt zaehlt als Gold
+	aiCommerces[COMMERCE_GOLD] += pCity->getSavedMaintenanceTimes100ByBuilding(eBuilding);
+	bStarted = setResumableCommerceTimes100ChangeHelp(szBuffer, szStart, L": ", L"", aiCommerces, false, bStarted);
+
+	int iGreatPeopleRate = pCity->getAdditionalGreatPeopleRateByBuilding(eBuilding);
+	bStarted = setResumableValueChangeHelp(szBuffer, szStart, L": ", L"", iGreatPeopleRate, gDLL->getSymbolID(GREAT_PEOPLE_CHAR), false, false, bStarted);
+
+	if (bStarted)
+	{
+		szBuffer.append(L")" ENDCOLR);
+	}
+}
+
+// tatsaechliche Wirkung eines weiteren Spezialisten in dieser Stadt
+void CvGameTextMgr::setSpecialistNetEffectsHelp(CvWStringBuffer &szBuffer, SpecialistTypes eSpecialist, const CvCity* pCity)
+{
+	if (NULL == pCity)
+	{
+		return;
+	}
+
+	bool bStarted = false;
+	CvWString szStart;
+	szStart.Format(L"\n" SETCOLR L"(%s", TEXT_COLOR("COLOR_LIGHT_GREY"), gDLL->getText("TXT_KEY_ACTUAL_EFFECTS").GetCString());
+
+	int aiYields[NUM_YIELD_TYPES];
+	for (int iI = 0; iI < NUM_YIELD_TYPES; ++iI)
+	{
+		aiYields[iI] = pCity->getAdditionalYieldBySpecialist((YieldTypes)iI, eSpecialist);
+	}
+	bStarted = setResumableYieldChangeHelp(szBuffer, szStart, L": ", L"", aiYields, false, false, bStarted);
+
+	int aiCommerces[NUM_COMMERCE_TYPES];
+	for (int iI = 0; iI < NUM_COMMERCE_TYPES; ++iI)
+	{
+		aiCommerces[iI] = pCity->getAdditionalCommerceTimes100BySpecialist((CommerceTypes)iI, eSpecialist);
+	}
+	bStarted = setResumableCommerceTimes100ChangeHelp(szBuffer, szStart, L": ", L"", aiCommerces, false, bStarted);
+
+	int iGreatPeopleRate = pCity->getAdditionalGreatPeopleRateBySpecialist(eSpecialist);
+	bStarted = setResumableValueChangeHelp(szBuffer, szStart, L": ", L"", iGreatPeopleRate, gDLL->getSymbolID(GREAT_PEOPLE_CHAR), false, false, bStarted);
+
+	if (bStarted)
+	{
+		szBuffer.append(L")" ENDCOLR);
+	}
+}
+
+// Liste: welches baubare Gebaeude bringt wie viel Gesundheit
+bool CvGameTextMgr::setBuildingAdditionalHealthHelp(CvWStringBuffer &szBuffer, const CvCity& city, const CvWString& szStart, bool bStarted)
+{
+	CvWString szLabel;
+	CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(GET_PLAYER(city.getOwnerINLINE()).getCivilizationType());
+
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)iI);
+
+		if (eBuilding != NO_BUILDING && city.canConstruct(eBuilding, false, true, false))
+		{
+			int iGood = 0, iBad = 0;
+			city.getAdditionalHealthByBuilding(eBuilding, iGood, iBad);
+
+			if (iGood != 0 || iBad != 0)
+			{
+				int iSpoiledFood = city.getAdditionalSpoiledFood(iGood, iBad);
+				int iStarvation = city.getAdditionalStarvation(iSpoiledFood);
+
+				if (!bStarted)
+				{
+					szBuffer.append(szStart);
+					bStarted = true;
+				}
+
+				szLabel.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingInfo(eBuilding).getDescription());
+				bool bStartedLine = setResumableGoodBadChangeHelp(szBuffer, szLabel, L": ", L"", iGood, gDLL->getSymbolID(HEALTHY_CHAR), iBad, gDLL->getSymbolID(UNHEALTHY_CHAR), false, true);
+				bStartedLine = setResumableValueChangeHelp(szBuffer, szLabel, L": ", L"", iSpoiledFood, gDLL->getSymbolID(EATEN_FOOD_CHAR), false, true, bStartedLine);
+				setResumableValueChangeHelp(szBuffer, szLabel, L": ", L"", iStarvation, gDLL->getSymbolID(BAD_FOOD_CHAR), false, true, bStartedLine);
+			}
+		}
+	}
+
+	return bStarted;
+}
+
+// Liste: welches baubare Gebaeude bringt wie viel Zufriedenheit
+bool CvGameTextMgr::setBuildingAdditionalHappinessHelp(CvWStringBuffer &szBuffer, const CvCity& city, const CvWString& szStart, bool bStarted)
+{
+	CvWString szLabel;
+	CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(GET_PLAYER(city.getOwnerINLINE()).getCivilizationType());
+
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)iI);
+
+		if (eBuilding != NO_BUILDING && city.canConstruct(eBuilding, false, true, false))
+		{
+			int iGood = 0, iBad = 0;
+			city.getAdditionalHappinessByBuilding(eBuilding, iGood, iBad);
+
+			if (iGood != 0 || iBad != 0)
+			{
+				int iAngryPop = city.getAdditionalAngryPopuplation(iGood, iBad);
+
+				if (!bStarted)
+				{
+					szBuffer.append(szStart);
+					bStarted = true;
+				}
+
+				szLabel.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingInfo(eBuilding).getDescription());
+				bool bStartedLine = setResumableGoodBadChangeHelp(szBuffer, szLabel, L": ", L"", iGood, gDLL->getSymbolID(HAPPY_CHAR), iBad, gDLL->getSymbolID(UNHAPPY_CHAR), false, true);
+				setResumableValueChangeHelp(szBuffer, szLabel, L": ", L"", iAngryPop, gDLL->getSymbolID(ANGRY_POP_CHAR), false, true, bStartedLine);
+			}
+		}
+	}
+
+	return bStarted;
+}
+
+// Liste: welches baubare Gebaeude bringt wie viel Ertrag
+bool CvGameTextMgr::setBuildingAdditionalYieldHelp(CvWStringBuffer &szBuffer, const CvCity& city, YieldTypes eIndex, const CvWString& szStart, bool bStarted)
+{
+	CvYieldInfo& info = GC.getYieldInfo(eIndex);
+	CvWString szLabel;
+	CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(GET_PLAYER(city.getOwnerINLINE()).getCivilizationType());
+
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)iI);
+
+		if (eBuilding != NO_BUILDING && city.canConstruct(eBuilding, false, true, false))
+		{
+			int iChange = city.getAdditionalYieldByBuilding(eIndex, eBuilding);
+
+			if (iChange != 0)
+			{
+				if (!bStarted)
+				{
+					szBuffer.append(szStart);
+					bStarted = true;
+				}
+
+				szLabel.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingInfo(eBuilding).getDescription());
+				setResumableValueChangeHelp(szBuffer, szLabel, L": ", L"", iChange, info.getChar(), false, true);
+			}
+		}
+	}
+
+	return bStarted;
+}
+
+// Liste: welches baubare Gebaeude bringt wie viel Kommerz
+bool CvGameTextMgr::setBuildingAdditionalCommerceHelp(CvWStringBuffer &szBuffer, const CvCity& city, CommerceTypes eIndex, const CvWString& szStart, bool bStarted)
+{
+	CvCommerceInfo& info = GC.getCommerceInfo(eIndex);
+	CvWString szLabel;
+	CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(GET_PLAYER(city.getOwnerINLINE()).getCivilizationType());
+
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)iI);
+
+		if (eBuilding != NO_BUILDING && city.canConstruct(eBuilding, false, true, false))
+		{
+			int iChange = city.getAdditionalCommerceTimes100ByBuilding(eIndex, eBuilding);
+
+			if (iChange != 0)
+			{
+				if (!bStarted)
+				{
+					szBuffer.append(szStart);
+					bStarted = true;
+				}
+
+				szLabel.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingInfo(eBuilding).getDescription());
+				setResumableValueTimes100ChangeHelp(szBuffer, szLabel, L": ", L"", iChange, info.getChar(), true);
+			}
+		}
+	}
+
+	return bStarted;
+}
+
+// Liste: welches baubare Gebaeude spart wie viel Unterhalt
+bool CvGameTextMgr::setBuildingSavedMaintenanceHelp(CvWStringBuffer &szBuffer, const CvCity& city, const CvWString& szStart, bool bStarted)
+{
+	CvCommerceInfo& info = GC.getCommerceInfo(COMMERCE_GOLD);
+	CvWString szLabel;
+	CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(GET_PLAYER(city.getOwnerINLINE()).getCivilizationType());
+
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)iI);
+
+		if (eBuilding != NO_BUILDING && city.canConstruct(eBuilding, false, true, false))
+		{
+			int iChange = city.getSavedMaintenanceTimes100ByBuilding(eBuilding);
+
+			if (iChange != 0)
+			{
+				if (!bStarted)
+				{
+					szBuffer.append(szStart);
+					bStarted = true;
+				}
+
+				szLabel.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingInfo(eBuilding).getDescription());
+				setResumableValueTimes100ChangeHelp(szBuffer, szLabel, L": ", L"", iChange, info.getChar(), true);
+			}
+		}
+	}
+
+	return bStarted;
+}
+
+// Liste: welches baubare Gebaeude bringt wie viele Punkte fuer Grosse Persoenlichkeiten
+bool CvGameTextMgr::setBuildingAdditionalGreatPeopleHelp(CvWStringBuffer &szBuffer, const CvCity& city, const CvWString& szStart, bool bStarted)
+{
+	CvWString szLabel;
+	CvCivilizationInfo& kCivilization = GC.getCivilizationInfo(GET_PLAYER(city.getOwnerINLINE()).getCivilizationType());
+
+	for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+	{
+		BuildingTypes eBuilding = (BuildingTypes)kCivilization.getCivilizationBuildings((BuildingClassTypes)iI);
+
+		if (eBuilding != NO_BUILDING && city.canConstruct(eBuilding, false, true, false))
+		{
+			int iChange = city.getAdditionalGreatPeopleRateByBuilding(eBuilding);
+
+			if (iChange != 0)
+			{
+				if (!bStarted)
+				{
+					szBuffer.append(szStart);
+					bStarted = true;
+				}
+
+				szLabel.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_BUILDING_TEXT"), GC.getBuildingInfo(eBuilding).getDescription());
+				setResumableValueChangeHelp(szBuffer, szLabel, L": ", L"", iChange, gDLL->getSymbolID(GREAT_PEOPLE_CHAR), false, true);
+			}
+		}
+	}
+
+	return bStarted;
 }

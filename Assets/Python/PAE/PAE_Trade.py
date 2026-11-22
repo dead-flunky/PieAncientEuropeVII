@@ -8,7 +8,8 @@ from CvPythonExtensions import (CyGlobalContext, CyInterface, CyGame, plotXY,
 											ButtonPopupTypes, plotDirection,
 											CyAudioGame, InterfaceDirtyBits,
 											plotDistance, FontSymbols, DomainTypes,
-											MissionTypes, MissionAITypes, OrderTypes)
+											MissionTypes, MissionAITypes, OrderTypes,
+											ActivityTypes)
 # import CvEventInterface
 import CvUtil
 import PAE_Unit
@@ -35,6 +36,8 @@ iCitiesSpecialBonus = 0  # Cities with Special Trade Bonus
 # "autA": if False, automated route is currently inactive
 # "autLTC": latest turn when "doAutomateMerchant" was called for this unit. Sometimes it is called multiple times per turn, this prevents unnecessary calculations
 # "autS": Runden ohne Bewegung zaehlen, ab 3 loescht doAutomateMerchant die Route
+# "autW": 7.22 am Ziel (Stadt 2) aufwachen
+# "autH": 7.22 verletzt zuerst in einer Routenstadt heilen
 
 # Used keys for CityScriptData:
 # "b": free bonuses acquired via turns and until which turn they are available,
@@ -1263,6 +1266,13 @@ def doPopupAutomatedTradeRoute(pUnit, iType, iData1, iData2):
 								sButton = "Art/Interface/Buttons/Techs/button_x.dds"
 								popupInfo.addPythonButton(sText, sButton)
 
+				# 7.22: keine Ware und am Ziel aufwachen, Liste in CvScreensInterface.popupTradeRouteChooseBonus
+				if iType == 6:
+						sText = CyTranslator().getText("TXT_KEY_NO_BONUS_WAKE", ())
+						iProfit = calcBonusProfit(pCityPlot1.getPlotCity(), pCity, iBonus, pUnit)
+						sText += u" (" + CyTranslator().getText("TXT_KEY_TRADE_ADVISOR_INFO4", (iProfit,)) + u")"
+						popupInfo.addPythonButton(sText, "Art/Interface/Buttons/Actions/Wake.dds")
+
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_ACTION_CANCEL", ()), "Art/Interface/Buttons/Actions/Cancel.dds")
 				popupInfo.setFlags(popupInfo.getNumPythonButtons()-1)
 				popupInfo.addPopup(iUnitOwner)
@@ -1419,6 +1429,19 @@ def doAutomateMerchant(pUnit):
 				#	CvUtil.addScriptData(pUnit, "autLTC", iTurn)
 
 				eStoredBonus = CvUtil.getScriptData(pUnit, ["b"], -1)
+
+				# PAE 7.22: KI kauft Begleitschutz (wie Knopf 762), wenn Ware geladen ist und es Barbarenstaedte gibt (doMerchantRobbery)
+				if eStoredBonus != -1 and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND and not gc.getPlayer(iPlayer).isHuman():
+						iPromo = gc.getInfoTypeForString("PROMOTION_SCHUTZ")
+						if iPromo != -1 and not pUnit.isHasPromotion(iPromo) and gc.getPlayer(gc.getBARBARIAN_PLAYER()).getNumCities() > 0:
+								pOwner = gc.getPlayer(iPlayer)
+								iCost = 20
+								if pOwner.isCivic(gc.getInfoTypeForString("CIVIC_SOELDNERTUM")):
+										iCost = 15
+								if pOwner.getGold() >= iCost + 100:
+										pOwner.changeGold(-iCost)
+										pUnit.setHasPromotion(iPromo, True)
+
 				iX1 = CvUtil.getScriptData(pUnit, ["autX1"], -1)
 				iY1 = CvUtil.getScriptData(pUnit, ["autY1"], -1)
 				iX2 = CvUtil.getScriptData(pUnit, ["autX2"], -1)
@@ -1483,6 +1506,8 @@ def doAutomateMerchant(pUnit):
 						CvUtil.removeScriptData(pUnit, "y")
 						CvUtil.removeScriptData(pUnit, "originCiv")
 						CvUtil.removeScriptData(pUnit, "autS")
+						CvUtil.removeScriptData(pUnit, "autW")
+						CvUtil.removeScriptData(pUnit, "autH")
 
 						# Messages
 						if pUnit.isHuman():
@@ -1521,6 +1546,16 @@ def doAutomateMerchant(pUnit):
 						if pCurrentCity.getX() == iFromX and pCurrentCity.getY() == iFromY:
 							bOriginalCity = True
 
+						# 7.22: am Ziel aufwachen, Ware verkaufen, Route bleibt gespeichert
+						if int(CvUtil.getScriptData(pUnit, ["autW"], 0)) and pUnit.atPlot(pCityPlot2) and iFromX == iX1 and iFromY == iY1:
+								if eStoredBonus != -1:
+										doSellBonus(pUnit, pCurrentCity)
+								# Ankunft merken, damit Fortsetzen nicht erneut aufweckt
+								CvUtil.addScriptData(pUnit, "x", iX2)
+								CvUtil.addScriptData(pUnit, "y", iY2)
+								doWakeMerchant(pUnit, pCurrentCity)
+								return False
+
 						#if eStoredBonus != -1:
 						if not bOriginalCity and eStoredBonus != -1:
 								doSellBonus(pUnit, pCurrentCity)
@@ -1548,12 +1583,12 @@ def doAutomateMerchant(pUnit):
 								CvUtil.addScriptData(pUnit, "x", pUnit.getX())
 								CvUtil.addScriptData(pUnit, "y", pUnit.getY())
 								#CyInterface().addMessage(iHumanPlayer, True, 10, "Mission eBonusBuy == -1 ", None, 2, None, ColorTypes(7), 0, 0, False, False)
-								pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pNewCity.getX(), pNewCity.getY(), 1, False, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+								_pushMerchantMove(pUnit, pNewCity)
 
 						# Wenn bereits die Ware aus dieser Stadt geladen ist
 						elif bOriginalCity and eStoredBonus != -1:
 								#CyInterface().addMessage(iHumanPlayer, True, 10, "Mission eBonusBuy == eStoredBonus | going to " + pNewCity.getName(), None, 2, None, ColorTypes(7), 0, 0, False, False)
-								pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pNewCity.getX(), pNewCity.getY(), 1, False, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+								_pushMerchantMove(pUnit, pNewCity)
 
 						elif eBonusBuy in lCitySaleableGoods + lCitySaleableGoods2 and eStoredBonus == -1:
 								#CyInterface().addMessage(iHumanPlayer, True, 10, "Mission eBonusBuy in lCitySaleable ", None, 2, None, ColorTypes(7), 0, 0, False, False)
@@ -1564,7 +1599,7 @@ def doAutomateMerchant(pUnit):
 								#pUnit.finishMoves()
 								#CyInterface().addMessage(iHumanPlayer, True, 10, "Mission eBonusBuy MOVE to new city ", None, 2, None, ColorTypes(7), 0, 0, False, False)
 								#if pUnit.canMove():
-								pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pNewCity.getX(), pNewCity.getY(), 1, False, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+								_pushMerchantMove(pUnit, pNewCity)
 
 						else:
 								# bonus is no longer available (or player does not have enough money) => cancel automated trade route
@@ -1617,6 +1652,47 @@ def doAutomateMerchant(pUnit):
 
 		#CyInterface().addMessage(iHumanPlayer, True, 10, "doAutomateMerchant returns False " + str(pUnit.getOwner()), None, 2, None, ColorTypes(7), 0, 0, False, False)
 		return False
+
+# 7.22: Weiterfahren zur naechsten Routenstadt, bei autH zuerst in der Stadt heilen
+# Schlafen statt Heilen, damit die Einheit nach dem Heilen nicht nach Befehlen fragt
+# isVictoryTest ruft doAutomateMerchant jede Runde, geheilt geht es dann weiter
+def _pushMerchantMove(pUnit, pNewCity):
+		if int(CvUtil.getScriptData(pUnit, ["autH"], 0)) and pUnit.isHurt() and pUnit.plot().isCity():
+				pGroup = pUnit.getGroup()
+				if pGroup.getActivityType() != ActivityTypes.ACTIVITY_SLEEP:
+						pGroup.pushMission(MissionTypes.MISSION_SLEEP, 0, 0, 0, False, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+						if pUnit.isHuman():
+								CyInterface().addMessage(pUnit.getOwner(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_ROUTE_HEAL", (pUnit.getName(), pUnit.plot().getPlotCity().getName())),
+												None, 2, pUnit.getButton(), ColorTypes(13), pUnit.getX(), pUnit.getY(), True, True)
+				return
+		pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pNewCity.getX(), pNewCity.getY(), 1, False, False, MissionAITypes.NO_MISSIONAI, pUnit.plot(), pUnit)
+
+
+# 7.22: Haendler am Ziel aufwecken, Route nur pausieren
+def doWakeMerchant(pUnit, pCity):
+		CvUtil.addScriptData(pUnit, "autA", 0)
+		CvUtil.removeScriptData(pUnit, "autS")
+		pUnit.getGroup().clearMissionQueue()
+		iPlayer = pUnit.getOwner()
+		if not pUnit.isHuman():
+				return
+		CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_ROUTE_WAKE", (pUnit.getName(), pCity.getName())),
+						None, 2, pUnit.getButton(), ColorTypes(13), pUnit.getX(), pUnit.getY(), True, True)
+		# Popup nur beim Besitzer, sonst doppelt in PB
+		if iPlayer != gc.getGame().getActivePlayer():
+				return
+		popupInfo = CyPopupInfo()
+		popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
+		popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_TRADE_ROUTE_WAKE", (pUnit.getName(), pCity.getName())))
+		popupInfo.setOnClickedPythonCallback("popupTradeRouteWake")
+		popupInfo.setData1(iPlayer)
+		popupInfo.setData2(pUnit.getID())
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_TRADE_ROUTE_CONTINUE", ()), "Art/Interface/Buttons/Trade/button_trade_auto_start.dds")
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_CREATE_TRADE_ROUTE", ()), "Art/Interface/Buttons/Trade/button_trade_auto_start.dds")
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_SCREEN_CONTINUE", ()), "Art/Interface/Buttons/Actions/Wake.dds")
+		popupInfo.setFlags(popupInfo.getNumPythonButtons()-1)
+		popupInfo.addPopup(iPlayer)
+
 
 # Weist der Einheit eine moeglichst kurze Handelsroute zu, die moeglichst so verlaeuft, dass an beiden Stationen ein Luxusgut eingeladen wird
 
@@ -1943,6 +2019,7 @@ def doUpdateCitiesWithSpecialBonus(iGameTurn):
 								if not loopCity.isNone() and loopCity.getOwner() == loopPlayer.getID():  # only valid cities
 										iTurn = CvUtil.getScriptData(loopCity, ["tst"], -1)
 										if iTurn != -1 and iTurn <= iGameTurn:
+												removeSpecialOrderVisibility(loopCity)
 												eBonus = CvUtil.getScriptData(loopCity, ["tsb"], -1)
 												CvUtil.removeScriptData(loopCity, "tsb")
 												CvUtil.removeScriptData(loopCity, "tst")
@@ -1957,7 +2034,39 @@ def doUpdateCitiesWithSpecialBonus(iGameTurn):
 																sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_1", (loopCity.getName(), gc.getBonusInfo(eBonus).getDescription()))
 																CyInterface().addMessage(iActivePlayer, True, 10, sMessage, None, 2, None, ColorTypes(13), 0, 0, False, False)
 																#CvUtil.pyPrint(sMessage)
+										elif iTurn != -1:
+												# 7.22 neu aufgedeckte Teams und Spielstaende aus 7.21
+												doSpecialOrderVisibility(loopCity)
 								(loopCity, pIter) = loopPlayer.nextCity(pIter, False)
+
+
+# 7.22 Stadt mit Sonderauftrag bleibt fuer menschliche Teams sichtbar, die sie schon aufgedeckt haben
+# tsv: Liste der Teams mit zusaetzlicher Sicht auf das Stadtfeld
+def doSpecialOrderVisibility(pCity):
+		pPlot = pCity.plot()
+		iCityTeam = pCity.getTeam()
+		lTeams = CvUtil.getScriptData(pCity, ["tsv"], [])
+		bChanged = False
+		for iTeam in range(gc.getMAX_CIV_TEAMS()):
+				if iTeam == iCityTeam or iTeam in lTeams:
+						continue
+				pTeam = gc.getTeam(iTeam)
+				if pTeam.isAlive() and pTeam.isHuman() and pPlot.isRevealed(iTeam, False):
+						pPlot.changeVisibilityCount(iTeam, 1, -1)
+						lTeams.append(iTeam)
+						bChanged = True
+		if bChanged:
+				CvUtil.addScriptData(pCity, "tsv", lTeams)
+
+
+def removeSpecialOrderVisibility(pCity):
+		lTeams = CvUtil.getScriptData(pCity, ["tsv"], [])
+		if not lTeams:
+				return
+		pPlot = pCity.plot()
+		for iTeam in lTeams:
+				pPlot.changeVisibilityCount(iTeam, -1, -1)
+		CvUtil.removeScriptData(pCity, "tsv")
 
 
 def addCityWithSpecialBonus(iGameTurn):
@@ -2011,6 +2120,7 @@ def addCityWithSpecialBonus(iGameTurn):
 						CvUtil.addScriptData(pCity, "tst", iGameTurn+iTurns)
 						eBonus = lNewBonus[CvUtil.myRandom(len(lNewBonus), "bonus addCityWithSpecialBonus")]
 						CvUtil.addScriptData(pCity, "tsb", eBonus)
+						doSpecialOrderVisibility(pCity)
 						iCityOwner = pCity.getOwner()
 						pPlayer = gc.getPlayer(iCityOwner)
 						pTeam = gc.getTeam(pPlayer.getTeam())
@@ -2035,6 +2145,7 @@ def _doCheckCitySpecialBonus(pUnit, pCity, eBonus):
 		eCityBonus = CvUtil.getScriptData(pCity, ["tsb"], -1)
 		if eCityBonus != -1 and eCityBonus == eBonus:
 				iCitiesSpecialBonus -= 1
+				removeSpecialOrderVisibility(pCity)
 				CvUtil.removeScriptData(pCity, "tsb")
 				CvUtil.removeScriptData(pCity, "tst")
 				iPlayer = pUnit.getOwner()

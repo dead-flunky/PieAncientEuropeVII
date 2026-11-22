@@ -574,6 +574,7 @@ int CvTeamAI::AI_calculatePlotWarValue(TeamTypes eTeam) const
 	FAssert(eTeam != getID());
 
 	int iValue = 0;
+	PlayerTypes eLeader = getLeaderID(); // 7.22 fehlende Rohstoffe doppelt
 
 	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 	{
@@ -589,7 +590,13 @@ int CvTeamAI::AI_calculatePlotWarValue(TeamTypes eTeam) const
 			BonusTypes eBonus = pLoopPlot->getBonusType(getID());
 			if (NO_BONUS != eBonus)
 			{
-				iValue += 40 * GC.getBonusInfo(eBonus).getAIObjective();
+				int iObjective = 40 * GC.getBonusInfo(eBonus).getAIObjective();
+				// 7.22 Rohstoff, der uns fehlt, ist doppelt so wichtig
+				if (iObjective > 0 && eLeader != NO_PLAYER && GET_PLAYER(eLeader).getNumAvailableBonuses(eBonus) == 0)
+				{
+					iObjective *= 2;
+				}
+				iValue += iObjective;
 			}
 		}
 	}
@@ -981,6 +988,12 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam) const
 		iValue /= 100;
 	}
 
+	// 7.22 Koalition, uebermaechtiges Reich ist ein lohnendes Ziel
+	if (AI_isHegemonThreat(eTeam))
+	{
+		iValue *= 2;
+	}
+
 	switch (AI_getAttitude(eTeam))
 	{
 	case ATTITUDE_FURIOUS:
@@ -1101,7 +1114,8 @@ int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 	    }
 
 		// if in financial trouble, warmongers will continue the fight to make more money
-		if (bAnyFinancialTrouble)
+		// 7.22 nicht bei Hunger, Unruhe oder Versorgungsnot
+		if (bAnyFinancialTrouble && !AI_isAnyMemberOverstretched())
 		{
 			switch (eWarPlan)
 			{
@@ -1195,6 +1209,13 @@ int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 		}
 	}
 
+	// 7.22 KI mit Hunger, Unruhe oder Versorgungsnot will eher Frieden
+	if (!isHuman() && AI_isAnyMemberOverstretched())
+	{
+		iValue *= 3;
+		iValue /= 2;
+	}
+
 	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
 
 	if (isHuman())
@@ -1205,6 +1226,197 @@ int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 	{
 		return iValue;
 	}
+}
+
+
+// 7.22 Koalition: eTeam hat mit Vasallen mindestens doppelt so viel Macht wie der Schnitt
+// der anderen unabhaengigen Teams und anderthalbmal so viel wie wir
+bool CvTeamAI::AI_isHegemonThreat(TeamTypes eTeam) const
+{
+	if (eTeam == NO_TEAM || eTeam == getID() || eTeam >= MAX_CIV_TEAMS)
+	{
+		return false;
+	}
+
+	const CvTeam& kTeam = GET_TEAM(eTeam);
+	if (!kTeam.isAlive() || kTeam.isBarbarian() || kTeam.isMinorCiv() || kTeam.isAVassal() || isVassal(eTeam))
+	{
+		return false;
+	}
+
+	int iTheirPower = kTeam.getPower(true);
+	if (iTheirPower * 2 < getPower(true) * 3)
+	{
+		return false;
+	}
+
+	int iOthersPower = 0;
+	int iOthersCount = 0;
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iI);
+		if (iI != eTeam && kLoopTeam.isAlive() && !kLoopTeam.isMinorCiv() && !kLoopTeam.isAVassal())
+		{
+			iOthersPower += kLoopTeam.getPower(true);
+			iOthersCount++;
+		}
+	}
+
+	if (iOthersCount < 2)
+	{
+		return false;
+	}
+
+	return (iTheirPower * iOthersCount >= iOthersPower * 2);
+}
+
+
+// 7.22 mindestens ein KI-Mitglied ist ueberlastet (CvPlayerAI::AI_isPAEOverstretched)
+bool CvTeamAI::AI_isAnyMemberOverstretched() const
+{
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == getID() && !kPlayer.isHuman() && kPlayer.AI_isPAEOverstretched())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+
+// 7.22 KI-Vasall will abfallen, ab 4 Punkten
+// Stimmung zum Hegemon, eigene Macht im Vergleich, Hegemon verliert Krieg oder ist ueberlastet,
+// Hegemon ist schlimmster Feind oder zu weit weg; dagegen: wir brauchen Schutz
+// Kapitulierte Vasallen koennen weiter nur nach canVassalRevolt kuendigen (CvDeal::isCancelable)
+bool CvTeamAI::AI_isVassalWantsFreedom(TeamTypes eMaster) const
+{
+	if (isHuman() || eMaster == NO_TEAM || eMaster == getID() || !isVassal(eMaster))
+	{
+		return false;
+	}
+
+	const CvTeamAI& kMaster = GET_TEAM(eMaster);
+	if (!kMaster.isAlive())
+	{
+		return false;
+	}
+
+	int iScore = 0;
+
+	switch (AI_getAttitude(eMaster))
+	{
+	case ATTITUDE_FURIOUS:
+		iScore += 3;
+		break;
+	case ATTITUDE_ANNOYED:
+		iScore += 2;
+		break;
+	case ATTITUDE_CAUTIOUS:
+		iScore += 1;
+		break;
+	case ATTITUDE_FRIENDLY:
+		iScore -= 1;
+		break;
+	default:
+		break;
+	}
+
+	if (AI_getWorstEnemy() == eMaster)
+	{
+		iScore += 2;
+	}
+
+	int iOurPower = getPower(true);
+	int iMasterPower = std::max(1, kMaster.getPower(false));
+	if (iOurPower * 100 >= iMasterPower * 80)
+	{
+		iScore += 2;
+	}
+	else if (iOurPower * 100 >= iMasterPower * 50)
+	{
+		iScore += 1;
+	}
+	else if (iOurPower * 100 < iMasterPower * 30)
+	{
+		iScore -= 1;
+	}
+
+	// Hegemon verliert einen Krieg
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI != getID() && iI != eMaster && GET_TEAM((TeamTypes)iI).isAlive() && kMaster.isAtWar((TeamTypes)iI))
+		{
+			if (GET_TEAM((TeamTypes)iI).AI_getWarSuccess(eMaster) > kMaster.AI_getWarSuccess((TeamTypes)iI) + GC.getDefineINT("WAR_SUCCESS_CITY_CAPTURING"))
+			{
+				iScore += 1;
+				break;
+			}
+		}
+	}
+
+	if (kMaster.AI_isAnyMemberOverstretched())
+	{
+		iScore += 1;
+	}
+
+	// Schutz nutzlos, Hegemon zu weit weg
+	if (!AI_hasCitiesInPrimaryArea(eMaster) && AI_calculateAdjacentLandPlots(eMaster) == 0)
+	{
+		iScore += 1;
+	}
+
+	// Wir brauchen Schutz: Feind im Krieg mit uns ist staerker als wir
+	// Gegner des Hegemons zaehlen nicht, zu denen koennen wir ueberlaufen
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI != getID() && iI != eMaster && GET_TEAM((TeamTypes)iI).isAlive() && isAtWar((TeamTypes)iI) && !kMaster.isAtWar((TeamTypes)iI))
+		{
+			if (GET_TEAM((TeamTypes)iI).getPower(true) > iOurPower)
+			{
+				iScore -= 2;
+				break;
+			}
+		}
+	}
+
+	return (iScore >= 4);
+}
+
+
+// 7.22 Aufstand beim Abfall: Hegemon verliert einen Krieg, wir haben mind. 80 % seiner Macht,
+// Stimmung veraergert oder wuetend, wir sind nicht ueberlastet
+bool CvTeamAI::AI_isVassalRevolt(TeamTypes eMaster) const
+{
+	if (isHuman() || eMaster == NO_TEAM || eMaster == getID() || !isVassal(eMaster))
+	{
+		return false;
+	}
+
+	const CvTeamAI& kMaster = GET_TEAM(eMaster);
+	if (!kMaster.isAlive() || AI_getAttitude(eMaster) > ATTITUDE_ANNOYED || AI_isAnyMemberOverstretched())
+	{
+		return false;
+	}
+
+	if (getPower(true) * 100 < std::max(1, kMaster.getPower(false)) * 80)
+	{
+		return false;
+	}
+
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		if (iI != getID() && iI != eMaster && GET_TEAM((TeamTypes)iI).isAlive() && kMaster.isAtWar((TeamTypes)iI))
+		{
+			if (GET_TEAM((TeamTypes)iI).AI_getWarSuccess(eMaster) > kMaster.AI_getWarSuccess((TeamTypes)iI) + GC.getDefineINT("WAR_SUCCESS_CITY_CAPTURING"))
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
 }
 
 
@@ -2301,6 +2513,19 @@ DenialTypes CvTeamAI::AI_defensivePactTrade(TeamTypes eTeam) const
 	}
 
 	eAttitude = AI_getAttitude(eTeam);
+
+	// 7.22 Koalition: gegen ein uebermaechtiges drittes Reich eine Stufe nachsichtiger
+	if (eAttitude < ATTITUDE_FRIENDLY)
+	{
+		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+		{
+			if (iI != eTeam && AI_isHegemonThreat((TeamTypes)iI) && isHasMet((TeamTypes)iI) && GET_TEAM(eTeam).isHasMet((TeamTypes)iI))
+			{
+				eAttitude = (AttitudeTypes)(eAttitude + 1);
+				break;
+			}
+		}
+	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -3497,6 +3722,7 @@ void CvTeamAI::AI_doWar()
 		bool bAggressive = GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI);
 		
 		int iFinancialTroubleCount = 0;
+		int iOverstretchedCount = 0; // 7.22
 		int iDaggerCount = 0;
 		int iGetBetterUnitsCount = 0;
 		bool bFinalWar = false;
@@ -3541,7 +3767,24 @@ void CvTeamAI::AI_doWar()
 					{
 						iFinancialTroubleCount++;
 					}
+
+					// 7.22 PAE-Last (Hunger, Unruhe, Versorgung, Metall)
+					if (GET_PLAYER((PlayerTypes)iI).AI_isPAEOverstretched())
+					{
+						iOverstretchedCount++;
+					}
 				}
+			}
+		}
+
+		// 7.22 Koalition: kaempft ein uebermaechtiges Reich schon, eher mitmachen
+		bool bHegemonAtWar = false;
+		for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
+		{
+			if (GET_TEAM((TeamTypes)iI).isAlive() && GET_TEAM((TeamTypes)iI).getAtWarCount(true) > 0 && isHasMet((TeamTypes)iI) && AI_isHegemonThreat((TeamTypes)iI))
+			{
+				bHegemonAtWar = true;
+				break;
 			}
 		}
 
@@ -3566,7 +3809,13 @@ void CvTeamAI::AI_doWar()
 	    
 	    iDogpileWarRand *= iNumMembers;
 	    iDogpileWarRand /= (iNumMembers + iNumVassals);
-	    
+
+		// 7.22 Koalition gegen ein uebermaechtiges Reich
+		if (bHegemonAtWar)
+		{
+			iDogpileWarRand = std::max(1, iDogpileWarRand / 2);
+		}
+
 	    int iWarRandThreshold = iHighUnitSpendingPercent * (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 4 : 2);
 	    iWarRandThreshold /= 3;
 	    iWarRandThreshold += GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 1 : 0;
@@ -3614,6 +3863,15 @@ void CvTeamAI::AI_doWar()
 			{
 				bFinancesProDogpileWar = true;
 			}
+		}
+
+		// 7.22 bei Hunger, Unruhe oder Versorgungsnot kein neuer Krieg, auch nicht ums Geld
+		if (iOverstretchedCount >= std::max(1, getNumMembers() / 2))
+		{
+			bFinancesOpposeWar = true;
+			bFinancesProMaxWar = false;
+			bFinancesProLimitedWar = false;
+			bFinancesProDogpileWar = false;
 		}
 		bool bFinancialProWar = (bFinancesProMaxWar || bFinancesProLimitedWar || bFinancesProDogpileWar);
 		

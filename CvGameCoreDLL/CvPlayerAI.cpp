@@ -412,7 +412,14 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	PAE_PROFILE_SCOPE("Spieler AI_doTurnUnitsPre"); // 7.19.2 Zeitmessung
 	PROFILE_FUNC();
 
-	AI_updateFoundValues();
+	// BTS: jede Runde
+	//AI_updateFoundValues();
+	// PAE 7.22: nur mit Siedler oder Siedler im Bau, sonst alle 3 Runden je Spieler versetzt.
+	// Die Siedler-Bauentscheidung braucht die Werte, darum nie ganz abschalten
+	if (getNumCities() == 0 || AI_totalUnitAIs(UNITAI_SETTLE) > 0 || (GC.getGameINLINE().getGameTurn() + getID()) % 3 == 0)
+	{
+		AI_updateFoundValues();
+	}
 
 	if (GC.getGameINLINE().getSorenRandNum(8, "AI Update Area Targets") == 0) // XXX personality???
 	{
@@ -2893,7 +2900,32 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 
 	if (pCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
 	{
-		iValue++;
+		iValue += 3; // 7.22 Hafen zaehlt mehr, vorher 1
+	}
+
+	// 7.22 Pass: mindestens zwei Berge daneben, Stadt sperrt den Weg
+	{
+		int iPeaks = 0;
+		int iOpenLand = 0;
+		for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		{
+			CvPlot* pAdjacentPlot = plotDirection(pCity->getX_INLINE(), pCity->getY_INLINE(), (DirectionTypes)iI);
+			if (pAdjacentPlot != NULL && !pAdjacentPlot->isWater())
+			{
+				if (pAdjacentPlot->isPeak())
+				{
+					iPeaks++;
+				}
+				else
+				{
+					iOpenLand++;
+				}
+			}
+		}
+		if (iPeaks >= 2 && iOpenLand >= 2)
+		{
+			iValue += 3;
+		}
 	}
 
 /************************************************************************************************/
@@ -2947,9 +2979,15 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 
 		if (pLoopPlot != NULL)
 		{
-			if (pLoopPlot->getBonusType(getTeam()) != NO_BONUS)
+			BonusTypes eLoopBonus = pLoopPlot->getBonusType(getTeam());
+			if (eLoopBonus != NO_BONUS)
 			{
 				iValue++;
+				// 7.22 Rohstoffgebiet: strategische Ressource (iAIObjective), fehlt sie uns, deutlich mehr
+				if (GC.getBonusInfo(eLoopBonus).getAIObjective() > 0)
+				{
+					iValue += (getNumAvailableBonuses(eLoopBonus) == 0) ? 5 : 1;
+				}
 			}
 
 			if (pLoopPlot->getOwnerINLINE() == getID())
@@ -3479,6 +3517,99 @@ bool CvPlayerAI::AI_isFinancialTrouble() const
 	}
 
 	return false;
+}
+
+
+// 7.22 PAE-Last, die gegen einen neuen Krieg spricht
+// Je ein Punkt: Hunger in einem Drittel der Staedte, Unruhe in einem Drittel,
+// Versorgung in einem Viertel ueberlastet (wie PAE_City.doUnitSupply), kein Metall ab Aera 1
+// Buergerkrieg zaehlt zwei Punkte, ab zwei Punkten ueberlastet
+bool CvPlayerAI::AI_isPAEOverstretched() const
+{
+	PAE_PROFILE_SCOPE("Spieler AI_isPAEOverstretched");
+
+	int iNumCities = getNumCities();
+	if (iNumCities <= 0 || isBarbarian() || isMinorCiv())
+	{
+		return false;
+	}
+
+	BuildingTypes eCivilWar = (BuildingTypes)PAE_INFO_TYPE("BUILDING_CIVIL_WAR");
+	int iHungry = 0;
+	int iUnrest = 0;
+	int iOverSupplied = 0;
+	int iScore = 0;
+	int iLoop;
+
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->foodDifference() < 0)
+		{
+			iHungry++;
+		}
+		if (pLoopCity->angryPopulation() > 0 || pLoopCity->isDisorder())
+		{
+			iUnrest++;
+		}
+		if (eCivilWar != NO_BUILDING && pLoopCity->getNumBuilding(eCivilWar) > 0)
+		{
+			iScore += 2;
+		}
+
+		int iCityUnits = 0;
+		CLLNode<IDInfo>* pUnitNode = pLoopCity->plot()->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pLoopCity->plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->isMilitaryHappiness())
+			{
+				iCityUnits++;
+			}
+		}
+		if (iCityUnits > std::max(5, pLoopCity->getYieldRate(YIELD_FOOD)))
+		{
+			iOverSupplied++;
+		}
+	}
+
+	if (iHungry * 3 >= iNumCities)
+	{
+		iScore++;
+	}
+	if (iUnrest * 3 >= iNumCities)
+	{
+		iScore++;
+	}
+	if (iOverSupplied * 4 >= iNumCities)
+	{
+		iScore++;
+	}
+
+	if (getCurrentEra() >= 1)
+	{
+		int aiMetals[4];
+		aiMetals[0] = PAE_INFO_TYPE("BONUS_COPPER");
+		aiMetals[1] = PAE_INFO_TYPE("BONUS_ZINN");
+		aiMetals[2] = PAE_INFO_TYPE("BONUS_BRONZE");
+		aiMetals[3] = PAE_INFO_TYPE("BONUS_IRON");
+		bool bMetal = false;
+		for (int iI = 0; iI < 4; iI++)
+		{
+			BonusTypes eMetal = (BonusTypes)aiMetals[iI];
+			if (eMetal != NO_BONUS && getNumAvailableBonuses(eMetal) > 0)
+			{
+				bMetal = true;
+				break;
+			}
+		}
+		if (!bMetal)
+		{
+			iScore++;
+		}
+	}
+
+	return (iScore >= 2);
 }
 
 
@@ -11721,6 +11852,7 @@ void CvPlayerAI::AI_doDiplo()
 					{
 						if (GET_PLAYER((PlayerTypes)iI).getTeam() != getTeam())
 						{
+							TeamTypes eRevoltMaster = NO_TEAM; // 7.22 Aufstand gegen den Ex-Hegemon nach dem Abfall
 							for(pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
 							{
 								if (pLoopDeal->isCancelable(getID()))
@@ -11769,6 +11901,19 @@ void CvPlayerAI::AI_doDiplo()
 														break;
 													}
 												}
+											}
+										}
+
+										// 7.22 KI-Vasall will frei sein (AI_isVassalWantsFreedom), nicht nur wenn BTS den Vertrag verweigern wuerde
+										// Zufall 1:4 je Runde, damit der Abfall nicht sofort kommt
+										if (!bCancelDeal && pLoopDeal->isVassalDeal()
+											&& ((pLoopDeal->getFirstPlayer() == getID() && pLoopDeal->getSecondPlayer() == (PlayerTypes)iI) || (pLoopDeal->getFirstPlayer() == (PlayerTypes)iI && pLoopDeal->getSecondPlayer() == getID()))
+											&& GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam())
+											&& GET_TEAM(getTeam()).AI_isVassalWantsFreedom(GET_PLAYER((PlayerTypes)iI).getTeam()))
+										{
+											if (GC.getGameINLINE().getSorenRandNum(4, "AI Vassal wants freedom") == 0)
+											{
+												bCancelDeal = true;
 											}
 										}
 
@@ -11827,10 +11972,35 @@ void CvPlayerAI::AI_doDiplo()
 												}
 											}
 
+											// 7.22 Aufstand: Bedingungen pruefen, solange wir noch Vasall sind, Krieg erst nach der Deal-Schleife
+											if (pLoopDeal->isVassalDeal() && GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam())
+												&& GET_TEAM(getTeam()).AI_isVassalRevolt(GET_PLAYER((PlayerTypes)iI).getTeam()))
+											{
+												eRevoltMaster = GET_PLAYER((PlayerTypes)iI).getTeam();
+											}
+
 											pLoopDeal->kill(); // XXX test this for AI...
 										}
 									}
 								}
+							}
+
+							// 7.22 Aufstand: Vasall ist frei und tritt auf der Seite des Gegners in den Krieg ein
+							if (eRevoltMaster != NO_TEAM && !GET_TEAM(getTeam()).isAVassal() && GET_TEAM(getTeam()).canDeclareWar(eRevoltMaster))
+							{
+								// erst Frieden mit den Kriegsgegnern des Ex-Hegemons, wir wechseln die Seite
+								// Vasallen dieser Gegner bekommen den Frieden ueber ihren Hegemon
+								for (int iRevoltTeam = 0; iRevoltTeam < MAX_CIV_TEAMS; iRevoltTeam++)
+								{
+									TeamTypes eRevoltTeam = (TeamTypes)iRevoltTeam;
+									if (eRevoltTeam != getTeam() && eRevoltTeam != eRevoltMaster && GET_TEAM(eRevoltTeam).isAlive() && !GET_TEAM(eRevoltTeam).isAVassal()
+										&& GET_TEAM(getTeam()).isAtWar(eRevoltTeam) && GET_TEAM(eRevoltMaster).isAtWar(eRevoltTeam)
+										&& GET_TEAM(getTeam()).canChangeWarPeace(eRevoltTeam))
+									{
+										GET_TEAM(getTeam()).makePeace(eRevoltTeam);
+									}
+								}
+								GET_TEAM(getTeam()).declareWar(eRevoltMaster, true, WARPLAN_DOGPILE);
 							}
 						}
 
@@ -11951,13 +12121,24 @@ void CvPlayerAI::AI_doDiplo()
 								FAssertMsg(!(GET_PLAYER((PlayerTypes)iI).isBarbarian()), "(GET_PLAYER((PlayerTypes)iI).isBarbarian()) did not return false as expected");
 								FAssertMsg(iI != getID(), "iI is not expected to be equal with getID()");
 
-								if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam()))
+								// 7.22 Vasallen schonen: in PAE fallen unzufriedene Vasallen ab (PAE_Vassal)
+								// KI-Vasall veraergert: kein Tribut, vorsichtig: nur strategische Ressourcen
+								AttitudeTypes eVassalAttitude = ATTITUDE_FRIENDLY;
+								if (!GET_PLAYER((PlayerTypes)iI).isHuman())
+								{
+									eVassalAttitude = GET_PLAYER((PlayerTypes)iI).AI_getAttitude(getID());
+								}
+								if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isVassal(getTeam()) && eVassalAttitude > ATTITUDE_ANNOYED)
 								{
 									iBestValue = 0;
 									eBestGiveBonus = NO_BONUS;
 
 									for (iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
 									{
+										if (eVassalAttitude == ATTITUDE_CAUTIOUS && GC.getBonusInfo((BonusTypes)iJ).getAIObjective() <= 0)
+										{
+											continue;
+										}
 										if (GET_PLAYER((PlayerTypes)iI).getNumTradeableBonuses((BonusTypes)iJ) > 0 && getNumAvailableBonuses((BonusTypes)iJ) == 0)
 										{
 											iValue = AI_bonusTradeVal((BonusTypes)iJ, (PlayerTypes)iI, 1);

@@ -28,6 +28,53 @@ if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_RAGING_BARBARIANS):
 		bRageBarbs = True
 
 
+# 7.22: Barbaren-Einheit nur, wenn die Ressourcen im Umkreis von 3 Feldern liegen oder eine Barbarenstadt sie hat
+# Bronze und Schmiedeeisen liegen nie auf der Karte: fuer Barbaren reicht Kupfer bzw. Eisen
+def isBonusNear(pPlot, iBonus):
+		if isRawBonusNear(pPlot, iBonus):
+				return True
+		if iBonus == gc.getInfoTypeForString("BONUS_BRONZE"):
+				return isRawBonusNear(pPlot, gc.getInfoTypeForString("BONUS_COPPER"))
+		if iBonus == gc.getInfoTypeForString("BONUS_IRON2"):
+				return isRawBonusNear(pPlot, gc.getInfoTypeForString("BONUS_IRON"))
+		return False
+
+
+def isRawBonusNear(pPlot, iBonus):
+		if iBonus == -1:
+				return False
+		if gc.getPlayer(gc.getBARBARIAN_PLAYER()).getNumAvailableBonuses(iBonus) > 0:
+				return True
+		for iDX in range(-3, 4):
+				for iDY in range(-3, 4):
+						loopPlot = plotXY(pPlot.getX(), pPlot.getY(), iDX, iDY)
+						if loopPlot is not None and not loopPlot.isNone() and loopPlot.getBonusType(-1) == iBonus:
+								return True
+		return False
+
+
+def canBarbTrainHere(iUnit, pPlot):
+		if iUnit == -1 or not gc.getPlayer(gc.getBARBARIAN_PLAYER()).canTrain(iUnit, 0, 0):
+				return False
+		return isBonusNearUnit(iUnit, pPlot)
+
+
+def isBonusNearUnit(iUnit, pPlot):
+		if iUnit == -1:
+				return False
+		kUnit = gc.getUnitInfo(iUnit)
+		if kUnit.getPrereqAndBonus() != -1 and not isBonusNear(pPlot, kUnit.getPrereqAndBonus()):
+				return False
+		bRequires = False
+		for i in range(gc.getNUM_UNIT_PREREQ_OR_BONUSES()):
+				iBonus = kUnit.getPrereqOrBonuses(i)
+				if iBonus != -1:
+						bRequires = True
+						if isBonusNear(pPlot, iBonus):
+								return True
+		return not bRequires
+
+
 # leere Festung mit barbarischen Einheiten belegen
 def setFortDefence(pPlot):
 		# inits
@@ -50,8 +97,9 @@ def setFortDefence(pPlot):
 				gc.getInfoTypeForString("UNIT_LIGHT_ARCHER")
 		]
 		iUnit = -1
-		for iUnit in lTempUnit:
-				if iUnit != -1 and pBarbPlayer.canTrain(iUnit, 0, 0):
+		for iTempUnit in lTempUnit:
+				if canBarbTrainHere(iTempUnit, pPlot):
+						iUnit = iTempUnit
 						break
 		if iUnit != -1:
 				# Einheit setzen / NO_UNITAI vs UNITAI_CITY_DEFENSE
@@ -90,12 +138,10 @@ def createBarbUnit(pPlot):
 				gc.getInfoTypeForString("UNIT_ARCHER"),
 				gc.getInfoTypeForString("UNIT_LIGHT_ARCHER")
 		]
-		iUnit = -1
 		for iUnit in lTempUnit:
-				if pBarbPlayer.canTrain(iUnit, 0, 0):
+				if canBarbTrainHere(iUnit, pPlot):
+						lUnits.append(iUnit)
 						break
-		if iUnit != -1:
-				lUnits.append(iUnit)
 
 		# Speer
 		lTempUnit = [
@@ -103,7 +149,7 @@ def createBarbUnit(pPlot):
 				gc.getInfoTypeForString("UNIT_LIGHT_SPEARMAN")
 		]
 		for iUnit in lTempUnit:
-				if pBarbPlayer.canTrain(iUnit, 0, 0):
+				if canBarbTrainHere(iUnit, pPlot):
 						lUnits.append(iUnit)
 						break
 
@@ -115,7 +161,7 @@ def createBarbUnit(pPlot):
 				gc.getInfoTypeForString("UNIT_AXEWARRIOR")
 		]
 		for iUnit in lTempUnit:
-				if pBarbPlayer.canTrain(iUnit, 0, 0):
+				if canBarbTrainHere(iUnit, pPlot):
 						lUnits.append(iUnit)
 						break
 
@@ -127,7 +173,7 @@ def createBarbUnit(pPlot):
 				gc.getInfoTypeForString("UNIT_KURZSCHWERT")
 		]
 		for iUnit in lTempUnit:
-				if pBarbPlayer.canTrain(iUnit, 0, 0):
+				if canBarbTrainHere(iUnit, pPlot):
 						lUnits.append(iUnit)
 						break
 
@@ -137,14 +183,14 @@ def createBarbUnit(pPlot):
 				gc.getInfoTypeForString("UNIT_HORSEMAN")
 		]
 		for iUnit in lTempUnit:
-				if pBarbPlayer.canTrain(iUnit, 0, 0):
+				if canBarbTrainHere(iUnit, pPlot):
 						lUnits.append(iUnit)
 						break
 		iUnit = gc.getInfoTypeForString("UNIT_HORSE_ARCHER")
-		if pBarbPlayer.canTrain(iUnit, 0, 0):
+		if canBarbTrainHere(iUnit, pPlot):
 				lUnits.append(iUnit)
 		iUnit = gc.getInfoTypeForString("UNIT_CLIBANARII")
-		if pBarbPlayer.canTrain(iUnit, 0, 0):
+		if canBarbTrainHere(iUnit, pPlot):
 				lUnits.append(iUnit)
 
 		lUnitAIs = [UnitAITypes.UNITAI_ATTACK, UnitAITypes.UNITAI_PILLAGE, UnitAITypes.UNITAI_ATTACK_CITY_LEMMING]
@@ -162,6 +208,11 @@ def createBarbUnit(pPlot):
 						lUnits.append(gc.getInfoTypeForString("UNIT_SPEARMAN"))
 				elif gc.getGame().getCurrentEra() > 0:
 						lUnits.append(gc.getInfoTypeForString("UNIT_LIGHT_SPEARMAN"))
+				# 7.22: auch hier nur mit Ressourcen in der Naehe, sonst keine Einheit
+				lUnits = [iUnit for iUnit in lUnits if isBonusNearUnit(iUnit, pPlot)]
+				iAnzUnits = len(lUnits)
+				if iAnzUnits == 0:
+						return
 
 		# Einheit setzen
 		bAILemming = False

@@ -106,7 +106,7 @@
 				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
 			<iAITradeModifier>5</iAITradeModifier>
-			<iAIObjective>0</iAIObjective>
+			<iAIObjective>1</iAIObjective>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>2</iPlacementOrder>
@@ -537,7 +537,7 @@
 				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
 			<iAITradeModifier>8</iAITradeModifier>
-			<iAIObjective>0</iAIObjective>
+			<iAIObjective>1</iAIObjective>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>2</iPlacementOrder>
@@ -668,7 +668,7 @@
 				<iYieldChange>0</iYieldChange>
 			</YieldChanges>
 			<iAITradeModifier>5</iAITradeModifier>
-			<iAIObjective>0</iAIObjective>
+			<iAIObjective>1</iAIObjective>
 			<iHealth>0</iHealth>
 			<iHappiness>0</iHappiness>
 			<iPlacementOrder>0</iPlacementOrder>

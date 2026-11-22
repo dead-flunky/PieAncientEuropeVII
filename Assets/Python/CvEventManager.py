@@ -97,6 +97,7 @@ import PAE_Disasters
 import PAE_Turn_Features
 import PAE_RenameCIVs
 import PAE_FreeLeader
+import PAE_StartBonus
 import PAE_Lists as L
 
 # Flunky: Scenario files
@@ -2029,6 +2030,12 @@ class CvEventManager:
 								# Next step: choose civ 2 => city 2 => bonus 2
 								PAE_Trade.doPopupAutomatedTradeRoute(pUnit, 4, -1, -1)
 						else:
+								# 7.22: -2 = keine Ware, am Ziel aufwachen
+								if eBonus == -2:
+										eBonus = -1
+										CvUtil.addScriptData(pUnit, "autW", 1)
+								else:
+										CvUtil.removeScriptData(pUnit, "autW")
 								CvUtil.addScriptData(pUnit, "autB2", eBonus)
 								# Start trade route
 								CvUtil.addScriptData(pUnit, "autA", 1)
@@ -2321,7 +2328,28 @@ class CvEventManager:
 				elif iData1 == 778:
 						PAE_Disasters.doWonderRuinsChoice(iData4, iData2, iData3, iData5)
 
-				# ab 779 ist frei
+				# 7.22 Haendler-Autoroute: 779, iAction, -1, iPlayer, iUnitID
+				# iAction 0 = am Ziel aufwachen umschalten, 1 = gespeicherte Route fortsetzen, 2 = zuerst heilen umschalten
+				elif iData1 == 779:
+						pUnit = gc.getPlayer(iData4).getUnit(iData5)
+						if pUnit is not None and not pUnit.isNone():
+								if iData2 == 0:
+										if int(CvUtil.getScriptData(pUnit, ["autW"], 0)):
+												CvUtil.removeScriptData(pUnit, "autW")
+										else:
+												CvUtil.addScriptData(pUnit, "autW", 1)
+								elif iData2 == 2:
+										if int(CvUtil.getScriptData(pUnit, ["autH"], 0)):
+												CvUtil.removeScriptData(pUnit, "autH")
+										else:
+												CvUtil.addScriptData(pUnit, "autH", 1)
+								elif iData2 == 1:
+										if CvUtil.getScriptData(pUnit, ["autX1"], -1) != -1 and CvUtil.getScriptData(pUnit, ["autX2"], -1) != -1:
+												CvUtil.removeScriptData(pUnit, "autS")
+												CvUtil.addScriptData(pUnit, "autA", 1)
+												PAE_Trade.doAutomateMerchant(pUnit)
+
+				# ab 780 ist frei
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -2568,6 +2596,8 @@ class CvEventManager:
 				# Tiefsee setzen
 				if sScenarioName == "":
 						PAE_Turn_Features.doPlaceDeepOcean()
+						# PAE 7.22: Kupfer, Zinn oder Blei, Eisen und Nahrung beim Start
+						PAE_StartBonus.doStartBonus()
 
 				# 22.08.2026: No goody huts (even in scenarios)
 				if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_GOODY_HUTS):
@@ -4853,9 +4883,14 @@ class CvEventManager:
 							if iImprovement != gc.getInfoTypeForString("IMPROVEMENT_FISHING_BOATS"):
 									PAE_Sklaven.doCheckSlavesAfterPillage(pUnit, pPlot)
 
-							# Handelsposten/Forts: Plot-ScriptData leeren
-							if iImprovement in L.LImprFortShort:
+							# Handelsposten: Plot-ScriptData leeren
+							# 7.22: nur noch Handelsposten, Forts setzen p nicht mehr
+							if iImprovement == gc.getInfoTypeForString("IMPROVEMENT_HANDELSPOSTEN"):
 									CvUtil.removeScriptData(pPlot, "p")
+
+							# 7.22: gepluenderte Stadtruine bringt einen Goldkarren
+							if iImprovement == gc.getInfoTypeForString("IMPROVEMENT_CITY_RUINS"):
+									CvUtil.spawnUnit(L.UNIT_GOLDKARREN, pPlot, gc.getPlayer(iPlayer))
 
 							# Unit soll sich nachher nicht mehr fortbewegen koennen
 							pUnit.finishMoves()
@@ -5635,6 +5670,8 @@ class CvEventManager:
 				city = argsList[0]
 				player = PyPlayer(city.getOwner())
 				PAE_City.doCheckGlobalTraitBuildings(city.getOwner())
+				# 7.22 Sicht auf Stadt mit Sonderauftrag zuruecknehmen, ScriptData geht mit der Stadt verloren
+				PAE_Trade.removeSpecialOrderVisibility(city)
 				if not self.__LOG_CITYLOST:
 						return
 				CvUtil.pyPrint('City %s was lost by Player %d Civilization %s' % (city.getName(), player.getID(), player.getCivilizationName()))

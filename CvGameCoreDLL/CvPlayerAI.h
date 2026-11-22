@@ -88,6 +88,7 @@ public:
 
 	bool AI_avoidScience() const;
 	bool AI_isFinancialTrouble() const;
+	bool AI_isPAEOverstretched() const; // 7.22 Hunger, Unruhe, Versorgung, Metall
 	int AI_goldTarget() const;
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bIgnoreCost = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;

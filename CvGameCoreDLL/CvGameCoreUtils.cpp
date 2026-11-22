@@ -2467,3 +2467,322 @@ void paeProfileDump(int iGameTurn)
 	s_iPAELastDump = t.QuadPart;
 }
 #endif
+
+// 7.22: Lead From Behind by UncutDragon aus PAE VI, schnelle Siegchance per Tabelle
+typedef std::vector<int> LFBoddsAttOdds;
+typedef std::vector<LFBoddsAttOdds> LFBoddsDefRounds;
+typedef std::vector<LFBoddsDefRounds> LFBoddsAttRounds;
+typedef std::vector<LFBoddsAttRounds> LFBoddsFirstStrike;
+int LFBlookupCombatOdds(int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds);
+int LFBlookupCombatOdds(LFBoddsFirstStrike* pOdds, int iFSIndex, int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds);
+int LFBlookupCombatOdds(LFBoddsAttOdds* pOdds, int iOddsIndex, int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds);
+int LFBcalculateCombatOdds(int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds);
+
+const int LFB_ODDS_INTERVAL_SIZE = 16;
+const int LFB_ODDS_EXTRA_ACCURACY = 32;
+LFBoddsFirstStrike pOddsCacheFSPos;
+LFBoddsFirstStrike pOddsCacheFSNeg;
+
+// gets the combat odds using precomputed attacker/defender values instead of unit pointers
+int LFBgetCombatOdds(int iAttackerLowFS,	int iAttackerHighFS, int iDefenderLowFS, int iDefenderHighFS, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds)
+{
+	const int iDieSides = GC.getDefineINT("COMBAT_DIE_SIDES");
+	int iDefenderOdds;
+	bool bFlip = false;
+	int iFirstStrikes;
+	int iI;
+	int iJ;
+	int iOdds = 0;
+
+	// Essentially, this means we're attacking with a seige engine and the defender is already at or below the max combat limit
+	// We're not allowed to attack regardless, since we can't do any damage - just return 100%
+	if (iNeededRoundsAttacker == 0)
+		return 1000;
+	// Because the best defender code calls us from the defender's perspective, we also need to check 'defender' rounds zero
+	if (iNeededRoundsDefender == 0)
+		return 0;
+
+	// If attacker has better than even chance to hit, we just flip it and calculate defender's chance to win
+	// This reduces how much we cache considerably (by half just from the fact we're only dealing with half the odds
+	// - but additionally, iNeededRounds'Defender' is guaranteed to stay low - at most 5 with standard settings).
+	iDefenderOdds = iDieSides - iAttackerOdds;	
+	if (iAttackerOdds > iDefenderOdds)
+		bFlip = true;
+
+	// This is basically the two outside loops at the end of the standard getCombatOdds
+	// We just call our cache lookup in the middle (flipped if necessary) instead of the actual computation
+	for (iI = iAttackerLowFS; iI < iAttackerHighFS + 1; iI++)
+	{
+		for (iJ = iDefenderLowFS; iJ < iDefenderHighFS + 1; iJ++)
+		{
+			iFirstStrikes = iI - iJ;
+			if (bFlip)
+				iOdds += LFBlookupCombatOdds(-iFirstStrikes, iNeededRoundsDefender, iNeededRoundsAttacker, iDefenderOdds);
+			else
+				iOdds += LFBlookupCombatOdds(iFirstStrikes, iNeededRoundsAttacker, iNeededRoundsDefender, iAttackerOdds);
+		}
+	}
+
+	// Odds are a straight average of all the FS combinations (since all are equally possible)
+	iOdds /= ((iAttackerHighFS - iAttackerLowFS + 1) * (iDefenderHighFS - iDefenderLowFS + 1));
+
+	// Now that we have the final odds, we can remove the extra accuracy, rounding off
+	iOdds = (iOdds + (LFB_ODDS_EXTRA_ACCURACY/2)) / LFB_ODDS_EXTRA_ACCURACY;
+
+	// If we flipped the perspective in the computation/lookup, need to flip it back now
+	if (bFlip)
+		iOdds = 1000 - iOdds;
+
+	return iOdds;
+}
+
+// lookup the combat odds in the cache for a specific sub-result
+int LFBlookupCombatOdds(int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds)
+{
+	int iOdds = 0;
+
+	// We actually maintain two caches - one for positive first strikes (plus zero), and one for negative
+	// This just makes the indices (and growing the array as needed) easy
+	if (iFirstStrikes < 0)
+		iOdds = LFBlookupCombatOdds(&pOddsCacheFSNeg, (-iFirstStrikes)-1, iFirstStrikes, iNeededRoundsAttacker, iNeededRoundsDefender, iAttackerOdds);
+	else
+		iOdds = LFBlookupCombatOdds(&pOddsCacheFSPos, iFirstStrikes, iFirstStrikes, iNeededRoundsAttacker, iNeededRoundsDefender, iAttackerOdds);
+
+	return iOdds;
+}
+
+int LFBlookupCombatOdds(LFBoddsFirstStrike* pOdds, int iFSIndex, int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds)
+{
+	// Grow the arrays as needed
+	// First dimension is the first strikes
+	int iInsert = iFSIndex - (int)(*pOdds).size() + 1;
+	if (iInsert > 0)
+	{
+		LFBoddsAttRounds pAdd;
+		(*pOdds).insert((*pOdds).end(), iInsert, pAdd);
+	}
+
+	// Second dimension is the attacker rounds (starting at 1)
+	LFBoddsAttRounds* pAttRounds = &((*pOdds)[iFSIndex]);
+	iInsert = iNeededRoundsAttacker - (int)(*pAttRounds).size();
+	if (iInsert > 0)
+	{
+		LFBoddsDefRounds pAdd;
+		(*pAttRounds).insert((*pAttRounds).end(), iInsert, pAdd);
+	}
+
+	// Third dimension is the defender rounds (starting at 1)
+	LFBoddsDefRounds* pDefRounds = &((*pAttRounds)[iNeededRoundsAttacker-1]);
+	iInsert = iNeededRoundsDefender - (int)(*pDefRounds).size();
+	if (iInsert > 0)
+	{
+		LFBoddsAttOdds pAdd;
+		(*pDefRounds).insert((*pDefRounds).end(), iInsert, pAdd);
+	}
+
+	// Fourth (last) dimension is the odds index (odds/16)
+	LFBoddsAttOdds* pAttOdds = &((*pDefRounds)[iNeededRoundsDefender-1]);
+
+	// Round down to the nearest interval
+	int iMinOddsIndex = iAttackerOdds / LFB_ODDS_INTERVAL_SIZE;
+	int iMinOddsValue = iMinOddsIndex * LFB_ODDS_INTERVAL_SIZE;
+
+	// Lookup the odds for the rounded down value
+	int iOdds = LFBlookupCombatOdds(pAttOdds, iMinOddsIndex, iFirstStrikes, iNeededRoundsAttacker, iNeededRoundsDefender, iMinOddsValue);
+
+	// If we happened to hit an interval exactly, we're done
+	if (iMinOddsValue < iAttackerOdds)
+	{
+		// 'Round up' to the nearest interval - we don't actually need to compute it, we know
+		// it's one more than the rounded down interval
+		int iMaxOddsIndex = iMinOddsIndex+1;
+		int iMaxOddsValue = iMinOddsValue+LFB_ODDS_INTERVAL_SIZE;
+
+		// Lookup the odds for the rounded up value
+		int iMaxOdds = LFBlookupCombatOdds(pAttOdds, iMaxOddsIndex, iFirstStrikes, iNeededRoundsAttacker, iNeededRoundsDefender, iMaxOddsValue);
+		
+		// Do a simple weighted average on the two odds
+		//iOdds += (((iAttackerOdds - iMinOddsValue) * (iMaxOdds - iOdds)) / LFB_ODDS_INTERVAL_SIZE);
+		iOdds += ((iAttackerOdds - iMinOddsValue) * (iMaxOdds - iOdds) + LFB_ODDS_INTERVAL_SIZE/2) / LFB_ODDS_INTERVAL_SIZE; // K-Mod. (rounded rather than truncated)
+	}
+
+	return iOdds;
+}
+
+int LFBlookupCombatOdds(LFBoddsAttOdds* pOdds, int iOddsIndex, int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds)
+{
+	int iNotComputed = -1;
+
+	// Index 0 -> AttackerOdds 0 -> no chance to win
+	if (iOddsIndex == 0)
+		return 0;
+
+	// We don't store all possible indices, just what we need/use
+	// So use position 0 to keep track of what index we start with
+	int iFirstIndex = iOddsIndex;
+	if ((*pOdds).size() == 0)
+		(*pOdds).push_back(iFirstIndex);
+	else
+		iFirstIndex = (*pOdds)[0];
+
+	int iRealIndex = iOddsIndex - iFirstIndex + 1;
+
+	// Index is before the start of our array
+	int iInsert = -iRealIndex+1;
+	if (iInsert > 0)
+	{
+		(*pOdds).insert((*pOdds).begin()+1, iInsert, iNotComputed);
+		iFirstIndex -= iInsert;
+		iRealIndex = 1;
+		(*pOdds)[0] = iFirstIndex;
+	}
+
+	// Index is past the end of our array
+	iInsert = iRealIndex - (int)(*pOdds).size() + 1;
+	if (iInsert > 0)
+		(*pOdds).insert((*pOdds).end(), iInsert, iNotComputed);
+
+	// Retrieve the odds from the array
+	int iOdds = (*pOdds)[iRealIndex];
+
+	// Odds aren't cached yet - need to actually calculate them
+	if (iOdds == iNotComputed)
+	{
+		iOdds = LFBcalculateCombatOdds(iFirstStrikes, iNeededRoundsAttacker, iNeededRoundsDefender, iAttackerOdds);
+		(*pOdds)[iRealIndex] = iOdds;
+	}
+
+	return iOdds;
+}
+
+// Perform the actual odds calculation (basically identical to the default algorithm, except that we retain a little more accuracy)
+int LFBcalculateCombatOdds(int iFirstStrikes, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds)
+{
+	const int iDieSides = GC.getDefineINT("COMBAT_DIE_SIDES");
+	float fOddsEvent;
+	float fOddsAfterEvent;
+	int iMaxRounds = iNeededRoundsAttacker + iNeededRoundsDefender - 1;
+	int iOdds = 0;
+	int iI3;
+	int iI4;
+
+	// This part is basically the inside of the outer two loops at the end of the standard getCombatOdds
+	if (iFirstStrikes > 0)
+	{
+		// Attacker gets more or equal first strikes than defender
+
+		// For every possible first strike getting hit, calculate both
+		// the chance of that event happening, as well as the rest of 
+		// the chance assuming the event has happened. Multiply these 
+		// together to get the total chance (Bayes rule). 
+		// iI3 counts the number of successful first strikes
+		//////
+
+		for (iI3 = 0; iI3 < (iFirstStrikes + 1); iI3++)
+		{
+			// event: iI3 first strikes hit the defender
+
+			// calculate chance of iI3 first strikes hitting: fOddsEvent
+			// f(k;n,p)=C(n,k)*(p^k)*((1-p)^(n-k)) 
+			// this needs to be in floating point math
+			//////
+
+			fOddsEvent = ((float)getBinomialCoefficient(iFirstStrikes, iI3)) * std::pow((((float)iAttackerOdds) / iDieSides), iI3) * std::pow((1.0f - (((float)iAttackerOdds) / iDieSides)), (iFirstStrikes - iI3));
+
+			// calculate chance assuming iI3 first strike hits: fOddsAfterEvent
+			//////
+
+			if (iI3 >= iNeededRoundsAttacker)
+			{
+				fOddsAfterEvent = 1;
+			}
+			else
+			{
+				fOddsAfterEvent = 0;
+
+				// odds for _at_least_ (iNeededRoundsAttacker - iI3) (the remaining hits 
+				// the attacker needs to make) out of (iMaxRounds - iI3) (the left over 
+				// rounds) is the sum of each _exact_ draw
+				//////
+
+				for (iI4 = (iNeededRoundsAttacker - iI3); iI4 < (iMaxRounds - iI3 + 1); iI4++)
+				{
+					// odds of exactly iI4 out of (iMaxRounds - iI3) draws.
+					// f(k;n,p)=C(n,k)*(p^k)*((1-p)^(n-k)) 
+					// this needs to be in floating point math
+					//////
+
+					fOddsAfterEvent += ((float)getBinomialCoefficient((iMaxRounds - iI3), iI4)) * std::pow((((float)iAttackerOdds) / iDieSides), iI4) * std::pow((1.0f - (((float)iAttackerOdds) / iDieSides)), ((iMaxRounds - iI3) - iI4));
+				}
+			}
+
+			// Multiply these together, round them properly, and add 
+			// the result to the total iOdds
+			//////
+
+			iOdds += ((int)((1000.0 * fOddsEvent * fOddsAfterEvent * (float)LFB_ODDS_EXTRA_ACCURACY) + 0.5));
+		}
+	}
+	else // (iI < iJ)
+	{
+		// Attacker gets less first strikes than defender
+		int iDefenderOdds = iDieSides - iAttackerOdds;
+		iFirstStrikes *= -1;
+
+		// For every possible first strike getting hit, calculate both
+		// the chance of that event happening, as well as the rest of 
+		// the chance assuming the event has happened. Multiply these 
+		// together to get the total chance (Bayes rule). 
+		// iI3 counts the number of successful first strikes
+		//////
+
+		for (iI3 = 0; iI3 < (iFirstStrikes + 1); iI3++)
+		{
+			// event: iI3 first strikes hit the defender
+
+			// First of all, check if the attacker is still alive.
+			// Otherwise, no further calculations need to occur 
+			/////
+
+			if (iI3 < iNeededRoundsDefender)
+			{
+				// calculate chance of iI3 first strikes hitting: fOddsEvent
+				// f(k;n,p)=C(n,k)*(p^k)*((1-p)^(n-k)) 
+				// this needs to be in floating point math
+				//////
+
+				fOddsEvent = ((float)getBinomialCoefficient(iFirstStrikes, iI3)) * std::pow((((float)iDefenderOdds) / iDieSides), iI3) * std::pow((1.0f - (((float)iDefenderOdds) / iDieSides)), (iFirstStrikes - iI3));
+
+				// calculate chance assuming iI3 first strike hits: fOddsAfterEvent
+				//////
+
+				fOddsAfterEvent = 0;
+
+				// odds for _at_least_ iNeededRoundsAttacker (the remaining hits 
+				// the attacker needs to make) out of (iMaxRounds - iI3) (the left over 
+				// rounds) is the sum of each _exact_ draw
+				//////
+
+				for (iI4 = iNeededRoundsAttacker; iI4 < (iMaxRounds - iI3 + 1); iI4++)
+				{
+
+					// odds of exactly iI4 out of (iMaxRounds - iI3) draws.
+					// f(k;n,p)=C(n,k)*(p^k)*((1-p)^(n-k)) 
+					// this needs to be in floating point math
+					//////
+
+					fOddsAfterEvent += ((float)getBinomialCoefficient((iMaxRounds - iI3), iI4)) * std::pow((((float)iAttackerOdds) / iDieSides), iI4) * std::pow((1.0f - (((float)iAttackerOdds) / iDieSides)), ((iMaxRounds - iI3) - iI4));
+				}
+
+				// Multiply these together, round them properly, and add 
+				// the result to the total iOdds
+				//////
+
+				iOdds += ((int)((1000.0 * fOddsEvent * fOddsAfterEvent * (float)LFB_ODDS_EXTRA_ACCURACY)+0.5));
+			}
+		}				
+	}
+
+	return iOdds;
+}
+// lfb end

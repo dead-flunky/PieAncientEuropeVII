@@ -445,13 +445,14 @@ class CvGameUtils:
 													#loopCity = pHeadSelectedUnit.plot().getWorkingCity()
 													if not loopCity.isNone() and loopCity.getOwner() == iPlayer:
 														bShip = pHeadSelectedUnit.getDomainType() == DomainTypes.DOMAIN_SEA
+														lGreenPlots = []
 														for iI in range(gc.getNUM_CITY_PLOTS()):
 															pLoopPlot = loopCity.getCityIndexPlot(iI)
 															if pLoopPlot is not None and not pLoopPlot.isNone():
 																if bShip and not pLoopPlot.isWater():
 																	continue
 																if PAE_Cultivation._isBonusCultivationChance(iPlayer, pLoopPlot, eBonus, False, loopCity):
-																	CyEngine().addColoredPlotAlt(pLoopPlot.getX(), pLoopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_TECH_GREEN", 1)
+																	lGreenPlots.append(pLoopPlot)
 																elif eBonus not in L.LBonusPlantation:
 																	lPlots = PAE_Cultivation.getCityCultivatedPlots(loopCity, eBonus)
 																	for p in lPlots:
@@ -460,6 +461,11 @@ class CvGameUtils:
 																			CyEngine().addColoredPlotAlt(p.getX(), p.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_YIELD_FOOD", 1)
 																		else:
 																			CyEngine().addColoredPlotAlt(p.getX(), p.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_PLAYER_PALE_RED", 1)
+														# PAE 7.22: Stadtfeld nur wenn einziger moeglicher Plot
+														for pLoopPlot in lGreenPlots:
+															if pLoopPlot.isCity() and len(lGreenPlots) > 1:
+																continue
+															CyEngine().addColoredPlotAlt(pLoopPlot.getX(), pLoopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_TECH_GREEN", 1)
 														#pBestPlot = PAE_Cultivation.AI_bestCultivation(loopCity, 0, eBonus)
 														# if pBestPlot:
 														#    CyEngine().addColoredPlotAlt(pBestPlot.getX(), pBestPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_HIGHLIGHT_TEXT", 1.0)
@@ -733,6 +739,9 @@ class CvGameUtils:
 										for p in lPlots:
 												if p:
 													if p.isCity():
+														# PAE 7.22: Stadtfeld nur wenn einziger moeglicher Plot
+														if len(lPlots) > 1:
+															continue
 														CyEngine().addColoredPlotAlt(p.getX(), p.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_WHITE", 1)
 													else:
 														CyEngine().addColoredPlotAlt(p.getX(), p.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_HIGHLIGHT_TEXT", 1)
@@ -3845,6 +3854,11 @@ class CvGameUtils:
 								return CyTranslator().getText("TXT_KEY_CREATE_TRADE_ROUTE", ())
 						elif iData1 == 748:
 								return CyTranslator().getText("TXT_KEY_CANCEL_TRADE_ROUTE", ())
+						# 7.22: Handelsrouten-Uebersicht, am Ziel aufwachen
+						elif iData1 == 779:
+								return CyTranslator().getText("TXT_KEY_TRADE_ROUTE_WAKE_HELP", ())
+						elif iData1 == 780:
+								return CyTranslator().getText("TXT_KEY_TRADE_ROUTE_HEAL_HELP", ())
 						# -------------------------------------
 						# Allgemeine Infos (aktionslose Buttons)
 						elif iData1 == 749:
@@ -4136,6 +4150,11 @@ class CvGameUtils:
 						# CITY_TAB replacements
 						elif iData1 == 88000:
 								return gc.getCityTabInfo(iData2).getDescription()
+						# PAE 7.22: Sortier-Symbole der Gebaeudeliste
+						elif iData1 == 88001:
+								import CvScreensInterface
+								lChars = CvScreensInterface.mainInterface.getBuildingSortChars()
+								return CyTranslator().getText("TXT_KEY_PAE_BUILDING_SORT", (u"%c" % lChars[iData2],))
 
 				elif eWidgetType == WidgetTypes.WIDGET_HELP_PROMOTION:
 						if iData2 == 718 and iData1 == -1:

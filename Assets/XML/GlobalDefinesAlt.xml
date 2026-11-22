@@ -75,4 +75,9 @@
 		<DefineName>PAE_VICTORY_CUT_TURNS</DefineName>
 		<iDefineIntVal>10</iDefineIntVal>
 	</Define>
+	<Define>
+		<!-- 7.22 Python-Aufrufe in CvCity doGrowth doCulture doPlotCulture doProduction doReligion doGreatPeople doMeltdown: 0 aus (Python-Funktionen sind leer), 1 an -->
+		<DefineName>PAE_USE_CITY_PYTHON_CALLBACKS</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
 </Civ4Defines>

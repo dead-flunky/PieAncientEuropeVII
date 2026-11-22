@@ -9241,7 +9241,50 @@ std::string CvCity::getScriptData() const
 
 void CvCity::setScriptData(std::string szNewValue)
 {
+	// PAE 7.22: Stadtbanner neu zeichnen, wenn sich der Sonderauftrag aendert
+	BonusTypes eOldBonus = getSpecialOrderBonus();
 	m_szScriptData = szNewValue;
+	if (getSpecialOrderBonus() != eOldBonus)
+	{
+		setInfoDirty(true);
+	}
+}
+
+// PAE 7.22: ScriptData ist flaches JSON von CvUtil.encode_script_data, zB {"tsb": 23, "tst": 150}
+// PAE 7.22: Endrunde des Handels-Sonderauftrags aus ScriptData tst, -1 wenn keiner
+int CvCity::getSpecialOrderTurn() const
+{
+	std::string::size_type iPos = m_szScriptData.find("\"tst\"");
+	if (iPos == std::string::npos)
+	{
+		return -1;
+	}
+	iPos = m_szScriptData.find(':', iPos);
+	if (iPos == std::string::npos)
+	{
+		return -1;
+	}
+	return atoi(m_szScriptData.c_str() + iPos + 1);
+}
+
+BonusTypes CvCity::getSpecialOrderBonus() const
+{
+	std::string::size_type iPos = m_szScriptData.find("\"tsb\"");
+	if (iPos == std::string::npos)
+	{
+		return NO_BONUS;
+	}
+	iPos = m_szScriptData.find(':', iPos);
+	if (iPos == std::string::npos)
+	{
+		return NO_BONUS;
+	}
+	int iBonus = atoi(m_szScriptData.c_str() + iPos + 1);
+	if (iBonus < 0 || iBonus >= GC.getNumBonusInfos())
+	{
+		return NO_BONUS;
+	}
+	return (BonusTypes)iBonus;
 }
 
 
@@ -11582,15 +11625,19 @@ void CvCity::doGrowth()
 	PAE_PROFILE_SCOPE("Stadt doGrowth"); // 7.19.2 Zeitmessung
 	int iDiff;
 
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-	long lResult=0;
-	PAE_PYCALL(PYGameModule, "doGrowth", argsList.makeFunctionArgs(), &lResult);
-	delete pyCity;	// python fxn must not hold on to this pointer 
-	if (lResult == 1)
+	// PAE 7.22: Python-Aufruf nur mit Schalter PAE_USE_CITY_PYTHON_CALLBACKS
+	if (GC.getDefineINT("PAE_USE_CITY_PYTHON_CALLBACKS") != 0)
 	{
-		return;
+		CyCity* pyCity = new CyCity(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+		long lResult=0;
+		PAE_PYCALL(PYGameModule, "doGrowth", argsList.makeFunctionArgs(), &lResult);
+		delete pyCity;	// python fxn must not hold on to this pointer 
+		if (lResult == 1)
+		{
+			return;
+		}
 	}
 
 	iDiff = foodDifference();
@@ -11630,15 +11677,19 @@ void CvCity::doGrowth()
 void CvCity::doCulture()
 {
 	PAE_PROFILE_SCOPE("Stadt doCulture"); // 7.19.2 Zeitmessung
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-	long lResult=0;
-	PAE_PYCALL(PYGameModule, "doCulture", argsList.makeFunctionArgs(), &lResult);
-	delete pyCity;	// python fxn must not hold on to this pointer 
-	if (lResult == 1)
+	// PAE 7.22: Python-Aufruf nur mit Schalter PAE_USE_CITY_PYTHON_CALLBACKS
+	if (GC.getDefineINT("PAE_USE_CITY_PYTHON_CALLBACKS") != 0)
 	{
-		return;
+		CyCity* pyCity = new CyCity(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+		long lResult=0;
+		PAE_PYCALL(PYGameModule, "doCulture", argsList.makeFunctionArgs(), &lResult);
+		delete pyCity;	// python fxn must not hold on to this pointer 
+		if (lResult == 1)
+		{
+			return;
+		}
 	}
 
 	changeCultureTimes100(getOwnerINLINE(), getCommerceRateTimes100(COMMERCE_CULTURE), false, true);
@@ -11653,18 +11704,22 @@ void CvCity::doPlotCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate)
 	int iCultureRange;
 	CultureLevelTypes eCultureLevel = (CultureLevelTypes)0;
 
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-	argsList.add(bUpdate);
-	argsList.add(ePlayer);
-	argsList.add(iCultureRate);
-	long lResult=0;
-	PAE_PYCALL(PYGameModule, "doPlotCulture", argsList.makeFunctionArgs(), &lResult);
-	delete pyCity;	// python fxn must not hold on to this pointer 
-	if (lResult == 1)
+	// PAE 7.22: Python-Aufruf nur mit Schalter PAE_USE_CITY_PYTHON_CALLBACKS
+	if (GC.getDefineINT("PAE_USE_CITY_PYTHON_CALLBACKS") != 0)
 	{
-		return;
+		CyCity* pyCity = new CyCity(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+		argsList.add(bUpdate);
+		argsList.add(ePlayer);
+		argsList.add(iCultureRate);
+		long lResult=0;
+		PAE_PYCALL(PYGameModule, "doPlotCulture", argsList.makeFunctionArgs(), &lResult);
+		delete pyCity;	// python fxn must not hold on to this pointer 
+		if (lResult == 1)
+		{
+			return;
+		}
 	}
 
 	FAssert(NO_PLAYER != ePlayer);
@@ -11860,15 +11915,19 @@ bool CvCity::doCheckProduction()
 void CvCity::doProduction(bool bAllowNoProduction)
 {
 	PAE_PROFILE_SCOPE("Stadt doProduction"); // 7.19.2 Zeitmessung
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-	long lResult=0;
-	PAE_PYCALL(PYGameModule, "doProduction", argsList.makeFunctionArgs(), &lResult);
-	delete pyCity;	// python fxn must not hold on to this pointer 
-	if (lResult == 1)
+	// PAE 7.22: Python-Aufruf nur mit Schalter PAE_USE_CITY_PYTHON_CALLBACKS
+	if (GC.getDefineINT("PAE_USE_CITY_PYTHON_CALLBACKS") != 0)
 	{
-		return;
+		CyCity* pyCity = new CyCity(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+		long lResult=0;
+		PAE_PYCALL(PYGameModule, "doProduction", argsList.makeFunctionArgs(), &lResult);
+		delete pyCity;	// python fxn must not hold on to this pointer 
+		if (lResult == 1)
+		{
+			return;
+		}
 	}
 
 	if (!isHuman() || isProductionAutomated())
@@ -12057,15 +12116,19 @@ void CvCity::doReligion()
 	int iLoop;
 	int iI, iJ;
 
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-	long lResult=0;
-	PAE_PYCALL(PYGameModule, "doReligion", argsList.makeFunctionArgs(), &lResult);
-	delete pyCity;	// python fxn must not hold on to this pointer 
-	if (lResult == 1)
+	// PAE 7.22: Python-Aufruf nur mit Schalter PAE_USE_CITY_PYTHON_CALLBACKS
+	if (GC.getDefineINT("PAE_USE_CITY_PYTHON_CALLBACKS") != 0)
 	{
-		return;
+		CyCity* pyCity = new CyCity(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+		long lResult=0;
+		PAE_PYCALL(PYGameModule, "doReligion", argsList.makeFunctionArgs(), &lResult);
+		delete pyCity;	// python fxn must not hold on to this pointer 
+		if (lResult == 1)
+		{
+			return;
+		}
 	}
 
 	if (getReligionCount() == 0)
@@ -12118,15 +12181,19 @@ void CvCity::doReligion()
 void CvCity::doGreatPeople()
 {
 	PAE_PROFILE_SCOPE("Stadt doGreatPeople"); // 7.19.2 Zeitmessung
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-	long lResult=0;
-	PAE_PYCALL(PYGameModule, "doGreatPeople", argsList.makeFunctionArgs(), &lResult);
-	delete pyCity;	// python fxn must not hold on to this pointer 
-	if (lResult == 1)
+	// PAE 7.22: Python-Aufruf nur mit Schalter PAE_USE_CITY_PYTHON_CALLBACKS
+	if (GC.getDefineINT("PAE_USE_CITY_PYTHON_CALLBACKS") != 0)
 	{
-		return;
+		CyCity* pyCity = new CyCity(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+		long lResult=0;
+		PAE_PYCALL(PYGameModule, "doGreatPeople", argsList.makeFunctionArgs(), &lResult);
+		delete pyCity;	// python fxn must not hold on to this pointer 
+		if (lResult == 1)
+		{
+			return;
+		}
 	}
 
 	if (isDisorder())
@@ -12186,15 +12253,19 @@ void CvCity::doMeltdown()
 	CvWString szBuffer;
 	int iI;
 
-	CyCity* pyCity = new CyCity(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
-	long lResult = 0;
-	PAE_PYCALL(PYGameModule, "doMeltdown", argsList.makeFunctionArgs(), &lResult);
-	delete pyCity;	// python fxn must not hold on to this pointer 
-	if (lResult == 1)
+	// PAE 7.22: Python-Aufruf nur mit Schalter PAE_USE_CITY_PYTHON_CALLBACKS
+	if (GC.getDefineINT("PAE_USE_CITY_PYTHON_CALLBACKS") != 0)
 	{
-		return;
+		CyCity* pyCity = new CyCity(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCity));	// pass in city class
+		long lResult = 0;
+		PAE_PYCALL(PYGameModule, "doMeltdown", argsList.makeFunctionArgs(), &lResult);
+		delete pyCity;	// python fxn must not hold on to this pointer 
+		if (lResult == 1)
+		{
+			return;
+		}
 	}
 
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
@@ -14337,3 +14408,547 @@ void CvCity::getBuildQueue(std::vector<std::string>& astrQueue) const
 	}
 }
 
+
+
+// 7.22: BUG Hilfen aus PAE VI, was ein Gebaeude oder Spezialist in dieser Stadt zusaetzlich bringt
+// prueft nicht, ob das Gebaeude hier gebaut werden kann
+
+static void PAEaddGoodOrBad(int iValue, int& iGood, int& iBad)
+{
+	if (iValue > 0)
+	{
+		iGood += iValue;
+	}
+	else if (iValue < 0)
+	{
+		iBad -= iValue;
+	}
+}
+
+static void PAEsubtractGoodOrBad(int iValue, int& iGood, int& iBad)
+{
+	if (iValue > 0)
+	{
+		iGood -= iValue;
+	}
+	else if (iValue < 0)
+	{
+		iBad += iValue;
+	}
+}
+
+// Grosse Persoenlichkeiten gesamt
+int CvCity::getAdditionalGreatPeopleRateByBuilding(BuildingTypes eBuilding) const
+{
+	int iRate = getBaseGreatPeopleRate();
+	int iModifier = getTotalGreatPeopleRateModifier();
+	int iNewRate = iRate + getAdditionalBaseGreatPeopleRateByBuilding(eBuilding);
+	int iNewModifier = std::max(0, iModifier + getAdditionalGreatPeopleRateModifierByBuilding(eBuilding));
+	// gerundet wie getGreatPeopleRate
+	return ((iNewRate * iNewModifier + 50) / 100) - ((iRate * iModifier + 50) / 100);
+}
+
+int CvCity::getAdditionalBaseGreatPeopleRateByBuilding(BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iExtraRate = kBuilding.getGreatPeopleRateChange();
+
+	if (!GET_TEAM(getTeam()).isObsoleteBuilding(eBuilding))
+	{
+		for (int iI = 0; iI < GC.getNumSpecialistInfos(); ++iI)
+		{
+			if (kBuilding.getFreeSpecialistCount((SpecialistTypes)iI) != 0)
+			{
+				iExtraRate += getAdditionalBaseGreatPeopleRateBySpecialist((SpecialistTypes)iI, kBuilding.getFreeSpecialistCount((SpecialistTypes)iI));
+			}
+		}
+	}
+
+	return iExtraRate;
+}
+
+int CvCity::getAdditionalGreatPeopleRateModifierByBuilding(BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iExtraModifier = 0;
+
+	if (!GET_TEAM(getTeam()).isObsoleteBuilding(eBuilding))
+	{
+		iExtraModifier += kBuilding.getGreatPeopleRateModifier();
+		iExtraModifier += kBuilding.getGlobalGreatPeopleRateModifier();
+	}
+
+	return iExtraModifier;
+}
+
+int CvCity::getAdditionalGreatPeopleRateBySpecialist(SpecialistTypes eSpecialist, int iChange) const
+{
+	int iRate = getBaseGreatPeopleRate();
+	int iModifier = getTotalGreatPeopleRateModifier();
+	int iNewRate = iRate + getAdditionalBaseGreatPeopleRateBySpecialist(eSpecialist, iChange);
+	return ((iNewRate * iModifier + 50) / 100) - ((iRate * iModifier + 50) / 100);
+}
+
+int CvCity::getAdditionalBaseGreatPeopleRateBySpecialist(SpecialistTypes eSpecialist, int iChange) const
+{
+	return iChange * GC.getSpecialistInfo(eSpecialist).getGreatPeopleRateChange();
+}
+
+// gesparter Unterhalt mal 100, mit Inflation
+int CvCity::getSavedMaintenanceTimes100ByBuilding(BuildingTypes eBuilding) const
+{
+	int iModifier = GC.getBuildingInfo(eBuilding).getMaintenanceModifier();
+	if (iModifier != 0 && !isDisorder() && !isWeLoveTheKingDay() && (getPopulation() > 0))
+	{
+		int iNewMaintenance = calculateBaseMaintenanceTimes100() * std::max(0, getMaintenanceModifier() + iModifier + 100) / 100;
+		int iSaved = (getMaintenanceTimes100() - iNewMaintenance) * (100 + GET_PLAYER(getOwnerINLINE()).calculateInflationRate());
+		return (iSaved >= 0) ? (iSaved + 50) / 100 : (iSaved - 50) / 100;
+	}
+
+	return 0;
+}
+
+// zusaetzliche wuetende Buerger durch die Aenderung
+int CvCity::getAdditionalAngryPopuplation(int iGood, int iBad) const
+{
+	int iHappy = happyLevel();
+	int iUnhappy = unhappyLevel();
+	int iPop = getPopulation();
+
+	return range((iUnhappy + iBad) - (iHappy + iGood), 0, iPop) - range(iUnhappy - iHappy, 0, iPop);
+}
+
+// zusaetzlich verdorbene Nahrung durch die Aenderung
+int CvCity::getAdditionalSpoiledFood(int iGood, int iBad) const
+{
+	int iRate = goodHealth() - badHealth();
+	return std::min(0, iRate) - std::min(0, iRate + iGood - iBad);
+}
+
+// zusaetzlicher Hunger durch verdorbene Nahrung
+int CvCity::getAdditionalStarvation(int iSpoiledFood) const
+{
+	int iFood = getYieldRate(YIELD_FOOD) - foodConsumption();
+
+	if (iSpoiledFood > 0)
+	{
+		if (iFood <= 0)
+		{
+			return iSpoiledFood;
+		}
+		else if (iSpoiledFood > iFood)
+		{
+			return iSpoiledFood - iFood;
+		}
+	}
+	else if (iSpoiledFood < 0)
+	{
+		if (iFood < 0)
+		{
+			return std::max(iFood, iSpoiledFood);
+		}
+	}
+
+	return 0;
+}
+
+// Zufriedenheit, iGood und iBad werden nicht zurueckgesetzt
+int CvCity::getAdditionalHappinessByBuilding(BuildingTypes eBuilding, int& iGood, int& iBad) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	int iI;
+	int iStarting = iGood - iBad;
+	int iStartingBad = iBad;
+
+	PAEaddGoodOrBad(kBuilding.getHappiness(), iGood, iBad);
+	PAEaddGoodOrBad(getBuildingHappyChange((BuildingClassTypes)kBuilding.getBuildingClassType()), iGood, iBad);
+	PAEaddGoodOrBad(kOwner.getExtraBuildingHappiness(eBuilding), iGood, iBad);
+	PAEaddGoodOrBad(kBuilding.getAreaHappiness(), iGood, iBad);
+
+	if (kBuilding.getReligionType() != NO_RELIGION && kBuilding.getReligionType() == kOwner.getStateReligion())
+	{
+		iGood += kBuilding.getStateReligionHappiness();
+	}
+
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		if ((hasBonus((BonusTypes)iI) || kBuilding.getFreeBonus() == iI) && kBuilding.getNoBonus() != iI)
+		{
+			PAEaddGoodOrBad(kBuilding.getBonusHappinessChanges(iI), iGood, iBad);
+		}
+	}
+
+	for (iI = 0; iI < NUM_COMMERCE_TYPES; iI++)
+	{
+		PAEaddGoodOrBad(kBuilding.getCommerceHappiness(iI) * kOwner.getCommercePercent((CommerceTypes)iI) / 100, iGood, iBad);
+	}
+
+	// Kriegsmuedigkeit
+	if (kBuilding.getWarWearinessModifier() != 0)
+	{
+		int iBaseAngerPercent = 0;
+		iBaseAngerPercent += getOvercrowdingPercentAnger();
+		iBaseAngerPercent += getNoMilitaryPercentAnger();
+		iBaseAngerPercent += getCulturePercentAnger();
+		iBaseAngerPercent += getReligionPercentAnger();
+		iBaseAngerPercent += getHurryPercentAnger();
+		iBaseAngerPercent += getConscriptPercentAnger();
+		iBaseAngerPercent += getDefyResolutionPercentAnger();
+		for (iI = 0; iI < GC.getNumCivicInfos(); iI++)
+		{
+			iBaseAngerPercent += kOwner.getCivicPercentAnger((CivicTypes)iI);
+		}
+
+		int iCurrentUnhappiness = (iBaseAngerPercent + getWarWearinessPercentAnger()) * getPopulation() / GC.getPERCENT_ANGER_DIVISOR();
+
+		int iNewWarAngerPercent = kOwner.getWarWearinessPercentAnger();
+		iNewWarAngerPercent *= std::max(0, (kBuilding.getWarWearinessModifier() + getWarWearinessModifier() + kOwner.getWarWearinessModifier() + 100));
+		iNewWarAngerPercent /= 100;
+		int iNewUnhappiness = (iBaseAngerPercent + iNewWarAngerPercent) * getPopulation() / GC.getPERCENT_ANGER_DIVISOR();
+
+		iBad += iNewUnhappiness - iCurrentUnhappiness;
+	}
+
+	if (isNoUnhappiness())
+	{
+		iBad = iStartingBad;
+	}
+
+	if (kBuilding.isNoUnhappiness())
+	{
+		iBad = iStartingBad - unhappyLevel();
+	}
+
+	return iGood - iBad - iStarting;
+}
+
+// Gesundheit, iGood und iBad werden nicht zurueckgesetzt
+int CvCity::getAdditionalHealthByBuilding(BuildingTypes eBuilding, int& iGood, int& iBad) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iI;
+	int iStarting = iGood - iBad;
+	int iStartingBad = iBad;
+
+	PAEaddGoodOrBad(kBuilding.getHealth(), iGood, iBad);
+	PAEaddGoodOrBad(getBuildingHealthChange((BuildingClassTypes)kBuilding.getBuildingClassType()), iGood, iBad);
+	PAEaddGoodOrBad(GET_PLAYER(getOwnerINLINE()).getExtraBuildingHealth(eBuilding), iGood, iBad);
+	PAEaddGoodOrBad(kBuilding.getAreaHealth(), iGood, iBad);
+
+	if (isBuildingOnlyHealthy())
+	{
+		iBad = iStartingBad;
+	}
+	if (kBuilding.isBuildingOnlyHealthy())
+	{
+		iBad = iStartingBad + totalBadBuildingHealth();
+	}
+
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		if ((hasBonus((BonusTypes)iI) || kBuilding.getFreeBonus() == iI) && kBuilding.getNoBonus() != iI)
+		{
+			PAEaddGoodOrBad(kBuilding.getBonusHealthChanges(iI), iGood, iBad);
+		}
+	}
+
+	if (kBuilding.isPower() || kBuilding.isAreaCleanPower() || (kBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kBuilding.getPowerBonus())))
+	{
+		if (!isPower())
+		{
+			PAEaddGoodOrBad(GC.getDefineINT("POWER_HEALTH_CHANGE"), iGood, iBad);
+			if (kBuilding.isDirtyPower())
+			{
+				PAEaddGoodOrBad(GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE"), iGood, iBad);
+			}
+		}
+		else if (isDirtyPower() && !kBuilding.isDirtyPower())
+		{
+			PAEsubtractGoodOrBad(GC.getDefineINT("DIRTY_POWER_HEALTH_CHANGE"), iGood, iBad);
+		}
+	}
+
+	// BTS: keine Ungesundheit durch Bevoelkerung
+	if (kBuilding.isNoUnhealthyPopulation())
+	{
+		iBad -= unhealthyPopulation();
+	}
+
+	return iGood - iBad - iStarting;
+}
+
+// Verteidigung, ohne Beschuss
+int CvCity::getAdditionalDefenseByBuilding(BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iDefense = std::max(getBuildingDefense() + kBuilding.getDefenseModifier(), getNaturalDefense()) + GET_PLAYER(getOwnerINLINE()).getCityDefenseModifier() + kBuilding.getAllCityDefenseModifier();
+
+	return iDefense - getTotalDefense(false);
+}
+
+// Ertrag gesamt
+int CvCity::getAdditionalYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const
+{
+	int iRate = getBaseYieldRate(eIndex);
+	int iModifier = getBaseYieldRateModifier(eIndex);
+	return ((iRate + getAdditionalBaseYieldRateByBuilding(eIndex, eBuilding)) * (iModifier + getAdditionalYieldRateModifierByBuilding(eIndex, eBuilding)) / 100) - (iRate * iModifier / 100);
+}
+
+int CvCity::getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iExtraRate = 0;
+
+	if (!GET_TEAM(getTeam()).isObsoleteBuilding(eBuilding))
+	{
+		int iSeaChange = kBuilding.getSeaPlotYieldChange(eIndex);
+		int iRiverChange = kBuilding.getRiverPlotYieldChange(eIndex);
+		if (iSeaChange != 0 || iRiverChange != 0)
+		{
+			for (int iI = 0; iI < NUM_CITY_PLOTS; ++iI)
+			{
+				if (isWorkingPlot(iI))
+				{
+					CvPlot* pLoopPlot = getCityIndexPlot(iI);
+					if (pLoopPlot != NULL)
+					{
+						if (pLoopPlot->isWater())
+						{
+							iExtraRate += iSeaChange;
+						}
+						if (pLoopPlot->isRiver())
+						{
+							iExtraRate += iRiverChange;
+						}
+					}
+				}
+			}
+		}
+		iExtraRate += kBuilding.getYieldChange(eIndex);
+		iExtraRate += getBuildingYieldChange((BuildingClassTypes)kBuilding.getBuildingClassType(), eIndex);
+
+		// Handelswege, gerechnet wie calculateTradeProfit und calculateTradeYield
+		int iPlayerTradeYieldModifier = GET_PLAYER(getOwnerINLINE()).getTradeYieldModifier(eIndex);
+		if (iPlayerTradeYieldModifier > 0 && (kBuilding.getTradeRouteModifier() != 0 || kBuilding.getForeignTradeRouteModifier() != 0))
+		{
+			int iTotalTradeYield = 0;
+			int iNewTotalTradeYield = 0;
+
+			for (int iI = 0; iI < getTradeRoutes(); ++iI)
+			{
+				CvCity* pCity = getTradeCity(iI);
+				if (pCity)
+				{
+					int iTradeProfit = getBaseTradeProfit(pCity);
+					int iTradeModifier = totalTradeModifier(pCity);
+					iTotalTradeYield += calculateTradeYield(eIndex, iTradeProfit * iTradeModifier / 10000);
+
+					iTradeModifier += kBuilding.getTradeRouteModifier();
+					if (pCity->getOwnerINLINE() != getOwnerINLINE())
+					{
+						iTradeModifier += kBuilding.getForeignTradeRouteModifier();
+					}
+					iNewTotalTradeYield += calculateTradeYield(eIndex, iTradeProfit * iTradeModifier / 10000);
+				}
+			}
+
+			iExtraRate += iNewTotalTradeYield - iTotalTradeYield;
+		}
+
+		for (int iI = 0; iI < GC.getNumSpecialistInfos(); ++iI)
+		{
+			if (kBuilding.getFreeSpecialistCount((SpecialistTypes)iI) != 0)
+			{
+				iExtraRate += getAdditionalBaseYieldRateBySpecialist(eIndex, (SpecialistTypes)iI, kBuilding.getFreeSpecialistCount((SpecialistTypes)iI));
+			}
+		}
+	}
+
+	return iExtraRate;
+}
+
+int CvCity::getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iExtraModifier = 0;
+
+	if (!GET_TEAM(getTeam()).isObsoleteBuilding(eBuilding))
+	{
+		iExtraModifier += kBuilding.getYieldModifier(eIndex);
+		if (isPower())
+		{
+			iExtraModifier += kBuilding.getPowerYieldModifier(eIndex);
+		}
+		else if (kBuilding.isPower() || kBuilding.isAreaCleanPower() || (kBuilding.getPowerBonus() != NO_BONUS && hasBonus((BonusTypes)kBuilding.getPowerBonus())))
+		{
+			for (int i = 0; i < GC.getNumBuildingInfos(); i++)
+			{
+				iExtraModifier += getNumActiveBuilding((BuildingTypes)i) * GC.getBuildingInfo((BuildingTypes)i).getPowerYieldModifier(eIndex);
+			}
+		}
+		if (eIndex == YIELD_PRODUCTION)
+		{
+			iExtraModifier += kBuilding.getMilitaryProductionModifier();
+			iExtraModifier += kBuilding.getSpaceProductionModifier();
+			iExtraModifier += kBuilding.getGlobalSpaceProductionModifier();
+
+			int iMaxModifier = 0;
+			for (int i = 0; i < NUM_DOMAIN_TYPES; i++)
+			{
+				iMaxModifier = std::max(iMaxModifier, kBuilding.getDomainProductionModifier((DomainTypes)i));
+			}
+			iExtraModifier += iMaxModifier;
+		}
+		for (int iI = 0; iI < GC.getNumBonusInfos(); ++iI)
+		{
+			if (hasBonus((BonusTypes)iI))
+			{
+				iExtraModifier += kBuilding.getBonusYieldModifier(iI, eIndex);
+			}
+		}
+	}
+
+	return iExtraModifier;
+}
+
+int CvCity::getAdditionalYieldBySpecialist(YieldTypes eIndex, SpecialistTypes eSpecialist, int iChange) const
+{
+	int iRate = getBaseYieldRate(eIndex);
+	int iModifier = getBaseYieldRateModifier(eIndex);
+	return ((iRate + getAdditionalBaseYieldRateBySpecialist(eIndex, eSpecialist, iChange)) * iModifier / 100) - (iRate * iModifier / 100);
+}
+
+int CvCity::getAdditionalBaseYieldRateBySpecialist(YieldTypes eIndex, SpecialistTypes eSpecialist, int iChange) const
+{
+	return iChange * GET_PLAYER(getOwnerINLINE()).specialistYield(eSpecialist, eIndex);
+}
+
+// Kommerz gesamt mal 100, beachtet NO_ESPIONAGE
+int CvCity::getAdditionalCommerceTimes100ByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const
+{
+	int iExtraRate = getAdditionalBaseCommerceRateByBuilding(eIndex, eBuilding);
+	int iExtraModifier = getAdditionalCommerceRateModifierByBuilding(eIndex, eBuilding);
+	if (iExtraRate == 0 && iExtraModifier == 0)
+	{
+		return 0;
+	}
+
+	int iRateTimes100 = getBaseCommerceRateTimes100(eIndex);
+	int iModifier = getTotalCommerceRateModifier(eIndex);
+	return ((iModifier + iExtraModifier) * (100 * iExtraRate + iRateTimes100) / 100) - (iModifier * iRateTimes100 / 100);
+}
+
+int CvCity::getAdditionalBaseCommerceRateByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const
+{
+	bool bNoEspionage = GC.getGameINLINE().isOption(GAMEOPTION_NO_ESPIONAGE);
+	if (bNoEspionage && eIndex == COMMERCE_ESPIONAGE)
+	{
+		return 0;
+	}
+
+	int iExtraRate = getAdditionalBaseCommerceRateByBuildingImpl(eIndex, eBuilding);
+	if (bNoEspionage && eIndex == COMMERCE_CULTURE)
+	{
+		iExtraRate += getAdditionalBaseCommerceRateByBuildingImpl(COMMERCE_ESPIONAGE, eBuilding);
+	}
+	return iExtraRate;
+}
+
+int CvCity::getAdditionalBaseCommerceRateByBuildingImpl(CommerceTypes eIndex, BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iExtraRate = kBuilding.getObsoleteSafeCommerceChange(eIndex);
+
+	if (!GET_TEAM(getTeam()).isObsoleteBuilding(eBuilding))
+	{
+		iExtraRate += kBuilding.getCommerceChange(eIndex);
+		iExtraRate += getBuildingCommerceChange((BuildingClassTypes)kBuilding.getBuildingClassType(), eIndex);
+		if (kBuilding.getReligionType() != NO_RELIGION && kBuilding.getReligionType() == GET_PLAYER(getOwnerINLINE()).getStateReligion())
+		{
+			iExtraRate += GET_PLAYER(getOwnerINLINE()).getStateReligionBuildingCommerce(eIndex);
+		}
+		if (kBuilding.getGlobalReligionCommerce() != NO_RELIGION)
+		{
+			iExtraRate += GC.getReligionInfo((ReligionTypes)(kBuilding.getGlobalReligionCommerce())).getGlobalReligionCommerce(eIndex) * GC.getGameINLINE().countReligionLevels((ReligionTypes)(kBuilding.getGlobalReligionCommerce()));
+		}
+		if (kBuilding.getGlobalCorporationCommerce() != NO_CORPORATION)
+		{
+			iExtraRate += GC.getCorporationInfo((CorporationTypes)(kBuilding.getGlobalCorporationCommerce())).getHeadquarterCommerce(eIndex) * GC.getGameINLINE().countCorporationLevels((CorporationTypes)(kBuilding.getGlobalCorporationCommerce()));
+		}
+
+		for (int iI = 0; iI < GC.getNumSpecialistInfos(); ++iI)
+		{
+			if (kBuilding.getFreeSpecialistCount((SpecialistTypes)iI) != 0)
+			{
+				iExtraRate += getAdditionalBaseCommerceRateBySpecialistImpl(eIndex, (SpecialistTypes)iI, kBuilding.getFreeSpecialistCount((SpecialistTypes)iI));
+			}
+		}
+	}
+
+	return iExtraRate;
+}
+
+int CvCity::getAdditionalCommerceRateModifierByBuilding(CommerceTypes eIndex, BuildingTypes eBuilding) const
+{
+	bool bNoEspionage = GC.getGameINLINE().isOption(GAMEOPTION_NO_ESPIONAGE);
+	if (bNoEspionage && eIndex == COMMERCE_ESPIONAGE)
+	{
+		return 0;
+	}
+
+	int iExtraModifier = getAdditionalCommerceRateModifierByBuildingImpl(eIndex, eBuilding);
+	if (bNoEspionage && eIndex == COMMERCE_CULTURE)
+	{
+		iExtraModifier += getAdditionalCommerceRateModifierByBuildingImpl(COMMERCE_ESPIONAGE, eBuilding);
+	}
+	return iExtraModifier;
+}
+
+int CvCity::getAdditionalCommerceRateModifierByBuildingImpl(CommerceTypes eIndex, BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	int iExtraModifier = 0;
+
+	if (!GET_TEAM(getTeam()).isObsoleteBuilding(eBuilding))
+	{
+		iExtraModifier += kBuilding.getCommerceModifier(eIndex);
+		iExtraModifier += kBuilding.getGlobalCommerceModifier(eIndex);
+	}
+
+	return iExtraModifier;
+}
+
+int CvCity::getAdditionalCommerceTimes100BySpecialist(CommerceTypes eIndex, SpecialistTypes eSpecialist, int iChange) const
+{
+	int iExtraRate = getAdditionalBaseCommerceRateBySpecialist(eIndex, eSpecialist, iChange);
+	if (iExtraRate == 0)
+	{
+		return 0;
+	}
+
+	int iRateTimes100 = getBaseCommerceRateTimes100(eIndex);
+	int iModifier = getTotalCommerceRateModifier(eIndex);
+	return (iModifier * (100 * iExtraRate + iRateTimes100) / 100) - (iModifier * iRateTimes100 / 100);
+}
+
+int CvCity::getAdditionalBaseCommerceRateBySpecialist(CommerceTypes eIndex, SpecialistTypes eSpecialist, int iChange) const
+{
+	bool bNoEspionage = GC.getGameINLINE().isOption(GAMEOPTION_NO_ESPIONAGE);
+	if (bNoEspionage && eIndex == COMMERCE_ESPIONAGE)
+	{
+		return 0;
+	}
+
+	int iExtraRate = getAdditionalBaseCommerceRateBySpecialistImpl(eIndex, eSpecialist, iChange);
+	if (bNoEspionage && eIndex == COMMERCE_CULTURE)
+	{
+		iExtraRate += getAdditionalBaseCommerceRateBySpecialistImpl(COMMERCE_ESPIONAGE, eSpecialist, iChange);
+	}
+	return iExtraRate;
+}
+
+int CvCity::getAdditionalBaseCommerceRateBySpecialistImpl(CommerceTypes eIndex, SpecialistTypes eSpecialist, int iChange) const
+{
+	return iChange * GET_PLAYER(getOwnerINLINE()).specialistCommerce(eSpecialist, eIndex);
+}

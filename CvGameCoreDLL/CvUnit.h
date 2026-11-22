@@ -92,6 +92,16 @@ public:
 	bool isActionRecommended(int iAction);
 
 	bool isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker) const;												// Exposed to Python
+	// 7.22 Lead From Behind
+	bool isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank) const;
+	bool LFBisBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank) const;
+	int LFBgetAttackerRank(const CvUnit* pDefender, int& iUnadjustedRank) const;
+	int LFBgetDefenderRank(const CvUnit* pAttacker) const;
+	int LFBgetDefenderOdds(const CvUnit* pAttacker) const;
+	int LFBgetValueAdjustedOdds(int iOdds, bool bDefender) const;
+	int LFBgetRelativeValueRating() const;
+	int LFBgetDefensiveValueAdjustment() const;
+	int LFBgetDefenderCombatOdds(const CvUnit* pAttacker) const;
 
 	bool canDoCommand(CommandTypes eCommand, int iData1, int iData2, bool bTestVisible = false, bool bTestBusy = true);	// Exposed to Python
 	void doCommand(CommandTypes eCommand, int iData1, int iData2);																			// Exposed to Python

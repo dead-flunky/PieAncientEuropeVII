@@ -1891,8 +1891,21 @@ def popupTradeRouteChooseBonus(argsList):
 		lGoods2 = list(set(lGoodsAll) - set(lGoods1))
 		lGoods = lGoods1 + lGoods2
 		lGoods.append(-1)
+		# 7.22: -2 = keine Ware und am Ziel aufwachen (nur zweite Stadt)
+		if not bFirst:
+				lGoods.append(-2)
 		if iButtonId < len(lGoods):
 				CyMessageControl().sendModNetMessage(747, lGoods[iButtonId], bFirst, iUnitOwner, iUnitId)
+
+# 7.22: Haendler am Ziel aufgewacht. 0 = Route fortsetzen, 1 = neue Route, sonst nichts
+def popupTradeRouteWake(argsList):
+		iButtonId = argsList[0]
+		iUnitOwner = argsList[1]
+		iUnitId = argsList[2]
+		if iButtonId == 0:
+				CyMessageControl().sendModNetMessage(779, 1, -1, iUnitOwner, iUnitId)
+		elif iButtonId == 1:
+				CyMessageControl().sendModNetMessage(744, -1, -1, iUnitOwner, iUnitId)
 
 # --- End of cultivation / trade
 

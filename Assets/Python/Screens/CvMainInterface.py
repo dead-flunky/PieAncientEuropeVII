@@ -118,6 +118,9 @@ ANGRY_CITIZEN_STACK_WIDTH = 15
 # be used. Default value is True
 g_bDynamicAngryCitizensSpacing = True
 
+# PAE 7.22: HUD-Stil je Aera testen, z. B. "_Bronze" erzwingt den Bronze-Stil in jeder Aera, "" = normal
+g_szHudEraTest = ""
+
 # Do not edit g_SuperSpecialistCount or g_iAngryCitizensCount, otherwise really bad
 # things could happen.
 g_iSuperSpecialistCount = 0
@@ -227,6 +230,8 @@ class CvMainInterface:
 
 				# PAE Taxes Bar
 				self.bHideTaxes = False
+				# PAE 7.22: Sortierung der Gebaeudeliste, -1 = keine
+				self.iBuildingSort = -1
 
 				# 7.19.2 Klingelton zu Rundenbeginn, nur fuer diese Sitzung
 				self.bEndTurnSound = False
@@ -332,7 +337,7 @@ class CvMainInterface:
 				g_NumActionInfos = gc.getNumActionInfos()
 
 				# Help Text Area
-				screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 172, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
+				screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 177, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
 
 				# Center Left
 				screen.addPanel("InterfaceCenterLeftBackgroundWidget", u"", u"", True, False, 0, 0, 258, yResolution-149, PanelStyles.PANEL_STYLE_STANDARD)
@@ -912,6 +917,11 @@ class CvMainInterface:
 												CvUtil.FONT_CENTER_JUSTIFY, 129, 295, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.hide("BuildingListLabel")
 
+				# PAE 7.22: Symbolleiste zum Sortieren der Gebaeudeliste, halb im Titel
+				self.updateBuildingSortIcons(screen)
+				for i in range(len(self.getBuildingSortChars())):
+						screen.hide("BuildingSortIcon" + str(i))
+
 				# *********************************************************************************
 				# UNIT INFO ELEMENTS
 				# *********************************************************************************
@@ -965,6 +975,10 @@ class CvMainInterface:
 				szHideList.append("Hurry1")
 
 				screen.registerHideList(szHideList, len(szHideList), 0)
+
+				# PAE 7.22: HUD-Stil je Aera gleich beim Aufbau setzen
+				self.iHudEra = -2
+				self.updateHudEraStyle(screen)
 
 				return 0
 
@@ -1286,8 +1300,45 @@ class CvMainInterface:
 				return 0
 
 		# Update the miscellaneous buttons
+		# PAE 7.22: HUD-Panels je Aera, nur bei Aera-Wechsel neu setzen
+		# Stil-Endung je Aera, Texturen in Resource/Civ4/HUD_<ERA>, Stile in Civ4Theme_HUD.thm
+		def updateHudEraStyle(self, screen):
+				iPlayer = gc.getGame().getActivePlayer()
+				if iPlayer < 0:
+						return
+				iEra = gc.getPlayer(iPlayer).getCurrentEra()
+				if iEra == getattr(self, "iHudEra", -2):
+						return
+				self.iHudEra = iEra
+				# Aeren ohne Eintrag behalten den BTS-Stil
+				dEra = {
+						gc.getInfoTypeForString("ERA_ANCIENT"): "_Ancient",
+						gc.getInfoTypeForString("ERA_BRONZE"): "_Bronze",
+						gc.getInfoTypeForString("ERA_IRON"): "_Iron",
+						gc.getInfoTypeForString("ERA_CLASSICAL"): "_Classical",
+						gc.getInfoTypeForString("ERA_LATE_ANTIQUITY"): "_LateAntiquity"
+				}
+				szEra = dEra.get(iEra, "")
+				# Test: Stil unabhaengig von der Aera erzwingen
+				if g_szHudEraTest:
+						szEra = g_szHudEraTest
+				self.szHudEra = szEra
+				lPanels = [
+						("InterfaceCenterBackgroundWidget", "HudBC"),
+						("InterfaceLeftBackgroundWidget", "HudBL"),
+						("InterfaceRightBackgroundWidget", "HudBR"),
+						("InterfaceTopCenter", "HudTC"),
+						("InterfaceTopLeft", "HudTL"),
+						("InterfaceTopRight", "HudTR"),
+						("MiniMapPanel", "HudMap"),
+						("SelectedUnitPanel", "HudStat")
+				]
+				for szWidget, szStyle in lPanels:
+						screen.setStyle(szWidget, "Panel_Game_" + szStyle + szEra + "_Style")
+
 		def updateMiscButtons(self):
 				screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
+				self.updateHudEraStyle(screen)
 				# xResolution = screen.getXResolution()
 				if CyInterface().shouldDisplayFlag() and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW:
 						screen.show("CivilizationFlag")
@@ -4659,6 +4710,8 @@ class CvMainInterface:
 				screen.hide("TradeRouteListBackground")
 				screen.hide("BuildingListLabel")
 				screen.hide("TradeRouteListLabel")
+				for i in range(len(self.getBuildingSortChars())):
+						screen.hide("BuildingSortIcon" + str(i))
 
 				i = 0
 				for i in range(g_iNumLeftBonus):
@@ -4888,7 +4941,8 @@ class CvMainInterface:
 
 								screen.addTableControlGFC("TradeRouteTable", 3, 10, 187, 238, 98, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD)
 								screen.setStyle("TradeRouteTable", "Table_City_Style")
-								screen.addTableControlGFC("BuildingListTable", 3, 10, 317, 238, yResolution - 652, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD)  # nur yResolution: +16 pro Balken, 7.21: -10 damit der Revoltebalken frei bleibt
+								# 7.22: 8 Pixel tiefer wegen der Sortier-Symbole
+								screen.addTableControlGFC("BuildingListTable", 3, 10, 325, 238, yResolution - 660, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD)  # nur yResolution: +16 pro Balken, 7.21: -10 damit der Revoltebalken frei bleibt
 								screen.setStyle("BuildingListTable", "Table_City_Style")
 
 								screen.setTableColumnHeader("TradeRouteTable", 0, u"", 108)
@@ -4905,6 +4959,7 @@ class CvMainInterface:
 								screen.show("TradeRouteListBackground")
 								screen.show("BuildingListLabel")
 								screen.show("TradeRouteListLabel")
+								self.updateBuildingSortIcons(screen)
 
 								# Bonuspanel BTS
 								for i in range(3):
@@ -4915,6 +4970,23 @@ class CvMainInterface:
 
 								i = 0
 								iNumBuildings = 0
+								# PAE 7.22: Schadgebaeude wie Stadtbrand immer ganz oben und rot
+								lDamageBuildings = [
+										gc.getInfoTypeForString("BUILDING_FIRE"),
+										gc.getInfoTypeForString("BUILDING_PLAGUE"),
+										gc.getInfoTypeForString("BUILDING_SEUCHE"),
+										gc.getInfoTypeForString("BUILDING_CIVIL_WAR")
+								]
+								# 7.22: Statusgebaeude in eigener Farbe
+								lStatusBuildings = [
+										gc.getInfoTypeForString("BUILDING_SIEDLUNG"),
+										gc.getInfoTypeForString("BUILDING_KOLONIE"),
+										gc.getInfoTypeForString("BUILDING_STADT"),
+										gc.getInfoTypeForString("BUILDING_PROVINZ"),
+										gc.getInfoTypeForString("BUILDING_METROPOLE")
+								]
+								lRowsDamage = []
+								lRows = []
 								for i in range(gc.getNumBuildingInfos()):
 										if (pHeadSelectedCity.getNumBuilding(i) > 0) and gc.getBuildingInfo(i).getArtDefineTag() != "ART_DEF_BUILDING_FAKE":
 												for k in range(pHeadSelectedCity.getNumBuilding(i)):
@@ -5063,7 +5135,13 @@ class CvMainInterface:
 
 														# PAE different colors for special buildings
 														iBuildingClass = BuildingInfo.getBuildingClassType()
-														if BuildingInfo.isCapital() or BuildingInfo.isGovernmentCenter():
+														if i in lDamageBuildings:
+																szLeftBuffer = "<color=255,60,60,255>" + szLeftBuffer + "</color>" # rot
+																lRowsDamage.append((i, szLeftBuffer, szRightBuffer, 0))
+																continue
+														if i in lStatusBuildings:
+																szLeftBuffer = "<color=110,190,255,255>" + szLeftBuffer + "</color>" # hellblau
+														elif BuildingInfo.isCapital() or BuildingInfo.isGovernmentCenter():
 																szLeftBuffer = "<color=0,200,80,100>" + szLeftBuffer + "</color>" # mittel gruen
 														elif BuildingInfo.isNeverCapture():
 																szLeftBuffer = "<color=200,200,200,100>" + szLeftBuffer + "</color>" # hellgrau
@@ -5072,11 +5150,16 @@ class CvMainInterface:
 														elif isNationalWonderClass(iBuildingClass):
 																szLeftBuffer = "<color=255,127,36,100>" + szLeftBuffer + "</color>" # orange
 
-														screen.appendTableRow("BuildingListTable")
-														screen.setTableText("BuildingListTable", 0, iNumBuildings, "<font=1>" + szLeftBuffer + "</font>", "", WidgetTypes.WIDGET_HELP_BUILDING, i, -1, CvUtil.FONT_LEFT_JUSTIFY)
-														screen.setTableText("BuildingListTable", 1, iNumBuildings, "<font=1>" + szRightBuffer + "</font>", "", WidgetTypes.WIDGET_HELP_BUILDING, i, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+														lRows.append((i, szLeftBuffer, szRightBuffer, self.getBuildingSortValue(pHeadSelectedCity, i, BuildingInfo)))
 
-														iNumBuildings = iNumBuildings + 1
+								# 7.22: stabile Sortierung, Gebaeude ohne Wert bleiben in alter Reihenfolge
+								if self.iBuildingSort >= 0:
+										lRows.sort(key=lambda x: -x[3])
+								for (i, szLeftBuffer, szRightBuffer, iSortValue) in lRowsDamage + lRows:
+										screen.appendTableRow("BuildingListTable")
+										screen.setTableText("BuildingListTable", 0, iNumBuildings, "<font=1>" + szLeftBuffer + "</font>", "", WidgetTypes.WIDGET_HELP_BUILDING, i, -1, CvUtil.FONT_LEFT_JUSTIFY)
+										screen.setTableText("BuildingListTable", 1, iNumBuildings, "<font=1>" + szRightBuffer + "</font>", "", WidgetTypes.WIDGET_HELP_BUILDING, i, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+										iNumBuildings = iNumBuildings + 1
 
 								if iNumBuildings > g_iNumBuildings:
 										g_iNumBuildings = iNumBuildings
@@ -5853,7 +5936,7 @@ class CvMainInterface:
 				else:
 						# Help Text Area
 						if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW:
-								screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 172, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
+								screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 177, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
 						else:
 								screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 50, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
 
@@ -5889,7 +5972,7 @@ class CvMainInterface:
 				# bShift = CyInterface().shiftKey()
 
 				screen.addPanel("SelectedUnitPanel", u"", u"", True, False, 8, yResolution - 162, 280, 156, PanelStyles.PANEL_STYLE_STANDARD)  # 8,y-140,280,130
-				screen.setStyle("SelectedUnitPanel", "Panel_Game_HudStat_Style")
+				screen.setStyle("SelectedUnitPanel", "Panel_Game_HudStat" + getattr(self, "szHudEra", "") + "_Style")
 				screen.hide("SelectedUnitPanel")
 
 				screen.addTableControlGFC("SelectedUnitText", 3, 6, yResolution - 132, 188, 122, False, False, 32, 32, TableStyles.TABLE_STYLE_STANDARD)  # 3,6,y-109,188,102
@@ -6988,7 +7071,7 @@ class CvMainInterface:
 						screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 50, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
 				else:
 						if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW:
-								screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 172, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
+								screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 177, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
 						else:
 								screen.setHelpTextArea(390, FontTypes.SMALL_FONT, 7, yResolution - 50, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, 150)
 
@@ -7228,6 +7311,15 @@ class CvMainInterface:
 						# PAE - Great Person Bar - end
 
 						# PAE Taxes Bar
+						# PAE 7.22: Gebaeudeliste nach Symbol sortieren, erneuter Klick hebt auf
+						if inputClass.getFunctionName().startswith("BuildingSortIcon"):
+								if self.iBuildingSort == inputClass.getData2():
+										self.iBuildingSort = -1
+								else:
+										self.iBuildingSort = inputClass.getData2()
+								CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
+								return 1
+
 						if inputClass.getFunctionName().startswith("TaxesBar"):
 								self.bHideTaxes = not self.bHideTaxes
 								self.updateGameDataStrings()
@@ -7868,6 +7960,80 @@ class CvMainInterface:
 		# BUG - field of view end
 
 		# PAE, Ramk - Position der Bauauftrag-Icons optimieren
+		# PAE 7.22: Sortier-Symbole zeichnen, das aktive groesser
+		def updateBuildingSortIcons(self, screen):
+				lChars = self.getBuildingSortChars()
+				for i in range(len(lChars)):
+						if i == self.iBuildingSort:
+								szText = u"<font=3>%c</font>" % lChars[i]
+								iY = 306
+						else:
+								szText = u"<font=2>%c</font>" % lChars[i]
+								iY = 308
+						screen.setText("BuildingSortIcon" + str(i), "Background", szText, CvUtil.FONT_CENTER_JUSTIFY,
+													 24 + (i * 35) / 2, iY, -0.1, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, 88001, i)
+
+		# PAE 7.22: Wert eines Gebaeudes fuer die gewaehlte Sortierung, 0 = nicht passend
+		# feste Werte zaehlen wie 10 Prozent
+		def getBuildingSortValue(self, pCity, iBuilding, BuildingInfo):
+				iSort = self.iBuildingSort
+				if iSort < 0:
+						return 0
+				bActive = pCity.getNumActiveBuilding(iBuilding) > 0
+				iValue = 0
+				if iSort in (0, 1):
+						if bActive:
+								iValue = pCity.getBuildingHappiness(iBuilding)
+						if iSort == 1:
+								iValue = -iValue
+				elif iSort in (2, 3):
+						if bActive:
+								iValue = pCity.getBuildingHealth(iBuilding)
+						if iSort == 3:
+								iValue = -iValue
+				elif iSort in (4, 10):
+						if bActive:
+								if iSort == 4:
+										eYield = YieldTypes.YIELD_FOOD
+								else:
+										eYield = YieldTypes.YIELD_PRODUCTION
+								iFix = BuildingInfo.getYieldChange(eYield) + pCity.getNumBuilding(iBuilding) * pCity.getBuildingYieldChange(BuildingInfo.getBuildingClassType(), eYield)
+								iValue = iFix * 10 + BuildingInfo.getYieldModifier(eYield)
+				elif iSort in (5, 6, 7, 8):
+						eCommerce = [CommerceTypes.COMMERCE_RESEARCH, CommerceTypes.COMMERCE_CULTURE, CommerceTypes.COMMERCE_ESPIONAGE, CommerceTypes.COMMERCE_GOLD][iSort - 5]
+						iFix = pCity.getBuildingCommerceByBuilding(eCommerce, iBuilding) / max(1, pCity.getNumBuilding(iBuilding))
+						iValue = iFix * 10 + BuildingInfo.getCommerceModifier(eCommerce)
+				elif iSort == 9:
+						if BuildingInfo.getGlobalReligionCommerce() != -1:
+								iValue = 2
+						elif BuildingInfo.getReligionType() != -1 or BuildingInfo.getPrereqReligion() != -1:
+								iValue = 1
+				elif iSort == 11:
+						if bActive:
+								iValue = BuildingInfo.getTradeRoutes() * 10 + BuildingInfo.getTradeRouteModifier()
+				elif iSort == 12:
+						if bActive:
+								iValue = BuildingInfo.getDefenseModifier()
+				return max(0, iValue)
+
+		# PAE 7.22: Zeichen der Sortier-Symbole fuer die Gebaeudeliste
+		def getBuildingSortChars(self):
+				return [
+						CyGame().getSymbolID(FontSymbols.HAPPY_CHAR),
+						CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR),
+						CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR),
+						CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR),
+						gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar(),
+						gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar(),
+						gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar(),
+						gc.getCommerceInfo(CommerceTypes.COMMERCE_ESPIONAGE).getChar(),
+						gc.getCommerceInfo(CommerceTypes.COMMERCE_GOLD).getChar(),
+						CyGame().getSymbolID(FontSymbols.RELIGION_CHAR),
+						gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar(),
+						CyGame().getSymbolID(FontSymbols.TRADE_CHAR),
+						CyGame().getSymbolID(FontSymbols.DEFENSE_CHAR)
+				]
+
 		def sortButtons(self, buttons, maxNumIcons):
 				if maxNumIcons < 1:
 						return

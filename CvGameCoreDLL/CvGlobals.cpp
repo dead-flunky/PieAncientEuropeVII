@@ -153,6 +153,16 @@ m_iMAX_PLOT_LIST_ROWS(0),
 m_iUNIT_MULTISELECT_MAX(0),
 m_iPERCENT_ANGER_DIVISOR(0),
 m_iEVENT_MESSAGE_TIME(0),
+m_bLFBEnable(false),
+m_iLFBBasedOnGeneral(0),
+m_iLFBBasedOnExperience(0),
+m_iLFBBasedOnLimited(0),
+m_iLFBBasedOnHealer(0),
+m_iLFBDefensiveAdjustment(0),
+m_bLFBUseSlidingScale(true),
+m_iLFBAdjustNumerator(1),
+m_iLFBAdjustDenominator(6),
+m_bLFBUseCombatOdds(true),
 m_iROUTE_FEATURE_GROWTH_MODIFIER(0),
 m_iFEATURE_GROWTH_MODIFIER(0),
 m_iMIN_CITY_RANGE(0),
@@ -2655,6 +2665,18 @@ void CvGlobals::cacheGlobals()
 	m_iUSE_ON_UPDATE_CALLBACK = getDefineINT("USE_ON_UPDATE_CALLBACK");
 	m_iUSE_ON_UNIT_CREATED_CALLBACK = getDefineINT("USE_ON_UNIT_CREATED_CALLBACK");
 	m_iUSE_ON_UNIT_LOST_CALLBACK = getDefineINT("USE_ON_UNIT_LOST_CALLBACK");
+
+	// 7.22 Lead From Behind
+	m_bLFBEnable = (getDefineINT("LFB_ENABLE") != 0);
+	m_iLFBBasedOnGeneral = getDefineINT("LFB_BASEDONGENERAL");
+	m_iLFBBasedOnExperience = getDefineINT("LFB_BASEDONEXPERIENCE");
+	m_iLFBBasedOnLimited = getDefineINT("LFB_BASEDONLIMITED");
+	m_iLFBBasedOnHealer = getDefineINT("LFB_BASEDONHEALER");
+	m_iLFBDefensiveAdjustment = getDefineINT("LFB_DEFENSIVEADJUSTMENT");
+	m_bLFBUseSlidingScale = (getDefineINT("LFB_USESLIDINGSCALE") != 0);
+	m_iLFBAdjustNumerator = getDefineINT("LFB_ADJUSTNUMERATOR");
+	m_iLFBAdjustDenominator = std::max(1, getDefineINT("LFB_ADJUSTDENOMINATOR"));
+	m_bLFBUseCombatOdds = (getDefineINT("LFB_USECOMBATODDS") != 0);
 }
 
 int CvGlobals::getDefineINT( const char * szName ) const

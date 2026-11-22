@@ -6644,9 +6644,10 @@ Further information:
 [H2]Fallow land[\H2]
 Nature reclaims everything!
 
-[ICON_BULLET]An improvement in a city radius that is not worked by any citizen falls into disrepair over time: each turn with a chance of 3%.
-[ICON_BULLET]Only improvements that have existed for more than 10 turns are affected.
-[ICON_BULLET]Plots with a resource are excluded, as well as cottages and their upgrades, towers, forts, limes, castella, trading posts, latifundia and colonates.
+[ICON_BULLET]An improvement in a city radius that is not worked by any citizen falls into disrepair over time: each turn with a chance of 2%.
+[ICON_BULLET]Only improvements that have existed for more than 25 turns are affected.
+[ICON_BULLET]Cottages and their upgrades (hamlet, village, town) never fall fallow: people still live there, even if the city does not work the plot.
+[ICON_BULLET]Also excluded are plots with a resource as well as towers, forts, limes, castella, trading posts, latifundia and colonates.
 [ICON_BULLET]Tip: Only improve as many plots as your cities can work.</English>
 		<French>
 Les am&#233;nagements requi&#232;rent de l'argent ainsi que la technologie ad&#233;quate pour &#234;tre construits.
@@ -6714,9 +6715,10 @@ Informations compl&#233;mentaires :
 [H2]Terres en friche[\H2]
 La nature reprend tout !
 
-[ICON_BULLET]Un am&#233;nagement dans le rayon d'une ville qui n'est exploit&#233; par aucun citoyen tombe en ruine avec le temps : chaque tour avec une probabilit&#233; de 3%.
-[ICON_BULLET]Seuls les am&#233;nagements existant depuis plus de 10 tours sont concern&#233;s.
-[ICON_BULLET]Les cases avec une ressource sont exclues, ainsi que les cottages et leurs &#233;volutions, les tours, les forteresses, le limes, les castella, les comptoirs, les latifundia et les colonats.
+[ICON_BULLET]Un am&#233;nagement dans le rayon d'une ville qui n'est exploit&#233; par aucun citoyen tombe en ruine avec le temps : chaque tour avec une probabilit&#233; de 2%.
+[ICON_BULLET]Seuls les am&#233;nagements existant depuis plus de 25 tours sont concern&#233;s.
+[ICON_BULLET]Les cottages et leurs &#233;volutions (hameau, village, ville) ne tombent jamais en friche : des gens y vivent toujours, m&#234;me si la ville n'exploite pas la case.
+[ICON_BULLET]Sont &#233;galement exclues les cases avec une ressource ainsi que les tours, les forteresses, le limes, les castella, les comptoirs, les latifundia et les colonats.
 [ICON_BULLET]Conseil : n'am&#233;nagez que les cases que vos villes peuvent exploiter.
 		</French>
 		<German>
@@ -6785,9 +6787,10 @@ Weitere Informationen:
 [H2]Brachland[\H2]
 Die Natur holt sich alles zur&#252;ck!
 
-[ICON_BULLET]Eine Modernisierung im Stadtradius, die von keinem B&#252;rger bewirtschaftet wird, verf&#228;llt mit der Zeit: jede Runde mit einer Chance von 3%.
-[ICON_BULLET]Betroffen sind nur Modernisierungen, die schon l&#228;nger als 10 Runden bestehen.
-[ICON_BULLET]Ausgenommen sind Felder mit einer Ressource sowie H&#252;tten und ihre Ausbaustufen, T&#252;rme, Festungen, Limes, Kastelle, Handelsposten, Latifundien und Kolonate.
+[ICON_BULLET]Eine Modernisierung im Stadtradius, die von keinem B&#252;rger bewirtschaftet wird, verf&#228;llt mit der Zeit: jede Runde mit einer Chance von 2%.
+[ICON_BULLET]Betroffen sind nur Modernisierungen, die schon l&#228;nger als 25 Runden bestehen.
+[ICON_BULLET]H&#252;tten und ihre Ausbaustufen (Weiler, Dorf, Gemeinde) werden nie zu Brachland: Dort leben weiterhin Menschen, auch wenn die Stadt das Feld nicht bewirtschaftet.
+[ICON_BULLET]Ebenfalls ausgenommen sind Felder mit einer Ressource sowie T&#252;rme, Festungen, Limes, Kastelle, Handelsposten, Latifundien und Kolonate.
 [ICON_BULLET]Tipp: Modernisiere nur so viele Felder, wie deine St&#228;dte bewirtschaften k&#246;nnen.
 		</German>
 		<Italian>
@@ -6854,9 +6857,10 @@ Per maggiori informazioni :
 [H2]Terreni incolti[\H2]
 La natura si riprende tutto!
 
-[ICON_BULLET]Un miglioramento nel raggio di una citt&#224; che non viene lavorato da nessun cittadino va in rovina col tempo: ogni turno con una probabilit&#224; del 3%.
-[ICON_BULLET]Sono interessati solo i miglioramenti che esistono da pi&#249; di 10 turni.
-[ICON_BULLET]Sono esclusi i riquadri con una risorsa, i cottage e i loro sviluppi, le torri, i forti, il limes, i castella, le stazioni commerciali, i latifondi e i colonati.
+[ICON_BULLET]Un miglioramento nel raggio di una citt&#224; che non viene lavorato da nessun cittadino va in rovina col tempo: ogni turno con una probabilit&#224; del 2%.
+[ICON_BULLET]Sono interessati solo i miglioramenti che esistono da pi&#249; di 25 turni.
+[ICON_BULLET]Le capanne e i loro sviluppi (frazione, villaggio, paese) non diventano mai incolti: vi abita ancora gente, anche se la citt&#224; non lavora il riquadro.
+[ICON_BULLET]Sono esclusi anche i riquadri con una risorsa e le torri, i forti, il limes, i castella, le stazioni commerciali, i latifondi e i colonati.
 [ICON_BULLET]Consiglio: migliora solo i riquadri che le tue citt&#224; possono lavorare.
 		</Italian>
 		<Spanish>
@@ -6923,9 +6927,10 @@ Informaci&#243;n &#250;til:
 [H2]Tierras en barbecho[\H2]
 &#161;La naturaleza lo recupera todo!
 
-[ICON_BULLET]Una mejora en el radio de una ciudad que no es trabajada por ning&#250;n ciudadano se deteriora con el tiempo: cada turno con una probabilidad del 3%.
-[ICON_BULLET]Solo afecta a las mejoras que existen desde hace m&#225;s de 10 turnos.
-[ICON_BULLET]Quedan excluidas las casillas con un recurso, as&#237; como las caba&#241;as y sus mejoras, las torres, los fuertes, el limes, los castella, los puestos comerciales, los latifundios y los colonatos.
+[ICON_BULLET]Una mejora en el radio de una ciudad que no es trabajada por ning&#250;n ciudadano se deteriora con el tiempo: cada turno con una probabilidad del 2%.
+[ICON_BULLET]Solo afecta a las mejoras que existen desde hace m&#225;s de 25 turnos.
+[ICON_BULLET]Las villas y sus mejoras (caser&#237;o, aldea, pueblo) nunca quedan en barbecho: all&#237; sigue viviendo gente, aunque la ciudad no trabaje la casilla.
+[ICON_BULLET]Tambi&#233;n quedan excluidas las casillas con un recurso as&#237; como las torres, los fuertes, el limes, los castella, los puestos comerciales, los latifundios y los colonatos.
 [ICON_BULLET]Consejo: mejora solo las casillas que tus ciudades puedan trabajar.
 		</Spanish>
 	</TEXT>

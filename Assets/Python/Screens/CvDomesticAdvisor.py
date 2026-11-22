@@ -5,7 +5,7 @@ from CvPythonExtensions import (CyGlobalContext, CyArtFileMgr, CyTranslator,
 																CyInterface, InterfaceDirtyBits, CyGame, CyCamera,
 																CommerceTypes, CyMessageControl,
 																PopupStates, ButtonPopupTypes, CyPopupInfo,
-																ButtonStyles, FontSymbols, ControlTypes,
+																ButtonStyles, FontSymbols, ControlTypes, CivilopediaPageTypes,
 																YieldTypes, TableStyles, ChatTargetTypes)
 import CvUtil
 if not CvUtil.isPitbossHost():
@@ -162,7 +162,7 @@ class CvDomesticAdvisor:
 
 				# Build the table
 				if (self.iActiveTab == 7):
-						screen.addTableControlGFC("CityListBackground", 13, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+						screen.addTableControlGFC("CityListBackground", 14, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				elif (self.iActiveTab == 6):
 						screen.addTableControlGFC("CityListBackground", 12, 78, 61, self.nTableWidth, self.nTableHeight - 50, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				elif (self.iActiveTab == 5):
@@ -254,7 +254,7 @@ class CvDomesticAdvisor:
 
 				# Population Column
 				# BTS: localText.getText("TXT_KEY_POPULATION", ())
-				screen.setTableColumnHeader("CityListBackground", 2, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR)) + "</font>", (35 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 2, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR)) + "</font>", (30 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Religion amount
 				screen.setTableColumnHeader("CityListBackground", 3, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.RELIGION_CHAR)) + "</font>", (35 * self.nTableWidth) / self.nNormalizedTableWidth)
@@ -266,13 +266,13 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 5, "<font=2>" + (u"%c" % gc.getBonusInfo(gc.getInfoTypeForString("BONUS_SLAVES")).getChar()) + "</font>", (45 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Settled Glads Column
-				screen.setTableColumnHeader("CityListBackground", 6, "<font=2>" + (u"%c" % gc.getBonusInfo(gc.getInfoTypeForString("BONUS_BRONZE")).getChar()) + "</font>", (35 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 6, "<font=2>" + (u"%c" % gc.getBonusInfo(gc.getInfoTypeForString("BONUS_BRONZE")).getChar()) + "</font>", (30 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Happiness Column
-				screen.setTableColumnHeader("CityListBackground", 7, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR)) + "</font>", (35 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 7, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR)) + "</font>", (30 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Health Column
-				screen.setTableColumnHeader("CityListBackground", 8, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR)) + "</font>", (35 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 8, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR)) + "</font>", (30 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Food Column
 				screen.setTableColumnHeader("CityListBackground", 9, "<font=2>" + (u"%c" % gc.getYieldInfo(YieldTypes.YIELD_FOOD).getChar()) + "</font>", (35 * self.nTableWidth) / self.nNormalizedTableWidth)
@@ -311,7 +311,7 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 20, "", (25 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Stop Growth Column
-				screen.setTableColumnHeader("CityListBackground", 21, "<font=2>" + localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()) + "</font>", (75 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 21, "<font=2>" + localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()) + "</font>", (95 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 		def updateTable(self, pLoopCity, i):
 
@@ -1417,27 +1417,28 @@ class CvDomesticAdvisor:
 				N = self.nNormalizedTableWidth
 				lCols = [
 						(u"", 20),
-						(localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()), 120),
+						(localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()), 110),
 						(u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), 35),
-						(localText.getText("TXT_KEY_DA_DANGER_REVOLT", ()), 170),
+						(localText.getText("TXT_KEY_DA_DANGER_REVOLT", ()), 140),
 						(u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR), 55),
 						(u"%c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), 55),
-						(u"%c " % CyGame().getSymbolID(FontSymbols.RELIGION_CHAR) + localText.getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 75),
-						(localText.getText("TXT_KEY_DA_DANGER_FOREIGN", ()), 75),
-						(localText.getText("TXT_KEY_DA_DANGER_EMIGRATION", ()), 75),
-						(localText.getText("TXT_KEY_DA_DANGER_FIRE", ()), 75),
-						(localText.getText("TXT_KEY_DA_DANGER_SUPPLY", ()), 75),
+						(u"%c " % CyGame().getSymbolID(FontSymbols.RELIGION_CHAR) + localText.getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 70),
+						(localText.getText("TXT_KEY_WB_STATE_RELIGION", ()), 70),
+						(localText.getText("TXT_KEY_DA_DANGER_FOREIGN", ()), 70),
+						(localText.getText("TXT_KEY_DA_DANGER_EMIGRATION", ()), 70),
+						(localText.getText("TXT_KEY_DA_DANGER_FIRE", ()), 70),
+						(localText.getText("TXT_KEY_DA_DANGER_SUPPLY", ()), 70),
 						(u"%c " % CyGame().getSymbolID(FontSymbols.EATEN_FOOD_CHAR) + localText.getText("TXT_KEY_DA_DANGER_HUNGER", ()), 65),
 						(localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()), 70)
 				]
-				# Buttons mittig ueber den Spalten: Spalte, Bild, Widget, Data1
+				# Buttons mittig ueber den Spalten: Spalte, Bild, Widget, Data1, Data2
 				iUnitEmigrant = gc.getInfoTypeForString("UNIT_EMIGRANT")
 				iUnitSupply = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
 				dButtons = {
-						7: ("Art/Interface/Buttons/Process/ProcessCulture.dds", WidgetTypes.WIDGET_GENERAL, -1),
-						8: (gc.getUnitInfo(iUnitEmigrant).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitEmigrant),
-						9: ("Art/Interface/Buttons/Actions/button_stadtbrand.dds", WidgetTypes.WIDGET_GENERAL, -1),
-						10: (gc.getUnitInfo(iUnitSupply).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitSupply)
+						8: ("Art/Interface/Buttons/Process/ProcessCulture.dds", WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, gc.getInfoTypeForString("CONCEPT_CITIES")),
+						9: (gc.getUnitInfo(iUnitEmigrant).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitEmigrant, -1),
+						10: ("Art/Interface/Buttons/Actions/button_stadtbrand.dds", WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, gc.getInfoTypeForString("CONCEPT_CITIES")),
+						11: (gc.getUnitInfo(iUnitSupply).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitSupply, -1)
 				}
 				ButtonSize = 46
 				iX = 78
@@ -1448,8 +1449,8 @@ class CvDomesticAdvisor:
 								szText = u"<font=2>" + szText + u"</font>"
 						screen.setTableColumnHeader("CityListBackground", iCol, szText, iWidth)
 						if iCol in dButtons:
-								szButton, eWidget, iData = dButtons[iCol]
-								screen.setImageButton(self.getNextWidgetName(), szButton, iX + (iWidth - ButtonSize) / 2, 12, ButtonSize, ButtonSize, eWidget, iData, -1)
+								szButton, eWidget, iData1, iData2 = dButtons[iCol]
+								screen.setImageButton(self.getNextWidgetName(), szButton, iX + (iWidth - ButtonSize) / 2, 12, ButtonSize, ButtonSize, eWidget, iData1, iData2)
 						iX += iWidth
 
 		# Breite je Spalte, wenn iCols gleiche Spalten neben Status 20 und Name 120 die Tabelle fuellen
@@ -1499,6 +1500,16 @@ class CvDomesticAdvisor:
 						iState = -1
 				screen.setTableText("CityListBackground", 6, i, self.getDangerText(u"%d/%d" % (iAnz, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
+				# PAE 7.22: Staatsreligion in der Stadt: Symbol, sonst rot keine, ohne Staatsreligion grau
+				iStateReligion = gc.getPlayer(iOwner).getStateReligion()
+				if iStateReligion == -1:
+						szText = self.getDangerText(u"-", 0)
+				elif pLoopCity.isHasReligion(iStateReligion):
+						szText = u"%c" % gc.getReligionInfo(iStateReligion).getChar()
+				else:
+						szText = self.getDangerText(localText.getText("TXT_KEY_NONE", ()), 2)
+				screen.setTableText("CityListBackground", 7, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
 				# Fremdkultur in Prozent
 				iValue = 100 - pLoopCity.plot().calculateCulturePercent(iOwner)
 				if iValue >= 50:
@@ -1509,7 +1520,7 @@ class CvDomesticAdvisor:
 						iState = 0
 				else:
 						iState = -1
-				screen.setTableInt("CityListBackground", 7, i, self.getDangerText(u"%d%%" % max(0, iValue), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableInt("CityListBackground", 8, i, self.getDangerText(u"%d%%" % max(0, iValue), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Auswanderung in Prozent
 				szText, iValue = PAE_City.getEmigrationStatus(pLoopCity)
@@ -1519,12 +1530,12 @@ class CvDomesticAdvisor:
 						iState = 1
 				else:
 						iState = 0
-				screen.setTableInt("CityListBackground", 8, i, self.getDangerText(u"%d%%" % iValue, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableInt("CityListBackground", 9, i, self.getDangerText(u"%d%%" % iValue, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Brandgefahr als Stufe
 				iLevel = PAE_City.getCityFireLevel(pLoopCity)
 				iState = [0, -1, 1, 2, 2][iLevel]
-				screen.setTableText("CityListBackground", 9, i, self.getDangerText(PAE_City.getCityFireLevelText(pLoopCity), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableText("CityListBackground", 10, i, self.getDangerText(PAE_City.getCityFireLevelText(pLoopCity), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Versorgung: Einheiten/versorgbar
 				iMax, iUnits = PAE_City.getSupplyStatus(pLoopCity)
@@ -1532,7 +1543,7 @@ class CvDomesticAdvisor:
 						iState = 2
 				else:
 						iState = -1
-				screen.setTableText("CityListBackground", 10, i, self.getDangerText(u"%d/%d" % (iUnits, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableText("CityListBackground", 11, i, self.getDangerText(u"%d/%d" % (iUnits, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Hunger: Runden bis die Stadt schrumpft
 				iDiff = pLoopCity.foodDifference(True)
@@ -1542,12 +1553,12 @@ class CvDomesticAdvisor:
 								iState = 2
 						else:
 								iState = 1
-						screen.setTableInt("CityListBackground", 11, i, self.getDangerText(u"%d" % iTurns, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+						screen.setTableInt("CityListBackground", 12, i, self.getDangerText(u"%d" % iTurns, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 				else:
-						screen.setTableText("CityListBackground", 11, i, self.getDangerText(u"-", 0), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+						screen.setTableText("CityListBackground", 12, i, self.getDangerText(u"-", 0), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Wachstum wie Seite 1
-				screen.setTableText("CityListBackground", 12, i, self.getGrowthText(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableText("CityListBackground", 13, i, self.getGrowthText(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 		# Gut/Schlecht in eine Zelle
 		def setDangerRatio(self, iCol, i, iGood, iBad):

@@ -2206,6 +2206,12 @@ bool CvUnit::isActionRecommended(int iAction)
 
 bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker) const
 {
+	return isBetterDefenderThan(pDefender, pAttacker, NULL);
+}
+
+// 7.22: Lead From Behind, pBestDefenderRank merkt den Rang des bisher besten Verteidigers
+bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank) const
+{
 	int iOurDefense;
 	int iTheirDefense;
 
@@ -2256,6 +2262,12 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 		{
 			return true;
 		}
+	}
+
+	// 7.22 Lead From Behind
+	if (GC.getLFBEnable())
+	{
+		return LFBisBetterDefenderThan(pDefender, pAttacker, pBestDefenderRank);
 	}
 
 	iOurDefense = currCombatStr(plot(), pAttacker);
@@ -2364,6 +2376,271 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	}
 
 	return (iOurDefense > iTheirDefense);
+}
+
+
+// 7.22: Lead From Behind by UncutDragon mit K-Mod-Anpassungen, aus PAE VI
+// Verteidiger nach Siegchance, wertvolle Einheiten wie Generaele, Erfahrene, Heiler werden geschont
+bool CvUnit::LFBisBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttacker, int* pBestDefenderRank) const
+{
+	int iOurRanking = LFBgetDefenderRank(pAttacker);
+	int iTheirRanking = -1;
+	if (pBestDefenderRank)
+	{
+		iTheirRanking = (*pBestDefenderRank);
+	}
+	if (iTheirRanking == -1)
+	{
+		iTheirRanking = pDefender->LFBgetDefenderRank(pAttacker);
+	}
+
+	// bei Gleichstand umgekehrte Einheitenreihenfolge, unerfahrene zuerst
+	if (iOurRanking == iTheirRanking)
+	{
+		if (isBeforeUnitCycle(this, pDefender))
+		{
+			iTheirRanking++;
+		}
+		else
+		{
+			iTheirRanking--;
+		}
+	}
+
+	if (pBestDefenderRank && iOurRanking > iTheirRanking)
+	{
+		(*pBestDefenderRank) = iOurRanking;
+	}
+
+	return (iOurRanking > iTheirRanking);
+}
+
+// Siegchance des Angreifers, nach Wert angepasst
+int CvUnit::LFBgetAttackerRank(const CvUnit* pDefender, int& iUnadjustedRank) const
+{
+	if (pDefender)
+	{
+		int iDefOdds = pDefender->LFBgetDefenderOdds(this);
+		iUnadjustedRank = 1000 - iDefOdds;
+		if (withdrawalProbability() > 0)
+		{
+			iUnadjustedRank += ((iDefOdds * withdrawalProbability()) / 100);
+		}
+	}
+	else
+	{
+		iUnadjustedRank = currCombatStr(NULL, NULL) / 5;
+	}
+
+	return LFBgetValueAdjustedOdds(iUnadjustedRank, false);
+}
+
+// Siegchance des Verteidigers, nach Wert angepasst
+int CvUnit::LFBgetDefenderRank(const CvUnit* pAttacker) const
+{
+	int iRank = LFBgetDefenderOdds(pAttacker);
+	// keine Anpassung, wenn der Angreifer nicht toeten kann
+	if ((pAttacker != NULL) && (maxHitPoints() <= pAttacker->combatLimit()))
+	{
+		iRank = LFBgetValueAdjustedOdds(iRank, true);
+	}
+	return iRank;
+}
+
+// unangepasste Siegchance des Verteidigers 0 bis 1000
+int CvUnit::LFBgetDefenderOdds(const CvUnit* pAttacker) const
+{
+	bool bUseAttacker = false;
+	int iAttStrength = 0;
+	if (pAttacker)
+	{
+		iAttStrength = pAttacker->currCombatStr(NULL, NULL);
+	}
+	if (iAttStrength > 0)
+	{
+		bUseAttacker = true;
+	}
+
+	int iDefense = 0;
+
+	if (bUseAttacker && GC.getLFBUseCombatOdds())
+	{
+		iDefense = LFBgetDefenderCombatOdds(pAttacker);
+	}
+	else
+	{
+		iDefense = currCombatStr(plot(), pAttacker);
+		if (bUseAttacker)
+		{
+			int iFirstStrikes = 0;
+			if (!pAttacker->immuneToFirstStrikes())
+			{
+				iFirstStrikes += (firstStrikes() * 2) + chanceFirstStrikes();
+			}
+			if (!immuneToFirstStrikes())
+			{
+				iFirstStrikes -= ((pAttacker->firstStrikes() * 2) + pAttacker->chanceFirstStrikes());
+			}
+			if (iFirstStrikes != 0)
+			{
+				iDefense *= ((iFirstStrikes * GC.getDefineINT("COMBAT_DAMAGE") / 5) + 100);
+				iDefense /= 100;
+			}
+			iDefense = (iDefense * 1000) / std::max(1, iDefense + iAttStrength);
+		}
+	}
+
+	return iDefense;
+}
+
+// Siegchance nach Wert der Einheit anpassen, ab 10000 damit -1 frei bleibt
+int CvUnit::LFBgetValueAdjustedOdds(int iOdds, bool bDefender) const
+{
+	int iValue = LFBgetRelativeValueRating();
+	// Verteidiger mit passenden Verteidigungsbefoerderungen sollen kaempfen
+	if (bDefender)
+	{
+		iValue -= LFBgetDefensiveValueAdjustment();
+		iValue = std::max(0, iValue);
+	}
+
+	long iAdjustment = -250;
+	if (GC.getLFBUseSlidingScale())
+	{
+		iAdjustment = (iOdds - 990);
+	}
+	long iValueAdj = (long)(iValue * GC.getLFBAdjustNumerator());
+	iValueAdj *= iAdjustment;
+	iValueAdj /= (long)GC.getLFBAdjustDenominator();
+	int iRank = iOdds + iValueAdj + 10000;
+
+	// Transportschiffe nach Wert der Ladung schonen
+	if (hasCargo())
+	{
+		int iAssetValue = std::max(1, getUnitInfo().getAssetValue());
+		int iCargoAssetValue = 0;
+		std::vector<CvUnit*> aCargoUnits;
+		getCargoUnits(aCargoUnits);
+		for (uint i = 0; i < aCargoUnits.size(); ++i)
+		{
+			iCargoAssetValue += aCargoUnits[i]->getUnitInfo().getAssetValue();
+		}
+		iRank -= 2 * (1000 - iOdds) * iCargoAssetValue / std::max(1, iAssetValue + iCargoAssetValue);
+	}
+
+	return iRank;
+}
+
+// Wert der Einheit: General, Erfahrung, begrenzte Einheit, Heiler
+int CvUnit::LFBgetRelativeValueRating() const
+{
+	int iValueRating = 0;
+
+	if (GC.getLFBBasedOnGeneral() > 0 && NO_UNIT != getLeaderUnitType())
+	{
+		iValueRating += GC.getLFBBasedOnGeneral();
+	}
+
+	if (GC.getLFBBasedOnExperience() > 0)
+	{
+		int iTier = getLevel();
+		while (getExperience() >= iTier * iTier + 1)
+		{
+			iTier++;
+		}
+		iValueRating += iTier * GC.getLFBBasedOnExperience();
+	}
+
+	if (GC.getLFBBasedOnLimited() > 0 && isLimitedUnitClass(getUnitClassType()))
+	{
+		iValueRating += GC.getLFBBasedOnLimited();
+	}
+
+	if (GC.getLFBBasedOnHealer() > 0 && getSameTileHeal() > 0)
+	{
+		iValueRating += GC.getLFBBasedOnHealer();
+	}
+
+	return iValueRating;
+}
+
+// Abzug je Verteidigungsbefoerderung, die auf diesem Feld wirkt
+int CvUnit::LFBgetDefensiveValueAdjustment() const
+{
+	if (GC.getLFBDefensiveAdjustment() == 0)
+	{
+		return 0;
+	}
+
+	int iValue = 0;
+	const CvPlot* pPlot = plot();
+
+	for (int iI = 0; iI < GC.getNumPromotionInfos(); ++iI)
+	{
+		if (!isHasPromotion((PromotionTypes)iI))
+		{
+			continue;
+		}
+
+		CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
+		bool bDefensive = false;
+
+		if ((kPromotion.getCityDefensePercent() > 0 && pPlot->isCity()) ||
+			(kPromotion.getHillsDefensePercent() > 0 && pPlot->isHills()))
+		{
+			bDefensive = true;
+		}
+		if (!bDefensive && pPlot->getFeatureType() != NO_FEATURE && kPromotion.getFeatureDefensePercent(pPlot->getFeatureType()) > 0)
+		{
+			bDefensive = true;
+		}
+		if (!bDefensive && kPromotion.getTerrainDefensePercent(pPlot->getTerrainType()) > 0)
+		{
+			bDefensive = true;
+		}
+
+		if (bDefensive)
+		{
+			iValue += GC.getLFBDefensiveAdjustment();
+		}
+	}
+
+	return iValue;
+}
+
+// Siegchance des Verteidigers 0 bis 1000 mit der LFB-Tabelle
+int CvUnit::LFBgetDefenderCombatOdds(const CvUnit* pAttacker) const
+{
+	const int iDieSides = GC.getDefineINT("COMBAT_DIE_SIDES");
+	const int iCombatDamage = GC.getDefineINT("COMBAT_DAMAGE");
+
+	int iAttackerStrength = pAttacker->currCombatStr(NULL, NULL);
+	int iAttackerFirepower = pAttacker->currFirepower(NULL, NULL);
+	int iDefenderStrength = currCombatStr(plot(), pAttacker);
+	int iDefenderFirepower = currFirepower(plot(), pAttacker);
+
+	if (iAttackerStrength + iDefenderStrength <= 0)
+	{
+		return 500;
+	}
+
+	int iDefenderOdds = ((iDieSides * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
+	int iStrengthFactor = ((iAttackerFirepower + iDefenderFirepower + 1) / 2);
+
+	int iDamageToAttacker = std::max(1, ((iCombatDamage * (iDefenderFirepower + iStrengthFactor)) / std::max(1, iAttackerFirepower + iStrengthFactor)));
+	int iDamageToDefender = std::max(1, ((iCombatDamage * (iAttackerFirepower + iStrengthFactor)) / std::max(1, iDefenderFirepower + iStrengthFactor)));
+
+	int iDefenderHitLimit = maxHitPoints() - pAttacker->combatLimit();
+
+	int iNeededRoundsAttacker = (std::max(0, currHitPoints() - iDefenderHitLimit) + iDamageToDefender - 1) / iDamageToDefender;
+	int iNeededRoundsDefender = (pAttacker->currHitPoints() + iDamageToAttacker - 1) / iDamageToAttacker;
+
+	int iAttackerLowFS = (immuneToFirstStrikes()) ? 0 : pAttacker->firstStrikes();
+	int iAttackerHighFS = (immuneToFirstStrikes()) ? 0 : (pAttacker->firstStrikes() + pAttacker->chanceFirstStrikes());
+	int iDefenderLowFS = (pAttacker->immuneToFirstStrikes()) ? 0 : firstStrikes();
+	int iDefenderHighFS = (pAttacker->immuneToFirstStrikes()) ? 0 : (firstStrikes() + chanceFirstStrikes());
+
+	return LFBgetCombatOdds(iDefenderLowFS, iDefenderHighFS, iAttackerLowFS, iAttackerHighFS, iNeededRoundsDefender, iNeededRoundsAttacker, iDefenderOdds);
 }
 
 
@@ -5329,6 +5606,12 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 	else
 	{
 		if (GC.getImprovementInfo(pPlot->getImprovementType()).isPermanent())
+		{
+			return false;
+		}
+
+		// PAE 7.22: Barbaren pluendern keine Stadtruinen
+		if (isBarbarian() && pPlot->getImprovementType() == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_CITY_RUINS"))
 		{
 			return false;
 		}

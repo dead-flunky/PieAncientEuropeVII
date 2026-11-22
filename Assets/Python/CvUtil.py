@@ -600,7 +600,8 @@ List of keys and their meanings:
 				i   - General integer value (int)
 				b   - loaded bonus (Haendler/Karren)
 				tst - TradeSpecialTurns
-				tsb - TradeSpecialBonus
+				tsb - TradeSpecialBonus (auch von der DLL gelesen: Stadtbanner)
+				tsv - TradeSpecialVisibility: Teams mit Sicht auf die Stadt waehrend des Sonderauftrags
 				autX1, autX2, autY1, autY2 - Plots for automated TradeRoutes
 				typ - properties for city governor (Statthalter Unit)
 				rel - unit's religion: Emigrants & Settlers

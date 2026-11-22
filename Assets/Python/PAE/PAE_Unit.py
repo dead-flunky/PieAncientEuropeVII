@@ -2014,8 +2014,12 @@ def getHandelspostenPlot_AI(iPlayer, pPlot, pUnit):
 						if iBonus == -1 or pPlayer.getNumAvailableBonuses(iBonus) > 0:
 								continue
 						iDist = plotDistance(iX, iY, pLoopPlot.getX(), pLoopPlot.getY())
+						bPathOk = pUnit is None or iDist == 0
+						# PAE 7.22: strategische Ressource (iAIObjective, Kupfer, Zinn, Eisen) zaehlt wie 4 Felder naeher
+						if gc.getBonusInfo(iBonus).getAIObjective() > 0:
+								iDist -= 4
 						if iDist < iBest:
-								if pUnit is None or iDist == 0 or pUnit.generatePath(pLoopPlot, 0, False, None):
+								if bPathOk or pUnit.generatePath(pLoopPlot, 0, False, None):
 										iBest = iDist
 										pTarget = pLoopPlot
 		return pTarget
@@ -5395,6 +5399,8 @@ def onModNetMessage(argsList):
 				for iPromo in L.LCombatPromos:
 					if pUnit.isHasPromotion(iPromo):
 						pUnit.setHasPromotion(iPromo, False)
+				# PAE 7.22: Phobie selbst entfernen
+				pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_ANGST_SEA"), False)
 				#pUnit.setLevel(0)
 				pPlayer.changeGold(-iCost)
 				if iData4 == gc.getGame().getActivePlayer():

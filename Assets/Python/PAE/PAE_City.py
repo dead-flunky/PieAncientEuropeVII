@@ -8,7 +8,7 @@ from CvPythonExtensions import (CyGlobalContext, CyInterface, CyGame,
 											isWorldWonderClass, isTeamWonderClass,
 											isNationalWonderClass, InterfaceMessageTypes,
 											CommerceTypes, YieldTypes, FontSymbols,
-											PlayerOptionTypes, GameOptionTypes)
+											PlayerOptionTypes, GameOptionTypes, ActivityTypes)
 # import CvEventInterface
 import CvUtil
 
@@ -760,6 +760,8 @@ def doCheckCityState(pCity):
 				if gc.getPlayer(pCity.getOwner()).isHuman():
 						CyInterface().addMessage(pCity.getOwner(), True, 15, CyTranslator().getText("TXT_INFO_CITYSTATUS_2", (pCity.getName(), 0)),
 										"AS2D_WELOVEKING", 2, gc.getBuildingInfo(iBuildingCity).getButton(), ColorTypes(13), pCity.getX(), pCity.getY(), True, True)
+						# 7.22: wartenden Sklaven wecken, Sklavenmarkt ist jetzt moeglich
+						doWakeUpSlave(pCity)
 				if pCity.getProductionProcess() != -1:
 						pCity.clearOrderQueue()
 
@@ -790,6 +792,23 @@ def doCheckCityState(pCity):
 		# AI and its slaves
 		if not gc.getPlayer(pCity.getOwner()).isHuman():
 				PAE_Sklaven.doAIReleaseSlaves(pCity)
+
+
+# 7.22: einen Sklaven in der Stadt wecken, wenn keiner wach ist
+def doWakeUpSlave(pCity):
+		iSlave = gc.getInfoTypeForString("UNIT_SLAVE")
+		iOwner = pCity.getOwner()
+		pPlot = pCity.plot()
+		pSleeping = None
+		for i in range(pPlot.getNumUnits()):
+				pLoopUnit = pPlot.getUnit(i)
+				if pLoopUnit.getOwner() == iOwner and pLoopUnit.getUnitType() == iSlave:
+						if not pLoopUnit.isWaiting():
+								return
+						if pSleeping is None:
+								pSleeping = pLoopUnit
+		if pSleeping is not None:
+				pSleeping.getGroup().setActivityType(ActivityTypes.ACTIVITY_AWAKE)
 
 
 # --------------------------------

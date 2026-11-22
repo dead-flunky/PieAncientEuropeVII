@@ -702,6 +702,17 @@ public:
 	DllExport int getUNIT_MULTISELECT_MAX();
 	int getPERCENT_ANGER_DIVISOR();
 	DllExport int getEVENT_MESSAGE_TIME();
+	// 7.22 Lead From Behind
+	bool getLFBEnable() const { return m_bLFBEnable; }
+	int getLFBBasedOnGeneral() const { return m_iLFBBasedOnGeneral; }
+	int getLFBBasedOnExperience() const { return m_iLFBBasedOnExperience; }
+	int getLFBBasedOnLimited() const { return m_iLFBBasedOnLimited; }
+	int getLFBBasedOnHealer() const { return m_iLFBBasedOnHealer; }
+	int getLFBDefensiveAdjustment() const { return m_iLFBDefensiveAdjustment; }
+	bool getLFBUseSlidingScale() const { return m_bLFBUseSlidingScale; }
+	int getLFBAdjustNumerator() const { return m_iLFBAdjustNumerator; }
+	int getLFBAdjustDenominator() const { return m_iLFBAdjustDenominator; }
+	bool getLFBUseCombatOdds() const { return m_bLFBUseCombatOdds; }
 	int getROUTE_FEATURE_GROWTH_MODIFIER();
 	int getFEATURE_GROWTH_MODIFIER();
 	int getMIN_CITY_RANGE();
@@ -1121,6 +1132,17 @@ protected:
 	int m_iUNIT_MULTISELECT_MAX;
 	int m_iPERCENT_ANGER_DIVISOR;
 	int m_iEVENT_MESSAGE_TIME;
+	// 7.22 Lead From Behind
+	bool m_bLFBEnable;
+	int m_iLFBBasedOnGeneral;
+	int m_iLFBBasedOnExperience;
+	int m_iLFBBasedOnLimited;
+	int m_iLFBBasedOnHealer;
+	int m_iLFBDefensiveAdjustment;
+	bool m_bLFBUseSlidingScale;
+	int m_iLFBAdjustNumerator;
+	int m_iLFBAdjustDenominator;
+	bool m_bLFBUseCombatOdds;
 	int m_iROUTE_FEATURE_GROWTH_MODIFIER;
 	int m_iFEATURE_GROWTH_MODIFIER;
 	int m_iMIN_CITY_RANGE;

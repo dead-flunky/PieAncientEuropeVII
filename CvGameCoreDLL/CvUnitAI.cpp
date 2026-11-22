@@ -80,15 +80,25 @@ bool CvUnitAI::AI_update()
 	FAssertMsg(isGroupHead(), "isGroupHead is expected to be true"); // XXX is this a good idea???
 
 	// allow python to handle it
-	CyUnit* pyUnit = new CyUnit(this);
-	CyArgsList argsList;
-	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));	// pass in unit class
-	long lResult=0;
-	PAE_PYCALL(PYGameModule, "AI_unitUpdate", argsList.makeFunctionArgs(), &lResult);
-	delete pyUnit;	// python fxn must not hold on to this pointer
-	if (lResult == 1)
+	// PAE 7.22 Vorfilter: Python AI_unitUpdate tut nur etwas fuer KI-Spieler.
+	// Barbaren-Tiere behandelt es nur in einer Stadt oder auf Dunklem Eis
+	bool bCallPython = !isHuman();
+	if (bCallPython && isBarbarian() && AI_getUnitAIType() == UNITAI_ANIMAL)
 	{
-		return false;
+		bCallPython = (plot()->isCity() || plot()->getFeatureType() == (FeatureTypes)PAE_INFO_TYPE("FEATURE_DARK_ICE"));
+	}
+	if (bCallPython)
+	{
+		CyUnit* pyUnit = new CyUnit(this);
+		CyArgsList argsList;
+		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));	// pass in unit class
+		long lResult=0;
+		PAE_PYCALL(PYGameModule, "AI_unitUpdate", argsList.makeFunctionArgs(), &lResult);
+		delete pyUnit;	// python fxn must not hold on to this pointer
+		if (lResult == 1)
+		{
+			return false;
+		}
 	}
 
 	if (getDomainType() == DOMAIN_LAND)
@@ -1138,6 +1148,13 @@ int CvUnitAI::AI_sacrificeValue(const CvPlot* pPlot) const
 			iValue *= 150;
 			iValue /= 100;
 		}
+	}
+
+	// 7.22 Lead From Behind: wertvolle Einheiten wie Generaele, Erfahrene, Heiler seltener opfern
+	if (GC.getLFBEnable())
+	{
+		iValue *= 100;
+		iValue /= std::max(1, 100 + 100 * LFBgetRelativeValueRating() * GC.getLFBAdjustNumerator() / GC.getLFBAdjustDenominator());
 	}
 
     return iValue;

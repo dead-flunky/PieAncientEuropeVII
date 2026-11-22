@@ -75,6 +75,8 @@
 #define ENDCOLR								L"</color>"
 #define NEWLINE								L"\n"
 #define SEPARATOR								L"\n-----------------------"
+#define DOUBLE_SEPARATOR						L"\n=======================" // 7.22 BUG
+#define DOUBLE_SEPARATOR_NOLF					L"=======================" // 7.22 nach Text mit NEWLINE am Ende
 #define TEXT_COLOR(szColor)				((int)(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString(szColor)).getColor().r * 255)), ((int)(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString(szColor)).getColor().g * 255)), ((int)(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString(szColor)).getColor().b * 255)), ((int)(GC.getColorInfo((ColorTypes)GC.getInfoTypeForString(szColor)).getColor().a * 255))
 
 // Version Verification files and folders

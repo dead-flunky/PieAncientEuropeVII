@@ -60724,6 +60724,7 @@
 			<Description>TXT_KEY_BUILDING_SIEDLUNG</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_KOLONIE_PROVINZ_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_KOLONIE_PROVINZ_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_STATUS_HELP</Help>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SIEDLUNG</ArtDefineTag>
 			<MovieDefineTag/>
@@ -60881,6 +60882,7 @@
 			<Description>TXT_KEY_BUILDING_KOLONIE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_KOLONIE_PROVINZ_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_KOLONIE_PROVINZ_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_STATUS_HELP</Help>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_KOLONIE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -61043,6 +61045,7 @@
 			<Description>TXT_KEY_BUILDING_STADT</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_KOLONIE_PROVINZ_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_KOLONIE_PROVINZ_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_STATUS_HELP</Help>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_STADT</ArtDefineTag>
 			<MovieDefineTag/>
@@ -61210,6 +61213,7 @@
 			<Description>TXT_KEY_BUILDING_PROVINZ</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_KOLONIE_PROVINZ_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_KOLONIE_PROVINZ_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_STATUS_HELP</Help>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_PROVINZ</ArtDefineTag>
 			<MovieDefineTag/>
@@ -61383,6 +61387,7 @@
 			<Description>TXT_KEY_BUILDING_METROPOLE</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_KOLONIE_PROVINZ_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_KOLONIE_PROVINZ_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_STATUS_HELP</Help>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_METROPOLE</ArtDefineTag>
 			<MovieDefineTag/>
