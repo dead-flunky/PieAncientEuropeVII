@@ -1522,23 +1522,23 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E.nif</LateModelFile>
 			<ModelFileKey>C01</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E</Connections>
-			<ModelConnections>N E</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE.nif</LateModelFile>
 			<ModelFileKey>C02</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE</Connections>
-			<ModelConnections>NE SE</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1562,13 +1562,13 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_S.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_S.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_S.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_S.nif</LateModelFile>
 			<ModelFileKey>C05OtherDir</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N E S</Connections>
-			<ModelConnections>N S</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1622,13 +1622,13 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_SE.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_SE.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_SE.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_SE.nif</LateModelFile>
 			<ModelFileKey>C11</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N E SE</Connections>
-			<ModelConnections>N SE</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1642,13 +1642,13 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_S.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_S.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_S.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_S.nif</LateModelFile>
 			<ModelFileKey>C13</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E S</Connections>
-			<ModelConnections>NE S</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1662,13 +1662,13 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_S_W.nif</LateModelFile>
 			<ModelFileKey>D01</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N E S W</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1692,13 +1692,13 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_W.nif</LateModelFile>
 			<ModelFileKey>D04</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE W</Connections>
-			<ModelConnections>NE SE W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1712,13 +1712,13 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_S_SW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_S_SW.nif</LateModelFile>
 			<ModelFileKey>D06</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E S SW</Connections>
-			<ModelConnections>NE SW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1742,103 +1742,103 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_S.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_S.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_S_W.nif</LateModelFile>
 			<ModelFileKey>D09</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE S W</Connections>
-			<ModelConnections>NE S</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_SE.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_SE.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_SE_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_SE_S_W.nif</LateModelFile>
 			<ModelFileKey>D10</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N SE S W</Connections>
-			<ModelConnections>N SE</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_NW.nif</LateModelFile>
 			<ModelFileKey>D11</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE SE NW</Connections>
-			<ModelConnections>NE SE NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_S.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_S.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_S.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_S.nif</LateModelFile>
 			<ModelFileKey>D12</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E S</Connections>
-			<ModelConnections>N NE S</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_W.nif</LateModelFile>
 			<ModelFileKey>D13</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE SE W</Connections>
-			<ModelConnections>NE SE W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S_W.nif</LateModelFile>
 			<ModelFileKey>D14</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE SE S W</Connections>
-			<ModelConnections>NE SE W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_W.nif</LateModelFile>
 			<ModelFileKey>D15</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E W</Connections>
-			<ModelConnections>NE E W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_NW.nif</LateModelFile>
 			<ModelFileKey>D16</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE NW</Connections>
-			<ModelConnections>NE SE NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S.nif</LateModelFile>
 			<ModelFileKey>D17</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE S</Connections>
-			<ModelConnections>NE SE S</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_W_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_W_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_W_NW.nif</LateModelFile>
 			<ModelFileKey>D18</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE W NW</Connections>
-			<ModelConnections>NE W NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
@@ -1862,253 +1862,253 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_S_W.nif</LateModelFile>
 			<ModelFileKey>E01</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E S W</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_SW_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_SW_NW.nif</LateModelFile>
 			<ModelFileKey>E02</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE SW NW</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_W_NW.nif</LateModelFile>
 			<ModelFileKey>E03</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE SE W NW</Connections>
-			<ModelConnections>NE SE W NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S_W.nif</LateModelFile>
 			<ModelFileKey>E04</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE S W</Connections>
-			<ModelConnections>NE SE W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_S.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_S.nif</LateModelFile>
 			<ModelFileKey>E05</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SE S</Connections>
-			<ModelConnections>N NE SE S</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S_SW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S_SW.nif</LateModelFile>
 			<ModelFileKey>E06</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE S SW</Connections>
-			<ModelConnections>NE SW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SW_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SW_W.nif</LateModelFile>
 			<ModelFileKey>E07</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SW W</Connections>
-			<ModelConnections>NE E SW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_W_NW.nif</LateModelFile>
 			<ModelFileKey>E08</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE W NW</Connections>
-			<ModelConnections>NE SE W NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_S_SW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_S_SW.nif</LateModelFile>
 			<ModelFileKey>E09</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E S SW</Connections>
-			<ModelConnections>N NE SW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_SW_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_SW_W.nif</LateModelFile>
 			<ModelFileKey>E10</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE SW W</Connections>
-			<ModelConnections>NE SE SW W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S_W_NW.nif</LateModelFile>
 			<ModelFileKey>E11</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE SE S W NW</Connections>
-			<ModelConnections>NE SE NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_W.nif</LateModelFile>
 			<ModelFileKey>E12</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE SE S W</Connections>
-			<ModelConnections>NE SE</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S_SW_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_S_SW_W.nif</LateModelFile>
 			<ModelFileKey>E13</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE SE S SW W</Connections>
-			<ModelConnections>NE SE SW W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_W.nif</LateModelFile>
 			<ModelFileKey>E14</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SE W</Connections>
-			<ModelConnections>NE SE W</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_SE_S_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_SE_S_W_NW.nif</LateModelFile>
 			<ModelFileKey>F01</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N E SE S W NW</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_SW_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_SW_NW.nif</LateModelFile>
 			<ModelFileKey>F02</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE SE S SW NW</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_S_W.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_S_W.nif</LateModelFile>
 			<ModelFileKey>F03</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SE S W</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_SW_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_SW_NW.nif</LateModelFile>
 			<ModelFileKey>F04</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SE SW NW</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SW_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SW_W_NW.nif</LateModelFile>
 			<ModelFileKey>F05</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SW W NW</Connections>
-			<ModelConnections>NE E SW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_W_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_E_SE_W_NW.nif</LateModelFile>
 			<ModelFileKey>F06</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SE W NW</Connections>
-			<ModelConnections>NE SE W NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_W_NW.nif</LateModelFile>
 			<ModelFileKey>F07</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE SE S W NW</Connections>
-			<ModelConnections>NE SE NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_E_SE_S_W_NW.nif</LateModelFile>
 			<ModelFileKey>F08</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>NE E SE S W NW</Connections>
-			<ModelConnections>NE SE NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_SE_S_SW_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_E_SE_S_SW_W_NW.nif</LateModelFile>
 			<ModelFileKey>G01</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N E SE S SW W NW</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_SW_W_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_N_NE_SE_S_SW_W_NW.nif</LateModelFile>
 			<ModelFileKey>G02</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE SE S SW W NW</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_Hill.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_Hill.nif</LateModelFile>
 			<ModelFileKey>H01</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>
 			<Connections>N NE E SE S SW W NW</Connections>
-			<ModelConnections>NE SE SW NW</ModelConnections>
+			<ModelConnections>-</ModelConnections>
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 

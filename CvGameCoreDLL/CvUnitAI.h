@@ -147,6 +147,9 @@ protected:
 	bool AI_targetBarbCity();
 	bool AI_bombardCity();
 	bool AI_siegeCity(); // 7.19.2
+	bool AI_goToTargetCity(CvCity* pBestCity, int iFlags); // 7.23 aus AI_targetCity
+	bool AI_reactToThreat(); // 7.23 Rueckeroberung und bedrohte Staedte
+	bool AI_barbCampaignHeal(); // 7.23 verletzter Stapel des Barbarenzugs heilt zu Hause
 	bool AI_cityAttack(int iRange, int iOddsThreshold, bool bFollow = false);
 	bool AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack = 0, bool bFollow = false);
 	bool AI_rangeAttack(int iRange);
@@ -226,6 +229,22 @@ protected:
 	bool AI_artistCultureVictoryMove();
 
 	bool AI_poach();
+	void AI_treasureMove(); // 7.23 Goldkarren zur naechsten Hauptstadt oder Provinzhauptstadt
+	bool AI_grabLoot(int iRange); // PAE 7.23 Strandgut und andere schutzlose Beute einsammeln
+	bool AI_pillageBorder(int iRange); // PAE 7.23 Verbesserung im Feindesland an der eigenen Grenze pluendern
+	bool AI_escortSettler(); // 7.23 Begleitschutz fuer wartende Siedler
+	bool AI_guardNewCity(); // 7.23 Verteidiger in frisch uebernommene Staedte
+	bool AI_healerJoinStack(); // PAE 7.23 Heiler geht mit dem Angriffsstapel
+	bool AI_siegePillage(CvSelectionGroup* pGroup, CvPlot* pCityPlot); // PAE 7.23 Umland einer belagerten Stadt pluendern
+	bool AI_siegeAvoidRiver(CvCity* pCity); // PAE 7.23 Belagerung nicht ueber einen Fluss
+	bool AI_rangedSiegeSplit(CvPlot* pCityPlot); // PAE 7.23 Fernstapel jenseits eines Flusses abteilen
+	bool AI_rangedSiegeGroup(); // PAE 7.23 Fernstapel jenseits eines Flusses
+	bool AI_huntNearCity(int iRange, int iMinOdds); // PAE 7.23 Stadtverteidiger toetet leichte Beute
+	void AI_barbWorkerMove(); // 7.23 Bautrupp der Barbaren arbeitet nur im Umkreis seiner Stadt
+	bool AI_barbStorm(); // 7.23 Barbaren stuermen eine Stadt, Nachahmer in derselben Runde
+	bool AI_hunterBuildCamp(); // 7.23 Jaeger baut Lager
+	CvPlot* AI_bestCampPlot(CvCity*& pBestCity) const; // 7.23 bestes Feld fuer das naechste Lager
+	bool AI_isPreyTrap(const CvPlot* pTarget, const CvUnit* pVictim, int iRange) const; // PAE 7.23
 	bool AI_choke(int iRange = 1);
 	
 	bool AI_solveBlockageProblem(CvPlot* pDestPlot, bool bDeclareWar);

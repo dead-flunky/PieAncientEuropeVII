@@ -713,6 +713,10 @@ public:
 	int getLFBAdjustNumerator() const { return m_iLFBAdjustNumerator; }
 	int getLFBAdjustDenominator() const { return m_iLFBAdjustDenominator; }
 	bool getLFBUseCombatOdds() const { return m_bLFBUseCombatOdds; }
+	// 7.23 KI-Entscheidungsprotokoll
+	int getPAEAILog() const { return m_iPAEAILog; }
+	int getPAEBarbAttackers() const { return m_iPAEBarbAttackers; } // 7.23 Angreifer je Barbarenstadt
+	int getPAEBarbUnitPercent() const { return m_iPAEBarbUnitPercent; } // 7.23 Anteil Einheiten am Bau der Barbarenstaedte
 	int getROUTE_FEATURE_GROWTH_MODIFIER();
 	int getFEATURE_GROWTH_MODIFIER();
 	int getMIN_CITY_RANGE();
@@ -1143,6 +1147,9 @@ protected:
 	int m_iLFBAdjustNumerator;
 	int m_iLFBAdjustDenominator;
 	bool m_bLFBUseCombatOdds;
+	int m_iPAEAILog; // 7.23
+	int m_iPAEBarbAttackers; // 7.23
+	int m_iPAEBarbUnitPercent; // 7.23
 	int m_iROUTE_FEATURE_GROWTH_MODIFIER;
 	int m_iFEATURE_GROWTH_MODIFIER;
 	int m_iMIN_CITY_RANGE;

@@ -39,7 +39,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Javelin/jav_hitti/javelineer.nif</NIF>
-			<KFM>Art/Units/Javelin/anim_jav/javelineer_2.kfm</KFM>
+			<KFM>Art/Units/Javelin/anim_jav/hunter.kfm</KFM>
 			<SHADERNIF>Art/Units/Javelin/jav_hitti/javelineer_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -63,7 +63,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Javelin/jav_goths/javelineer.nif</NIF>
-			<KFM>Art/Units/Javelin/anim_jav/javelineer_1.kfm</KFM>
+			<KFM>Art/Units/Javelin/anim_jav/hunter_1.kfm</KFM>
 			<SHADERNIF>Art/Units/Javelin/jav_goths/javelineer_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -2334,9 +2334,10 @@
 				<fInterfaceScale>1.0</fInterfaceScale>
 				<bActAsLand>0</bActAsLand>
 				<bActAsAir>0</bActAsAir>
-				<NIF>Art/Units/Rome/Legion1/praetorian.nif</NIF>
-				<KFM>Art/Units/Rome/Legionary/legionary1.kfm</KFM>
-				<SHADERNIF>Art/Units/Rome/Legion1/praetorian.nif</SHADERNIF>
+				<!-- PAE 7.23 NIF mit Knoten Pilum_Rest und eigene KFM: Pilum statt Schwert ausser im Nahkampf -->
+				<NIF>Art/Units/Rome/Legion1/praetorian_pilum.nif</NIF>
+				<KFM>Art/Units/Rome/Legionary/LegionaryPilum.kfm</KFM>
+				<SHADERNIF>Art/Units/Rome/Legion1/praetorian_pilum.nif</SHADERNIF>
 				<ShadowDef>
 								<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 								<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -2344,7 +2345,8 @@
 				</ShadowDef>
 				<fBattleDistance>0.35</fBattleDistance>
 				<fRangedDeathTime>0.31</fRangedDeathTime>
-				<bActAsRanged>0</bActAsRanged>
+				<!-- PAE 7.23 Erstschlag als Pilumwurf -->
+				<bActAsRanged>1</bActAsRanged>
 				<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 				<AudioRunSounds>
 								<AudioRunTypeLoop/>
@@ -2359,9 +2361,10 @@
 				<fInterfaceScale>1.0</fInterfaceScale>
 				<bActAsLand>0</bActAsLand>
 				<bActAsAir>0</bActAsAir>
-				<NIF>Art/Units/Rome/Legionary/legionary1.nif</NIF>
-				<KFM>Art/Units/Rome/Legionary/legionary1.kfm</KFM>
-				<SHADERNIF>Art/Units/Rome/Legionary/legionary1.nif</SHADERNIF>
+				<!-- PAE 7.23 NIF mit Knoten Pilum_Rest und eigene KFM: Pilum statt Schwert ausser im Nahkampf -->
+				<NIF>Art/Units/Rome/Legionary/legionary1_pilum.nif</NIF>
+				<KFM>Art/Units/Rome/Legionary/LegionaryPilum.kfm</KFM>
+				<SHADERNIF>Art/Units/Rome/Legionary/legionary1_pilum.nif</SHADERNIF>
 				<ShadowDef>
 								<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 								<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -2369,7 +2372,8 @@
 				</ShadowDef>
 				<fBattleDistance>0.35</fBattleDistance>
 				<fRangedDeathTime>0.31</fRangedDeathTime>
-				<bActAsRanged>0</bActAsRanged>
+				<!-- PAE 7.23 Erstschlag als Pilumwurf -->
+				<bActAsRanged>1</bActAsRanged>
 				<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
 				<AudioRunSounds>
 								<AudioRunTypeLoop/>
@@ -2840,9 +2844,10 @@
 			<fInterfaceScale>1.0</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-				<NIF>Art/Units/Rome/Auxiliar/praetorian.nif</NIF>
-				<KFM>Art/Units/Rome/Legionary/legionary1.kfm</KFM>
-				<SHADERNIF>Art/Units/Rome/Auxiliar/praetorian.nif</SHADERNIF>
+				<!-- PAE 7.23 NIF mit Knoten Pilum_Rest und KFM wie Legionaer: Pilum statt Schwert ausser im Nahkampf -->
+				<NIF>Art/Units/Rome/Auxiliar/praetorian_pilum.nif</NIF>
+				<KFM>Art/Units/Rome/Legionary/LegionaryPilum.kfm</KFM>
+				<SHADERNIF>Art/Units/Rome/Auxiliar/praetorian_pilum.nif</SHADERNIF>
 				<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -2850,7 +2855,8 @@
 			</ShadowDef>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
-			<bActAsRanged>0</bActAsRanged>
+			<!-- PAE 7.23 Erstschlag als Pilumwurf -->
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -3177,9 +3183,10 @@
 				<fInterfaceScale>1.0</fInterfaceScale>
 				<bActAsLand>0</bActAsLand>
 				<bActAsAir>0</bActAsAir>
-				<NIF>Art/Units/Rome/polybian_legionaryM/praetorian.nif</NIF>
-				<KFM>Art/Units/Rome/Legionary/legionary1.kfm</KFM>
-				<SHADERNIF>Art/Units/Rome/polybian_legionaryM/praetorian.nif</SHADERNIF>
+				<!-- PAE 7.23 NIF mit Knoten Pilum_Rest und KFM wie Legionaer: Pilum statt Schwert ausser im Nahkampf -->
+				<NIF>Art/Units/Rome/polybian_legionaryM/praetorian_pilum.nif</NIF>
+				<KFM>Art/Units/Rome/Legionary/LegionaryPilum.kfm</KFM>
+				<SHADERNIF>Art/Units/Rome/polybian_legionaryM/praetorian_pilum.nif</SHADERNIF>
 				<ShadowDef>
 								<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 								<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -3187,7 +3194,8 @@
 				</ShadowDef>
 				<fBattleDistance>0.35</fBattleDistance>
 				<fRangedDeathTime>0.31</fRangedDeathTime>
-				<bActAsRanged>0</bActAsRanged>
+				<!-- PAE 7.23 Erstschlag als Pilumwurf -->
+				<bActAsRanged>1</bActAsRanged>
 				<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 				<AudioRunSounds>
 								<AudioRunTypeLoop/>
@@ -8011,7 +8019,7 @@
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Nubia/ZuluHunter/real_immortal_nobow.nif</NIF>
-			<KFM>Art/Units/Unique/Mali/Skirmisher/MaliSkirmisher.kfm</KFM>
+			<KFM>Art/Units/Nubia/ZuluHunter/hunter_nubia.kfm</KFM>
 			<SHADERNIF>Art/Units/Nubia/ZuluHunter/real_immortal_nobow_fx.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -13768,8 +13776,8 @@
 			<SHADERNIF>Art/Units/Siege/katapeltes/Turret.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
+				<ShadowAttachNode>MD</ShadowAttachNode>
+				<fShadowScale>0.25</fShadowScale>
 			</ShadowDef>
 			<fBattleDistance>0.5</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
@@ -13827,7 +13835,7 @@
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/CatapultShadow.nif</ShadowNIF>
 				<ShadowAttachNode>MD</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
+				<fShadowScale>0.2</fShadowScale>
 			</ShadowDef>
 			<TrailDefinition>
 				<Texture>Art/Shared/wheeltread.dds</Texture>
@@ -13860,8 +13868,8 @@
 			<SHADERNIF>Art/Units/Rome/ballista_rome/Turret.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
-				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
-				<fShadowScale>1.0</fShadowScale>
+				<ShadowAttachNode>MD</ShadowAttachNode>
+				<fShadowScale>0.25</fShadowScale>
 			</ShadowDef>
 			<fBattleDistance>0.5</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>

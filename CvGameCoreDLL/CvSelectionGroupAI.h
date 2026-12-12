@@ -41,6 +41,7 @@ public:
 
 	bool AI_isForceSeparate();
 	void AI_makeForceSeparate();
+	void AI_clearForceSeparate(); // 7.23
 
 	MissionAITypes AI_getMissionAIType();
 	void AI_setMissionAI(MissionAITypes eNewMissionAI, CvPlot* pNewPlot, CvUnit* pNewUnit);

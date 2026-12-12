@@ -268,6 +268,17 @@ bool isLimitedProject(ProjectTypes eProject);													// Exposed to Python
 __int64 getBinomialCoefficient(int iN, int iK);
 //int getCombatOdds(CvUnit* pAttacker, CvUnit* pDefender);							// Exposed to Python (BTS)
 int getCombatOdds(CvUnit* pAttacker, CvUnit* pDefender, int iAttackerExtraDamage = 0);	// Exposed to Python (PAE: iAttackerExtraDamage = Abwehrschuss)
+// 7.23 PAE-Kampfprognose mit Kampfrunden fuer die KI
+bool PAEisRoundCombat();
+// 7.23 Stadtversorgung wie PAE_City.doUnitSupply: Grenze max 5 oder Nahrung, Militaereinheiten auf dem Stadtfeld
+int PAECitySupplyLimit(const CvCity* pCity);
+int PAECitySupplyUnits(const CvCity* pCity);
+bool PAECitySupplyCheckTurn(const CvCity* pCity); // 7.23 KI prueft die Versorgung nur jede 3. Runde
+// 7.23 Barbaren: Heimatstadt eines Bautrupps und der Bautrupp einer Stadt, hoechstens einer arbeitet je Stadt
+CvCity* PAEBarbHomeCity(const CvUnit* pUnit);
+CvUnit* PAEBarbCityWorker(const CvCity* pCity);
+CvPlot* PAECityGatherPlot(const CvCity* pCity);
+void PAEpredictCombat(CvUnit* pAttacker, CvUnit* pDefender, const CvPlot* pPlot, int& iKillPercent, int& iDeathPercent, int& iExpDefDamage, int& iExpAttDamage, int iAttackerExtraDamage = 0);
 // 7.22 Lead From Behind: Siegchance 0-1000 aus vorberechneten Werten, mit Tabelle
 int LFBgetCombatOdds(int iAttackerLowFS, int iAttackerHighFS, int iDefenderLowFS, int iDefenderHighFS, int iNeededRoundsAttacker, int iNeededRoundsDefender, int iAttackerOdds);
 

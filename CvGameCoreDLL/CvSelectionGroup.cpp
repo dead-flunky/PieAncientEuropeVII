@@ -15,6 +15,7 @@
 #include "CvDLLFAStarIFaceBase.h"
 #include "FAStarNode.h"
 #include "CvInfos.h"
+#include "PAEAILog.h" // 7.23
 #include "FProfiler.h"
 #include "CyPlot.h"
 #include "CySelectionGroup.h"
@@ -3006,6 +3007,88 @@ bool CvSelectionGroup::groupDeclareWar(CvPlot* pPlot, bool bForce)
 	if (!AI_isDeclareWar(pPlot))
 	{
 		return false;
+	}
+
+	// 7.23 Kriegserklaerung nur mit genug Angreifern gegen die naechste Stadt des Ziels, mindestens 4 und drei Viertel der Verteidiger
+	// Gallien erklaerte mit 2 Angreifern gegen 16 Verteidiger in Clevsin den Krieg, danach nur Rueckzug
+	if (!isHuman() && ePlotTeam != NO_TEAM && ePlotTeam != getTeam() && !kTeam.isAtWar(ePlotTeam) && getDomainType() == DOMAIN_LAND)
+	{
+		// 7.23 erst die Barbarenstaedte: kein neuer Krieg, solange ein Barbarenzug im Gebiet laeuft
+		CvCity* pPAEBarbTarget = GET_PLAYER(getOwnerINLINE()).AI_getBarbCampaignTarget();
+		if (pPAEBarbTarget != NULL && pPAEBarbTarget->area() == pPlot->area())
+		{
+			static std::map<int, int> s_mapPAEDeclareWait; // Spieler -> letzte Logrunde
+			if (PAE_AI_LOG_ON(1) && kTeam.AI_isSneakAttackReady(ePlotTeam) && s_mapPAEDeclareWait[getOwnerINLINE()] + 5 <= GC.getGameINLINE().getGameTurn())
+			{
+				s_mapPAEDeclareWait[getOwnerINLINE()] = GC.getGameINLINE().getGameTurn();
+				PAEAILog("%s KRIEGSERKLAERUNG an %s verschoben: erst Barbarenzug gegen %s", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+					PAEAILogTeam(ePlotTeam).c_str(), PAEAILogName(pPAEBarbTarget->getName().GetCString()).c_str());
+			}
+			return false;
+		}
+		// 7.23 kein Krieg gegen ein Volk mit 1,5-facher Macht, Verbuendete im Krieg gegen das Ziel zaehlen halb mit
+		// Rom erklaerte T305 mit Macht 168 den Kelten mit 270 den Krieg, danach nur Rueckzug
+		if (kTeam.AI_getWarPlan(ePlotTeam) != NO_WARPLAN)
+		{
+			int iPAEOurPower = kTeam.getPower(true);
+			int iPAEAllyPower = 0;
+			for (int iPAETeam = 0; iPAETeam < MAX_CIV_TEAMS; iPAETeam++)
+			{
+				CvTeam& kPAEAlly = GET_TEAM((TeamTypes)iPAETeam);
+				if (kPAEAlly.isAlive() && iPAETeam != getTeam() && iPAETeam != ePlotTeam && kPAEAlly.isAtWar(ePlotTeam) && !kPAEAlly.isAVassal())
+				{
+					iPAEAllyPower += kPAEAlly.getPower(true);
+				}
+			}
+			int iPAETheirPower = GET_TEAM(ePlotTeam).getPower(true);
+			if (iPAETheirPower * 2 >= (iPAEOurPower + iPAEAllyPower / 2) * 3)
+			{
+				if (PAE_AI_LOG_ON(1))
+				{
+					PAEAILog("%s KRIEGSPLAN gegen %s aufgegeben: Ziel zu stark, Macht %d gegen eigene %d und Verbuendete %d", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+						PAEAILogTeam(ePlotTeam).c_str(), iPAETheirPower, iPAEOurPower, iPAEAllyPower);
+				}
+				kTeam.AI_setWarPlan(ePlotTeam, NO_WARPLAN);
+				return false;
+			}
+		}
+		CvCity* pPAETarget = GC.getMapINLINE().findCity(pPlot->getX_INLINE(), pPlot->getY_INLINE(), NO_PLAYER, ePlotTeam, true);
+		if (pPAETarget != NULL)
+		{
+			int iPAEDefenders = pPAETarget->plot()->plotCount(PUF_canDefend, -1, -1, NO_PLAYER, ePlotTeam);
+			// 7.23 Angreifer aller eigenen Gruppen im Umkreis 2 ausserhalb von Staedten zaehlen mit
+			// Kelten T163: mehrere Gruppen mit je 5 Angreifern nebeneinander, noetig 6
+			int iPAEAttackers = 0;
+			for (int iPAEDX = -2; iPAEDX <= 2; iPAEDX++)
+			{
+				for (int iPAEDY = -2; iPAEDY <= 2; iPAEDY++)
+				{
+					CvPlot* pPAEPlot = plotXY(getX(), getY(), iPAEDX, iPAEDY);
+					if (pPAEPlot == NULL || (pPAEPlot->isCity() && pPAEPlot != plot()))
+					{
+						continue;
+					}
+					for (CLLNode<IDInfo>* pPAENode = pPAEPlot->headUnitNode(); pPAENode != NULL; pPAENode = pPAEPlot->nextUnitNode(pPAENode))
+					{
+						CvUnit* pPAEUnit = ::getUnit(pPAENode->m_data);
+						if (pPAEUnit != NULL && pPAEUnit->getOwnerINLINE() == getOwnerINLINE() && pPAEUnit->getDomainType() == DOMAIN_LAND && pPAEUnit->canAttack())
+						{
+							iPAEAttackers++;
+						}
+					}
+				}
+			}
+			int iPAENeeded = std::max(4, (iPAEDefenders * 3 + 3) / 4);
+			if (iPAEAttackers < iPAENeeded)
+			{
+				if (PAE_AI_LOG_ON(1) && kTeam.AI_isSneakAttackReady(ePlotTeam))
+				{
+					PAEAILog("%s KRIEGSERKLAERUNG an %s verschoben: Gruppe bei %d,%d hat mit Umkreis 2 %d Angreifer, noetig %d gegen %d Verteidiger in %s", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+						PAEAILogTeam(ePlotTeam).c_str(), getX(), getY(), iPAEAttackers, iPAENeeded, iPAEDefenders, PAEAILogName(pPAETarget->getName().GetCString()).c_str());
+				}
+				return false;
+			}
+		}
 	}
 
 	int iNumUnits = getNumUnits();

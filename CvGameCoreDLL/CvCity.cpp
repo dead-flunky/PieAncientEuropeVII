@@ -74,6 +74,7 @@ CvCity::CvCity()
 	m_paiSpecialistCount = NULL;
 	m_paiMaxSpecialistCount = NULL;
 	m_paiForceSpecialistCount = NULL;
+	m_paiDisplacedSpecialist = NULL; // 7.23
 	m_paiFreeSpecialistCount = NULL;
 	m_paiImprovementFreeSpecialists = NULL;
 	m_paiReligionInfluence = NULL;
@@ -331,6 +332,7 @@ void CvCity::uninit()
 	SAFE_DELETE_ARRAY(m_paiSpecialistCount);
 	SAFE_DELETE_ARRAY(m_paiMaxSpecialistCount);
 	SAFE_DELETE_ARRAY(m_paiForceSpecialistCount);
+	SAFE_DELETE_ARRAY(m_paiDisplacedSpecialist); // 7.23
 	SAFE_DELETE_ARRAY(m_paiFreeSpecialistCount);
 	SAFE_DELETE_ARRAY(m_paiImprovementFreeSpecialists);
 	SAFE_DELETE_ARRAY(m_paiReligionInfluence);
@@ -369,6 +371,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iPopulation = 0;
 	m_iHighestPopulation = 0;
 	m_iWorkingPopulation = 0;
+	m_iDisplacedPlots = 0; // 7.23
+	m_iBarbStormTurn = -1; // 7.23
 	m_iSpecialistPopulation = 0;
 	m_iNumGreatPeople = 0;
 	m_iBaseGreatPeopleRate = 0;
@@ -604,12 +608,14 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 		m_paiSpecialistCount = new int[GC.getNumSpecialistInfos()];
 		m_paiMaxSpecialistCount = new int[GC.getNumSpecialistInfos()];
 		m_paiForceSpecialistCount = new int[GC.getNumSpecialistInfos()];
+		m_paiDisplacedSpecialist = new int[GC.getNumSpecialistInfos()]; // 7.23
 		m_paiFreeSpecialistCount = new int[GC.getNumSpecialistInfos()];
 		for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
 		{
 			m_paiSpecialistCount[iI] = 0;
 			m_paiMaxSpecialistCount[iI] = 0;
 			m_paiForceSpecialistCount[iI] = 0;
+			m_paiDisplacedSpecialist[iI] = 0; // 7.23
 			m_paiFreeSpecialistCount[iI] = 0;
 		}
 
@@ -1113,7 +1119,27 @@ bool CvCity::isCitySelected()
 }
 
 
+// PAE 7.23: Stadtbalken voll auch bei fremder Stadt mit Handels-Sonderauftrag
 bool CvCity::canBeSelected() const
+{
+	if (canOpenCityScreen())
+	{
+		return true;
+	}
+
+	if (GC.getGameINLINE().getActiveTeam() != NO_TEAM)
+	{
+		if (getSpecialOrderBonus() != NO_BONUS && plot()->isRevealed(GC.getGameINLINE().getActiveTeam(), false))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// PAE 7.23: bisheriges canBeSelected, Stadt anklicken und Stadtansicht
+bool CvCity::canOpenCityScreen() const
 {
 	if ((getTeam() == GC.getGameINLINE().getActiveTeam()) || GC.getGameINLINE().isDebugMode())
 	{
@@ -1403,11 +1429,32 @@ void CvCity::verifyWorkingPlot(int iIndex)
 		{
 			if (!canWork(pPlot))
 			{
+				noteDisplacedCitizen(iIndex); // 7.23 zB Feindeinheit auf dem Feld
 				setWorkingPlot(iIndex, false);
 
 				AI_setAssignWorkDirty(true);
 			}
 		}
+	}
+}
+
+
+// 7.23 nur menschliche Staedte ohne Automatik, die anderen verteilen ohnehin neu
+void CvCity::noteDisplacedCitizen(int iIndex)
+{
+	if (iIndex != CITY_HOME_PLOT && iIndex >= 0 && iIndex < NUM_CITY_PLOTS && isHuman() && !isCitizensAutomated())
+	{
+		m_iDisplacedPlots |= (1 << iIndex);
+	}
+}
+
+
+void CvCity::clearDisplacedCitizens()
+{
+	m_iDisplacedPlots = 0;
+	for (int iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
+	{
+		m_paiDisplacedSpecialist[iI] = 0;
 	}
 }
 
@@ -3416,6 +3463,11 @@ void CvCity::hurry(HurryTypes eHurry)
 	iHurryPopulation = hurryPopulation(eHurry);
 	iHurryAngerLength = hurryAngerLength(eHurry);
 
+	// 7.23 KI-Log: Goldausgabe
+	if (PAE_AI_LOG_ON(1) && !GET_PLAYER(getOwnerINLINE()).isHuman() && iHurryGold > 0)
+	{
+		PAEAILog("%s GOLD %d fuer Kauf von %s in %s, Rest %d", PAEAILogPlayer(getOwnerINLINE()).c_str(), iHurryGold, PAEAILogName(getProductionName()).c_str(), PAEAILogName(getName().GetCString()).c_str(), GET_PLAYER(getOwnerINLINE()).getGold() - iHurryGold);
+	}
 	changeProduction(hurryProduction(eHurry));
 
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(iHurryGold));
@@ -7440,6 +7492,7 @@ void CvCity::setCitizensAutomated(bool bNewValue)
 	if (isCitizensAutomated() != bNewValue)
 	{
 		m_bCitizensAutomated = bNewValue;
+		clearDisplacedCitizens(); // 7.23
 
 		if (isCitizensAutomated())
 		{
@@ -9735,6 +9788,8 @@ void CvCity::alterSpecialistCount(SpecialistTypes eIndex, int iChange)
 
 	if (iChange != 0)
 	{
+		clearDisplacedCitizens(); // 7.23 Spieler teilt selbst ein
+
 		if (isCitizensAutomated())
 		{
 			if ((getForceSpecialistCount(eIndex) + iChange) < 0)
@@ -10194,6 +10249,7 @@ void CvCity::alterWorkingPlot(int iIndex)
 			if (canWork(pPlot))
 			{
 				setCitizensAutomated(false);
+				clearDisplacedCitizens(); // 7.23 Spieler teilt selbst ein
 
 				if (isWorkingPlot(iIndex))
 				{
@@ -12535,13 +12591,20 @@ void CvCity::read(FDataStreamBase* pStream)
 		pStream->Read(&iChange);
 		m_aBuildingHealthChange.push_back(std::make_pair((BuildingClassTypes)iBuildingClass, iChange));
 	}
+
+	// 7.23 fehlt in Spielstaenden bis 7.22
+	if (uiFlag >= 1)
+	{
+		pStream->Read(&m_iDisplacedPlots);
+		pStream->Read(GC.getNumSpecialistInfos(), m_paiDisplacedSpecialist);
+	}
 }
 
 void CvCity::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag=0;
+	uint uiFlag=1; // 7.23 verlorene Felder
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -12756,6 +12819,10 @@ void CvCity::write(FDataStreamBase* pStream)
 		pStream->Write((*it).first);
 		pStream->Write((*it).second);
 	}
+
+	// 7.23 ab uiFlag 1
+	pStream->Write(m_iDisplacedPlots);
+	pStream->Write(GC.getNumSpecialistInfos(), m_paiDisplacedSpecialist);
 }
 
 
@@ -12954,6 +13021,24 @@ void CvCity::getCityBillboardSizeIconColors(NiColorA& kDotColor, NiColorA& kText
 
 const TCHAR* CvCity::getCityBillboardProductionIcon() const
 {
+	// PAE 7.23: fremde Stadt mit Handels-Sonderauftrag zeigt statt dem Bauauftrag das gesuchte Bonusgut
+	if (getTeam() != GC.getGameINLINE().getActiveTeam() && !GC.getGameINLINE().isDebugMode())
+	{
+		BonusTypes eSpecialBonus = getSpecialOrderBonus();
+		if (eSpecialBonus != NO_BONUS)
+		{
+			// PAE 7.23: Luxus und Raritaet haben eigene Buttons mit Gold-Hintergrund, Art/Interface/Buttons/SpecialOrder/BONUS_X.dds
+			int iClass = GC.getBonusInfo(eSpecialBonus).getBonusClassType();
+			if (iClass == PAE_INFO_TYPE("BONUSCLASS_LUXURY") || iClass == PAE_INFO_TYPE("BONUSCLASS_RARITY"))
+			{
+				static std::string szSpecialButton;
+				szSpecialButton = std::string("Art/Interface/Buttons/SpecialOrder/") + GC.getBonusInfo(eSpecialBonus).getType() + ".dds";
+				return szSpecialButton.c_str();
+			}
+			return GC.getBonusInfo(eSpecialBonus).getButton();
+		}
+	}
+
 	if (canBeSelected() && isProduction())
 	{
 		CLLNode<OrderData>* pOrderNode;
@@ -13033,6 +13118,13 @@ bool CvCity::getProductionBarPercentages(std::vector<float>& afPercentages) cons
 		return false;
 	}
 
+	// PAE 7.23: fremde Stadt mit Handels-Sonderauftrag, leerer Balken statt Baufortschritt
+	if (getTeam() != GC.getGameINLINE().getActiveTeam() && !GC.getGameINLINE().isDebugMode() && getSpecialOrderBonus() != NO_BONUS)
+	{
+		afPercentages.resize(NUM_INFOBAR_TYPES, 0.0f);
+		return true;
+	}
+
 	if (!isProductionProcess())
 	{
 		afPercentages.resize(NUM_INFOBAR_TYPES, 0.0f);
@@ -13094,20 +13186,22 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 /***** BTS *********/
 
 /***** PAE *********/
-	if (GC.getBuildingInfo(eBuilding).isRiver()) 
+	// PAE 7.23 bRiver ohne bWater braucht Fluss, mit bWater ein Wasserfeld daneben
+	if (GC.getBuildingInfo(eBuilding).isRiver() && !GC.getBuildingInfo(eBuilding).isWater())
 	{
-		if (plot()->isRiver() || plot()->isRiverSide()) return true;
-		if (!GC.getBuildingInfo(eBuilding).isWater()) return false;
+		return (plot()->isRiver() || plot()->isRiverSide());
 	}
 
 	if (GC.getBuildingInfo(eBuilding).isWater())
 	{
 		if (!plot()->isAdjacentToWater()) return false;
 
-		if (!plot()->isCoastalLand(GC.getBuildingInfo(eBuilding).getMinAreaSize())) return false;
+		// PAE 7.23 bWater mit bRiver jedes Wasserfeld auch See und Fluss, sonst nur Salzwasser
+		if (!GC.getBuildingInfo(eBuilding).isRiver() && !plot()->isCoastalLand(GC.getBuildingInfo(eBuilding).getMinAreaSize())) return false;
 	}
 
-	if (GC.getBuildingInfo(eBuilding).getMinAreaSize() > 0 && area()->getNumTiles() < GC.getBuildingInfo(eBuilding).getMinAreaSize())
+	// PAE 7.23 Landgroesse nur bei Gebaeuden ohne bWater, bei bWater gilt die Groesse fuer das Wasser
+	if (!GC.getBuildingInfo(eBuilding).isWater() && GC.getBuildingInfo(eBuilding).getMinAreaSize() > 0 && area()->getNumTiles() < GC.getBuildingInfo(eBuilding).getMinAreaSize())
 	{
 		return false;
 	}
@@ -14728,33 +14822,8 @@ int CvCity::getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingType
 		iExtraRate += kBuilding.getYieldChange(eIndex);
 		iExtraRate += getBuildingYieldChange((BuildingClassTypes)kBuilding.getBuildingClassType(), eIndex);
 
-		// Handelswege, gerechnet wie calculateTradeProfit und calculateTradeYield
-		int iPlayerTradeYieldModifier = GET_PLAYER(getOwnerINLINE()).getTradeYieldModifier(eIndex);
-		if (iPlayerTradeYieldModifier > 0 && (kBuilding.getTradeRouteModifier() != 0 || kBuilding.getForeignTradeRouteModifier() != 0))
-		{
-			int iTotalTradeYield = 0;
-			int iNewTotalTradeYield = 0;
-
-			for (int iI = 0; iI < getTradeRoutes(); ++iI)
-			{
-				CvCity* pCity = getTradeCity(iI);
-				if (pCity)
-				{
-					int iTradeProfit = getBaseTradeProfit(pCity);
-					int iTradeModifier = totalTradeModifier(pCity);
-					iTotalTradeYield += calculateTradeYield(eIndex, iTradeProfit * iTradeModifier / 10000);
-
-					iTradeModifier += kBuilding.getTradeRouteModifier();
-					if (pCity->getOwnerINLINE() != getOwnerINLINE())
-					{
-						iTradeModifier += kBuilding.getForeignTradeRouteModifier();
-					}
-					iNewTotalTradeYield += calculateTradeYield(eIndex, iTradeProfit * iTradeModifier / 10000);
-				}
-			}
-
-			iExtraRate += iNewTotalTradeYield - iTotalTradeYield;
-		}
+		// PAE 7.23 Handelswege mit Modifikator und zusaetzlichen Handelswegen des Gebaeudes
+		iExtraRate += getAdditionalTradeYieldByBuilding(eIndex, eBuilding);
 
 		for (int iI = 0; iI < GC.getNumSpecialistInfos(); ++iI)
 		{
@@ -14766,6 +14835,133 @@ int CvCity::getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingType
 	}
 
 	return iExtraRate;
+}
+
+// PAE 7.23 Handelsertrag mit dem Gebaeude, Auswahl der Partnerstaedte wie updateTradeRoutes, ohne den Spielstand zu aendern
+int CvCity::getAdditionalTradeYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const
+{
+	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+
+	if (kOwner.getTradeYieldModifier(eIndex) <= 0)
+	{
+		return 0;
+	}
+	if (kBuilding.getTradeRoutes() == 0 && kBuilding.getTradeRouteModifier() == 0 && kBuilding.getForeignTradeRouteModifier() == 0)
+	{
+		return 0;
+	}
+	if (isDisorder() || isPlundered())
+	{
+		return 0;
+	}
+
+	int iMaxRoutes = GC.getDefineINT("MAX_TRADE_ROUTES");
+
+	// Anzahl wie getTradeRoutes, aber mit den Handelswegen des Gebaeudes
+	int iNewRoutes = GC.getGameINLINE().getTradeRoutes() + kOwner.getTradeRoutes() + getExtraTradeRoutes() + kBuilding.getTradeRoutes();
+	if (isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+	{
+		iNewRoutes += kOwner.getCoastalTradeRoutes();
+	}
+	iNewRoutes = range(iNewRoutes, 0, iMaxRoutes);
+
+	// bisheriger Ertrag aus den bestehenden Handelswegen
+	int iOldProfit = 0;
+	for (int iI = 0; iI < iMaxRoutes; ++iI)
+	{
+		CvCity* pCity = getTradeCity(iI);
+		if (pCity != NULL)
+		{
+			iOldProfit += calculateTradeProfit(pCity);
+		}
+	}
+	int iOldYield = calculateTradeYield(eIndex, iOldProfit);
+
+	if (iNewRoutes <= 0)
+	{
+		return -iOldYield;
+	}
+
+	// neue Auswahl der besten Partnerstaedte
+	int* paiBestValue = new int[iNewRoutes];
+	for (int iI = 0; iI < iNewRoutes; ++iI)
+	{
+		paiBestValue[iI] = 0;
+	}
+
+	CvPlotGroup* pPlotGroup = plotGroup(getOwnerINLINE());
+	bool bIgnorePlotGroup = (GC.getDefineINT("IGNORE_PLOT_GROUP_FOR_TRADE_ROUTES") != 0);
+
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		if (!kOwner.canHaveTradeRoutesWith((PlayerTypes)iPlayer))
+		{
+			continue;
+		}
+
+		bool bSameTeam = (getTeam() == GET_PLAYER((PlayerTypes)iPlayer).getTeam());
+		int iLoop;
+		for (CvCity* pLoopCity = GET_PLAYER((PlayerTypes)iPlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iPlayer).nextCity(&iLoop))
+		{
+			if (pLoopCity == this)
+			{
+				continue;
+			}
+
+			// fremde Stadt schon Ziel einer anderen eigenen Stadt, eigene Ziele dieser Stadt zaehlen nicht
+			if (!bSameTeam && pLoopCity->isTradeRoute(getOwnerINLINE()))
+			{
+				bool bOwnRoute = false;
+				for (int iJ = 0; iJ < iMaxRoutes; ++iJ)
+				{
+					if (getTradeCity(iJ) == pLoopCity)
+					{
+						bOwnRoute = true;
+						break;
+					}
+				}
+				if (!bOwnRoute)
+				{
+					continue;
+				}
+			}
+
+			if (!bIgnorePlotGroup && pLoopCity->plotGroup(getOwnerINLINE()) != pPlotGroup)
+			{
+				continue;
+			}
+
+			int iModifier = totalTradeModifier(pLoopCity) + kBuilding.getTradeRouteModifier();
+			if (getTeam() != pLoopCity->getTeam())
+			{
+				iModifier += kBuilding.getForeignTradeRouteModifier();
+			}
+			int iValue = getBaseTradeProfit(pLoopCity) * iModifier / 10000;
+
+			for (int iJ = 0; iJ < iNewRoutes; ++iJ)
+			{
+				if (iValue > paiBestValue[iJ])
+				{
+					for (int iK = iNewRoutes - 1; iK > iJ; --iK)
+					{
+						paiBestValue[iK] = paiBestValue[iK - 1];
+					}
+					paiBestValue[iJ] = iValue;
+					break;
+				}
+			}
+		}
+	}
+
+	int iNewProfit = 0;
+	for (int iI = 0; iI < iNewRoutes; ++iI)
+	{
+		iNewProfit += paiBestValue[iI];
+	}
+	SAFE_DELETE_ARRAY(paiBestValue);
+
+	return calculateTradeYield(eIndex, iNewProfit) - iOldYield;
 }
 
 int CvCity::getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const

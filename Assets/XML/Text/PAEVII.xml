@@ -12,7 +12,7 @@
 		<Tag>TXT_KEY_ACTUAL_EFFECTS</Tag>
 		<English>Actual effects</English>
 		<French>Effets r&#233;els</French>
-		<German>Tats&#228;chliche Wirkung</German>
+		<German>Aktuelle Wirkung</German>
 		<Italian>Effetti reali</Italian>
 		<Spanish>Efectos reales</Spanish>
 	</TEXT>
@@ -57,12 +57,20 @@
 		<Spanish>Horno de aire forzado</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLASEBALG_HELP</Tag>
+		<English>[ICON_BULLET]Replaces the Wind kiln of the city.[NEWLINE][ICON_BULLET]Can no longer be built after Bloomery. Stays active until a Forge is built in the city.</English>
+		<French>[ICON_BULLET]Remplace le Four &#224; vent de la ville.[NEWLINE][ICON_BULLET]Ne peut plus &#234;tre construit apr&#232;s Bas fourneau. Reste actif jusqu'&#224; la construction d'une Forge dans la ville.</French>
+		<German>[ICON_BULLET]Ersetzt den Windofen der Stadt.[NEWLINE][ICON_BULLET]Ab Rennofen nicht mehr baubar. Bleibt aktiv, bis in der Stadt eine Schmiede steht.</German>
+		<Italian>[ICON_BULLET]Sostituisce il Forno eolico della citt&#224;.[NEWLINE][ICON_BULLET]Non pi&#249; costruibile dopo Forno basso. Resta attivo finch&#233; in citt&#224; non viene costruita una Fucina.</Italian>
+		<Spanish>[ICON_BULLET]Sustituye al Horno de viento de la ciudad.[NEWLINE][ICON_BULLET]Ya no se puede construir tras Horno bajo. Sigue activo hasta que se construya una Forja en la ciudad.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BRUNNEN_HELP</Tag>
-		<English>[ICON_BULLET] Wells protect cities from fires up to pop 5.</English>
-		<French>[ICON_BULLET] Les puits prot&#232;gent les villes des incendies jusqu'&#224; une pop de 5.</French>
-		<German>[ICON_BULLET] Brunnen sch&#252;tzen St&#228;dte vor Br&#228;nden bis Pop 5.</German>
-		<Italian>[ICON_BULLET] I pozzi proteggono le citt&#224; dagli incendi fino a pop 5.</Italian>
-		<Spanish>[ICON_BULLET] Los pozos protegen a las ciudades de los incendios hasta una pob de 5.</Spanish>
+		<English>[ICON_BULLET] Wells protect cities from fires by 50%.</English>
+		<French>[ICON_BULLET] Les puits prot&#232;gent les villes des incendies &#224; 50 %.</French>
+		<German>[ICON_BULLET] Brunnen sch&#252;tzen St&#228;dte zu 50% vor Br&#228;nden.</German>
+		<Italian>[ICON_BULLET] I pozzi proteggono le citt&#224; dagli incendi al 50 %.</Italian>
+		<Spanish>[ICON_BULLET] Los pozos protegen a las ciudades de los incendios en un 50 %.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BULE</Tag>
@@ -95,6 +103,14 @@
 		<German>Stadtruinen</German>
 		<Italian>Rovine della citt&#224;</Italian>
 		<Spanish>Ruinas de la ciudad</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CITY_RUINS_HELP</Tag>
+		<English>[ICON_BULLET] The rubble is gradually reused as building material: 5% chance per turn that it disappears by itself (20 turns on average).</English>
+		<French>[ICON_BULLET] Les d&#233;combres sont peu &#224; peu r&#233;utilis&#233;s comme mat&#233;riaux de construction : 5 % de chance par tour qu'ils disparaissent d'eux-m&#234;mes (20 tours en moyenne).</French>
+		<German>[ICON_BULLET] Der Schutt wird nach und nach als Baumaterial verbaut: 5% Chance pro Runde, dass er von selbst verschwindet (im Schnitt nach 20 Runden).</German>
+		<Italian>[ICON_BULLET] Le macerie vengono via via riutilizzate come materiale da costruzione: 5 % di probabilit&#224; per turno che scompaiano da sole (in media dopo 20 turni).</Italian>
+		<Spanish>[ICON_BULLET] Los escombros se reutilizan poco a poco como material de construcci&#243;n: 5 % de probabilidad por turno de que desaparezcan por s&#237; solos (de media tras 20 turnos).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CITY_RUINS_WONDER</Tag>
@@ -177,6 +193,14 @@
 		<Spanish>[ICON_BULLET] Quema durante 2 turnos. [ICON_UNHAPPY] disminuye en 1 por turno.[NEWLINE][ICON_BULLET] Se puede quemar un edificio por turno (ver conceptos de PAE: Ciudad).</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FORGE_HELP</Tag>
+		<English>[ICON_BULLET]Replaces the Blast furnace and the Wind kiln of the city.</English>
+		<French>[ICON_BULLET]Remplace le Four &#224; air puls&#233; et le Four &#224; vent de la ville.</French>
+		<German>[ICON_BULLET]Ersetzt den Gebl&#228;seofen und den Windofen der Stadt.</German>
+		<Italian>[ICON_BULLET]Sostituisce il Forno ad aria forzata e il Forno eolico della citt&#224;.</Italian>
+		<Spanish>[ICON_BULLET]Sustituye al Horno de aire forzado y al Horno de viento de la ciudad.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FREE_START_ERA</Tag>
 		<English>[ICON_BULLET]Available for free on [COLOR_HIGHLIGHT_TEXT]%s1_EraName[COLOR_REVERT] and later starts</English>
 		<French>[ICON_BULLET]Disponible gratuitement &#224; l'&#233;poque [COLOR_HIGHLIGHT_TEXT]"%s1_EraName"[COLOR_REVERT] et pour les d&#233;buts de partie plus tardifs</French>
@@ -247,6 +271,14 @@
 		<German>Haus der Weisheit</German>
 		<Italian>Casa della Saggezza</Italian>
 		<Spanish>Casa de la Sabidur&#237;a</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LOYALTY_HELP</Tag>
+		<English>[ICON_BULLET]+3% loyalty</English>
+		<French>[ICON_BULLET]+3% de loyaut&#233;</French>
+		<German>[ICON_BULLET]+3% Loyalit&#228;t</German>
+		<Italian>[ICON_BULLET]+3% di lealt&#224;</Italian>
+		<Spanish>[ICON_BULLET]+3% de lealtad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MILIT_LAGER_ISLAM</Tag>
@@ -383,22 +415,6 @@
 		<German>Tempelschule</German>
 		<Italian>Scuola del Tempio</Italian>
 		<Spanish>Escuela del templo</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_SCHULE_GREEK</Tag>
-		<English>Lyceion</English>
-		<French>
-Lyceion
-		</French>
-		<German>
-Lyceion
-		</German>
-		<Italian>
-Lyceion
-		</Italian>
-		<Spanish>
-<Text>Lyceion</Text><Gender>Male</Gender><Plural>0</Plural>
-		</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_SCHULE_GREEK</Tag>
@@ -593,6 +609,14 @@ Scuola di retorica
 		<Spanish>Horno de viento</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WINDOFEN_HELP</Tag>
+		<English>[ICON_BULLET]Can no longer be built after Bellows. Stays active until a Blast furnace is built in the city (obsolete with Bloomery).</English>
+		<French>[ICON_BULLET]Ne peut plus &#234;tre construit apr&#232;s Soufflet. Reste actif jusqu'&#224; la construction d'un Four &#224; air puls&#233; dans la ville (obsol&#232;te avec Bas fourneau).</French>
+		<German>[ICON_BULLET]Ab Blasebalg nicht mehr baubar. Bleibt aktiv, bis in der Stadt ein Gebl&#228;seofen steht (veraltet mit Rennofen).</German>
+		<Italian>[ICON_BULLET]Non pi&#249; costruibile dopo Mantice. Resta attivo finch&#233; in citt&#224; non viene costruito un Forno ad aria forzata (obsoleto con Forno basso).</Italian>
+		<Spanish>[ICON_BULLET]Ya no se puede construir tras Fuelle. Sigue activo hasta que se construya un Horno de aire forzado en la ciudad (obsoleto con Horno bajo).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_WONDER_JEBEL_BARKAL</Tag>
 		<English>Jebel Barkal</English>
 		<French>Gebel Barkal</French>
@@ -610,11 +634,11 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ZISTERNE_HELP</Tag>
-		<English>[ICON_BULLET] Irrigation canals protect cities from fires up to 50%.</English>
-		<French>[ICON_BULLET] Les canaux d'irrigation prot&#232;gent les villes des incendies jusqu'&#224; 50 %.</French>
-		<German>[ICON_BULLET] Zisternen sch&#252;tzen St&#228;dte vor Br&#228;nden zu 50%.</German>
-		<Italian>[ICON_BULLET] I canali di irrigazione proteggono dagli incendi le citt&#224; fino a 50 %.</Italian>
-		<Spanish>[ICON_BULLET] Los canales de riego protegen a las ciudades de los incendios hasta 50 %.</Spanish>
+		<English>[ICON_BULLET] Cisterns protect cities from fires: small cities up to 90%, from pop 7 still 50%.</English>
+		<French>[ICON_BULLET] Les citernes prot&#232;gent les villes des incendies : petites villes jusqu'&#224; 90 %, &#224; partir de pop 7 encore 50 %.</French>
+		<German>[ICON_BULLET] Zisternen sch&#252;tzen St&#228;dte vor Br&#228;nden: kleine St&#228;dte bis 90%, ab Pop 7 noch 50%.</German>
+		<Italian>[ICON_BULLET] Le cisterne proteggono le citt&#224; dagli incendi: citt&#224; piccole fino al 90 %, da pop 7 ancora 50 %.</Italian>
+		<Spanish>[ICON_BULLET] Las cisternas protegen a las ciudades de los incendios: ciudades peque&#241;as hasta 90 %, desde pob 7 todav&#237;a 50 %.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_ZORO_SHRINE</Tag>
@@ -849,6 +873,14 @@ Scuola di retorica
 		<Spanish>Bosque joven</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_FREE</Tag>
+		<English></English>
+		<French></French>
+		<German></German>
+		<Italian></Italian>
+		<Spanish></Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_NO_DEFENSIVE_STRIKE</Tag>
 		<English>No defensive strike of ranged units</English>
 		<French>Pas de tir de d&#233;fense des unit&#233;s &#224; distance</French>
@@ -1009,6 +1041,14 @@ Scuola di retorica
 		<Spanish>(disponible con %s1)</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_INFO_CIVIL_WAR_7</Tag>
+		<English>[ICON_STRENGTH] A civil war has broken out in %s1_city![NEWLINE][NEWLINE]Your citizens are rising up against the soldiers. Station at least as many units as the city has citizens (e.g. pop 6 = 6 units); in the capital or a city with a provincial palace they count double. Until then the city can lose citizens and units, and if no unit is left to defend it, it falls to the barbarians.[NEWLINE][NEWLINE]A general or a unit with Rhetoric ends the revolt immediately.</English>
+		<French>[ICON_STRENGTH] Une guerre civile a &#233;clat&#233; dans %s1_city ![NEWLINE][NEWLINE]Vos citoyens se soul&#232;vent contre les soldats. Stationnez au moins autant d'unit&#233;s que la ville compte de citoyens (p. ex. pop 6 = 6 unit&#233;s) ; dans la capitale ou une ville avec un palais provincial, elles comptent double. D'ici l&#224;, la ville peut perdre des citoyens et des unit&#233;s, et si plus aucune unit&#233; ne la d&#233;fend, elle tombe aux mains des barbares.[NEWLINE][NEWLINE]Un g&#233;n&#233;ral ou une unit&#233; avec Rh&#233;torique met imm&#233;diatement fin &#224; la r&#233;volte.</French>
+		<German>[ICON_STRENGTH] Ein B&#252;rgerkrieg ist in %s1_city ausgebrochen![NEWLINE][NEWLINE]Eure B&#252;rger erheben sich gegen die Soldaten. Stationiert mindestens so viele Einheiten, wie die Stadt B&#252;rger hat (z. B. Pop 6 = 6 Einheiten); in der Hauptstadt oder einer Stadt mit Provinzpalast z&#228;hlen sie doppelt. Bis dahin kann die Stadt B&#252;rger und Einheiten verlieren, und verteidigt sie keine Einheit mehr, f&#228;llt sie an die Barbaren.[NEWLINE][NEWLINE]Ein General oder eine Einheit mit Rhetorik beendet den Aufstand sofort.</German>
+		<Italian>[ICON_STRENGTH] Una guerra civile &#232; scoppiata in %s1_city![NEWLINE][NEWLINE]I tuoi cittadini si sollevano contro i soldati. Stanzia almeno tante unit&#224; quanti sono i cittadini della citt&#224; (es. pop 6 = 6 unit&#224;); nella capitale o in una citt&#224; con un palazzo provinciale contano doppio. Fino ad allora la citt&#224; pu&#242; perdere cittadini e unit&#224;, e se nessuna unit&#224; la difende pi&#249;, cade in mano ai barbari.[NEWLINE][NEWLINE]Un generale o un'unit&#224; con Retorica pone subito fine alla rivolta.</Italian>
+		<Spanish>[ICON_STRENGTH] &#161;Ha estallado una guerra civil en %s1_city![NEWLINE][NEWLINE]Tus ciudadanos se levantan contra los soldados. Estaciona al menos tantas unidades como ciudadanos tenga la ciudad (p. ej. pob. 6 = 6 unidades); en la capital o en una ciudad con palacio provincial cuentan el doble. Hasta entonces la ciudad puede perder ciudadanos y unidades, y si ya no queda ninguna unidad que la defienda, cae en manos de los b&#225;rbaros.[NEWLINE][NEWLINE]Un general o una unidad con Ret&#243;rica pone fin a la revuelta de inmediato.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_INFO_HEAL_PIRATE</Tag>
 		<English>Your pirate ship in %s1 has been completely repaired.</English>
 		<French>Votre bateau pirate dans %s1 a &#233;t&#233; enti&#232;rement r&#233;par&#233;.</French>
@@ -1047,22 +1087,6 @@ Scuola di retorica
 		<German>Erforschte Technologien</German>
 		<Italian>Tecnologie ricercate</Italian>
 		<Spanish>Tecnolog&#237;as investigadas</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_INFO_TRADEPOST_BARBARIANS_MORE</Tag>
-		<English>One of your trading posts was overrun and plundered by barbarians.</English>
-		<French>L'un de vos comptoirs commerciaux a &#233;t&#233; submerg&#233; et pill&#233; par les barbares.</French>
-		<German>Einer Eurer Handelsposten wurde von Barbaren &#252;berrannt und gepl&#252;ndert.</German>
-		<Italian>Una delle vostre stazioni commerciali &#232; stata travolta e saccheggiata dai barbari.</Italian>
-		<Spanish>Uno de vuestros puestos comerciales ha sido arrasado y saqueado por los b&#225;rbaros.</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_INFO_TRADEPOST_BARBARIANS_ONE</Tag>
-		<English>Your trading post was overrun and plundered by barbarians.</English>
-		<French>Votre comptoir commercial a &#233;t&#233; submerg&#233; et pill&#233; par les barbares.</French>
-		<German>Euer Handelsposten wurde von Barbaren &#252;berrannt und gepl&#252;ndert.</German>
-		<Italian>La vostra stazione commerciale &#232; stata travolta e saccheggiata dai barbari.</Italian>
-		<Spanish>Vuestro puesto comercial ha sido arrasado y saqueado por los b&#225;rbaros.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_KONZIL0_1</Tag>
@@ -1369,6 +1393,294 @@ Scuola di retorica
 		<Spanish>Uthm&#225;n el &#225;rabe</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_ANARCHY</Tag>
+		<English>Anarchy (%s1%%)</English>
+		<French>Anarchie (%s1%%)</French>
+		<German>Anarchie (%s1%%)</German>
+		<Italian>Anarchia (%s1%%)</Italian>
+		<Spanish>Anarqu&#237;a (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_BASE</Tag>
+		<English>Base value: 50%</English>
+		<French>Valeur de base : 50%</French>
+		<German>Grundwert: 50%</German>
+		<Italian>Valore di base: 50%</Italian>
+		<Spanish>Valor base: 50%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_BUILDINGS</Tag>
+		<English>Buildings: %s1%%</English>
+		<French>B&#226;timents : %s1%%</French>
+		<German>Geb&#228;ude: %s1%%</German>
+		<Italian>Edifici: %s1%%</Italian>
+		<Spanish>Edificios: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_CAPITAL</Tag>
+		<English>Capital: %s1%%</English>
+		<French>Capitale : %s1%%</French>
+		<German>Hauptstadt: %s1%%</German>
+		<Italian>Capitale: %s1%%</Italian>
+		<Spanish>Capital: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_CHANCE</Tag>
+		<English>Defection or capitulation: %d1%% (per fallen defender or per turn with enemies before the city)</English>
+		<French>D&#233;fection ou capitulation : %d1%% (par d&#233;fenseur tomb&#233; ou par tour avec des ennemis devant la ville)</French>
+		<German>&#220;berlaufen bzw. Kapitulation: %d1%% (je gefallenem Verteidiger bzw. je Runde mit Feinden vor der Stadt)</German>
+		<Italian>Defezione o capitolazione: %d1%% (per difensore caduto o per turno con nemici davanti alla citt&#224;)</Italian>
+		<Spanish>Deserci&#243;n o capitulaci&#243;n: %d1%% (por defensor ca&#237;do o por turno con enemigos ante la ciudad)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_CIVILWAR</Tag>
+		<English>Civil war (%s1%%)</English>
+		<French>Guerre civile (%s1%%)</French>
+		<German>B&#252;rgerkrieg (%s1%%)</German>
+		<Italian>Guerra civile (%s1%%)</Italian>
+		<Spanish>Guerra civil (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_CIVILWAR_CHANCE</Tag>
+		<English>Civil war: %d1%% per turn (without enemies before the city)</English>
+		<French>Guerre civile : %d1%% par tour (sans ennemis devant la ville)</French>
+		<German>B&#252;rgerkrieg: %d1%% je Runde (ohne Feinde vor der Stadt)</German>
+		<Italian>Guerra civile: %d1%% per turno (senza nemici davanti alla citt&#224;)</Italian>
+		<Spanish>Guerra civil: %d1%% por turno (sin enemigos ante la ciudad)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_CONNECTED</Tag>
+		<English>Connection to the capital: %s1%% (10%)</English>
+		<French>Liaison avec la capitale : %s1%% (10%)</French>
+		<German>Hauptstadtanbindung: %s1%% (10%)</German>
+		<Italian>Collegamento con la capitale: %s1%% (10%)</Italian>
+		<Spanish>Conexi&#243;n con la capital: %s1%% (10%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_CULTURE</Tag>
+		<English>Foreign culture: %d2%% (%s1%%)</English>
+		<French>Culture &#233;trang&#232;re : %d2%% (%s1%%)</French>
+		<German>Fremde Kultur: %d2%% (%s1%%)</German>
+		<Italian>Cultura straniera: %d2%% (%s1%%)</Italian>
+		<Spanish>Cultura extranjera: %d2%% (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_DISTANCE</Tag>
+		<English>Nearest seat of government: %d2 tiles (%s1%%)</English>
+		<French>Si&#232;ge du gouvernement le plus proche : %d2 cases (%s1%%)</French>
+		<German>N&#228;chster Regierungssitz: %d2 Felder (%s1%%)</German>
+		<Italian>Sede di governo pi&#249; vicina: %d2 caselle (%s1%%)</Italian>
+		<Spanish>Sede de gobierno m&#225;s cercana: %d2 casillas (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_FIRE</Tag>
+		<English>City fire (%s1%%)</English>
+		<French>Incendie (%s1%%)</French>
+		<German>Stadtbrand (%s1%%)</German>
+		<Italian>Incendio (%s1%%)</Italian>
+		<Spanish>Incendio (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_FOOD</Tag>
+		<English>Food deficit: %d2 (%s1%%)</English>
+		<French>D&#233;ficit alimentaire : %d2 (%s1%%)</French>
+		<German>Nahrungsdefizit: %d2 (%s1%%)</German>
+		<Italian>Deficit di cibo: %d2 (%s1%%)</Italian>
+		<Spanish>D&#233;ficit de comida: %d2 (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_FOOD_SURPLUS</Tag>
+		<English>Food surplus: %d2 (%s1%%)</English>
+		<French>Exc&#233;dent alimentaire : %d2 (%s1%%)</French>
+		<German>Nahrungs&#252;berschuss: %d2 (%s1%%)</German>
+		<Italian>Eccedenza di cibo: %d2 (%s1%%)</Italian>
+		<Spanish>Excedente de comida: %d2 (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_FOUNDER</Tag>
+		<English>Founded by us: %s1%% (10%)</English>
+		<French>Fond&#233;e par nous : %s1%% (10%)</French>
+		<German>Eigene Gr&#252;ndung: %s1%% (10%)</German>
+		<Italian>Fondata da noi: %s1%% (10%)</Italian>
+		<Spanish>Fundada por nosotros: %s1%% (10%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_GARRISON</Tag>
+		<English>Garrison: %s1%% (%d2, %d3 loyal)</English>
+		<French>Garnison : %s1%% (%d2, dont %d3 loyales)</French>
+		<German>Garnison: %s1%% (%d2, davon %d3 loyal)</German>
+		<Italian>Guarnigione: %s1%% (%d2, di cui %d3 leali)</Italian>
+		<Spanish>Guarnici&#243;n: %s1%% (%d2, %d3 leales)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_GOVERNOR</Tag>
+		<English>Governor: %s1%% (10%)</English>
+		<French>Gouverneur : %s1%% (10%)</French>
+		<German>Statthalter: %s1%% (10%)</German>
+		<Italian>Governatore: %s1%% (10%)</Italian>
+		<Spanish>Gobernador: %s1%% (10%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_HAPPY</Tag>
+		<English>Happiness surplus: %s1%%</English>
+		<French>Exc&#233;dent de bonheur : %s1%%</French>
+		<German>&#220;berschuss an Zufriedenheit: %s1%%</German>
+		<Italian>Eccedenza di felicit&#224;: %s1%%</Italian>
+		<Spanish>Excedente de felicidad: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_HEALTHY</Tag>
+		<English>Health surplus: %s1%%</English>
+		<French>Exc&#233;dent de sant&#233; : %s1%%</French>
+		<German>&#220;berschuss an Gesundheit: %s1%%</German>
+		<Italian>Eccedenza di salute: %s1%%</Italian>
+		<Spanish>Excedente de salud: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_HOLYCITY</Tag>
+		<English>Holy city: %s1%% (10%)</English>
+		<French>Ville sainte : %s1%% (10%)</French>
+		<German>Heilige Stadt: %s1%% (10%)</German>
+		<Italian>Citt&#224; santa: %s1%% (10%)</Italian>
+		<Spanish>Ciudad santa: %s1%% (10%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_NO_RELIGION</Tag>
+		<English>No religion (%s1%%)</English>
+		<French>Pas de religion (%s1%%)</French>
+		<German>Keine Religion (%s1%%)</German>
+		<Italian>Nessuna religione (%s1%%)</Italian>
+		<Spanish>Sin religi&#243;n (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_NO_STATERELIGION</Tag>
+		<English>No state religion (%s1%%)</English>
+		<French>Pas de religion d'&#201;tat (%s1%%)</French>
+		<German>Keine Staatsreligion (%s1%%)</German>
+		<Italian>Nessuna religione di stato (%s1%%)</Italian>
+		<Spanish>Sin religi&#243;n estatal (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_PLAGUE</Tag>
+		<English>Plague (%s1%%)</English>
+		<French>&#201;pid&#233;mie (%s1%%)</French>
+		<German>Seuche (%s1%%)</German>
+		<Italian>Epidemia (%s1%%)</Italian>
+		<Spanish>Epidemia (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_PROTECTION</Tag>
+		<English>[ICON_DEFENSE]-Protection: %d2%% (%s1%%)</English>
+		<French>[ICON_DEFENSE]-Protection : %d2%% (%s1%%)</French>
+		<German>[ICON_DEFENSE]-Schutz: %d2%% (%s1%%)</German>
+		<Italian>[ICON_DEFENSE]-Protezione: %d2%% (%s1%%)</Italian>
+		<Spanish>[ICON_DEFENSE]-Protecci&#243;n: %d2%% (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_PROTECTIVE</Tag>
+		<English>Protective: %s1%%</English>
+		<French>Protecteur : %s1%%</French>
+		<German>Sch&#252;tzend (Protective): %s1%%</German>
+		<Italian>Protettivo: %s1%%</Italian>
+		<Spanish>Protector: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_RELIGIONS</Tag>
+		<English>Foreign religions: %d2 (%s1%%)</English>
+		<French>Religions &#233;trang&#232;res : %d2 (%s1%%)</French>
+		<German>Fremde Religionen: %d2 (%s1%%)</German>
+		<Italian>Religioni straniere: %d2 (%s1%%)</Italian>
+		<Spanish>Religiones extranjeras: %d2 (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_SIEGE_ON</Tag>
+		<English>Under siege</English>
+		<French>En &#233;tat de si&#232;ge</French>
+		<German>Unter Belagerung</German>
+		<Italian>Sotto assedio</Italian>
+		<Spanish>Bajo asedio</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_STATERELIGION</Tag>
+		<English>State religion: %s1%% (10%)</English>
+		<French>Religion d'&#201;tat : %s1%% (10%)</French>
+		<German>Staatsreligion: %s1%% (10%)</German>
+		<Italian>Religione di stato: %s1%% (10%)</Italian>
+		<Spanish>Religi&#243;n estatal: %s1%% (10%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_STATUS</Tag>
+		<English>Population: %s1%%</English>
+		<French>Population : %s1%%</French>
+		<German>Bev&#246;lkerung: %s1%%</German>
+		<Italian>Popolazione: %s1%%</Italian>
+		<Spanish>Poblaci&#243;n: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_SUPERIORITY</Tag>
+		<English>Superiority: %d2%% (%s1%%)</English>
+		<French>Sup&#233;riorit&#233; : %d2%% (%s1%%)</French>
+		<German>&#220;bermacht: %d2%% (%s1%%)</German>
+		<Italian>Superiorit&#224;: %d2%% (%s1%%)</Italian>
+		<Spanish>Superioridad: %d2%% (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_TAXES</Tag>
+		<English>Taxes: %d2%% (%s1%%)</English>
+		<French>Imp&#244;ts : %d2%% (%s1%%)</French>
+		<German>Steuern: %d2%% (%s1%%)</German>
+		<Italian>Tasse: %d2%% (%s1%%)</Italian>
+		<Spanish>Impuestos: %d2%% (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_TOTAL</Tag>
+		<English>Loyalty: %d1%%</English>
+		<French>Loyaut&#233; : %d1%%</French>
+		<German>Loyalit&#228;t: %d1%%</German>
+		<Italian>Lealt&#224;: %d1%%</Italian>
+		<Spanish>Lealtad: %d1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_UNHAPPY</Tag>
+		<English>Unhappiness: %d2 (%s1%%)</English>
+		<French>M&#233;contentement : %d2 (%s1%%)</French>
+		<German>Unzufriedenheit: %d2 (%s1%%)</German>
+		<Italian>Scontento: %d2 (%s1%%)</Italian>
+		<Spanish>Descontento: %d2 (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_UNHEALTHY</Tag>
+		<English>Unhealthiness: %d2 (%s1%%)</English>
+		<French>Insalubrit&#233; : %d2 (%s1%%)</French>
+		<German>Ungesundheit: %d2 (%s1%%)</German>
+		<Italian>Insalubrit&#224;: %d2 (%s1%%)</Italian>
+		<Spanish>Insalubridad: %d2 (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_WALLS</Tag>
+		<English>Fortifications: %s1%% (2 each, max. 10)</English>
+		<French>Fortifications : %s1%% (2 chacune, max. 10)</French>
+		<German>Befestigungen: %s1%% (je 2, max. 10)</German>
+		<Italian>Fortificazioni: %s1%% (2 ciascuna, max. 10)</Italian>
+		<Spanish>Fortificaciones: %s1%% (2 cada una, m&#225;x. 10)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_WARSUCCESS</Tag>
+		<English>War success: %d2 (%s1%%)</English>
+		<French>Succ&#232;s de guerre : %d2 (%s1%%)</French>
+		<German>Kriegserfolg: %d2 (%s1%%)</German>
+		<Italian>Successo bellico: %d2 (%s1%%)</Italian>
+		<Spanish>&#201;xito b&#233;lico: %d2 (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_WONDERS</Tag>
+		<English>World/national wonders: %s1%%</English>
+		<French>Merveilles mondiales/nationales : %s1%%</French>
+		<German>Welt-/Nationalwunder: %s1%%</German>
+		<Italian>Meraviglie mondiali/nazionali: %s1%%</Italian>
+		<Spanish>Maravillas mundiales/nacionales: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MAIN_BRANDGEFAHR_1</Tag>
 		<English>%F1 Fire hazard! (no well)</English>
 		<French>%F1 Risque d'incendie ! (p.d. puit)</French>
@@ -1425,6 +1737,22 @@ Scuola di retorica
 		<Spanish>Dispuestos a emigrar ([ICON_GOLD]) %d2%%</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MAIN_LOYALTY</Tag>
+		<English>Loyalty: %d1%%</English>
+		<French>Loyaut&#233; : %d1%%</French>
+		<German>Loyalit&#228;t: %d1%%</German>
+		<Italian>Lealt&#224;: %d1%%</Italian>
+		<Spanish>Lealtad: %d1%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAIN_LOYALTY_CHANCE</Tag>
+		<English>Loyalty: %d1%% (Capitulation: %d2%%)</English>
+		<French>Loyaut&#233; : %d1%% (Capitulation : %d2%%)</French>
+		<German>Loyalit&#228;t: %d1%% (Kapitulation: %d2%%)</German>
+		<Italian>Lealt&#224;: %d1%% (Capitolazione: %d2%%)</Italian>
+		<Spanish>Lealtad: %d1%% (Capitulaci&#243;n: %d2%%)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MAIN_REVOLT_BORDELL</Tag>
 		<English>%F1 No brothel!</English>
 		<French>%F1 Pas de bordel !</French>
@@ -1433,12 +1761,36 @@ Scuola di retorica
 		<Spanish>%F1 &#161;No al burdel!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MAIN_REVOLT_LOYALTY</Tag>
+		<English>%F1 Civil war (Danger:%d2%%)!</English>
+		<French>%F1 Guerre civile (Risques:%d2%%)!</French>
+		<German>%F1 B&#252;rgerkrieg (Gefahr:%d2%%)!</German>
+		<Italian>%F1 Guerra civile (Pericolo: %d2%%)!</Italian>
+		<Spanish>%F1 &#161;Guerra civil (Riesgo:%d2%%)!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MAIN_REVOLT_RELIGION_LIMIT</Tag>
 		<English>%F1 Too many religions!</English>
 		<French>%F1 Trop de religions !</French>
 		<German>%F1 Zu viele Religionen!</German>
 		<Italian>%F1 Troppe religioni!</Italian>
 		<Spanish>%F1 &#161;Demasiadas religiones!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_CAPITULATION_1</Tag>
+		<English>The besieged city of %s1 has capitulated and opens its gates to you!</English>
+		<French>La ville assi&#233;g&#233;e de %s1 a capitul&#233; et vous ouvre ses portes !</French>
+		<German>Die belagerte Stadt %s1 hat kapituliert und &#246;ffnet Euch die Tore!</German>
+		<Italian>La citt&#224; assediata di %s1 ha capitolato e vi apre le porte!</Italian>
+		<Spanish>&#161;La ciudad asediada de %s1 ha capitulado y os abre sus puertas!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_CAPITULATION_2</Tag>
+		<English>The besieged city of %s1 has lost all hope and capitulated to the enemy!</English>
+		<French>La ville assi&#233;g&#233;e de %s1 a perdu tout espoir et a capitul&#233; devant l'ennemi !</French>
+		<German>Die belagerte Stadt %s1 hat alle Hoffnung verloren und vor dem Feind kapituliert!</German>
+		<Italian>La citt&#224; assediata di %s1 ha perso ogni speranza e ha capitolato davanti al nemico!</Italian>
+		<Spanish>&#161;La ciudad asediada de %s1 ha perdido toda esperanza y ha capitulado ante el enemigo!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_EMIGRANTS_4_WARNING</Tag>
@@ -1471,6 +1823,14 @@ Scuola di retorica
 		<German>Der Viehbestand (%s2) bei %s1 wurde von der Pest dahingerafft.</German>
 		<Italian>Il bestiame (%s2) a %s1 &#232; stato sterminato dalla peste.</Italian>
 		<Spanish>El ganado (%s2) en %s1 fue aniquilado por la plaga.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_RUINS_GONE</Tag>
+		<English>The rubble in %s1 has been reused as building material and is gone.</English>
+		<French>Les d&#233;combres de %s1 ont &#233;t&#233; r&#233;utilis&#233;s comme mat&#233;riaux de construction et ont disparu.</French>
+		<German>Der Schutt in %s1 wurde als Baumaterial verbaut und ist verschwunden.</German>
+		<Italian>Le macerie di %s1 sono state riutilizzate come materiale da costruzione e sono scomparse.</Italian>
+		<Spanish>Los escombros de %s1 se han reutilizado como material de construcci&#243;n y han desaparecido.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_DIASPORA_1</Tag>
@@ -2178,11 +2538,11 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PAE_BUILDING_SORT</Tag>
-		<English>Sort buildings with %s1 to the top[NEWLINE]Click again to undo the sorting.</English>
-		<French>Trier en haut les b&#226;timents avec %s1[NEWLINE]Cliquez &#224; nouveau pour annuler le tri.</French>
-		<German>Geb&#228;ude mit %s1 nach oben sortieren[NEWLINE]Erneut klicken hebt die Sortierung auf.</German>
-		<Italian>Ordina in alto gli edifici con %s1[NEWLINE]Clicca di nuovo per annullare l'ordinamento.</Italian>
-		<Spanish>Ordenar arriba los edificios con %s1[NEWLINE]Haz clic de nuevo para deshacer la ordenaci&#243;n.</Spanish>
+		<English>Sort buildings with %s1 to the topClick again to undo the sorting.</English>
+		<French>Trier en haut les b&#226;timents avec %s1Cliquez &#224; nouveau pour annuler le tri.</French>
+		<German>Geb&#228;ude mit %s1 nach oben sortierenErneut klicken hebt die Sortierung auf.</German>
+		<Italian>Ordina in alto gli edifici con %s1Clicca di nuovo per annullare l'ordinamento.</Italian>
+		<Spanish>Ordenar arriba los edificios con %s1Haz clic de nuevo para deshacer la ordenaci&#243;n.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PAE_DAMAGED</Tag>
@@ -2194,11 +2554,11 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PAE_END_TURN_SOUND</Tag>
-		<English>Ringtone when it is your turn again (on/off)</English>
-		<French>Sonnerie lorsque c'est &#224; nouveau votre tour (activer/d&#233;sactiver)</French>
-		<German>Klingelton, wenn Ihr wieder am Zug seid (ein/aus)</German>
-		<Italian>Suoneria quando tocca di nuovo a voi (attiva/disattiva)</Italian>
-		<Spanish>Aviso sonoro cuando vuelva a ser vuestro turno (activar/desactivar)</Spanish>
+		<English>Ringtone when it is your turn again (off / I: long tone / II: short tone)</English>
+		<French>Sonnerie lorsque c'est &#224; nouveau votre tour (d&#233;sactiv&#233;e / I : son long / II : son court)</French>
+		<German>Klingelton, wenn Ihr wieder am Zug seid (aus / I: langer Ton / II: kurzer Ton)</German>
+		<Italian>Suoneria quando tocca di nuovo a voi (disattivata / I: suono lungo / II: suono breve)</Italian>
+		<Spanish>Aviso sonoro cuando vuelva a ser vuestro turno (desactivado / I: tono largo / II: tono corto)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PAE_FIRE_HELP_BEST</Tag>
@@ -2321,12 +2681,36 @@ Scuola di retorica
 		<Spanish>La m&#250;sica de fondo est&#225; desactivada (Ctrl-M). Haz clic para volver a activarla</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PAE_MUSIC_ON</Tag>
+		<English>Background music is on (Ctrl-M). Click to turn it off</English>
+		<French>La musique de fond est activ&#233;e (Ctrl-M). Cliquez pour la d&#233;sactiver</French>
+		<German>Hintergrundmusik ist an (Strg-M). Klicken zum Ausschalten</German>
+		<Italian>La musica di sottofondo &#232; attivata (Ctrl-M). Clicca per disattivarla</Italian>
+		<Spanish>La m&#250;sica de fondo est&#225; activada (Ctrl-M). Haz clic para desactivarla</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PAE_NEXT_MUSIC</Tag>
 		<English>Play the next random song</English>
 		<French>Jouer le prochain morceau al&#233;atoire</French>
 		<German>N&#228;chstes Zufallslied abspielen</German>
 		<Italian>Riproduci il prossimo brano casuale</Italian>
 		<Spanish>Reproducir la siguiente canci&#243;n aleatoria</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_PLOT_UNITS_CIV</Tag>
+		<English>%s1: %d2 units</English>
+		<French>%s1 : %d2 unit&#233;s</French>
+		<German>%s1: %d2 Einheiten</German>
+		<Italian>%s1: %d2 unit&#224;</Italian>
+		<Spanish>%s1: %d2 unidades</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PAE_PLOT_UNITS_OWN</Tag>
+		<English>Your units: %d1</English>
+		<French>Vos unit&#233;s : %d1</French>
+		<German>Deine Einheiten: %d1</German>
+		<Italian>Le tue unit&#224;: %d1</Italian>
+		<Spanish>Tus unidades: %d1</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_CAN_CONSTRUCT</Tag>
@@ -2463,6 +2847,30 @@ Scuola di retorica
 		<German>Ein Kind namens Jesus wurde in %s1 geboren!</German>
 		<Italian>Un bambino di nome Ges&#249; &#232; nato a %s1!</Italian>
 		<Spanish>&#161;Un ni&#241;o llamado Jes&#250;s naci&#243; en %s1!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_ENSLAVE_INFO</Tag>
+		<English>(POP %d1 -> %d2, +%d3 slaves, +%d3 treasure)</English>
+		<French>(POP %d1 -> %d2, +%d3 esclaves, +%d3 tr&#233;sor)</French>
+		<German>(POP %d1 -> %d2, +%d3 Sklaven, +%d3 Beutegold)</German>
+		<Italian>(POP %d1 -> %d2, +%d3 schiavi, +%d3 tesoro)</Italian>
+		<Spanish>(POB %d1 -> %d2, +%d3 esclavos, +%d3 tesoro)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_KEEP_INFO</Tag>
+		<English>(city is taken over unchanged)</English>
+		<French>(la ville est reprise telle quelle)</French>
+		<German>(Stadt wird unver&#228;ndert &#252;bernommen)</German>
+		<Italian>(la citt&#224; viene presa cos&#236; com'&#232;)</Italian>
+		<Spanish>(la ciudad se conserva sin cambios)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_RAZE_INFO</Tag>
+		<English>(city is destroyed, +%d1 slaves, +%d1 treasure)</English>
+		<French>(la ville est d&#233;truite, +%d1 esclaves, +%d1 tr&#233;sor)</French>
+		<German>(Stadt wird zerst&#246;rt, +%d1 Sklaven, +%d1 Beutegold)</German>
+		<Italian>(la citt&#224; viene distrutta, +%d1 schiavi, +%d1 tesoro)</Italian>
+		<Spanish>(la ciudad es destruida, +%d1 esclavos, +%d1 tesoro)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_STATTHALTER_SELL_0</Tag>
@@ -2857,6 +3265,22 @@ Scuola di retorica
 		<Spanish>V&#237;a Romana</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_SETTINGS_COMBAT_BTS</Tag>
+		<English>Combat system: Standard BTS (until death)</English>
+		<French>Syst&#232;me de combat : Norme BTS (jusqu'&#224; la mort)</French>
+		<German>Kampfsystem: Standard BTS (bis zum Tod)</German>
+		<Italian>Sistema di combattimento: Standard BTS (fino alla morte)</Italian>
+		<Spanish>Sistema de combate: Est&#225;ndar BTS (hasta la muerte)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SETTINGS_COMBAT_PAE</Tag>
+		<English>Combat system: PAE (combat rounds)</English>
+		<French>Syst&#232;me de combat : PAE (tours de combat)</French>
+		<German>Kampfsystem: PAE (Kampfrunden)</German>
+		<Italian>Sistema di combattimento: PAE (turni di combattimento)</Italian>
+		<Spanish>Sistema de combate: PAE (turnos de combate)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_SYSTEM_TEAM</Tag>
 		<English>Team</English>
 		<French><Text>&#233;quipe</Text><Gender>Female</Gender><Plural>1</Plural></French>
@@ -2903,6 +3327,14 @@ Scuola di retorica
 		<German>Zivilisationen mit dieser Technologie k&#246;nnen keine Siedler bauen und daher keine neuen St&#228;dte gr&#252;nden.</German>
 		<Italian>Le civilt&#224; dotate di questa tecnologia non possono costruire coloni e quindi non possono fondare nuove citt&#224;.</Italian>
 		<Spanish>Las civilizaciones con esta tecnolog&#237;a no pueden construir colonos y, por lo tanto, no pueden fundar nuevas ciudades.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_CIVS_DISABLED</Tag>
+		<English>Cannot be researched by</English>
+		<French>Ne peut pas &#234;tre recherch&#233; par</French>
+		<German>Kann nicht erforscht werden von</German>
+		<Italian>Non pu&#242; essere ricercata da</Italian>
+		<Spanish>No puede ser investigada por</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DIASPORA</Tag>

@@ -434,6 +434,9 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	// Uninit class
 	uninit();
 
+	// 7.23 KI-Log: Merker fuer Eintraege nur bei Wechsel leeren
+	PAEAILogReset();
+
 	m_iElapsedGameTurns = 0;
 	m_iStartTurn = 0;
 	m_iStartYear = 0;
@@ -6884,11 +6887,22 @@ void CvGame::createAnimals()
 		return;
 	}
 
+	// 7.23 nur echte Tiere zaehlen, vorher verdraengten Garnisonen und Krieger der Barbaren alle Tiere
+	std::map<int, int> aiAnimals;
+	int iUnitLoop;
+	for (CvUnit* pAnimal = GET_PLAYER(BARBARIAN_PLAYER).firstUnit(&iUnitLoop); pAnimal != NULL; pAnimal = GET_PLAYER(BARBARIAN_PLAYER).nextUnit(&iUnitLoop))
+	{
+		if (pAnimal->isAnimal())
+		{
+			aiAnimals[pAnimal->getArea()]++;
+		}
+	}
+
 	for(pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
 	{
 		if (!(pLoopArea->isWater()))
 		{
-			iNeededAnimals = ((pLoopArea->getNumUnownedTiles() / GC.getHandicapInfo(getHandicapType()).getUnownedTilesPerGameAnimal()) - pLoopArea->getUnitsPerPlayer(BARBARIAN_PLAYER));
+			iNeededAnimals = ((pLoopArea->getNumUnownedTiles() / GC.getHandicapInfo(getHandicapType()).getUnownedTilesPerGameAnimal()) - aiAnimals[pLoopArea->getID()]);
 
 			if (iNeededAnimals > 0)
 			{

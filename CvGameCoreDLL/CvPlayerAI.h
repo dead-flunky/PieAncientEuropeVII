@@ -59,6 +59,14 @@ public:
 	void AI_makeProductionDirty();
 
 	void AI_conquerCity(CvCity* pCity);
+	bool AI_isRazeForBetterSite(CvCity* pCity); // 7.23 besserer Platz neben der uebernommenen Stadt
+	CvPlot* AI_getRazeSite(CvCity* pCity, bool bPlan, bool bLog) const;
+	CvPlot* AI_getRazeSitePlot() const;
+	bool AI_canTrainSettler() const;
+	void AI_updateRazePlan(CvCity* pTarget); // 7.23 Reserve-Siedler fuer den Barbarenzug
+	bool AI_isReserveSettlerNeeded(const CvCity* pCity) const;
+	bool AI_isReserveSettlerWait(int iArea) const;
+	bool AI_isCityGiftTooStrong(const CvCity* pCity, PlayerTypes ePlayer) const; // 7.23
 
 	bool AI_acceptUnit(CvUnit* pUnit) const;
 	bool AI_captureUnit(UnitTypes eUnit, CvPlot* pPlot) const;
@@ -77,6 +85,10 @@ public:
 	int AI_militaryWeight(CvArea* pArea) const;
 
 	int AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreAttackers = false) const;
+	int AI_targetCityDefenseScale(const CvCity* pCity, int iValue) const; // 7.23 schwach verteidigte Ziele zuerst
+	int AI_cultureFlipTurns(const CvCity* pCity, int iMaxTurns) const; // 7.23 Runden bis zur Uebernahme durch Kultur
+	int AI_countHinterlandCities(CvCity* pCity) const; // 7.23 fremde Staedte hinter der Zielstadt
+	bool AI_isMissingStrategicBonusCity(const CvCity* pCity) const; // 7.23 strategische Ressource, die uns fehlt
 	CvCity* AI_findTargetCity(CvArea* pArea) const;
 
 	bool AI_isCommercePlot(CvPlot* pPlot) const;
@@ -90,6 +102,41 @@ public:
 	bool AI_isFinancialTrouble() const;
 	bool AI_isPAEOverstretched() const; // 7.22 Hunger, Unruhe, Versorgung, Metall
 	int AI_goldTarget() const;
+
+	// 7.23 Barbarenfeldzug: nahe Barbarenstadt als Ziel, Stapel in Sammelstadt
+	void AI_updateBarbCampaign();
+	CvCity* AI_getBarbCampaignTarget() const;
+	CvCity* AI_getBarbCampaignStaging() const;
+	int AI_getBarbCampaignStack() const;
+	int AI_getBarbDepartStack() const; // 7.23 so viele reichen zum Losziehen, sinkt nach langem Sammeln
+	bool AI_isBarbCampaignPriority() const;
+	const char* AI_barbCampaignReject(CvCity* pBarbCity, CvCity** ppStaging, int* piDist) const;
+	const char* AI_barbCampaignAreaBlocked(CvArea* pArea) const;
+	int AI_getBarbSiegeTurn() const;
+	void AI_setBarbSiegeTurn(int iTurn);
+	int AI_getBarbStackExtra() const;
+	int AI_getBarbFrontStart() const; // 7.23 Rundenlimit vor der Stadt
+	void AI_setBarbFrontStart(int iTurn);
+	bool AI_isBarbFullHeal() const;
+	void AI_setBarbFullHeal(bool bNewValue);
+	void AI_raiseBarbStack(int iChange);
+	void AI_noteBarbFail(const CvCity* pBarbCity); // 7.23 erfolgloser Anlauf gegen eine Barbarenstadt
+	void AI_blacklistBarbCity(int iCityID, int iTurns);
+	bool AI_switchBarbCampaignTarget(CvCity* pNewTarget, const CvUnit* pUnit, bool bPath); // 7.23 Barbarenstadt im Weg wird Ziel
+	int AI_noteBarbNoPath(int iCityID, bool bPath); // 7.23 Runden ohne Weg zur Barbarenstadt
+	int AI_getLastExplorerTurn() const; // 7.23 Erkunder nicht ununterbrochen nachbauen
+	void AI_setLastExplorerTurn(int iTurn);
+	int AI_getLastWorkboatTurn() const; // 7.23
+	// 7.23 Belagerung einer Stadt eines Volkes halten: Beginn und letzte Runde je Stadtfeld, Sperre nach Aufgabe
+	int AI_noteWarSiege(const CvPlot* pCityPlot);
+	int AI_getRangedSiegeRounds(const CvPlot* pCityPlot) const; // 7.23 Runden Fernangriff in Folge
+	void AI_noteRangedSiege(const CvPlot* pCityPlot);
+	void AI_clearRangedSiege(const CvPlot* pCityPlot);
+	bool AI_isWarSiegeBlocked(const CvPlot* pCityPlot) const;
+	void AI_blockWarSiege(const CvPlot* pCityPlot, int iTurns);
+	CvCity* AI_getWarSiegeCity(const CvArea* pArea) const;
+	int AI_countAreaCityAttackers(const CvArea* pArea, int* piSiege) const; // 7.23 nur angriffsfaehige Stadtangreifer, Belagerungswaffen extra
+	void AI_setLastWorkboatTurn(int iTurn);
 
 	TechTypes AI_bestTech(int iMaxPathLength = 1, bool bIgnoreCost = false, bool bAsync = false, TechTypes eIgnoreTech = NO_TECH, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR) const;
 	void AI_chooseFreeTech();
@@ -376,6 +423,33 @@ protected:
 	
 	mutable int m_iStrategyHash;
 	mutable int m_iStrategyHashCacheTurn;
+
+	// 7.23 Barbarenfeldzug, wird jede Runde neu bestimmt, nicht gespeichert
+	int m_iBarbCampaignCity;
+	int m_iBarbCampaignStaging;
+	int m_iBarbCampaignStack;
+	int m_iBarbCampaignStart; // 7.23 Runde, seit der gesammelt wird, nicht gespeichert
+	int m_iBarbCampaignDefenders; // 7.23 nicht gespeichert
+	// 7.23 Stadt niederbrennen und daneben neu gruenden, alles nicht gespeichert
+	int m_iRazePlanCity;
+	int m_iRazePlanChecked;
+	int m_iRazePlanArea;
+	int m_iRazePlanTurn;
+	int m_iRazeSitePlot;
+	int m_iRazeSiteTurn;
+	bool m_bBarbCampaignPriority;
+	int m_iBarbSiegeTurn;
+	int m_iBarbStackExtra;
+	int m_iBarbFrontStart; // 7.23 Runde, seit der Stapel vor der Stadt steht, nicht gespeichert
+	bool m_bBarbFullHeal; // 7.23 nach dem Rundenlimit in der Sammelstadt voll heilen, nicht gespeichert
+	std::map<int, int> m_mapBarbBlacklist; // Barbarenstadt-ID -> gesperrt bis Runde
+	std::map<int, std::pair<int, int> > m_mapBarbFails; // 7.23 Barbarenstadt-ID -> Fehlschlaege und letzte Runde, nicht gespeichert
+	std::map<int, std::pair<int, int> > m_mapBarbNoPath; // 7.23 Barbarenstadt-ID -> erste und letzte Runde ohne Weg, nicht gespeichert
+	int m_iLastExplorerTurn;
+	int m_iLastWorkboatTurn;
+	std::map<int, std::pair<int, int> > m_mapWarSiege; // Stadtfeld -> Beginn, zuletzt gesehen
+	std::map<int, int> m_mapWarSiegeBlock; // Stadtfeld -> gesperrt bis Runde
+	std::map<int, std::pair<int, int> > m_mapRangedSiege; // 7.23 Stadtfeld -> Anzahl Runden und letzte Runde mit Fernangriff, nicht gespeichert
 
 	// 7.19.2 BBAI Siegstrategie
 	int m_iVictoryStrategyHash;

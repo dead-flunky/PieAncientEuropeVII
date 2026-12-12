@@ -750,7 +750,7 @@ class CvEventManager:
 										iData4 = 2
 								CyInterface().addMessage(iData2, True, 10, CyTranslator().getText("TXT_KEY_POPUP_REVOLT_DONE_1", (pCity.getName(),)), None, 2, None, ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
 								#PAE_City.doCityRevolt(pCity, iData4)
-								PAE_City.doStartCivilWar(pCity, 100)
+								PAE_City.doStartCivilWar(pCity, 100, "Aufstand, Wahl im Popup")
 						else:
 								CyInterface().addMessage(iData2, True, 10, CyTranslator().getText("TXT_KEY_POPUP_REVOLT_DONE_2", (pCity.getName(),)), None, 2, None, ColorTypes(8), pCity.getX(), pCity.getY(), True, True)
 
@@ -965,31 +965,20 @@ class CvEventManager:
 						if iData5 == 1:
 								if not pCity.isNone():
 										# --- Getting goldkarren / treasure / Beutegold and slaves / Sklaven ------
-										iPop = pCity.getPopulation()
-										if iPop > 2:
-												iNum = int(iPop / 2)
-										else:
-												iNum = 1
-
-										if iNum > 0:
-												for _ in range(iNum):
-														CvUtil.spawnUnit(gc.getInfoTypeForString("UNIT_GOLDKARREN"), pCity.plot(), pPlayer)
-												for _ in range(iNum*2):
-														CvUtil.spawnUnit(gc.getInfoTypeForString("UNIT_SLAVE"), pCity.plot(), pPlayer)
-												pCity.setPopulation(iNum)
+										# 7.23 Beute = verlorene POP, gleiche Regel wie im Popup
+										iNewPop, iNum, iRaze = PAE_City.getRenegadeLoot(pCity.getPopulation())
+										for _ in range(iNum):
+												CvUtil.spawnUnit(gc.getInfoTypeForString("UNIT_GOLDKARREN"), pCity.plot(), pPlayer)
+												CvUtil.spawnUnit(gc.getInfoTypeForString("UNIT_SLAVE"), pCity.plot(), pPlayer)
+										pCity.setPopulation(iNewPop)
 
 										# set city and temple slaves => 0
 										PAE_Sklaven.doEnslaveCity(pCity)
 
-						elif iData5 == 2:
+						elif iData5 == 2 and PAE_City.isRenegadeRazeAllowed():
 								if not pCity.isNone():
-										# --- Getting goldkarren / treasure / Beutegold ------
-										iBeute = int(pCity.getPopulation() / 2) + 1
-										# if iBeute > 0: das ist >=1
-										for _ in range(iBeute):
-												CvUtil.spawnUnit(gc.getInfoTypeForString("UNIT_GOLDKARREN"), pCity.plot(), pPlayer)
-
-										pPlayer.disband(pCity)
+										# 7.23 ganze POP als Sklaven, Beutegold wie beim Versklaven, gleiche Regel wie im Popup
+										PAE_City.doRazeRenegadeCity(pCity, pPlayer)
 
 				# Hire or Commission Mercenary Menu
 				elif iData1 >= 707 and iData1 <= 717:
@@ -2566,6 +2555,14 @@ class CvEventManager:
 								MapName = "StartingPoints_EurasiaXL_52CIVs.xml"
 						elif sScenarioName == "EurasiaHugeJD":
 								MapName = "StartingPoints_EurasiaHuge_JD.xml"
+						# PAE 7.23: deaktiviert, Random-Karten sollen zufaellig bleiben
+						# spaeter per Option oder Popup bei Spielstart einschalten
+						# Eurasia XXL Custom ohne Kennung, nach Kartengroesse, nur ohne Staedte
+						# elif sScenarioName == "" and CyMap().getGridWidth() == 169 and CyMap().getGridHeight() == 91 and gc.getGame().getNumCities() == 0:
+						#    MapName = "StartingPoints_EurasiaXXL.xml"
+						# Eurasia XXXL Random ohne Kennung, Startpunkte der 52 CIVs Karte
+						# elif sScenarioName == "" and CyMap().getGridWidth() == 205 and CyMap().getGridHeight() == 120 and gc.getGame().getNumCities() == 0:
+						#    MapName = "StartingPoints_EurasiaXXXL.xml"
 						# elif sScenarioName == "EasternMed":
 						#    MapName = "StartingPoints_EasternMed.xml"
 						#    bPlaceCivs = False
@@ -2829,6 +2826,9 @@ class CvEventManager:
 						PAE_Turn_Features.doSeewind()
 
 					if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_BARBARIANS):
+						# PAE 7.23 barbarische Handelskarren
+						if iGameTurn % 5 == 0:
+							PAE_Barbaren.doBarbTrade()
 						if iGameTurn % 10 == 0:
 							# Seevoelker erschaffen: Langboot + Axtkrieger oder Axtkaempfer | -1400 bis -800
 							if gc.getGame().getGameTurnYear() > -1400 and gc.getGame().getGameTurnYear() < -800:
@@ -2935,6 +2935,13 @@ class CvEventManager:
 					# PAE 7.11d: PAEInstanceHiringModifier
 					if CvUtil.getScriptData(pPlayer, ["hire"], 0):
 							CvUtil.removeScriptData(pPlayer, "hire")
+
+					# PAE 7.23 Kapitulation belagerter Staedte unter 50 Prozent Loyalitaet, vor den Stadtrunden
+					PAE_City.doCapitulationCheck(iPlayer)
+					# PAE 7.23 Buergerkrieg unter 50 Prozent Loyalitaet ohne Feind vor der Stadt
+					PAE_City.doLoyaltyCivilWarCheck(iPlayer)
+					# 7.23 KI schleift uebergelaufene Staedte mit schlechter Lage
+					PAE_City.doRazeBadSiteCheck(iPlayer)
 
 					# -- Prevent BTS TECH BUG/Forschungsbug: AI chooses Tech if -1 -> 50% to push
 					# Checke nur die erst möglichen 5 Techs
@@ -3337,6 +3344,8 @@ class CvEventManager:
 				bUnitDone = False
 				bWinnerIsDead = False
 				bNavalUnit = pWinner.getDomainType() == DomainTypes.DOMAIN_SEA
+				# PAE 7.23 PAE-Kampf: der Verteidiger ist vor dem toedlichen Treffer geflohen und lebt mit seinen TP
+				bLoserFled = pWinner.isMadeAttack() and pWinner.isDefenderFled()
 				# PAE VII
 				if pWinner.isMadeAttack(): pBattlePlot = pLoserPlot
 				else: pBattlePlot = pWinnerPlot
@@ -3363,7 +3372,8 @@ class CvEventManager:
 					sScenarioName = L.sScenarioName
 					if sScenarioName == "FirstPunicWar":
 							FirstPunicWar.onCombatResult(pWinner, pLoser)
-					elif sScenarioName == "WegDerGoten":
+					# PAE 7.23 Todesereignisse nicht, wenn der Verlierer geflohen ist
+					elif sScenarioName == "WegDerGoten" and not bLoserFled:
 							bUnitDone = WegDerGoten.onCombatResult(pWinner, pLoser)
 							if bUnitDone: return
 
@@ -3589,6 +3599,9 @@ class CvEventManager:
 							iRange = pLoserPlot.getNumUnits()
 							for iLoopUnit in range(iRange):
 									pLoopUnit = pLoserPlot.getUnit(iLoopUnit)
+									# PAE 7.23 der geflohene Elefant trampelt nicht auf sich selbst
+									if bLoserFled and pLoopUnit.getID() == pLoser.getID() and pLoopUnit.getOwner() == iLoserPlayer:
+											continue
 									if pLoopUnit.getDamage() + 20 < 100:
 											pLoopUnit.changeDamage(20, False)
 											iDamagedUnits += 1
@@ -3612,7 +3625,10 @@ class CvEventManager:
 					# Geht nicht, leider wird zuerst das Cargo und dann die Einheit gekillt! Schade!
 					#if pLoser.getDomainType() == DomainTypes.DOMAIN_LAND and pLoser.hasCargo(): pLoser.doCommand(CommandTypes.COMMAND_UNLOAD_ALL,0,0)
 
-					if bNavalUnit:
+					if bLoserFled:
+							# PAE 7.23 geflohen: kein Treibgut, keine Beute, kein Einfangen
+							pass
+					elif bNavalUnit:
 							# ua. Treibgut erstellen
 							bUnitDone = PAE_Unit.doNavalOnCombatResult(pWinner, pLoser, bWinnerIsDead)
 							# pLoser could be invalid if jumped away -> some cases of bUnitDone
@@ -3679,13 +3695,21 @@ class CvEventManager:
 									iWinnerDamage = pWinner.getDamage()
 							# pLoser tries to flee if pLoser is not being domesticated and pLoser is not Treibgut
 							# Generals Formation (PROMOTION_FORM_LEADER_POSITION)
-							bUnitFlucht, pLoserFlucht = PAE_Unit.flee(pLoser, pWinner, iWinnerDamage)
+							# PAE 7.23 das SDK hat schon gewuerfelt, geflohen = gleiche Einheit, sonst keine zweite Flucht
+							# neue Einheit nur noch fuer Verlierer, die nicht verteidigen koennen und daher nicht im SDK wuerfeln
+							if bLoserFled:
+									bUnitFlucht = True
+									if PAE_Unit.doFled(pLoser, pWinner, iWinnerDamage):
+											pLoserFlucht = pLoser
+							elif not pLoser.canDefend(pLoserPlot):
+									bUnitFlucht, pLoserFlucht = PAE_Unit.flee(pLoser, pWinner, iWinnerDamage)
 							if bUnitFlucht and pLoserFlucht is not None:
 									PAE_Unit.doUnitGetsPromo(pLoserFlucht, pWinner, pLoserPlot, False, bWinnerAnimal)
 									# 7.20: kein Abzug am XP-Limit gegen Barbaren oder Tiere, dort gab der Kampf 0 XP
 									if pWinner.getExperience() < pLoser.maxXPValue():
 											pWinner.changeExperience(-1, -1, 0, 0, 0) # Gewinner soll um 1 XP weniger bekommen als normal
-							else:
+							# PAE 7.23 geflohen ohne Fluchtfeld: Einheit ist schon geloescht
+							elif not bLoserFled:
 									# Feature: Wenn die Generalseinheit stirbt, ist in jeder Stadt Civil War! (GG Great General dies)
 									# Richtet sich nach der Anzahl der lebenden Generals
 									# PAE V: Einheiten im Stack bekommen Mercenary-Promo (je nach Anzahl an Generals im Stack)
@@ -3784,12 +3808,13 @@ class CvEventManager:
 																	PAE_Unit.doMobiliseFortifiedArmy(pCity)
 
 													# ------ ueberlaufende Stadt - City renegades - renegade city
-													if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_RAZING):
-															# nicht bei captureable units erlauben, da sie sonst bei renegade gecaptured wird und dann die ID zum killen weg ist (CtD)
-															if pLoser.getCaptureUnitType(gc.getPlayer(iWinnerPlayer).getCivilizationType()) == UnitTypes.NO_UNIT:
-																	# pLoser wird nicht angetastet
-																	#CvUtil.pyPrint('EventManager 2951: Unit %s, ID: %d' % (pLoser.getName(),pLoser.getID()))
-																	bCityRenegade = PAE_City.doRenegadeOnCombatResult(pLoser, pCity, iWinnerPlayer)
+													# PAE 7.23 auch ohne Schleifen-Option, dann nur ohne Schleifen-Button im Popup
+													# nicht bei captureable units erlauben, da sie sonst bei renegade gecaptured wird und dann die ID zum killen weg ist (CtD)
+													# PAE 7.23 nur bei gefallenen Verteidigern, wehrlose Einheiten loescht sonst der Rebell in der uebergelaufenen Stadt (CtD)
+													if pLoser.getCaptureUnitType(gc.getPlayer(iWinnerPlayer).getCivilizationType()) == UnitTypes.NO_UNIT and pLoser.canDefend(pLoserPlot):
+															# pLoser wird nicht angetastet
+															#CvUtil.pyPrint('EventManager 2951: Unit %s, ID: %d' % (pLoser.getName(),pLoser.getID()))
+															bCityRenegade = PAE_City.doRenegadeOnCombatResult(pLoser, pCity, iWinnerPlayer)
 
 									if not bCityRenegade:
 											bUnitRenegades = PAE_Unit.renegade(pWinner, pLoser)
@@ -4154,6 +4179,13 @@ class CvEventManager:
 											"AS2D_CHOP_WOOD", 2, ",Art/Interface/Buttons/Builds/BuildChopDown.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,8",
 											ColorTypes(7), loopPlot.getX(), loopPlot.getY(), True, True)
 
+					# 7.23: Geblaeseofen ersetzt Windofen, Schmiede ersetzt Geblaeseofen und Windofen
+					elif iBuildingType == L.BUILDING_BLASEBALG:
+						pCity.setNumRealBuilding(L.BUILDING_WINDOFEN, 0)
+					elif iBuildingType == L.BUILDING_FORGE:
+						pCity.setNumRealBuilding(L.BUILDING_BLASEBALG, 0)
+						pCity.setNumRealBuilding(L.BUILDING_WINDOFEN, 0)
+
 					# PAE 7.17
 					elif iBuildingType == gc.getInfoTypeForString("BUILDING_BAUSCHUTT"):
 						pCity.setNumRealBuilding(iBuildingType, 0)
@@ -4481,7 +4513,9 @@ class CvEventManager:
 															pCity.changeOccupationTimer(-1)
 													if bRhetorik or bHero or bComes:
 															if pCity.getOccupationTimer(): pCity.setOccupationTimer(1)
-															if pCity.getNumRealBuilding(iCivilWar): pCity.setNumRealBuilding(iCivilWar, 0)
+															if pCity.getNumRealBuilding(iCivilWar):
+																	PAE_City.logCivilWar(pCity, 1, "beendet, Grund: Held, Rhetoriker oder Leibwache zieht ein")
+																	pCity.setNumRealBuilding(iCivilWar, 0)
 													if bRhetorik or bHero or bComes or bGeneral:
 															if gc.getPlayer(pUnit.getOwner()).isHuman():
 																	popupInfo = CyPopupInfo()
@@ -4549,30 +4583,11 @@ class CvEventManager:
 											if iPostOwner != -1 and iPostOwner != iUnitOwner:
 													if gc.getTeam(gc.getPlayer(iUnitOwner).getTeam()).isAtWar(gc.getPlayer(iPostOwner).getTeam()):
 															pPlot.setCulture(iPostOwner, 0, False)
-															if iUnitOwner == gc.getBARBARIAN_PLAYER():
-																	# Anzahl Posten des Besitzers vor dem Abriss
-																	eHandelsposten = pPlot.getImprovementType()
-																	iPosts = 0
-																	for i in range(CyMap().numPlots()):
-																			loopPlot = CyMap().plotByIndex(i)
-																			if loopPlot.getImprovementType() == eHandelsposten and int(CvUtil.getScriptData(loopPlot, ["p"], -1)) == iPostOwner:
-																					iPosts += 1
-																	# Barbaren reissen den Posten ab
-																	pPlot.setImprovementType(-1)
-																	CvUtil.removeScriptData(pPlot, "p")
-																	pPlot.setOwner(-1)
-																	if gc.getPlayer(iPostOwner).isHuman():
-																			if iPosts > 1:
-																					szText = CyTranslator().getText("TXT_KEY_INFO_TRADEPOST_BARBARIANS_MORE", ())
-																			else:
-																					szText = CyTranslator().getText("TXT_KEY_INFO_TRADEPOST_BARBARIANS_ONE", ())
-																			CyInterface().addMessage(iPostOwner, True, 15, szText, "AS2D_CITYRAZE", 2, gc.getImprovementInfo(eHandelsposten).getButton(), ColorTypes(gc.getInfoTypeForString("COLOR_RED")), pPlot.getX(), pPlot.getY(), True, True)
-															else:
-																	CvUtil.addScriptData(pPlot, "p", iUnitOwner)
-																	pPlot.setCulture(iUnitOwner, 1, True)
-																	pPlot.setOwner(iUnitOwner)
-																	if gc.getPlayer(iPostOwner).isHuman():
-																			CyInterface().addMessage(iPostOwner, True, 15, CyTranslator().getText("TXT_KEY_INFO_CLOSED_TRADEPOST", ("",)), "AS2D_UNIT_BUILD_UNIT", 2, "Art/Interface/Buttons/General/button_alert_new.dds", ColorTypes(7), pPlot.getX(), pPlot.getY(), True, True)
+															CvUtil.addScriptData(pPlot, "p", iUnitOwner)
+															pPlot.setCulture(iUnitOwner, 1, True)
+															pPlot.setOwner(iUnitOwner)
+															if gc.getPlayer(iPostOwner).isHuman():
+																	CyInterface().addMessage(iPostOwner, True, 15, CyTranslator().getText("TXT_KEY_INFO_CLOSED_TRADEPOST", ("",)), "AS2D_UNIT_BUILD_UNIT", 2, "Art/Interface/Buttons/General/button_alert_new.dds", ColorTypes(7), pPlot.getX(), pPlot.getY(), True, True)
 
 									# Cave entfernen
 									iImprovement = pPlot.getImprovementType()
@@ -5536,7 +5551,8 @@ class CvEventManager:
 
 							NewCityName = ""
 							# range a,b: a <= x < b (!)
-							for i in range(1, 142):
+							# PAE 7.23: bis B165
+							for i in range(1, 166):
 									if i < 10:
 											zus = "0" + str(i)
 									else:
@@ -5833,6 +5849,8 @@ class CvEventManager:
 					iBuilding = gc.getInfoTypeForString("BUILDING_FIRE")
 					if pCity.isHasBuilding(iBuilding):
 							PAE_City.doStadtbrand(pCity)
+					# 7.23: Stadtruinen verschwinden nach einigen Runden
+					PAE_City.doCityRuinsDecay(pCity)
 					# Stadtseuche
 					iBuilding = gc.getInfoTypeForString("BUILDING_SEUCHE")
 					if pCity.isHasBuilding(iBuilding):

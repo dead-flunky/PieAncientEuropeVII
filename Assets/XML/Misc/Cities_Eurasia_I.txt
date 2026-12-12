@@ -1,0 +1,1709 @@
+# -------------------------------
+# City names for Eurasia XL I (137x80), set by hand
+# PAE 7.23, sources:
+#   eur1 (Handliste): 242
+# -------------------------------
+# x=X-Coordinate OR fromX-toX
+# y=Y-Coordinate OR fromY-toY
+# name=cityname
+# The first entry that fits and whose name is not used yet is taken.
+# Pass 1: exact plot, pass 2: 3x3 plots.
+# -------------------------------
+#
+# ------- Pass 1 -------
+# Dumnonii
+x=11
+y=71
+name=TXT_KEY_CITY_NAME_B99
+# Londinium
+x=21
+y=71
+name=TXT_KEY_CITY_NAME_C97
+# Iceni
+x=23
+y=71
+name=TXT_KEY_CITY_NAME_B97
+# Cornovii
+x=16
+y=72
+name=TXT_KEY_CITY_NAME_B105
+# Brigantii
+x=20
+y=74
+name=TXT_KEY_CITY_NAME_B100
+# Eboracum
+x=22
+y=75
+name=TXT_KEY_CITY_NAME_C100
+# Caledonians
+x=19
+y=77
+name=TXT_KEY_CITY_NAME_B101
+# Aberdon
+x=19
+y=79
+name=Aberdon
+# Atrebates
+x=18
+y=72
+name=Atrebates
+# Armorica
+x=11
+y=66
+name=TXT_KEY_CITY_NAME_AREMORICA
+# Namnones
+x=14
+y=61
+name=Namnones
+# Burdigala
+x=16
+y=57
+name=TXT_KEY_CITY_NAME_BURDIGALA
+# Tolosa
+x=19
+y=53
+name=TXT_KEY_CITY_NAME_TOLOSA
+# Narbo
+x=21
+y=51
+name=TXT_KEY_CITY_NAME_C109
+# Massilia
+x=26
+y=50
+name=TXT_KEY_CITY_NAME_C43
+# Arelate
+x=24
+y=52
+name=Arelate
+# Lugdunum
+x=24
+y=56
+name=TXT_KEY_CITY_NAME_LUGDUNUM
+# Gergovia
+x=20
+y=57
+name=TXT_KEY_CITY_NAME_C48
+# Avaricum
+x=20
+y=60
+name=Avaricum
+# Carnutes
+x=21
+y=62
+name=Carnutes
+# Lutetia
+x=24
+y=64
+name=TXT_KEY_CITY_NAME_C51
+# Bibracte
+x=25
+y=59
+name=TXT_KEY_CITY_NAME_BIBRACTE
+# Vesontio
+x=27
+y=61
+name=Vesontio
+# Helvetii
+x=29
+y=62
+name=TXT_KEY_CITY_NAME_B54
+# Belgae
+x=28
+y=66
+name=Belgae
+# Gesoriacum
+x=24
+y=69
+name=Gesoriacum
+# Remi
+x=26
+y=67
+name=Remi
+# Treveri
+x=31
+y=65
+name=TXT_KEY_CITY_NAME_B96
+# Pictons
+x=15
+y=59
+name=TXT_KEY_CITY_NAME_B49
+# Gallaeci
+x=3
+y=52
+name=TXT_KEY_CITY_NAME_B41
+# Cantabrians
+x=10
+y=53
+name=TXT_KEY_CITY_NAME_B119
+# Asturians
+x=7
+y=53
+name=Asturians
+# Vascones
+x=12
+y=52
+name=TXT_KEY_CITY_NAME_B123
+# Lusitanians
+x=3
+y=46
+name=TXT_KEY_CITY_NAME_B40
+# Olisipo
+x=3
+y=44
+name=TXT_KEY_CITY_NAME_C40
+# Turdetani
+x=7
+y=42
+name=TXT_KEY_CITY_NAME_B38
+# Gadir
+x=7
+y=39
+name=TXT_KEY_CITY_NAME_GADIR
+# Malaca
+x=12
+y=39
+name=TXT_KEY_CITY_NAME_MALACA
+# Corduba
+x=9
+y=42
+name=TXT_KEY_CITY_NAME_C38
+# Carpetani
+x=8
+y=46
+name=TXT_KEY_CITY_NAME_B120
+# Oretani
+x=12
+y=44
+name=TXT_KEY_CITY_NAME_IBER05
+# Carthago Nova
+x=14
+y=42
+name=TXT_KEY_CITY_NAME_CARTHAGO_NOVO
+# Saguntum
+x=16
+y=45
+name=TXT_KEY_CITY_NAME_C124
+# Celtiberians
+x=10
+y=50
+name=TXT_KEY_CITY_NAME_B121
+# Numantia
+x=12
+y=48
+name=TXT_KEY_CITY_NAME_C121
+# Ilergetae
+x=17
+y=49
+name=TXT_KEY_CITY_NAME_IBER01
+# Tarraco
+x=21
+y=48
+name=TXT_KEY_CITY_NAME_C122
+# Ebusos
+x=20
+y=42
+name=Ebusos
+# Tingis
+x=8
+y=35
+name=TXT_KEY_CITY_NAME_TINGIS
+# Sala
+x=6
+y=33
+name=TXT_KEY_CITY_NAME_BERBER_04
+# Volubilis
+x=9
+y=31
+name=TXT_KEY_CITY_NAME_BERBER_07
+# Mauri
+x=8
+y=27
+name=Mauri
+# Rusaddir
+x=12
+y=34
+name=TXT_KEY_CITY_NAME_C93
+# Siga
+x=16
+y=34
+name=TXT_KEY_CITY_NAME_SIGA
+# Cartenna
+x=21
+y=35
+name=TXT_KEY_CITY_NAME_CARTENNA
+# Iol
+x=24
+y=35
+name=TXT_KEY_CITY_NAME_IOL
+# Icosium
+x=26
+y=35
+name=TXT_KEY_CITY_NAME_BERBER_02
+# Saldae
+x=29
+y=35
+name=TXT_KEY_CITY_NAME_SALDAE
+# Cirta
+x=25
+y=31
+name=TXT_KEY_CITY_NAME_C137
+# Numidians
+x=21
+y=29
+name=TXT_KEY_CITY_NAME_B137
+# Gaetuli
+x=14
+y=27
+name=TXT_KEY_CITY_NAME_B139
+# Carthage
+x=30
+y=34
+name=TXT_KEY_CITY_NAME_CARTHAGE
+# Hadrumetum
+x=31
+y=30
+name=TXT_KEY_CITY_NAME_HADRUMETUM
+# Capsa
+x=27
+y=29
+name=TXT_KEY_CITY_NAME_NUMID_01
+# Sabratha
+x=31
+y=27
+name=TXT_KEY_CITY_NAME_SABRATHA
+# Leptis Magna
+x=34
+y=25
+name=TXT_KEY_CITY_NAME_C88
+# Garamantes
+x=36
+y=17
+name=TXT_KEY_CITY_NAME_B113
+# Arae Philaenorum
+x=40
+y=21
+name=TXT_KEY_CITY_NAME_LIBYA_23
+# Euesperides
+x=49
+y=21
+name=Euesperides
+# Cyrene
+x=52
+y=22
+name=TXT_KEY_CITY_NAME_C114
+# Paraetonium
+x=60
+y=20
+name=Paraetonium
+# Siwa
+x=56
+y=14
+name=TXT_KEY_CITY_NAME_LIBYA_04
+# Alexandria
+x=64
+y=20
+name=TXT_KEY_CITY_NAME_ALEXANDRIA
+# Memphis
+x=66
+y=18
+name=TXT_KEY_CITY_NAME_MEMPHIS
+# Pi-Ramesses
+x=67
+y=20
+name=TXT_KEY_CITY_NAME_PIRAMESSES
+# Pelusium
+x=69
+y=21
+name=Pelusium
+# Herakleopolis
+x=66
+y=14
+name=TXT_KEY_CITY_NAME_HERAKLEOPOLIS
+# Abydos
+x=67
+y=10
+name=TXT_KEY_CITY_NAME_ABYDOS
+# Thebes
+x=64
+y=6
+name=TXT_KEY_CITY_NAME_THEBES
+# Syene
+x=64
+y=1
+name=Syene
+# Myos Hormos
+x=72
+y=9
+name=Myos Hormos
+# Berenice
+x=76
+y=2
+name=Berenice
+# Genoa
+x=29
+y=51
+name=TXT_KEY_CITY_NAME_C03
+# Pisae
+x=31
+y=51
+name=TXT_KEY_CITY_NAME_C136
+# Mediolanum
+x=31
+y=54
+name=TXT_KEY_CITY_NAME_C55
+# Verona
+x=34
+y=55
+name=TXT_KEY_CITY_NAME_VERONA
+# Aquileia
+x=38
+y=54
+name=TXT_KEY_CITY_NAME_AQUILEIA
+# Ravenna
+x=35
+y=51
+name=TXT_KEY_CITY_NAME_C04
+# Etruscans
+x=33
+y=49
+name=TXT_KEY_CITY_NAME_B136
+# Rome
+x=35
+y=47
+name=TXT_KEY_CITY_NAME_ROME
+# Ancona
+x=37
+y=49
+name=Ancona
+# Capua
+x=37
+y=45
+name=Capua
+# Neapolis
+x=37
+y=44
+name=TXT_KEY_CITY_NAME_C02
+# Beneventum
+x=39
+y=45
+name=TXT_KEY_CITY_NAME_C01
+# Tarentum
+x=40
+y=42
+name=TXT_KEY_CITY_NAME_C133
+# Brundisium
+x=42
+y=43
+name=TXT_KEY_CITY_NAME_BRUNDISIUM
+# Rhegium
+x=40
+y=39
+name=Rhegium
+# Aleria
+x=30
+y=46
+name=Aleria
+# Olbia Sardinia
+x=30
+y=43
+name=Olbia Sardinia
+# Caralis
+x=29
+y=40
+name=Caralis
+# Tharros
+x=28
+y=41
+name=TXT_KEY_CITY_NAME_THARROS
+# Panormus
+x=34
+y=37
+name=TXT_KEY_CITY_NAME_C45
+# Syracuse
+x=37
+y=35
+name=TXT_KEY_CITY_NAME_SYRACUSE
+# Messana
+x=38
+y=37
+name=Messana
+# Lilybaeum
+x=32
+y=34
+name=TXT_KEY_CITY_NAME_LILYBAEUM
+# Akragas
+x=35
+y=36
+name=Akragas
+# Istria
+x=41
+y=53
+name=Istria
+# Salona
+x=43
+y=50
+name=TXT_KEY_CITY_NAME_C30
+# Skadar
+x=44
+y=48
+name=TXT_KEY_CITY_NAME_ILLYRIA_01
+# Dyrrachium
+x=45
+y=46
+name=TXT_KEY_CITY_NAME_DYRRACHIUM
+# Dardani
+x=47
+y=49
+name=Dardani
+# Pannoni
+x=43
+y=56
+name=Pannoni
+# Sirmium
+x=47
+y=54
+name=TXT_KEY_CITY_NAME_SIRMIUM
+# Pella
+x=50
+y=44
+name=TXT_KEY_CITY_NAME_PELLA
+# Thessalonike
+x=51
+y=44
+name=Thessalonike
+# Larissa
+x=49
+y=42
+name=TXT_KEY_CITY_NAME_LARISSA
+# Delphi
+x=47
+y=39
+name=TXT_KEY_CITY_NAME_C31
+# Thebai
+x=49
+y=38
+name=Thebai
+# Athens
+x=51
+y=38
+name=TXT_KEY_CITY_NAME_ATHENS
+# Corinth
+x=50
+y=37
+name=TXT_KEY_CITY_NAME_C32
+# Sparta
+x=50
+y=35
+name=TXT_KEY_CITY_NAME_SPARTA
+# Olympia
+x=46
+y=35
+name=TXT_KEY_CITY_NAME_OLYMPIA
+# Knossos
+x=56
+y=27
+name=TXT_KEY_CITY_NAME_C34
+# Kydonia
+x=53
+y=27
+name=TXT_KEY_CITY_NAME_C87
+# Thracians
+x=52
+y=47
+name=TXT_KEY_CITY_NAME_B37
+# Abdera
+x=54
+y=44
+name=TXT_KEY_CITY_NAME_ABDERA
+# Perinthos
+x=57
+y=45
+name=TXT_KEY_CITY_NAME_C37
+# Byzantion
+x=59
+y=46
+name=TXT_KEY_CITY_NAME_BYZANZ
+# Odessos
+x=57
+y=49
+name=TXT_KEY_CITY_NAME_ODESSOS
+# Istros
+x=58
+y=52
+name=TXT_KEY_CITY_NAME_GREEK_96
+# Getae
+x=55
+y=54
+name=Getae
+# Sarmizegetusa
+x=51
+y=57
+name=TXT_KEY_CITY_NAME_DAKER_01
+# Carpi
+x=54
+y=59
+name=TXT_KEY_CITY_NAME_B145
+# Tyras
+x=63
+y=57
+name=TXT_KEY_CITY_NAME_C80
+# Olbia
+x=66
+y=56
+name=TXT_KEY_CITY_NAME_C111
+# Raeti
+x=33
+y=60
+name=TXT_KEY_CITY_NAME_B94
+# Vindelici
+x=33
+y=62
+name=Vindelici
+# Hallstatt
+x=38
+y=57
+name=TXT_KEY_CITY_NAME_HALLSTATT
+# Norici
+x=40
+y=59
+name=Norici
+# Carnuntum
+x=43
+y=61
+name=Carnuntum
+# Boii
+x=40
+y=63
+name=TXT_KEY_CITY_NAME_B162
+# Marcomanni
+x=39
+y=65
+name=TXT_KEY_CITY_NAME_B65
+# Quadi
+x=45
+y=63
+name=TXT_KEY_CITY_NAME_B70
+# Batavi
+x=30
+y=69
+name=Batavi
+# Frisii
+x=33
+y=71
+name=Frisii
+# Chauci
+x=36
+y=73
+name=TXT_KEY_CITY_NAME_B58
+# Angles
+x=38
+y=75
+name=TXT_KEY_CITY_NAME_B69
+# Cimbri
+x=39
+y=78
+name=TXT_KEY_CITY_NAME_B66
+# Saxoni
+x=39
+y=71
+name=Saxoni
+# Cherusci
+x=37
+y=68
+name=TXT_KEY_CITY_NAME_B62
+# Chatti
+x=34
+y=66
+name=TXT_KEY_CITY_NAME_B63
+# Suebi
+x=42
+y=67
+name=Suebi
+# Semnones
+x=45
+y=69
+name=Semnones
+# Rugii
+x=47
+y=71
+name=TXT_KEY_CITY_NAME_B76
+# Burgundi
+x=50
+y=68
+name=Burgundi
+# Goths
+x=53
+y=71
+name=TXT_KEY_CITY_NAME_B165
+# Vandals
+x=49
+y=65
+name=TXT_KEY_CITY_NAME_B79
+# Lugii
+x=47
+y=63
+name=Lugii
+# Aestii
+x=56
+y=64
+name=Aestii
+# Venedi
+x=55
+y=62
+name=Venedi
+# Bastarnae
+x=59
+y=60
+name=TXT_KEY_CITY_NAME_B78
+# Neuri
+x=61
+y=60
+name=Neuri
+# Scythians
+x=68
+y=59
+name=TXT_KEY_CITY_NAME_B111
+# Chersonesos
+x=68
+y=55
+name=TXT_KEY_CITY_NAME_CHERSONESOS
+# Panticapaeum
+x=72
+y=55
+name=Panticapaeum
+# Tanais
+x=78
+y=58
+name=TXT_KEY_CITY_NAME_C110
+# Sarmatians
+x=76
+y=61
+name=TXT_KEY_CITY_NAME_B110
+# Roxolani
+x=71
+y=60
+name=TXT_KEY_CITY_NAME_B151
+# Sindi
+x=75
+y=55
+name=Sindi
+# Alans
+x=82
+y=55
+name=TXT_KEY_CITY_NAME_B148
+# Dioskurias
+x=82
+y=50
+name=TXT_KEY_CITY_NAME_GREEK_92
+# Phasis
+x=83
+y=48
+name=TXT_KEY_CITY_NAME_GREEK_49
+# Iberia Caucasi
+x=88
+y=50
+name=Iberia Caucasi
+# Albani
+x=92
+y=49
+name=Albani
+# Troy
+x=58
+y=43
+name=TXT_KEY_CITY_NAME_C08
+# Chalcedon
+x=60
+y=45
+name=TXT_KEY_CITY_NAME_CHALCEDON
+# Heraclea
+x=64
+y=45
+name=TXT_KEY_CITY_NAME_HERACLEA
+# Pergamon
+x=60
+y=40
+name=TXT_KEY_CITY_NAME_PERGAMON
+# Smyrna
+x=60
+y=38
+name=TXT_KEY_CITY_NAME_SMYRNA
+# Ephesus
+x=59
+y=36
+name=TXT_KEY_CITY_NAME_C09
+# Miletus
+x=61
+y=34
+name=Miletus
+# Rhodes
+x=60
+y=32
+name=TXT_KEY_CITY_NAME_C35
+# Sardis
+x=63
+y=38
+name=TXT_KEY_CITY_NAME_C11
+# Gordion
+x=67
+y=40
+name=TXT_KEY_CITY_NAME_GORDION
+# Ancyra
+x=70
+y=41
+name=TXT_KEY_CITY_NAME_ANCYRA
+# Hattusa
+x=74
+y=43
+name=TXT_KEY_CITY_NAME_HITI_01
+# Sinope
+x=71
+y=48
+name=TXT_KEY_CITY_NAME_C05
+# Amisos
+x=74
+y=46
+name=Amisos
+# Trapezus
+x=82
+y=46
+name=Trapezus
+# Side
+x=66
+y=33
+name=TXT_KEY_CITY_NAME_C12
+# Tarsus
+x=71
+y=33
+name=TXT_KEY_CITY_NAME_TARSUS
+# Kanesh
+x=77
+y=40
+name=TXT_KEY_CITY_NAME_ASSYRIA_08
+# Melitene
+x=80
+y=39
+name=Melitene
+# Salamis
+x=70
+y=30
+name=TXT_KEY_CITY_NAME_SALAMINA
+# Tushpa
+x=87
+y=44
+name=TXT_KEY_CITY_NAME_TUSHPA
+# Artaxata
+x=92
+y=43
+name=TXT_KEY_CITY_NAME_ARTAXATA
+# Hayasa
+x=84
+y=42
+name=Hayasa
+# Antioch
+x=75
+y=31
+name=TXT_KEY_CITY_NAME_ANTIOCH
+# Ugarit
+x=74
+y=30
+name=TXT_KEY_CITY_NAME_PHON_02
+# Byblos
+x=74
+y=27
+name=TXT_KEY_CITY_NAME_BYBLOS
+# Tyros
+x=74
+y=24
+name=Tyros
+# Gaza
+x=73
+y=22
+name=TXT_KEY_CITY_NAME_GREEK_39
+# Jerusalem
+x=76
+y=23
+name=TXT_KEY_CITY_NAME_C26
+# Damascus
+x=79
+y=27
+name=TXT_KEY_CITY_NAME_C24
+# Petra
+x=77
+y=18
+name=TXT_KEY_CITY_NAME_C25
+# Palmyra
+x=85
+y=30
+name=TXT_KEY_CITY_NAME_PALMYRA
+# Halab
+x=79
+y=32
+name=Halab
+# Edessa
+x=82
+y=36
+name=TXT_KEY_CITY_NAME_EDESSA
+# Harran
+x=84
+y=35
+name=Harran
+# Nisibis
+x=88
+y=36
+name=Nisibis
+# Nineveh
+x=89
+y=38
+name=TXT_KEY_CITY_NAME_C15
+# Assur
+x=90
+y=36
+name=TXT_KEY_CITY_NAME_C115
+# Mari
+x=85
+y=33
+name=TXT_KEY_CITY_NAME_B24
+# Babylon
+x=91
+y=31
+name=TXT_KEY_CITY_NAME_BABYLON
+# Nippur
+x=93
+y=30
+name=TXT_KEY_CITY_NAME_NIPPUR
+# Uruk
+x=92
+y=28
+name=TXT_KEY_CITY_NAME_URUK
+# Ur
+x=94
+y=27
+name=TXT_KEY_CITY_NAME_C23
+# Susa
+x=100
+y=30
+name=TXT_KEY_CITY_NAME_SUSA
+# Ecbatana
+x=105
+y=37
+name=TXT_KEY_CITY_NAME_C20
+# Rhagae
+x=109
+y=39
+name=Rhagae
+# Hecatompylos
+x=117
+y=38
+name=TXT_KEY_CITY_NAME_C19
+# Anshan
+x=108
+y=27
+name=Anshan
+# Pasargadae
+x=111
+y=26
+name=TXT_KEY_CITY_NAME_C21
+# Persepolis
+x=112
+y=24
+name=TXT_KEY_CITY_NAME_PERSEPOLIS
+# Harmozeia
+x=125
+y=18
+name=TXT_KEY_CITY_NAME_HARMOZEIA
+# Carmania
+x=122
+y=23
+name=TXT_KEY_CITY_NAME_PARTHER_17
+# Gedrosia
+x=128
+y=18
+name=Gedrosia
+# Drangiana
+x=125
+y=32
+name=Drangiana
+# Aria
+x=130
+y=36
+name=Aria
+# Arachosia
+x=129
+y=30
+name=Arachosia
+# Pattala
+x=133
+y=20
+name=Pattala
+# Mohenjo Daro
+x=131
+y=26
+name=Mohenjo Daro
+# Harappa
+x=133
+y=31
+name=Harappa
+# Hyrcania
+x=114
+y=41
+name=Hyrcania
+# Hegra
+x=82
+y=12
+name=TXT_KEY_CITY_NAME_HEGRA
+# Tayma
+x=84
+y=15
+name=TXT_KEY_CITY_NAME_TAYMA
+# Dumat
+x=87
+y=21
+name=Dumat
+# Yathrib
+x=84
+y=8
+name=Yathrib
+# Mecca
+x=88
+y=2
+name=TXT_KEY_CITY_NAME_MECCA
+# Gerrha
+x=100
+y=18
+name=Gerrha
+# Dilmun
+x=103
+y=17
+name=Dilmun
+# Magan
+x=117
+y=13
+name=Magan
+#
+# ------- Pass 2 -------
+x=10-12
+y=70-72
+name=TXT_KEY_CITY_NAME_B99
+x=20-22
+y=70-72
+name=TXT_KEY_CITY_NAME_C97
+x=22-24
+y=70-72
+name=TXT_KEY_CITY_NAME_B97
+x=15-17
+y=71-73
+name=TXT_KEY_CITY_NAME_B105
+x=19-21
+y=73-75
+name=TXT_KEY_CITY_NAME_B100
+x=21-23
+y=74-76
+name=TXT_KEY_CITY_NAME_C100
+x=18-20
+y=76-78
+name=TXT_KEY_CITY_NAME_B101
+x=18-20
+y=78-79
+name=Aberdon
+x=17-19
+y=71-73
+name=Atrebates
+x=10-12
+y=65-67
+name=TXT_KEY_CITY_NAME_AREMORICA
+x=13-15
+y=60-62
+name=Namnones
+x=15-17
+y=56-58
+name=TXT_KEY_CITY_NAME_BURDIGALA
+x=18-20
+y=52-54
+name=TXT_KEY_CITY_NAME_TOLOSA
+x=20-22
+y=50-52
+name=TXT_KEY_CITY_NAME_C109
+x=25-27
+y=49-51
+name=TXT_KEY_CITY_NAME_C43
+x=23-25
+y=51-53
+name=Arelate
+x=23-25
+y=55-57
+name=TXT_KEY_CITY_NAME_LUGDUNUM
+x=19-21
+y=56-58
+name=TXT_KEY_CITY_NAME_C48
+x=19-21
+y=59-61
+name=Avaricum
+x=20-22
+y=61-63
+name=Carnutes
+x=23-25
+y=63-65
+name=TXT_KEY_CITY_NAME_C51
+x=24-26
+y=58-60
+name=TXT_KEY_CITY_NAME_BIBRACTE
+x=26-28
+y=60-62
+name=Vesontio
+x=28-30
+y=61-63
+name=TXT_KEY_CITY_NAME_B54
+x=27-29
+y=65-67
+name=Belgae
+x=23-25
+y=68-70
+name=Gesoriacum
+x=25-27
+y=66-68
+name=Remi
+x=30-32
+y=64-66
+name=TXT_KEY_CITY_NAME_B96
+x=14-16
+y=58-60
+name=TXT_KEY_CITY_NAME_B49
+x=2-4
+y=51-53
+name=TXT_KEY_CITY_NAME_B41
+x=9-11
+y=52-54
+name=TXT_KEY_CITY_NAME_B119
+x=6-8
+y=52-54
+name=Asturians
+x=11-13
+y=51-53
+name=TXT_KEY_CITY_NAME_B123
+x=2-4
+y=45-47
+name=TXT_KEY_CITY_NAME_B40
+x=2-4
+y=43-45
+name=TXT_KEY_CITY_NAME_C40
+x=6-8
+y=41-43
+name=TXT_KEY_CITY_NAME_B38
+x=6-8
+y=38-40
+name=TXT_KEY_CITY_NAME_GADIR
+x=11-13
+y=38-40
+name=TXT_KEY_CITY_NAME_MALACA
+x=8-10
+y=41-43
+name=TXT_KEY_CITY_NAME_C38
+x=7-9
+y=45-47
+name=TXT_KEY_CITY_NAME_B120
+x=11-13
+y=43-45
+name=TXT_KEY_CITY_NAME_IBER05
+x=13-15
+y=41-43
+name=TXT_KEY_CITY_NAME_CARTHAGO_NOVO
+x=15-17
+y=44-46
+name=TXT_KEY_CITY_NAME_C124
+x=9-11
+y=49-51
+name=TXT_KEY_CITY_NAME_B121
+x=11-13
+y=47-49
+name=TXT_KEY_CITY_NAME_C121
+x=16-18
+y=48-50
+name=TXT_KEY_CITY_NAME_IBER01
+x=20-22
+y=47-49
+name=TXT_KEY_CITY_NAME_C122
+x=19-21
+y=41-43
+name=Ebusos
+x=7-9
+y=34-36
+name=TXT_KEY_CITY_NAME_TINGIS
+x=5-7
+y=32-34
+name=TXT_KEY_CITY_NAME_BERBER_04
+x=8-10
+y=30-32
+name=TXT_KEY_CITY_NAME_BERBER_07
+x=7-9
+y=26-28
+name=Mauri
+x=11-13
+y=33-35
+name=TXT_KEY_CITY_NAME_C93
+x=15-17
+y=33-35
+name=TXT_KEY_CITY_NAME_SIGA
+x=20-22
+y=34-36
+name=TXT_KEY_CITY_NAME_CARTENNA
+x=23-25
+y=34-36
+name=TXT_KEY_CITY_NAME_IOL
+x=25-27
+y=34-36
+name=TXT_KEY_CITY_NAME_BERBER_02
+x=28-30
+y=34-36
+name=TXT_KEY_CITY_NAME_SALDAE
+x=24-26
+y=30-32
+name=TXT_KEY_CITY_NAME_C137
+x=20-22
+y=28-30
+name=TXT_KEY_CITY_NAME_B137
+x=13-15
+y=26-28
+name=TXT_KEY_CITY_NAME_B139
+x=29-31
+y=33-35
+name=TXT_KEY_CITY_NAME_CARTHAGE
+x=30-32
+y=29-31
+name=TXT_KEY_CITY_NAME_HADRUMETUM
+x=26-28
+y=28-30
+name=TXT_KEY_CITY_NAME_NUMID_01
+x=30-32
+y=26-28
+name=TXT_KEY_CITY_NAME_SABRATHA
+x=33-35
+y=24-26
+name=TXT_KEY_CITY_NAME_C88
+x=35-37
+y=16-18
+name=TXT_KEY_CITY_NAME_B113
+x=39-41
+y=20-22
+name=TXT_KEY_CITY_NAME_LIBYA_23
+x=48-50
+y=20-22
+name=Euesperides
+x=51-53
+y=21-23
+name=TXT_KEY_CITY_NAME_C114
+x=59-61
+y=19-21
+name=Paraetonium
+x=55-57
+y=13-15
+name=TXT_KEY_CITY_NAME_LIBYA_04
+x=63-65
+y=19-21
+name=TXT_KEY_CITY_NAME_ALEXANDRIA
+x=65-67
+y=17-19
+name=TXT_KEY_CITY_NAME_MEMPHIS
+x=66-68
+y=19-21
+name=TXT_KEY_CITY_NAME_PIRAMESSES
+x=68-70
+y=20-22
+name=Pelusium
+x=65-67
+y=13-15
+name=TXT_KEY_CITY_NAME_HERAKLEOPOLIS
+x=66-68
+y=9-11
+name=TXT_KEY_CITY_NAME_ABYDOS
+x=63-65
+y=5-7
+name=TXT_KEY_CITY_NAME_THEBES
+x=63-65
+y=0-2
+name=Syene
+x=71-73
+y=8-10
+name=Myos Hormos
+x=75-77
+y=1-3
+name=Berenice
+x=28-30
+y=50-52
+name=TXT_KEY_CITY_NAME_C03
+x=30-32
+y=50-52
+name=TXT_KEY_CITY_NAME_C136
+x=30-32
+y=53-55
+name=TXT_KEY_CITY_NAME_C55
+x=33-35
+y=54-56
+name=TXT_KEY_CITY_NAME_VERONA
+x=37-39
+y=53-55
+name=TXT_KEY_CITY_NAME_AQUILEIA
+x=34-36
+y=50-52
+name=TXT_KEY_CITY_NAME_C04
+x=32-34
+y=48-50
+name=TXT_KEY_CITY_NAME_B136
+x=34-36
+y=46-48
+name=TXT_KEY_CITY_NAME_ROME
+x=36-38
+y=48-50
+name=Ancona
+x=36-38
+y=44-46
+name=Capua
+x=36-38
+y=43-45
+name=TXT_KEY_CITY_NAME_C02
+x=38-40
+y=44-46
+name=TXT_KEY_CITY_NAME_C01
+x=39-41
+y=41-43
+name=TXT_KEY_CITY_NAME_C133
+x=41-43
+y=42-44
+name=TXT_KEY_CITY_NAME_BRUNDISIUM
+x=39-41
+y=38-40
+name=Rhegium
+x=29-31
+y=45-47
+name=Aleria
+x=29-31
+y=42-44
+name=Olbia Sardinia
+x=28-30
+y=39-41
+name=Caralis
+x=27-29
+y=40-42
+name=TXT_KEY_CITY_NAME_THARROS
+x=33-35
+y=36-38
+name=TXT_KEY_CITY_NAME_C45
+x=36-38
+y=34-36
+name=TXT_KEY_CITY_NAME_SYRACUSE
+x=37-39
+y=36-38
+name=Messana
+x=31-33
+y=33-35
+name=TXT_KEY_CITY_NAME_LILYBAEUM
+x=34-36
+y=35-37
+name=Akragas
+x=40-42
+y=52-54
+name=Istria
+x=42-44
+y=49-51
+name=TXT_KEY_CITY_NAME_C30
+x=43-45
+y=47-49
+name=TXT_KEY_CITY_NAME_ILLYRIA_01
+x=44-46
+y=45-47
+name=TXT_KEY_CITY_NAME_DYRRACHIUM
+x=46-48
+y=48-50
+name=Dardani
+x=42-44
+y=55-57
+name=Pannoni
+x=46-48
+y=53-55
+name=TXT_KEY_CITY_NAME_SIRMIUM
+x=49-51
+y=43-45
+name=TXT_KEY_CITY_NAME_PELLA
+x=50-52
+y=43-45
+name=Thessalonike
+x=48-50
+y=41-43
+name=TXT_KEY_CITY_NAME_LARISSA
+x=46-48
+y=38-40
+name=TXT_KEY_CITY_NAME_C31
+x=48-50
+y=37-39
+name=Thebai
+x=50-52
+y=37-39
+name=TXT_KEY_CITY_NAME_ATHENS
+x=49-51
+y=36-38
+name=TXT_KEY_CITY_NAME_C32
+x=49-51
+y=34-36
+name=TXT_KEY_CITY_NAME_SPARTA
+x=45-47
+y=34-36
+name=TXT_KEY_CITY_NAME_OLYMPIA
+x=55-57
+y=26-28
+name=TXT_KEY_CITY_NAME_C34
+x=52-54
+y=26-28
+name=TXT_KEY_CITY_NAME_C87
+x=51-53
+y=46-48
+name=TXT_KEY_CITY_NAME_B37
+x=53-55
+y=43-45
+name=TXT_KEY_CITY_NAME_ABDERA
+x=56-58
+y=44-46
+name=TXT_KEY_CITY_NAME_C37
+x=58-60
+y=45-47
+name=TXT_KEY_CITY_NAME_BYZANZ
+x=56-58
+y=48-50
+name=TXT_KEY_CITY_NAME_ODESSOS
+x=57-59
+y=51-53
+name=TXT_KEY_CITY_NAME_GREEK_96
+x=54-56
+y=53-55
+name=Getae
+x=50-52
+y=56-58
+name=TXT_KEY_CITY_NAME_DAKER_01
+x=53-55
+y=58-60
+name=TXT_KEY_CITY_NAME_B145
+x=62-64
+y=56-58
+name=TXT_KEY_CITY_NAME_C80
+x=65-67
+y=55-57
+name=TXT_KEY_CITY_NAME_C111
+x=32-34
+y=59-61
+name=TXT_KEY_CITY_NAME_B94
+x=32-34
+y=61-63
+name=Vindelici
+x=37-39
+y=56-58
+name=TXT_KEY_CITY_NAME_HALLSTATT
+x=39-41
+y=58-60
+name=Norici
+x=42-44
+y=60-62
+name=Carnuntum
+x=39-41
+y=62-64
+name=TXT_KEY_CITY_NAME_B162
+x=38-40
+y=64-66
+name=TXT_KEY_CITY_NAME_B65
+x=44-46
+y=62-64
+name=TXT_KEY_CITY_NAME_B70
+x=29-31
+y=68-70
+name=Batavi
+x=32-34
+y=70-72
+name=Frisii
+x=35-37
+y=72-74
+name=TXT_KEY_CITY_NAME_B58
+x=37-39
+y=74-76
+name=TXT_KEY_CITY_NAME_B69
+x=38-40
+y=77-79
+name=TXT_KEY_CITY_NAME_B66
+x=38-40
+y=70-72
+name=Saxoni
+x=36-38
+y=67-69
+name=TXT_KEY_CITY_NAME_B62
+x=33-35
+y=65-67
+name=TXT_KEY_CITY_NAME_B63
+x=41-43
+y=66-68
+name=Suebi
+x=44-46
+y=68-70
+name=Semnones
+x=46-48
+y=70-72
+name=TXT_KEY_CITY_NAME_B76
+x=49-51
+y=67-69
+name=Burgundi
+x=52-54
+y=70-72
+name=TXT_KEY_CITY_NAME_B165
+x=48-50
+y=64-66
+name=TXT_KEY_CITY_NAME_B79
+x=46-48
+y=62-64
+name=Lugii
+x=55-57
+y=63-65
+name=Aestii
+x=54-56
+y=61-63
+name=Venedi
+x=58-60
+y=59-61
+name=TXT_KEY_CITY_NAME_B78
+x=60-62
+y=59-61
+name=Neuri
+x=67-69
+y=58-60
+name=TXT_KEY_CITY_NAME_B111
+x=67-69
+y=54-56
+name=TXT_KEY_CITY_NAME_CHERSONESOS
+x=71-73
+y=54-56
+name=Panticapaeum
+x=77-79
+y=57-59
+name=TXT_KEY_CITY_NAME_C110
+x=75-77
+y=60-62
+name=TXT_KEY_CITY_NAME_B110
+x=70-72
+y=59-61
+name=TXT_KEY_CITY_NAME_B151
+x=74-76
+y=54-56
+name=Sindi
+x=81-83
+y=54-56
+name=TXT_KEY_CITY_NAME_B148
+x=81-83
+y=49-51
+name=TXT_KEY_CITY_NAME_GREEK_92
+x=82-84
+y=47-49
+name=TXT_KEY_CITY_NAME_GREEK_49
+x=87-89
+y=49-51
+name=Iberia Caucasi
+x=91-93
+y=48-50
+name=Albani
+x=57-59
+y=42-44
+name=TXT_KEY_CITY_NAME_C08
+x=59-61
+y=44-46
+name=TXT_KEY_CITY_NAME_CHALCEDON
+x=63-65
+y=44-46
+name=TXT_KEY_CITY_NAME_HERACLEA
+x=59-61
+y=39-41
+name=TXT_KEY_CITY_NAME_PERGAMON
+x=59-61
+y=37-39
+name=TXT_KEY_CITY_NAME_SMYRNA
+x=58-60
+y=35-37
+name=TXT_KEY_CITY_NAME_C09
+x=60-62
+y=33-35
+name=Miletus
+x=59-61
+y=31-33
+name=TXT_KEY_CITY_NAME_C35
+x=62-64
+y=37-39
+name=TXT_KEY_CITY_NAME_C11
+x=66-68
+y=39-41
+name=TXT_KEY_CITY_NAME_GORDION
+x=69-71
+y=40-42
+name=TXT_KEY_CITY_NAME_ANCYRA
+x=73-75
+y=42-44
+name=TXT_KEY_CITY_NAME_HITI_01
+x=70-72
+y=47-49
+name=TXT_KEY_CITY_NAME_C05
+x=73-75
+y=45-47
+name=Amisos
+x=81-83
+y=45-47
+name=Trapezus
+x=65-67
+y=32-34
+name=TXT_KEY_CITY_NAME_C12
+x=70-72
+y=32-34
+name=TXT_KEY_CITY_NAME_TARSUS
+x=76-78
+y=39-41
+name=TXT_KEY_CITY_NAME_ASSYRIA_08
+x=79-81
+y=38-40
+name=Melitene
+x=69-71
+y=29-31
+name=TXT_KEY_CITY_NAME_SALAMINA
+x=86-88
+y=43-45
+name=TXT_KEY_CITY_NAME_TUSHPA
+x=91-93
+y=42-44
+name=TXT_KEY_CITY_NAME_ARTAXATA
+x=83-85
+y=41-43
+name=Hayasa
+x=74-76
+y=30-32
+name=TXT_KEY_CITY_NAME_ANTIOCH
+x=73-75
+y=29-31
+name=TXT_KEY_CITY_NAME_PHON_02
+x=73-75
+y=26-28
+name=TXT_KEY_CITY_NAME_BYBLOS
+x=73-75
+y=23-25
+name=Tyros
+x=72-74
+y=21-23
+name=TXT_KEY_CITY_NAME_GREEK_39
+x=75-77
+y=22-24
+name=TXT_KEY_CITY_NAME_C26
+x=78-80
+y=26-28
+name=TXT_KEY_CITY_NAME_C24
+x=76-78
+y=17-19
+name=TXT_KEY_CITY_NAME_C25
+x=84-86
+y=29-31
+name=TXT_KEY_CITY_NAME_PALMYRA
+x=78-80
+y=31-33
+name=Halab
+x=81-83
+y=35-37
+name=TXT_KEY_CITY_NAME_EDESSA
+x=83-85
+y=34-36
+name=Harran
+x=87-89
+y=35-37
+name=Nisibis
+x=88-90
+y=37-39
+name=TXT_KEY_CITY_NAME_C15
+x=89-91
+y=35-37
+name=TXT_KEY_CITY_NAME_C115
+x=84-86
+y=32-34
+name=TXT_KEY_CITY_NAME_B24
+x=90-92
+y=30-32
+name=TXT_KEY_CITY_NAME_BABYLON
+x=92-94
+y=29-31
+name=TXT_KEY_CITY_NAME_NIPPUR
+x=91-93
+y=27-29
+name=TXT_KEY_CITY_NAME_URUK
+x=93-95
+y=26-28
+name=TXT_KEY_CITY_NAME_C23
+x=99-101
+y=29-31
+name=TXT_KEY_CITY_NAME_SUSA
+x=104-106
+y=36-38
+name=TXT_KEY_CITY_NAME_C20
+x=108-110
+y=38-40
+name=Rhagae
+x=116-118
+y=37-39
+name=TXT_KEY_CITY_NAME_C19
+x=107-109
+y=26-28
+name=Anshan
+x=110-112
+y=25-27
+name=TXT_KEY_CITY_NAME_C21
+x=111-113
+y=23-25
+name=TXT_KEY_CITY_NAME_PERSEPOLIS
+x=124-126
+y=17-19
+name=TXT_KEY_CITY_NAME_HARMOZEIA
+x=121-123
+y=22-24
+name=TXT_KEY_CITY_NAME_PARTHER_17
+x=127-129
+y=17-19
+name=Gedrosia
+x=124-126
+y=31-33
+name=Drangiana
+x=129-131
+y=35-37
+name=Aria
+x=128-130
+y=29-31
+name=Arachosia
+x=132-134
+y=19-21
+name=Pattala
+x=130-132
+y=25-27
+name=Mohenjo Daro
+x=132-134
+y=30-32
+name=Harappa
+x=113-115
+y=40-42
+name=Hyrcania
+x=81-83
+y=11-13
+name=TXT_KEY_CITY_NAME_HEGRA
+x=83-85
+y=14-16
+name=TXT_KEY_CITY_NAME_TAYMA
+x=86-88
+y=20-22
+name=Dumat
+x=83-85
+y=7-9
+name=Yathrib
+x=87-89
+y=1-3
+name=TXT_KEY_CITY_NAME_MECCA
+x=99-101
+y=17-19
+name=Gerrha
+x=102-104
+y=16-18
+name=Dilmun
+x=116-118
+y=12-14
+name=Magan

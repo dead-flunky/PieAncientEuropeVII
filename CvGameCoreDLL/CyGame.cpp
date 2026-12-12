@@ -1053,6 +1053,15 @@ int CyGame::getSorenRandNum(int iNum, TCHAR* pszLog)
 	return m_pGame ? m_pGame->getSorenRandNum(iNum, pszLog) : -1;
 }
 
+// 7.23 KI-Entscheidungsprotokoll aus Python, Stufe wie PAE_AI_LOG
+void CyGame::logAIDecision(int iLevel, TCHAR* szText)
+{
+	if (szText != NULL && PAE_AI_LOG_ON(iLevel))
+	{
+		PAEAILog("%s", szText);
+	}
+}
+
 int CyGame::calculateSyncChecksum()
 {
 	return m_pGame ? m_pGame->calculateSyncChecksum() : -1;

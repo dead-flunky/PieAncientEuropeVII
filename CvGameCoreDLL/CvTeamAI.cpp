@@ -569,7 +569,7 @@ int CvTeamAI::AI_calculateAdjacentLandPlots(TeamTypes eTeam) const
 }
 
 
-int CvTeamAI::AI_calculatePlotWarValue(TeamTypes eTeam) const
+int CvTeamAI::AI_calculatePlotWarValue(TeamTypes eTeam, int* piBonusValue, int* piMissingValue) const
 {
 	FAssert(eTeam != getID());
 
@@ -594,9 +594,17 @@ int CvTeamAI::AI_calculatePlotWarValue(TeamTypes eTeam) const
 				// 7.22 Rohstoff, der uns fehlt, ist doppelt so wichtig
 				if (iObjective > 0 && eLeader != NO_PLAYER && GET_PLAYER(eLeader).getNumAvailableBonuses(eBonus) == 0)
 				{
+					if (piMissingValue != NULL)
+					{
+						*piMissingValue += iObjective;
+					}
 					iObjective *= 2;
 				}
 				iValue += iObjective;
+				if (piBonusValue != NULL)
+				{
+					*piBonusValue += iObjective;
+				}
 			}
 		}
 	}
@@ -928,15 +936,20 @@ int CvTeamAI::AI_chooseElection(const VoteSelectionData& kVoteSelectionData) con
 }
 
 
-int CvTeamAI::AI_startWarVal(TeamTypes eTeam) const
+int CvTeamAI::AI_startWarVal(TeamTypes eTeam, CvString* pszDetail) const
 {
 	PROFILE_FUNC();
 
 	int iValue;
 
-	iValue = AI_calculatePlotWarValue(eTeam);
+	// 7.23 KI-Log: Rohstoffanteil mitzaehlen
+	int iPAEBonus = 0;
+	int iPAEMissing = 0;
+	iValue = AI_calculatePlotWarValue(eTeam, &iPAEBonus, &iPAEMissing);
+	int iPAEPlot = iValue;
 
-	iValue += (3 * AI_calculateCapitalProximity(eTeam)) / ((iValue > 0) ? 2 : 3);
+	int iPAEProximity = (3 * AI_calculateCapitalProximity(eTeam)) / ((iValue > 0) ? 2 : 3);
+	iValue += iPAEProximity;
 	
 	int iClosenessValue = AI_teamCloseness(eTeam);
 	if (iClosenessValue == 0)
@@ -1040,6 +1053,12 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam) const
 		}
 	}	
 	iValue /= iMaxCultureVictoryAdjustment;
+
+	// 7.23 KI-Log: Aufschluesselung
+	if (pszDetail != NULL)
+	{
+		pszDetail->Format("Felder %d davon Rohstoffe %d fehlend +%d, Hauptstadt %d, Naehe %d%s, Stimmung %d, Kultursieg /%d", iPAEPlot - iPAEBonus, iPAEBonus - iPAEMissing, iPAEMissing, iPAEProximity, iClosenessValue, AI_isHegemonThreat(eTeam) ? ", Hegemon x2" : "", (int)AI_getAttitude(eTeam), iMaxCultureVictoryAdjustment);
+	}
 
 	return iValue;
 }
@@ -1245,29 +1264,38 @@ bool CvTeamAI::AI_isHegemonThreat(TeamTypes eTeam) const
 	}
 
 	int iTheirPower = kTeam.getPower(true);
-	if (iTheirPower * 2 < getPower(true) * 3)
+	bool bThreat = false;
+	if (iTheirPower * 2 >= getPower(true) * 3)
 	{
-		return false;
-	}
-
-	int iOthersPower = 0;
-	int iOthersCount = 0;
-	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
-	{
-		const CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iI);
-		if (iI != eTeam && kLoopTeam.isAlive() && !kLoopTeam.isMinorCiv() && !kLoopTeam.isAVassal())
+		int iOthersPower = 0;
+		int iOthersCount = 0;
+		for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
 		{
-			iOthersPower += kLoopTeam.getPower(true);
-			iOthersCount++;
+			const CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iI);
+			if (iI != eTeam && kLoopTeam.isAlive() && !kLoopTeam.isMinorCiv() && !kLoopTeam.isAVassal())
+			{
+				iOthersPower += kLoopTeam.getPower(true);
+				iOthersCount++;
+			}
+		}
+
+		if (iOthersCount >= 2 && iTheirPower * iOthersCount >= iOthersPower * 2)
+		{
+			bThreat = true;
 		}
 	}
 
-	if (iOthersCount < 2)
+	// 7.23 KI-Log nur bei Wechsel, nur KI-Beobachter
+	if (PAE_AI_LOG_ON(1) && !isHuman() && !isBarbarian() && getID() < MAX_CIV_TEAMS)
 	{
-		return false;
+		if (g_abPAELogHegemon[getID()][eTeam] != bThreat)
+		{
+			g_abPAELogHegemon[getID()][eTeam] = bThreat;
+			PAEAILog("%s HEGEMON %s %s: Macht %d, unsere %d", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eTeam).c_str(), bThreat ? "erkannt" : "nicht mehr", iTheirPower, getPower(true));
+		}
 	}
 
-	return (iTheirPower * iOthersCount >= iOthersPower * 2);
+	return bThreat;
 }
 
 
@@ -1292,15 +1320,21 @@ bool CvTeamAI::AI_isAnyMemberOverstretched() const
 // Kapitulierte Vasallen koennen weiter nur nach canVassalRevolt kuendigen (CvDeal::isCancelable)
 bool CvTeamAI::AI_isVassalWantsFreedom(TeamTypes eMaster) const
 {
+	return (AI_getVassalFreedomScore(eMaster) >= 4);
+}
+
+// 7.23 Punkte fuer den Abfallwunsch, auch fuer das KI-Log
+int CvTeamAI::AI_getVassalFreedomScore(TeamTypes eMaster) const
+{
 	if (isHuman() || eMaster == NO_TEAM || eMaster == getID() || !isVassal(eMaster))
 	{
-		return false;
+		return -100;
 	}
 
 	const CvTeamAI& kMaster = GET_TEAM(eMaster);
 	if (!kMaster.isAlive())
 	{
-		return false;
+		return -100;
 	}
 
 	int iScore = 0;
@@ -1381,7 +1415,7 @@ bool CvTeamAI::AI_isVassalWantsFreedom(TeamTypes eMaster) const
 		}
 	}
 
-	return (iScore >= 4);
+	return iScore;
 }
 
 
@@ -2394,7 +2428,7 @@ DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bo
 		}
 	}
 
-	eAttitudeThem = AI_getAttitude(eWarTeam);
+	eAttitudeThem = AI_getWarAttitude(eWarTeam); // 7.23 gegen Hegemon nachsichtiger
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -2925,6 +2959,11 @@ void CvTeamAI::AI_setWarPlan(TeamTypes eIndex, WarPlanTypes eNewValue, bool bWar
 	{
 		if (bWar || !isAtWar(eIndex))
 		{
+			// 7.23 KI-Log
+			if (PAE_AI_LOG_ON(1) && !isHuman() && !isBarbarian() && eIndex < MAX_CIV_TEAMS)
+			{
+				PAEAILog("%s KRIEGSPLAN gegen %s: %s -> %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eIndex).c_str(), PAEAILogWarPlan(AI_getWarPlan(eIndex)), PAEAILogWarPlan(eNewValue));
+			}
 			m_aeWarPlan[eIndex] = eNewValue;
 
 			AI_setWarPlanStateCounter(eIndex, 0);
@@ -3333,6 +3372,18 @@ int CvTeamAI::AI_makePeaceRand() const
 }
 
 
+// 7.23 Stimmung fuer die Kriegspruefung: gegen einen Hegemon eine Stufe nachsichtiger,
+// vorsichtig zaehlt wie veraergert, erfreut wie vorsichtig; freundlich bleibt
+AttitudeTypes CvTeamAI::AI_getWarAttitude(TeamTypes eTeam) const
+{
+	AttitudeTypes eAttitude = AI_getAttitude(eTeam);
+	if (eAttitude > ATTITUDE_ANNOYED && eAttitude < ATTITUDE_FRIENDLY && AI_isHegemonThreat(eTeam))
+	{
+		eAttitude = (AttitudeTypes)(eAttitude - 1);
+	}
+	return eAttitude;
+}
+
 int CvTeamAI::AI_noWarAttitudeProb(AttitudeTypes eAttitude) const
 {
 	int iProb;
@@ -3570,6 +3621,18 @@ void CvTeamAI::AI_doWar()
 						AI_setWarPlan(((TeamTypes)iI), WARPLAN_ATTACKED);
 					}
 				}
+				// 7.23 Kriegsplan ohne Kriegserklaerung verfaellt, z. B. Ziel ueber das Meer nicht erreichbar
+				else if (!isAtWar((TeamTypes)iI) && (AI_getWarPlan((TeamTypes)iI) == WARPLAN_TOTAL || AI_getWarPlan((TeamTypes)iI) == WARPLAN_LIMITED || AI_getWarPlan((TeamTypes)iI) == WARPLAN_DOGPILE))
+				{
+					if (AI_getWarPlanStateCounter((TeamTypes)iI) > ((40 * iTimeModifier) / 100)) // 7.23 40, Germanen brauchten 30 Runden bis zur Erklaerung
+					{
+						if (PAE_AI_LOG_ON(1))
+						{
+							PAEAILog("%s KRIEGSPLAN gegen %s aufgegeben: seit %d Runden keine Kriegserklaerung", PAEAILogTeam(getID()).c_str(), PAEAILogTeam((TeamTypes)iI).c_str(), AI_getWarPlanStateCounter((TeamTypes)iI));
+						}
+						AI_setWarPlan(((TeamTypes)iI), NO_WARPLAN);
+					}
+				}
 				else if (AI_getWarPlan((TeamTypes)iI) == WARPLAN_PREPARING_LIMITED)
 				{
 					FAssert(canDeclareWar((TeamTypes)iI));
@@ -3659,7 +3722,8 @@ void CvTeamAI::AI_doWar()
 	// if at war, check for making peace
 	if (getAtWarCount(true) > 0) // XXX
 	{
-		if (GC.getGameINLINE().getSorenRandNum(AI_makePeaceRand(), "AI Make Peace") == 0)
+		// 7.23 bei Ueberlastung doppelt so oft an Frieden denken
+		if (GC.getGameINLINE().getSorenRandNum(AI_isAnyMemberOverstretched() ? std::max(1, AI_makePeaceRand() / 2) : AI_makePeaceRand(), "AI Make Peace") == 0)
 		{
 			for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
 			{
@@ -3691,6 +3755,11 @@ void CvTeamAI::AI_doWar()
 											{
 												int iOurValue = AI_endWarVal((TeamTypes)iI);
 												int iTheirValue = GET_TEAM((TeamTypes)iI).AI_endWarVal(getID());
+												// 7.23 KI-Log: Friedenswunsch beider Seiten
+												if (PAE_AI_LOG_ON(((iOurValue > (iTheirValue / 2)) && (iTheirValue > (iOurValue / 2))) ? 1 : 2))
+												{
+													PAEAILog("%s FRIEDENSPRUEFUNG mit %s: unser Wunsch %d, ihrer %d, Kriegsrunden %d, Kriegserfolg %d zu %d -> %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam((TeamTypes)iI).c_str(), iOurValue, iTheirValue, AI_getAtWarCounter((TeamTypes)iI), AI_getWarSuccess((TeamTypes)iI), GET_TEAM((TeamTypes)iI).AI_getWarSuccess(getID()), ((iOurValue > (iTheirValue / 2)) && (iTheirValue > (iOurValue / 2))) ? "Frieden" : "weiter Krieg");
+												}
 												if ((iOurValue > (iTheirValue / 2)) && (iTheirValue > (iOurValue / 2)))
 												{
 													makePeace((TeamTypes)iI);
@@ -3702,6 +3771,11 @@ void CvTeamAI::AI_doWar()
 											{
 												if (GET_TEAM((TeamTypes)iI).getAtWarCount(true) == 1)
 												{
+													// 7.23 KI-Log
+													if (PAE_AI_LOG_ON(1))
+													{
+														PAEAILog("%s FRIEDENSPRUEFUNG mit %s: Dogpile, Gegner hat keinen anderen Krieg mehr -> Frieden", PAEAILogTeam(getID()).c_str(), PAEAILogTeam((TeamTypes)iI).c_str());
+													}
 													makePeace((TeamTypes)iI);
 													break;
 												}
@@ -3819,6 +3893,8 @@ void CvTeamAI::AI_doWar()
 	    int iWarRandThreshold = iHighUnitSpendingPercent * (GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 4 : 2);
 	    iWarRandThreshold /= 3;
 	    iWarRandThreshold += GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI) ? 1 : 0;
+	    // 7.23 PAE: Schwelle aus den Einheitenkosten ist meist 0, Maximalkrieg sonst kaum moeglich
+	    iWarRandThreshold += 1;
 
 		// 7.19.2 BBAI Siegstrategie, oefter Krieg bei Eroberung und Dominanz
 		if (bDom3)
@@ -3873,6 +3949,16 @@ void CvTeamAI::AI_doWar()
 			bFinancesProLimitedWar = false;
 			bFinancesProDogpileWar = false;
 		}
+		// 7.23 KI-Log: Kriegsbremse durch Ueberlastung, nur bei Wechsel
+		if (PAE_AI_LOG_ON(1))
+		{
+			bool bPAEBrake = (iOverstretchedCount >= std::max(1, getNumMembers() / 2));
+			if (g_abPAELogWarBrake[getID()] != bPAEBrake)
+			{
+				g_abPAELogWarBrake[getID()] = bPAEBrake;
+				PAEAILog("%s KRIEGSBREMSE %s: ueberlastet %d, Finanznot %d von %d Mitgliedern", PAEAILogTeam(getID()).c_str(), bPAEBrake ? "an" : "aus", iOverstretchedCount, iFinancialTroubleCount, getNumMembers());
+			}
+		}
 		bool bFinancialProWar = (bFinancesProMaxWar || bFinancesProLimitedWar || bFinancesProDogpileWar);
 		
 		// overall war check (quite frequently true)
@@ -3893,6 +3979,25 @@ void CvTeamAI::AI_doWar()
 			}
 		}
 		
+		// 7.23 Team mit nur einer Stadt plant keinen eigenen Krieg
+		if (getNumCities() < 2)
+		{
+			bMakeWarChecks = false;
+		}
+
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(2))
+		{
+			// nur bei geaenderter Lage, der Zufallswurf selbst zeigt sich im Ergebnis
+			// Schwelle schwankt mit den Einheitenkosten jede Runde, daher nicht im Vergleich
+			CvString szPAECheck = CvString::format("Finanznot %d, ueberlastet %d, Finanzen dagegen %d, Hegemon im Krieg %d, Staedte %d, Zufall Max %d Begrenzt %d Dogpile %d", iFinancialTroubleCount, iOverstretchedCount, bFinancesOpposeWar ? 1 : 0, bHegemonAtWar ? 1 : 0, getNumCities(), iMaxWarRand, iLimitedWarRand, iDogpileWarRand);
+			if (szPAECheck != g_aszPAELogWarCheck[getID()])
+			{
+				g_aszPAELogWarCheck[getID()] = szPAECheck;
+				PAEAILog("%s KRIEGSPRUEFUNG Lage: %s, Schwelle %d%s", PAEAILogTeam(getID()).c_str(), szPAECheck.c_str(), iWarRandThreshold, (getNumCities() < 2) ? ", nur eine Stadt: kein eigener Krieg" : "");
+			}
+		}
+		CvString szPAECands; // 7.23 KI-Log: bewertete Ziele
 		if (bMakeWarChecks)
 		{
 			iOurPower = getPower(true);
@@ -3914,6 +4019,10 @@ void CvTeamAI::AI_doWar()
 
 				for (iPass = 0; iPass < 3; iPass++)
 				{
+					if (PAE_AI_LOG_ON(1))
+					{
+						szPAECands += CvString::format("| Durchgang %d: ", iPass);
+					}
 					for (iI = 0; iI < MAX_CIV_TEAMS; iI++)
 					{
 						if (GET_TEAM((TeamTypes)iI).isAlive())
@@ -3924,9 +4033,19 @@ void CvTeamAI::AI_doWar()
 								{
 									if (canDeclareWar((TeamTypes)iI))
 									{
-										if (iNoWarRoll >= AI_noWarAttitudeProb(AI_getAttitude((TeamTypes)iI)))
+										// 7.23 KI-Log: Ablehnung wegen Stimmung
+										if (PAE_AI_LOG_ON(2) && iNoWarRoll < AI_noWarAttitudeProb(AI_getWarAttitude((TeamTypes)iI)))
+										{
+											szPAECands += CvString::format("%s:Stimmung ", PAEAILogTeam((TeamTypes)iI).c_str());
+										}
+										if (iNoWarRoll >= AI_noWarAttitudeProb(AI_getWarAttitude((TeamTypes)iI)))
 										{
 											int iDefensivePower = (GET_TEAM((TeamTypes)iI).getDefensivePower() * 2) / 3;
+											// 7.23 KI-Log: Ablehnung, Gegner zu stark
+											if (PAE_AI_LOG_ON(2) && iDefensivePower >= ((iOurPower * ((iPass > 1) ? AI_maxWarDistantPowerRatio() : AI_maxWarNearbyPowerRatio())) / 100))
+											{
+												szPAECands += CvString::format("%s:zu stark ", PAEAILogTeam((TeamTypes)iI).c_str());
+											}
 											
 											if (iDefensivePower < ((iOurPower * ((iPass > 1) ? AI_maxWarDistantPowerRatio() : AI_maxWarNearbyPowerRatio())) / 100))
 											{
@@ -3940,6 +4059,17 @@ void CvTeamAI::AI_doWar()
 													if ((iPass > 0) || (AI_calculateAdjacentLandPlots((TeamTypes)iI) >= ((getTotalLand() * AI_maxWarMinAdjacentLandPercent()) / 100)))
 													{
 														iValue = AI_startWarVal((TeamTypes)iI);
+														// 7.23 KI-Log: Wert jedes moeglichen Ziels
+														if (PAE_AI_LOG_ON(1))
+														{
+															szPAECands += CvString::format("%s=%d%s ", PAEAILogTeam((TeamTypes)iI).c_str(), iValue, AI_isHegemonThreat((TeamTypes)iI) ? "(Hegemon)" : "");
+															if (PAE_AI_LOG_ON(2))
+															{
+																CvString szPAEDetail;
+																AI_startWarVal((TeamTypes)iI, &szPAEDetail);
+																szPAECands += "[" + szPAEDetail + "] ";
+															}
+														}
 
 														if (iValue > iBestValue)
 														{
@@ -3961,6 +4091,11 @@ void CvTeamAI::AI_doWar()
 						AI_setWarPlan(eBestTeam, (iDaggerCount > 0) ? WARPLAN_TOTAL : WARPLAN_PREPARING_TOTAL);
 						break;
 					}
+				}
+				// 7.23 KI-Log: Ergebnis mit allen bewerteten Zielen, ohne Ziel nur Stufe 2
+				if (PAE_AI_LOG_ON(eBestTeam != NO_TEAM ? 1 : 2))
+				{
+					PAEAILog("%s MAXIMALKRIEG gewuerfelt: Ziel %s Wert %d | %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eBestTeam).c_str(), iBestValue, szPAECands.c_str());
 				}
 			}
 /************************************************************************************************/
@@ -3990,13 +4125,34 @@ void CvTeamAI::AI_doWar()
 							{
 								if (canDeclareWar((TeamTypes)iI))
 								{
-									if (iNoWarRoll >= AI_noWarAttitudeProb(AI_getAttitude((TeamTypes)iI)))
+									// 7.23 KI-Log: Ablehnung wegen Stimmung
+									if (PAE_AI_LOG_ON(2) && iNoWarRoll < AI_noWarAttitudeProb(AI_getWarAttitude((TeamTypes)iI)))
+									{
+										szPAECands += CvString::format("%s:Stimmung ", PAEAILogTeam((TeamTypes)iI).c_str());
+									}
+									if (iNoWarRoll >= AI_noWarAttitudeProb(AI_getWarAttitude((TeamTypes)iI)))
 									{
 										if (AI_isLandTarget((TeamTypes)iI) || (AI_isAnyCapitalAreaAlone() && GET_TEAM((TeamTypes)iI).AI_isAnyCapitalAreaAlone()))
 										{
+											// 7.23 KI-Log: Ablehnung, Gegner zu stark
+											if (PAE_AI_LOG_ON(2) && GET_TEAM((TeamTypes)iI).getDefensivePower() >= ((iOurPower * AI_limitedWarPowerRatio()) / 100))
+											{
+												szPAECands += CvString::format("%s:zu stark ", PAEAILogTeam((TeamTypes)iI).c_str());
+											}
 											if (GET_TEAM((TeamTypes)iI).getDefensivePower() < ((iOurPower * AI_limitedWarPowerRatio()) / 100))
 											{
 												iValue = AI_startWarVal((TeamTypes)iI);
+												// 7.23 KI-Log: Wert jedes moeglichen Ziels
+												if (PAE_AI_LOG_ON(1))
+												{
+													szPAECands += CvString::format("%s=%d%s ", PAEAILogTeam((TeamTypes)iI).c_str(), iValue, AI_isHegemonThreat((TeamTypes)iI) ? "(Hegemon)" : "");
+													if (PAE_AI_LOG_ON(2))
+													{
+														CvString szPAEDetail;
+														AI_startWarVal((TeamTypes)iI, &szPAEDetail);
+														szPAECands += "[" + szPAEDetail + "] ";
+													}
+												}
 
 												if (iValue > iBestValue)
 												{
@@ -4016,6 +4172,11 @@ void CvTeamAI::AI_doWar()
 				if (eBestTeam != NO_TEAM)
 				{
 					AI_setWarPlan(eBestTeam, (iDaggerCount > 0) ? WARPLAN_LIMITED : WARPLAN_PREPARING_LIMITED);
+				}
+				// 7.23 KI-Log: Ergebnis mit allen bewerteten Zielen, ohne Ziel nur Stufe 2
+				if (PAE_AI_LOG_ON(eBestTeam != NO_TEAM ? 1 : 2))
+				{
+					PAEAILog("%s BEGRENZTER KRIEG gewuerfelt: Ziel %s Wert %d | %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eBestTeam).c_str(), iBestValue, szPAECands.c_str());
 				}
 			}
 			else if ((bFinancesProDogpileWar || !bFinancesOpposeWar) &&
@@ -4037,7 +4198,12 @@ void CvTeamAI::AI_doWar()
 							{
 								if (canDeclareWar((TeamTypes)iI))
 								{
-									if (iNoWarRoll >= AI_noWarAttitudeProb(AI_getAttitude((TeamTypes)iI)))
+									// 7.23 KI-Log: Ablehnung wegen Stimmung
+									if (PAE_AI_LOG_ON(2) && iNoWarRoll < AI_noWarAttitudeProb(AI_getWarAttitude((TeamTypes)iI)))
+									{
+										szPAECands += CvString::format("%s:Stimmung ", PAEAILogTeam((TeamTypes)iI).c_str());
+									}
+									if (iNoWarRoll >= AI_noWarAttitudeProb(AI_getWarAttitude((TeamTypes)iI)))
 									{
 										if (GET_TEAM((TeamTypes)iI).getAtWarCount(true) > 0)
 										{
@@ -4064,6 +4230,17 @@ void CvTeamAI::AI_doWar()
 												if (((GET_TEAM((TeamTypes)iI).getDefensivePower() * 3) / 2) < iDogpilePower)
 												{
 													iValue = AI_startWarVal((TeamTypes)iI);
+													// 7.23 KI-Log: Wert jedes moeglichen Ziels
+													if (PAE_AI_LOG_ON(1))
+													{
+														szPAECands += CvString::format("%s=%d%s ", PAEAILogTeam((TeamTypes)iI).c_str(), iValue, AI_isHegemonThreat((TeamTypes)iI) ? "(Hegemon)" : "");
+														if (PAE_AI_LOG_ON(2))
+														{
+															CvString szPAEDetail;
+															AI_startWarVal((TeamTypes)iI, &szPAEDetail);
+															szPAECands += "[" + szPAEDetail + "] ";
+														}
+													}
 
 													if (iValue > iBestValue)
 													{
@@ -4085,6 +4262,11 @@ void CvTeamAI::AI_doWar()
 				{
 					AI_setWarPlan(eBestTeam, WARPLAN_DOGPILE);
 				}
+				// 7.23 KI-Log: Ergebnis mit allen bewerteten Zielen, ohne Ziel nur Stufe 2
+				if (PAE_AI_LOG_ON(eBestTeam != NO_TEAM ? 1 : 2))
+				{
+					PAEAILog("%s DOGPILE gewuerfelt: Ziel %s Wert %d | %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eBestTeam).c_str(), iBestValue, szPAECands.c_str());
+				}
 			}
 		}
 	}
@@ -4099,7 +4281,7 @@ bool CvTeamAI::AI_performNoWarRolls(TeamTypes eTeam)
 		return true;
 	}
 	
-	if (GC.getGameINLINE().getSorenRandNum(100, "AI No War") <= AI_noWarAttitudeProb(AI_getAttitude(eTeam)))
+	if (GC.getGameINLINE().getSorenRandNum(100, "AI No War") <= AI_noWarAttitudeProb(AI_getWarAttitude(eTeam)))
 	{
 		return true;		
 	}

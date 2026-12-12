@@ -21,6 +21,7 @@ void CyPlayerPythonInterface2(python::class_<CyPlayer>& x)
 	python::scope().attr("__doc__") = "Civilization IV Player Class"; 
 	x
 		.def("AI_updateFoundValues", &CyPlayer::AI_updateFoundValues, "void (bool bStartingLoc)")
+		.def("AI_isRazeForBetterSite", &CyPlayer::AI_isRazeForBetterSite, "bool (CyCity*)") // 7.23
 		.def("AI_foundValue", &CyPlayer::AI_foundValue, "int (int iX, int iY, int iMinUnitRange, bool bStartingLoc)")
 		.def("AI_isFinancialTrouble", &CyPlayer::AI_isFinancialTrouble, "bool ()")
 		.def("AI_demandRebukedWar", &CyPlayer::AI_demandRebukedWar, "bool (int (PlayerTypes) ePlayer)")

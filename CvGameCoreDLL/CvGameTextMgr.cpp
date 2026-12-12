@@ -3802,11 +3802,50 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 
 	}
 	
-	// PAE
-	if (pPlot->getNumUnits() > 1) {
-		szString.append(NEWLINE);
-		szString.append(gDLL->getText("TXT_KEY_PEDIA_CATEGORY_UNIT"));
-		szString.append(CvWString::format(L": %d", pPlot->getNumUnits()));
+	// PAE 7.23: sichtbare Einheiten je Besitzer zaehlen, eigene zuerst
+	if (pPlot->isVisible(GC.getGameINLINE().getActiveTeam(), GC.getGameINLINE().isDebugMode()))
+	{
+		int aiPlotUnits[MAX_PLAYERS];
+		int iPlotUnitsTotal = 0;
+		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			aiPlotUnits[iI] = 0;
+		}
+		CLLNode<IDInfo>* pCountNode = pPlot->headUnitNode();
+		while (pCountNode != NULL)
+		{
+			CvUnit* pCountUnit = ::getUnit(pCountNode->m_data);
+			pCountNode = pPlot->nextUnitNode(pCountNode);
+			if (pCountUnit != NULL && !pCountUnit->isInvisible(GC.getGameINLINE().getActiveTeam(), GC.getGameINLINE().isDebugMode()))
+			{
+				PlayerTypes eVisualOwner = pCountUnit->getVisualOwner(GC.getGameINLINE().getActiveTeam());
+				if (eVisualOwner >= 0 && eVisualOwner < MAX_PLAYERS)
+				{
+					aiPlotUnits[eVisualOwner]++;
+					iPlotUnitsTotal++;
+				}
+			}
+		}
+		if (iPlotUnitsTotal > 1)
+		{
+			PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
+			if (eActive != NO_PLAYER && aiPlotUnits[eActive] > 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_PAE_PLOT_UNITS_OWN", aiPlotUnits[eActive]));
+			}
+			for (int iI = 0; iI < MAX_PLAYERS; iI++)
+			{
+				if (iI != eActive && aiPlotUnits[iI] > 0)
+				{
+					CvPlayer& kCountPlayer = GET_PLAYER((PlayerTypes)iI);
+					CvWString szCivName;
+					szCivName.Format(SETCOLR L"%s" ENDCOLR, kCountPlayer.getPlayerTextColorR(), kCountPlayer.getPlayerTextColorG(), kCountPlayer.getPlayerTextColorB(), kCountPlayer.getPlayerTextColorA(), kCountPlayer.getCivilizationShortDescription());
+					szString.append(NEWLINE);
+					szString.append(gDLL->getText("TXT_KEY_PAE_PLOT_UNITS_CIV", szCivName.GetCString(), aiPlotUnits[iI]));
+				}
+			}
+		}
 	}
 
 	// PAE 7.22: Handels-Sonderauftrag einer fremden Stadt ganz unten
@@ -5708,6 +5747,44 @@ void CvGameTextMgr::setTechHelp(CvWStringBuffer &szBuffer, TechTypes eTech, bool
 	{
 		szTempBuffer.Format( SETCOLR L"%s" ENDCOLR , TEXT_COLOR("COLOR_TECH_TEXT"), GC.getTechInfo(eTech).getDescription());
 		szBuffer.append(szTempBuffer);
+	}
+
+	// PAE 7.23: Tech nur fuer bestimmte Civs, kuerzere Liste im Tooltip
+	if (!bCivilopediaText && (!bTreeInfo || (NO_TECH == eFromTech)) && !GC.getTechInfo(eTech).isDisable())
+	{
+		int iNumAllowed = 0;
+		int iNumDisabled = 0;
+		CvWString szAllowed;
+		CvWString szDisabled;
+		for (iI = 0; iI < GC.getNumCivilizationInfos(); ++iI)
+		{
+			CvCivilizationInfo& kCiv = GC.getCivilizationInfo((CivilizationTypes)iI);
+			if (!kCiv.isPlayable())
+			{
+				continue;
+			}
+			CvWString& szList = kCiv.isCivilizationDisableTechs(eTech) ? szDisabled : szAllowed;
+			int& iCount = kCiv.isCivilizationDisableTechs(eTech) ? iNumDisabled : iNumAllowed;
+			if (iCount > 0)
+			{
+				szList += L", ";
+			}
+			szList += kCiv.getShortDescription();
+			iCount++;
+		}
+		if (iNumDisabled > 0 && iNumAllowed > 0)
+		{
+			szBuffer.append(NEWLINE);
+			if (iNumAllowed <= iNumDisabled)
+			{
+				szTempBuffer.Format(SETCOLR L"%s: " ENDCOLR L"%s", TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_PEDIA_CIVS_ENABLED").GetCString(), szAllowed.GetCString());
+			}
+			else
+			{
+				szTempBuffer.Format(SETCOLR L"%s: " ENDCOLR L"%s", TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_TECH_CIVS_DISABLED").GetCString(), szDisabled.GetCString());
+			}
+			szBuffer.append(szTempBuffer);
+		}
 	}
 
 	FAssert(GC.getGameINLINE().getActivePlayerInternal() != NO_PLAYER || !bPlayerContext);
@@ -13140,26 +13217,6 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 			}
 		}
 	}
-
-	// PAE 7.22: fremde Stadt mit Handels-Sonderauftrag zeigt ganz rechts das gesuchte Bonusgut
-	if (pCity->getTeam() != GC.getGameINLINE().getActiveTeam())
-	{
-		BonusTypes eSpecialBonus = pCity->getSpecialOrderBonus();
-		if (eSpecialBonus != NO_BONUS)
-		{
-			// Die EXE zeichnet im Banner das Zeichen von Bonus i mit dem Bild an Platz i der Bonusreihe,
-			// daher das Zeichen des Bonus nehmen, dessen Nummer dem FontButtonIndex entspricht
-			int iFontIndex = GC.getBonusInfo(eSpecialBonus).getArtInfo()->getFontButtonIndex();
-			if (iFontIndex >= 0 && iFontIndex < GC.getNumBonusInfos())
-			{
-				szBuffer.append(CvWString::format(L"  %c", GC.getBonusInfo((BonusTypes)iFontIndex).getChar()));
-			}
-			else
-			{
-				szBuffer.append(CvWString::format(L"  %c", gDLL->getSymbolID(TRADE_CHAR)));
-			}
-		}
-	}
 }
 
 void CvGameTextMgr::buildCityBillboardCityNameString( CvWStringBuffer& szBuffer, CvCity* pCity)
@@ -13188,6 +13245,18 @@ void CvGameTextMgr::buildCityBillboardCityNameString( CvWStringBuffer& szBuffer,
 
 void CvGameTextMgr::buildCityBillboardProductionString( CvWStringBuffer& szBuffer, CvCity* pCity)
 {
+	// PAE 7.23: fremde Stadt mit Handels-Sonderauftrag zeigt Bonusgut und Restrunden statt Bauauftrag
+	if (pCity->getTeam() != GC.getGameINLINE().getActiveTeam() && !GC.getGameINLINE().isDebugMode())
+	{
+		BonusTypes eSpecialBonus = pCity->getSpecialOrderBonus();
+		if (eSpecialBonus != NO_BONUS)
+		{
+			int iSpecialTurns = std::max(1, pCity->getSpecialOrderTurn() - GC.getGameINLINE().getGameTurn() + 1);
+			szBuffer.assign(CvWString::format(L"%s (%d)", GC.getBonusInfo(eSpecialBonus).getDescription(), iSpecialTurns));
+			return;
+		}
+	}
+
 	if (pCity->getOrderQueueLength() > 0)
 	{
 		szBuffer.assign(pCity->getProductionName());

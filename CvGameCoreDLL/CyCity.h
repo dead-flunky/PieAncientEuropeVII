@@ -476,6 +476,7 @@ public:
 	bool AI_isEmphasize(int iEmphasizeType);
 	int AI_countBestBuilds(CyArea* pArea);
 	int AI_cityValue();
+	bool AI_isBarbConquestNear(); // 7.23
 
 	std::string getScriptData() const;
 	void setScriptData(std::string szNewValue);

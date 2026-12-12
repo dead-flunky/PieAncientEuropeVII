@@ -8,6 +8,7 @@
 #include "CvTeamAI.h"
 #include "CvDLLEntityIFaceBase.h"
 #include "CvGameCoreUtils.h"
+#include "PAEAILog.h"
 #include "FProfiler.h"
 #include "CVInfos.h"
 
@@ -124,7 +125,182 @@ void CvSelectionGroupAI::AI_seperateAI(UnitAITypes eUnitAI)
 
 
 
+// 7.23 Gruppen auf dem Sammelfeld: Besitzer und Gruppen-ID -> Runde und Stadtfeld, nicht im Spielstand
+static std::map<std::pair<int, int>, std::pair<int, int> > s_mapPAEGathered;
+
 // Returns true if the group has become busy...
+// 7.23 Stadtversorgung: eine KI-Gruppe, die mit Bewegung uebrig in einer ueberfuellten eigenen Stadt bleiben wuerde,
+// zieht auf ein Nachbarfeld, wenn die Stadt ohne sie verteidigt ist und keine Gefahr droht
+static void PAELeaveFullCity(CvSelectionGroupAI* pGroup)
+{
+	if (pGroup->isHuman() || GET_PLAYER(pGroup->getOwnerINLINE()).isBarbarian())
+	{
+		return;
+	}
+	CvUnit* pHead = pGroup->getHeadUnit();
+	if (pHead == NULL || pHead->getDomainType() != DOMAIN_LAND || pHead->isCargo() || pHead->isDelayedDeath())
+	{
+		return;
+	}
+	CvPlot* pPlot = pGroup->plot();
+	CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+	if (pCity == NULL || pCity->getOwnerINLINE() != pGroup->getOwnerINLINE())
+	{
+		return;
+	}
+	if (pGroup->headMissionQueueNode() != NULL || !pGroup->canAllMove())
+	{
+		return;
+	}
+	// 7.23 nur jede 3. Runde nachsehen, ob die Stadt zu voll ist
+	if (!PAECitySupplyCheckTurn(pCity))
+	{
+		return;
+	}
+	int iLimit = PAECitySupplyLimit(pCity);
+	int iUnits = PAECitySupplyUnits(pCity);
+	if (iUnits <= iLimit)
+	{
+		return;
+	}
+	int iMilitary = 0;
+	CLLNode<IDInfo>* pUnitNode = pGroup->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pGroup->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		// Stadtwachen bleiben
+		if (pLoopUnit->AI_isCityAIType())
+		{
+			return;
+		}
+		if (pLoopUnit->isMilitaryHappiness())
+		{
+			iMilitary++;
+		}
+	}
+	if (iMilitary == 0)
+	{
+		return;
+	}
+	if (!pCity->AI_isDefended())
+	{
+		return;
+	}
+	CvPlot* pTarget = PAECityGatherPlot(pCity);
+	if (pTarget == pPlot)
+	{
+		return;
+	}
+	// 7.23 ein schwacher Feind in der Naehe haelt die Gruppe nicht mehr in der vollen Stadt, dort verlor sie jede Runde 30 Prozent
+	if (GET_PLAYER(pGroup->getOwnerINLINE()).AI_getAnyPlotDanger(pPlot, 2, false)
+		&& GET_PLAYER(pGroup->getOwnerINLINE()).AI_getEnemyPlotStrength(pPlot, 2, false, false) * 130 > pGroup->AI_sumStrength(NULL, DOMAIN_LAND) * 100)
+	{
+		return;
+	}
+	int iPathTurns = 0;
+	if (!pGroup->generatePath(pPlot, pTarget, 0, false, &iPathTurns) || iPathTurns > 1)
+	{
+		return;
+	}
+
+	// 7.23 nur Einheiten, die zur Versorgung zaehlen, und nur so viele wie noetig
+	// Heraion: 11 Rammboecke zogen fuer 1 bis 2 Soldaten mit hinaus
+	int iExcess = iUnits - iLimit;
+	CvSelectionGroup* pMoveGroup = pGroup;
+	int iMoving = pGroup->getNumUnits();
+	if (iMilitary < pGroup->getNumUnits() || iMilitary > iExcess)
+	{
+		CvUnit* pNewHead = NULL;
+		iMoving = 0;
+		pUnitNode = pGroup->headUnitNode();
+		while (pUnitNode != NULL && iMoving < iExcess)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pGroup->nextUnitNode(pUnitNode);
+			if (pLoopUnit == NULL || !pLoopUnit->isMilitaryHappiness())
+			{
+				continue;
+			}
+			if (pNewHead == NULL)
+			{
+				pLoopUnit->joinGroup(NULL);
+				pNewHead = pLoopUnit;
+			}
+			else
+			{
+				pLoopUnit->joinGroup(pNewHead->getGroup());
+			}
+			iMoving++;
+		}
+		if (pNewHead == NULL)
+		{
+			return;
+		}
+		pMoveGroup = pNewHead->getGroup();
+	}
+
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILog("%s VERSORGUNG %s voll, %d von %d Einheiten: %d von %d Einheiten der Gruppe %s ziehen nach %d,%d", PAEAILogPlayer(pGroup->getOwnerINLINE()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str(),
+			iUnits, iLimit, iMoving, iMoving + ((pMoveGroup == pGroup) ? 0 : pGroup->getNumUnits()), GC.getUnitInfo(pMoveGroup->getHeadUnit()->getUnitType()).getType(), pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	}
+	pMoveGroup->clearMissionQueue();
+	pMoveGroup->setActivityType(ACTIVITY_AWAKE);
+	pMoveGroup->pushMission(MISSION_MOVE_TO, pTarget->getX_INLINE(), pTarget->getY_INLINE());
+	pMoveGroup->pushMission(MISSION_SKIP, -1, -1, 0, true);
+	s_mapPAEGathered[std::make_pair((int)pMoveGroup->getOwnerINLINE(), pMoveGroup->getID())] =
+		std::make_pair(GC.getGameINLINE().getGameTurn(), GC.getMapINLINE().plotNumINLINE(pCity->getX_INLINE(), pCity->getY_INLINE()));
+}
+
+// 7.23 Gruppe, die wegen voller Stadt auf das Sammelfeld gezogen ist, bleibt dort bis zu 10 Runden,
+// solange die Stadt sonst wieder ueberfuellt waere und keine Gefahr, kein Kriegsplan und kein Barbarenzug sie braucht
+// vorher holte die normale KI sie in der naechsten Runde zurueck, Heraion: alle 2 Runden hin und her
+static bool PAEHoldGatherPlot(CvSelectionGroupAI* pGroup)
+{
+	std::map<std::pair<int, int>, std::pair<int, int> >::iterator it = s_mapPAEGathered.find(std::make_pair((int)pGroup->getOwnerINLINE(), pGroup->getID()));
+	if (it == s_mapPAEGathered.end())
+	{
+		return false;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	CvPlot* pCityPlot = GC.getMapINLINE().plotByIndexINLINE(it->second.second);
+	CvCity* pCity = (pCityPlot != NULL) ? pCityPlot->getPlotCity() : NULL;
+	CvPlayerAI& kOwner = GET_PLAYER(pGroup->getOwnerINLINE());
+	bool bHold = (iTurn - it->second.first <= 10 && pCity != NULL && pCity->getOwnerINLINE() == pGroup->getOwnerINLINE());
+	bHold = bHold && pGroup->headMissionQueueNode() == NULL && pGroup->plot() == PAECityGatherPlot(pCity);
+	bHold = bHold && !kOwner.AI_getAnyPlotDanger(pGroup->plot(), 2, false);
+	// 7.23 Krieg gibt nur frei, wenn das Gebiet angreift oder dafuer sammelt, vorher hob jeder Kriegsplan den Halt auf, Ithomea jede Runde hin und her
+	if (bHold)
+	{
+		AreaAITypes eAreaAI = pGroup->area()->getAreaAIType(pGroup->getTeam());
+		bHold = (eAreaAI != AREAAI_OFFENSIVE && eAreaAI != AREAAI_MASSING);
+	}
+	bHold = bHold && kOwner.AI_getBarbCampaignTarget() == NULL;
+	if (bHold)
+	{
+		int iGroupUnits = 0;
+		for (CLLNode<IDInfo>* pNode = pGroup->headUnitNode(); pNode != NULL; pNode = pGroup->nextUnitNode(pNode))
+		{
+			CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+			if (pLoopUnit != NULL && pLoopUnit->isMilitaryHappiness())
+			{
+				iGroupUnits++;
+			}
+		}
+		bHold = (PAECitySupplyUnits(pCity) + iGroupUnits > PAECitySupplyLimit(pCity));
+	}
+	if (!bHold)
+	{
+		s_mapPAEGathered.erase(it);
+	}
+	return bHold;
+}
+
 bool CvSelectionGroupAI::AI_update()
 {
 	PAE_PROFILE_SCOPE("Gruppe AI_update"); // 7.19.2 Zeitmessung
@@ -155,6 +331,17 @@ bool CvSelectionGroupAI::AI_update()
 
 		// if we are in the middle of attacking with a stack, cancel it
 		AI_cancelGroupAttack();
+	}
+
+	// 7.23 auf dem Sammelfeld neben voller Stadt bleiben
+	if (!isHuman() && !m_bGroupAttack && PAEHoldGatherPlot(this))
+	{
+		pushMission(MISSION_SKIP);
+		// nur zurueck, wenn der Halt gegriffen hat, sonst normale KI, keine Endlosrunde
+		if (!readyToMove())
+		{
+			return (isBusy() || isCargoBusy());
+		}
 	}
 
 	//FAssert(!(GET_PLAYER(getOwnerINLINE()).isAutoMoves()));
@@ -373,6 +560,8 @@ bool CvSelectionGroupAI::AI_update()
 				{
 					pushMission(MISSION_SKIP);
 				}
+				// 7.23 nicht in einer ueberfuellten Stadt stehen bleiben
+				PAELeaveFullCity(this);
 			}
 		}
 	}
@@ -792,6 +981,13 @@ bool CvSelectionGroupAI::AI_isForceSeparate()
 void CvSelectionGroupAI::AI_makeForceSeparate()
 {
 	m_bForceSeparate = true;
+}
+
+
+// 7.23 nach gewollter Teilung des Stapels nicht in Einzelteile zerfallen
+void CvSelectionGroupAI::AI_clearForceSeparate()
+{
+	m_bForceSeparate = false;
 }
 
 

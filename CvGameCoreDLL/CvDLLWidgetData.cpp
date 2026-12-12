@@ -3575,10 +3575,15 @@ void CvDLLWidgetData::parseFlagHelp(CvWidgetDataStruct &widgetDataStruct, CvWStr
 	szTempBuffer.Format(L"%S", "Unofficial 3.19 Patch v1.60");
 	szBuffer.append(szTempBuffer);
 	szBuffer.append(NEWLINE);
-	szBuffer.append(NEWLINE);
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       END                                                   */
 /************************************************************************************************/
+
+	// PAE - I mention other great mod parts (Pie, 03.12.2026)
+	szTempBuffer.Format(L"%S", "Parts of BUG, BBAI, K-MOD");
+	szBuffer.append(szTempBuffer);
+	szBuffer.append(NEWLINE);
+	szBuffer.append(NEWLINE);
 
 	szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT"), GC.getCivilizationInfo(GC.getGameINLINE().getActiveCivilizationType()).getDescription());
 	szBuffer.append(szTempBuffer);

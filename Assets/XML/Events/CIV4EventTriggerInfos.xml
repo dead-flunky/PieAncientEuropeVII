@@ -2776,7 +2776,7 @@
 			</TriggerTexts>
 			<bSinglePlayer>0</bSinglePlayer>
 			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>200</iWeight>
+			<iWeight>120</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>1</bProbabilityBuildingMultiply>
 			<Civic>NONE</Civic>
@@ -2844,7 +2844,7 @@
 			<PythonCanDo/>
 			<PythonCanDoCity>canTriggerCityFire</PythonCanDoCity>
 			<PythonCanDoUnit/>
-			<PythonCallback>setCityFire</PythonCallback>
+			<PythonCallback/>
 		</EventTriggerInfo>
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_CITY_FIRE_CRISIS</Type>
@@ -3964,7 +3964,7 @@
 			<PythonCanDo/>
 			<PythonCanDoCity/>
 			<PythonCanDoUnit/>
-			<PythonCallback>setCityRuins</PythonCallback>
+			<PythonCallback/>
 		</EventTriggerInfo>
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_BREAKTHROUGH</Type>
@@ -12020,7 +12020,7 @@
 			</TriggerTexts>
 			<bSinglePlayer>0</bSinglePlayer>
 			<iPercentGamesActive>90</iPercentGamesActive>
-			<iWeight>160</iWeight>
+			<iWeight>80</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<Civic>NONE</Civic>

@@ -8,7 +8,8 @@ from CvPythonExtensions import (CyGlobalContext, CyInterface, CyGame,
 											isWorldWonderClass, isTeamWonderClass,
 											isNationalWonderClass, InterfaceMessageTypes,
 											CommerceTypes, YieldTypes, FontSymbols,
-											PlayerOptionTypes, GameOptionTypes, ActivityTypes)
+											PlayerOptionTypes, GameOptionTypes, ActivityTypes,
+											DomainTypes)
 # import CvEventInterface
 import CvUtil
 
@@ -1088,11 +1089,11 @@ def doTurnCityRevolt(pCity):
 								text = "TXT_KEY_MESSAGE_CITY_REVOLT_UNHAPPINESS"
 
 		# high taxes
-		# PAE V: not for AI
+		# 7.23 auch fuer KI, die KI haelt die Steuergrenze in der Mehrheit ihrer Staedte ein (DLL AI_doCommerce)
 		if not bCityIsInRevolt:
 				iTaxesLimit = getTaxesLimit(pPlayer)
-				if pPlayer.getCommercePercent(0) > iTaxesLimit and pPlayer.isHuman():
-						iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5)
+				if pPlayer.getCommercePercent(0) > iTaxesLimit:
+						iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 10) # 7.23 je 10 Prozent ein Zufriedener, vorher 5
 						# Pro Happy Citizen 5% Nachlass
 						iChance = iChance - pCity.happyLevel() + pCity.unhappyLevel(0)
 						if iChance > 0 and CvUtil.myRandom(100, "doTurnCityRevolt5") < iChance:
@@ -1104,7 +1105,7 @@ def doTurnCityRevolt(pCity):
 		if not bCityIsInRevolt:
 			if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_PAE_SETH):
 				if pCity.happyLevel() < pCity.unhappyLevel(0):
-					doStartCivilWar(pCity, 50)
+					doStartCivilWar(pCity, 50, "Option Seth, unzufrieden")
 					return
 
 		# City Revolt PopUp / Human and AI
@@ -1128,8 +1129,8 @@ def doTurnCityRevolt(pCity):
 						popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_REVOLT_CANCEL", ()), "")
 						popupInfo.addPopup(iPlayer)
 
-				# AI will pay (90%) if they have the money
-				elif CvUtil.myRandom(100, "doTurnCityRevolt6") < 25:
+				# AI will pay (75%) if they have the money
+				elif CvUtil.myRandom(100, "doTurnCityRevolt6") < 75: # 7.23 vorher 25
 						if pPlayer.getGold() > pCity.getPopulation() * 10:
 								iBetrag = pCity.getPopulation() * 10
 								iChance = 10
@@ -1139,16 +1140,16 @@ def doTurnCityRevolt(pCity):
 						else:
 								iBetrag = 0
 								iChance = 50
-						pPlayer.changeGold(iBetrag)
+						pPlayer.changeGold(-iBetrag) # 7.23 zahlen statt bekommen
 						# even though, there is a chance of revolting
 						if CvUtil.myRandom(100, "doTurnCityRevolt7") < iChance:
 								# pCity.setOccupationTimer(iCityRevoltTurns)
 								#doCityRevolt(pCity, iCityRevoltTurns)
-								doStartCivilWar(pCity, 100)
+								doStartCivilWar(pCity, 100, "%s, trotz %d Gold" % (text.replace("TXT_KEY_MESSAGE_CITY_REVOLT_", "Aufstand "), iBetrag))
 				else:
 						# pCity.setOccupationTimer(iCityRevoltTurns)
 						#doCityRevolt(pCity, iCityRevoltTurns)
-						doStartCivilWar(pCity, 100)
+						doStartCivilWar(pCity, 100, "%s, nichts bezahlt" % text.replace("TXT_KEY_MESSAGE_CITY_REVOLT_", "Aufstand "))
 
 				# ***TEST***
 				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Stadtrevolte PopUp (Zeile 4222)",1)), None, 2, None, ColorTypes(10), 0, 0, False, False)
@@ -1244,6 +1245,23 @@ def doNextCityRevolt(iX, iY, iOwner, iAttacker):
 			# --- next city revolt
 
 
+# PAE 7.23 KI-Log: Buergerkrieg
+def logCivilWar(pCity, iLevel, szText):
+		iPlayer = pCity.getOwner()
+		pPlot = pCity.plot()
+		iUnits = 0
+		for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getOwner() == iPlayer and pUnit.isMilitaryHappiness():
+						iUnits += 1
+		szCapital = ""
+		if pCity.isCapital():
+				szCapital = " (Hauptstadt)"
+		gc.getGame().logAIDecision(iLevel, "%s/P%d BUERGERKRIEG %s%s bei %d,%d: %s | Bevoelkerung %d, Einheiten %d" % (
+				gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getType().replace("CIVILIZATION_", ""), iPlayer,
+				pCity.getName().encode("latin-1", "replace"), szCapital, pCity.getX(), pCity.getY(), szText, pCity.getPopulation(), iUnits))
+
+
 def doCityCheckRevoltEnd(pCity):
 		if pCity is None or pCity.isNone():
 				return False
@@ -1256,6 +1274,7 @@ def doCityCheckRevoltEnd(pCity):
 						if pCity.getOccupationTimer() > 0:
 								pCity.setOccupationTimer(0)
 						if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
+								logCivilWar(pCity, 1, "beendet, Grund: General oder Rhetoriker in der Stadt")
 								pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR"), 0)
 						pPlayer = gc.getPlayer(pCity.getOwner())
 						if pPlayer.isHuman():
@@ -1649,169 +1668,688 @@ def doProvinceRebellion(pCity):
 		doRenegadeCity(pCity, iNewOwner, None)
 
 
-def doRenegadeOnCombatResult(pLoser, pCity, iWinnerPlayer):
-		# Trait Protective: Staedte laufen nicht ueber / cities do not renegade
-		if pCity.hasTrait(gc.getInfoTypeForString("TRAIT_PROTECTIVE")):
-				return False
+# PAE 7.23 Loyalitaet der Stadt
+# Start 50, Pluspunkte und weiche Abzuege, harte Abzuege nur mit Feind vor der Stadt, nach oben offen, unten 0
+# Ueberlaufen beim Tod eines Verteidigers und Kapitulation je Runde: Chance (50 - Loyalitaet) / 4
 
-		# if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE) and
+LLoyaltyNoFortification = []
+
+
+def getLoyaltyFortifications(pCity):
+		# Befestigungen: Gebaeude mit Verteidigung, ohne Religionsgebaeude, Palast, Kolonie und Corp
+		iNum = 0
+		for iBuilding in range(gc.getNumBuildingInfos()):
+				if pCity.getNumRealBuilding(iBuilding) > 0 and isLoyaltyFortification(iBuilding):
+						iNum += 1
+		return iNum
+
+
+def isLoyaltyFortification(iBuilding):
+		global LLoyaltyNoFortification
+		if not LLoyaltyNoFortification:
+				LLoyaltyNoFortification = [gc.getInfoTypeForString("BUILDING_PALACE"), gc.getInfoTypeForString("BUILDING_KOLONIE"), gc.getInfoTypeForString("BUILDING_CORP1")]
+		pInfo = gc.getBuildingInfo(iBuilding)
+		return pInfo.getDefenseModifier() > 0 and pInfo.getReligionType() == -1 and pInfo.getPrereqReligion() == -1 and iBuilding not in LLoyaltyNoFortification
+
+
+def getLoyaltyBuildingNames(pCity):
+		# PAE 7.23 Namen aller Gebaeude mit +3 Loyalitaet aus der Liste LLoyaltyBuildings, Befestigungen zaehlen nur beim Schutz
+		lLoyal = [gc.getInfoTypeForString(szBuilding) for szBuilding in LLoyaltyBuildings]
+		lNames = []
+		for iBuilding in range(gc.getNumBuildingInfos()):
+				if iBuilding in lLoyal and pCity.isHasBuilding(iBuilding):
+						lNames.append(gc.getBuildingInfo(iBuilding).getDescription())
+		return lNames
+
+
+def getUnitLoyaltyStrength(pUnit):
+		# Kampfstaerke mit eigenen Befoerderungen, ohne Gelaende und Mauer, mal Anteil der Lebenspunkte
+		iMaxHP = max(1, pUnit.maxHitPoints())
+		iStr = pUnit.baseCombatStr() * (100 + pUnit.getExtraCombatPercent())
+		return max(0, iStr * pUnit.currHitPoints() / iMaxHP)
+
+
+def getLoyaltySiege(pCity):
+		# Feind vor der Stadt: Landkampfeinheiten von Kriegsgegnern auf den 8 Nachbarfeldern (keine Tiere)
+		# Rueckgabe: iEnemyStr, iOwnStr, iStrongestEnemy (Spieler), bCanEnter (Landeinheit des Staerksten im gleichen Gebiet), iEnemyUnits
+		iOwner = pCity.getOwner()
+		pTeam = gc.getTeam(gc.getPlayer(iOwner).getTeam())
+		pPlot = pCity.plot()
+		dEnemy = {}
+		iEnemyUnits = 0
+		lCanEnter = []
+		for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
+				loopPlot = plotDirection(pPlot.getX(), pPlot.getY(), DirectionTypes(iI))
+				if loopPlot is None or loopPlot.isNone() or loopPlot.isWater():
+						continue
+				for iUnit in range(loopPlot.getNumUnits()):
+						pLoopUnit = loopPlot.getUnit(iUnit)
+						if not pLoopUnit.canFight() or pLoopUnit.getDomainType() != DomainTypes.DOMAIN_LAND:
+								continue
+						if pLoopUnit.getUnitAIType() == UnitAITypes.UNITAI_ANIMAL:
+								continue
+						iLoopOwner = pLoopUnit.getOwner()
+						if not pTeam.isAtWar(gc.getPlayer(iLoopOwner).getTeam()):
+								continue
+						dEnemy[iLoopOwner] = dEnemy.get(iLoopOwner, 0) + getUnitLoyaltyStrength(pLoopUnit)
+						iEnemyUnits += 1
+						if loopPlot.getArea() == pPlot.getArea() and iLoopOwner not in lCanEnter:
+								lCanEnter.append(iLoopOwner)
+		iEnemyStr = 0
+		iStrongest = -1
+		iBest = -1
+		for iLoopOwner in dEnemy:
+				iEnemyStr += dEnemy[iLoopOwner]
+				if dEnemy[iLoopOwner] > iBest:
+						iBest = dEnemy[iLoopOwner]
+						iStrongest = iLoopOwner
+		iOwnStr = 0
+		for iUnit in range(pPlot.getNumUnits()):
+				pLoopUnit = pPlot.getUnit(iUnit)
+				if pLoopUnit.getOwner() == iOwner and pLoopUnit.canDefend(pPlot):
+						iOwnStr += getUnitLoyaltyStrength(pLoopUnit)
+		return iEnemyStr, iOwnStr, iStrongest, iStrongest in lCanEnter, iEnemyUnits
+
+
+# PAE 7.23 Felder bis zum naechsten eigenen Regierungssitz, 0 wenn es keinen gibt
+def getGovCenterDistance(pCity):
+		iBest = -1
+		pPlayer = gc.getPlayer(pCity.getOwner())
+		(loopCity, pIter) = pPlayer.firstCity(False)
+		while loopCity:
+				if not loopCity.isNone() and loopCity.isGovernmentCenter():
+						iLoop = plotDistance(loopCity.getX(), loopCity.getY(), pCity.getX(), pCity.getY())
+						if iBest == -1 or iLoop < iBest:
+								iBest = iLoop
+				(loopCity, pIter) = pPlayer.nextCity(pIter, False)
+		return max(0, iBest)
+
+
+def getLoyalty(pCity, bDetails=False, lLog=None):
+		# Rueckgabe: iLoyalty, iStrongestEnemy (-1 ohne Feind vor der Stadt), bCanEnter, lLines (nur mit bDetails)
+		iOwner = pCity.getOwner()
+		pPlayer = gc.getPlayer(iOwner)
+		pPlot = pCity.plot()
+		# PAE 7.23 Barbaren ohne Abzug fuer Steuern, fehlende Staatsreligion und Anarchie
+		bBarbarian = iOwner == gc.getBARBARIAN_PLAYER()
+		lLines = []
+
+		# PAE 7.23 Einzelwerte fuer das KI-Log, nur wenn eine Liste lLog uebergeben wird
+		def addLog(szKey, iValue, args):
+				if lLog is not None and iValue != 0:
+						szLog = "%s %+d" % (szKey.replace("TXT_KEY_LOYALTY_", "").replace("STATUS", "POPULATION"), iValue)
+						if args:
+								szLog += " (" + "/".join([str(i) for i in args]) + ")"
+						lLog.append(szLog)
+
+		def addPlus(szKey, iValue, args=()):
+				addLog(szKey, iValue, args)
+				if bDetails:
+						addLine(CyTranslator().getText(szKey, (u"%+d" % iValue,) + args), iValue)
+
+		# PAE 7.23 Pluszeilen ohne Wert grau, bleiben als Hinweis stehen
+		def addLine(szText, iValue):
+				if iValue == 0:
+						szText = CyTranslator().changeTextColor(szText, gc.getInfoTypeForString("COLOR_GREY"))
+				lLines.append(szText)
+
+		# PAE 7.23 Belagerungswerte sind meist Abzuege, darum 0 als -0 anzeigen, Plus nur bei echtem Bonus
+		def addSiege(szKey, iValue, args=()):
+				addLog(szKey, iValue, args)
+				if bDetails:
+						if iValue > 0:
+								szValue = u"+%d" % iValue
+						else:
+								szValue = u"-%d" % -iValue
+						szText = CyTranslator().getText(szKey, (szValue,) + args)
+						# PAE 7.23 ohne Feind vor der Stadt grau, zaehlt dann nicht
+						if not bThreat:
+								szText = CyTranslator().changeTextColor(szText, gc.getInfoTypeForString("COLOR_GREY"))
+						lLines.append(szText)
+
+		def addMinus(szKey, iValue, args=()):
+				addLog(szKey, iValue, args)
+				if bDetails and iValue != 0:
+						lLines.append(CyTranslator().changeTextColor(CyTranslator().getText(szKey, (u"%+d" % iValue,) + args), gc.getInfoTypeForString("COLOR_RED")))
+
+		iLoyalty = 50
+		if bDetails:
+				lLines.append(CyTranslator().getText("TXT_KEY_LOYALTY_BASE", ()))
+
+		# --- Pluspunkte
+		# PAE 7.23 Bevoelkerung statt Stadtstatus: je 1
+		iPop = max(1, pCity.getPopulation())
+		iValue = iPop
+		iLoyalty += iValue
+		addPlus("TXT_KEY_LOYALTY_STATUS", iValue)
+
+		# PAE 7.23 Wunder wie frueher, halber Wert: 10/18/24/28/30, Weltwunder und Nationalwunder getrennt, ohne Trait-Gebaeude
+		iNumWWs = min(5, pCity.getNumWorldWonders())
+		iNumNWs = pCity.getNumNationalWonders()
+		if pCity.getNumRealBuilding(gc.getInfoTypeForString("BUILDING_TRAIT_MARITIME_GLOBAL")) > 0:
+				iNumNWs -= 1
+		iNumNWs = max(0, min(5, iNumNWs))
+		iValue = iNumWWs * (11 - iNumWWs) + iNumNWs * (11 - iNumNWs)
+		iLoyalty += iValue
+		addPlus("TXT_KEY_LOYALTY_WONDERS", iValue)
+
+		# PAE 7.23 Staatsreligion: eine Zeile, Plus wenn in der Stadt, sonst Abzug weiter unten
+		# ohne Abzug bei Barbaren und Henotheismus, dann grau mit 0
+		iStateReligion = pPlayer.getStateReligion()
+		bStateReligion = iStateReligion != -1 and pCity.isHasReligion(iStateReligion)
+		bNoStateReligion = not bStateReligion and not bBarbarian and not pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_HENOTHEISM"))
+		if not bNoStateReligion:
+				iValue = 0
+				if bStateReligion:
+						iValue = 10
+				iLoyalty += iValue
+				addPlus("TXT_KEY_LOYALTY_STATERELIGION", iValue)
+
+		iValue = 0
+		# PAE 7.23 10 statt 5
+		if iStateReligion != -1 and pCity.isHolyCityByType(iStateReligion):
+				iValue = 10
+		iLoyalty += iValue
+		addPlus("TXT_KEY_LOYALTY_HOLYCITY", iValue)
+
+		if pPlayer.hasTrait(gc.getInfoTypeForString("TRAIT_PROTECTIVE")):
+				iLoyalty += 20
+				addPlus("TXT_KEY_LOYALTY_PROTECTIVE", 20)
+
 		if pCity.isCapital():
-				return False
+				iLoyalty += 20
+				addPlus("TXT_KEY_LOYALTY_CAPITAL", 20)
+		else:
+				iValue = 0
+				if pCity.isConnectedToCapital(iOwner):
+						iValue = 10
+				iLoyalty += iValue
+				addPlus("TXT_KEY_LOYALTY_CONNECTED", iValue)
 
-		# Nicht bei barbarischen Staedten:
+		# PAE 7.23 Praefektur zaehlt wie Provinzpalast, Hauptstadt ohne Statthalter-Zeile
+		if not pCity.isCapital():
+				iValue = 0
+				if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_PROVINZPALAST")) or pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_PRAEFECTUR")):
+						iValue = 10
+				iLoyalty += iValue
+				addPlus("TXT_KEY_LOYALTY_GOVERNOR", iValue)
+
+		iValue = 0
+		if pCity.getOriginalOwner() == iOwner:
+				iValue = 10
+		iLoyalty += iValue
+		addPlus("TXT_KEY_LOYALTY_FOUNDER", iValue)
+
+		iPromoLoyal = gc.getInfoTypeForString("PROMOTION_LOYALITAT")
+		iUnits = 0
+		iLoyalUnits = 0
+		for iUnit in range(pPlot.getNumUnits()):
+				pLoopUnit = pPlot.getUnit(iUnit)
+				if pLoopUnit.getOwner() == iOwner and pLoopUnit.canDefend(pPlot):
+						iUnits += 1
+						if pLoopUnit.isHasPromotion(iPromoLoyal):
+								iLoyalUnits += 1
+		# PAE 7.23 hoechstens so viel wie Einwohner
+		iValue = min(iPop, iUnits + iLoyalUnits)
+		iLoyalty += iValue
+		addPlus("TXT_KEY_LOYALTY_GARRISON", iValue, (iUnits, iLoyalUnits))
+
+		# PAE 7.23 Gebaeude fuer Recht, Mitsprache und Herrschaft je 3, Befestigungen zaehlen nur beim Schutz unter Belagerung
+		iFortifications = getLoyaltyFortifications(pCity)
+		lNames = getLoyaltyBuildingNames(pCity)
+		iValue = len(lNames) * 3
+		iLoyalty += iValue
+		addPlus("TXT_KEY_LOYALTY_BUILDINGS", iValue)
+		# PAE 7.23 gebaute Gebaeude in Klammern dahinter
+		if bDetails and lNames:
+				lLines[-1] += u" (" + u", ".join(lNames) + u")"
+
+		# PAE 7.23 Ueberschuss zaehlt: Zufriedenheit und Gesundheit je 1, Nahrung die Haelfte. Mangel weiter unten: Buerger je 5, Nahrung doppelt
+		iHappy = pCity.happyLevel() - pCity.unhappyLevel(0)
+		if iHappy >= 0:
+				iLoyalty += iHappy
+				addPlus("TXT_KEY_LOYALTY_HAPPY", iHappy)
+
+		iHealth = pCity.goodHealth() - pCity.badHealth(False)
+		if iHealth >= 0:
+				iLoyalty += iHealth
+				addPlus("TXT_KEY_LOYALTY_HEALTHY", iHealth)
+
+		iFood = pCity.foodDifference(True)
+		if iFood >= 0:
+				# PAE 7.23 je Nahrung 1, max 10
+				iValue = min(10, iFood)
+				iLoyalty += iValue
+				addPlus("TXT_KEY_LOYALTY_FOOD_SURPLUS", iValue, (iFood,))
+		iNumPlusLines = len(lLines)
+
+		# --- weiche Abzuege, nur Zeilen wenn vorhanden (rot)
+		if iHappy < 0:
+				iLoyalty += iHappy * 5
+				addMinus("TXT_KEY_LOYALTY_UNHAPPY", iHappy * 5, (-iHappy,))
+
+		if iHealth < 0:
+				iLoyalty += iHealth * 5
+				addMinus("TXT_KEY_LOYALTY_UNHEALTHY", iHealth * 5, (-iHealth,))
+
+		iTax = pPlayer.getCommercePercent(CommerceTypes.COMMERCE_GOLD)
+		iValue = 0
+		# PAE 7.23 je 2 Prozent ueber 50 1, max 25
+		if iTax > 50 and not bBarbarian:
+				iValue = -((iTax - 50) / 2)
+		iLoyalty += iValue
+		addMinus("TXT_KEY_LOYALTY_TAXES", iValue, (iTax,))
+
+		# PAE 7.23 Feldkultur wie im Nationalitaetsbalken, Feld ganz ohne Kultur zaehlt nicht als fremd
+		iForeign = 0
+		if pCity.plot().countTotalCulture() > 0:
+				iForeign = max(0, 100 - pCity.plot().calculateCulturePercent(iOwner))
+		# PAE 7.23 max 50 statt 25
+		iValue = -min(50, iForeign / 2)
+		iLoyalty += iValue
+		addMinus("TXT_KEY_LOYALTY_CULTURE", iValue, (iForeign,))
+
+		# PAE 7.23 keine Staatsreligion in der Stadt, auch wenn keine gewaehlt ist
+		if bNoStateReligion:
+				iLoyalty -= 10
+				addMinus("TXT_KEY_LOYALTY_NO_STATERELIGION", -10)
+
+		# PAE 7.23 eine Zeile: ganz ohne Religion -10, sonst je fremder Religion -10
+		iAll = 0
+		iNum = 0
+		for iReligion in range(gc.getNumReligionInfos()):
+				if pCity.isHasReligion(iReligion):
+						iAll += 1
+						if iReligion != iStateReligion:
+								iNum += 1
+		if iAll == 0:
+				iLoyalty -= 10
+				addMinus("TXT_KEY_LOYALTY_NO_RELIGION", -10)
+		else:
+				iValue = -(iNum * 10)
+				iLoyalty += iValue
+				addMinus("TXT_KEY_LOYALTY_RELIGIONS", iValue, (iNum,))
+
+		if iFood < 0:
+				iLoyalty += iFood * 2
+				addMinus("TXT_KEY_LOYALTY_FOOD", iFood * 2, (-iFood,))
+
+		# PAE 7.23 Entfernung zum naechsten Regierungssitz: Palast, Provinzpalast oder Praefektur, je Feld 1, max 50
+		iValue = 0
+		iDistance = 0
+		if not pCity.isGovernmentCenter():
+				iDistance = getGovCenterDistance(pCity)
+				iValue = -min(50, iDistance)
+		iLoyalty += iValue
+		addMinus("TXT_KEY_LOYALTY_DISTANCE", iValue, (iDistance,))
+
+		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
+				iLoyalty -= 25
+				addMinus("TXT_KEY_LOYALTY_CIVILWAR", -25)
+		if pPlayer.isAnarchy() and not bBarbarian:
+				iLoyalty -= 25
+				addMinus("TXT_KEY_LOYALTY_ANARCHY", -25)
+		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_FIRE")):
+				iLoyalty -= 10
+				addMinus("TXT_KEY_LOYALTY_FIRE", -10)
+		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_PLAGUE")):
+				iLoyalty -= 10
+				addMinus("TXT_KEY_LOYALTY_PLAGUE", -10)
+
+		# --- harte Abzuege: immer anzeigen, nur mit Feind vor der Stadt rechnen
+		iEnemyStr, iOwnStr, iStrongest, bCanEnter, iEnemyUnits = getLoyaltySiege(pCity)
+		bThreat = iEnemyStr > 0
+		if bDetails:
+				# PAE 7.23 Trennstrich zwischen Pluspunkten und Abzuegen, nur wenn es Abzuege gibt
+				if len(lLines) > iNumPlusLines:
+						lLines.insert(iNumPlusLines, u"=======================")
+				szText = u"----- " + CyTranslator().getText("TXT_KEY_LOYALTY_SIEGE_ON", ()) + u" -----"
+				if not bThreat:
+						szText = CyTranslator().changeTextColor(szText, gc.getInfoTypeForString("COLOR_GREY"))
+				lLines.append(szText)
+
+		# PAE 7.23 mit Befestigung zaehlt nur ihr Zustand, intakte Palisade = 100 Prozent, ohne Befestigung fix -25
+		iDefense = 0
+		if iFortifications > 0:
+				if not pCity.isOccupation():
+						iMaxDamage = max(1, gc.getDefineINT("MAX_CITY_DEFENSE_DAMAGE"))
+						iDefense = min(100, max(0, 100 * (iMaxDamage - pCity.getDefenseDamage()) / iMaxDamage))
+				iValue = -((100 - iDefense) / 2)
+		else:
+				iValue = -25
+		if bThreat:
+				iLoyalty += iValue
+		addSiege("TXT_KEY_LOYALTY_PROTECTION", iValue, (iDefense,))
+
+		# PAE 7.23 Uebermacht in beide Richtungen: Feind staerker = Abzug, Garnison staerker = Bonus, je 10 Prozent 1, max 50
+		iSuperiority = 0
+		iValue = 0
+		if bThreat:
+				if iOwnStr > iEnemyStr:
+						iSuperiority = (iOwnStr * 100 / iEnemyStr) - 100
+						iValue = min(50, iSuperiority / 10)
+				elif iOwnStr > 0:
+						iSuperiority = (iEnemyStr * 100 / iOwnStr) - 100
+						iValue = -min(50, iSuperiority / 10)
+				else:
+						iSuperiority = 999
+						iValue = -50
+				iLoyalty += iValue
+		addSiege("TXT_KEY_LOYALTY_SUPERIORITY", iValue, (iSuperiority,))
+
+		iWarSuccess = 0
+		iValue = 0
+		# PAE 7.23 nicht bei Barbaren, weder als Besitzer noch als Feind: ohne Frieden waechst der Wert ewig
+		if bThreat and iStrongest != -1 and not bBarbarian and iStrongest != gc.getBARBARIAN_PLAYER():
+				iOwnTeam = pPlayer.getTeam()
+				iEnemyTeam = gc.getPlayer(iStrongest).getTeam()
+				# PAE 7.23 Vorsprung in beide Richtungen: Feind fuehrt = Abzug, wir fuehren = Bonus, je 5 Punkte 1, max 20
+				iDiff = gc.getTeam(iOwnTeam).AI_getWarSuccess(iEnemyTeam) - gc.getTeam(iEnemyTeam).AI_getWarSuccess(iOwnTeam)
+				iWarSuccess = abs(iDiff)
+				iValue = min(20, iWarSuccess / 5)
+				if iDiff < 0:
+						iValue = -iValue
+				iLoyalty += iValue
+		addSiege("TXT_KEY_LOYALTY_WARSUCCESS", iValue, (iWarSuccess,))
+
+		if lLog is not None:
+				if not bThreat:
+						lLog.append("kein Feind daneben, PROTECTION zaehlt nicht")
+				lLog.append("Summe %d" % iLoyalty)
+				lLog.append("Pop %d, Feinde %d mit Staerke %.1f, Verteidiger %d mit Staerke %.1f" % (iPop, iEnemyUnits, iEnemyStr / 100.0, iUnits, iOwnStr / 100.0))
+		iLoyalty = max(0, iLoyalty)
+		if bDetails:
+				lLines.append(u"=======================")
+				if iLoyalty < 50:
+						iColor = gc.getInfoTypeForString("COLOR_PLAYER_LIGHT_ORANGE_TEXT")
+				else:
+						iColor = gc.getInfoTypeForString("COLOR_GREEN")
+				lLines.append(CyTranslator().changeTextColor(CyTranslator().getText("TXT_KEY_LOYALTY_TOTAL", (iLoyalty,)), iColor))
+				iChance = getCityRenegadeChance(pCity, iLoyalty)
+				if iChance > 0:
+						lLines.append(CyTranslator().changeTextColor(CyTranslator().getText("TXT_KEY_LOYALTY_CHANCE", (iChance,)), gc.getInfoTypeForString("COLOR_RED")))
+				iChance = getLoyaltyCivilWarChance(pCity, iLoyalty, bThreat)
+				if iChance > 0:
+						lLines.append(CyTranslator().changeTextColor(CyTranslator().getText("TXT_KEY_LOYALTY_CIVILWAR_CHANCE", (iChance,)), gc.getInfoTypeForString("COLOR_RED")))
+		if not bThreat:
+				iStrongest = -1
+		return iLoyalty, iStrongest, bCanEnter, lLines
+
+
+# PAE 7.23 Gebaeude mit +1 Loyalitaet
+LLoyaltyBuildings = [
+		"BUILDING_COURTHOUSE", "BUILDING_COURTHOUSE_GREEK", "BUILDING_JURTE",
+		"BUILDING_COURTHOUSE_CHRISTEN", "BUILDING_COURTHOUSE_JUDEN", "BUILDING_COURTHOUSE_ISLAM",
+		"BUILDING_VERSAMMLUNG", "BUILDING_VERSAMMLUNG_GREEK", "BUILDING_VERSAMMLUNG_SPARTA", "BUILDING_VERSAMMLUNG_MESO",
+		"BUILDING_VERSAMMLUNG_ROME", "BUILDING_THING", "BUILDING_VERSAMMLUNG_ARABIA",
+		"BUILDING_ROMAN_FORUM", "BUILDING_AGORA", "BUILDING_THEATER", "BUILDING_GREEK_ODEON",
+		"BUILDING_SIEGESSTELE", "BUILDING_SIEGESTEMPEL", "BUILDING_SIEGESSTATUE", "BUILDING_SIEGESSAEULE", "BUILDING_TRIUMPH",
+		"BUILDING_PUBLIC_EXECUTION"
+]
+
+
+def getLoyaltyCivilWarChance(pCity, iLoyalty, bThreat):
+		# PAE 7.23 Buergerkrieg unter 50 Prozent: je Prozent darunter 2, max 50, nur ohne Feind vor der Stadt und ohne laufenden Buergerkrieg
+		if bThreat or iLoyalty >= 50:
+				return 0
 		if pCity.getOwner() == gc.getBARBARIAN_PLAYER():
+				return 0
+		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
+				return 0
+		# PAE 7.23 Garnison haelt die Stadt: so viele Einheiten wie Einwohner, Hauptstadt und Provinzpalast doppelt,
+		# gleiche Bedingung wie das Ende in doCheckCivilWar (Fortriu brach 20 mal aus und endete jedes Mal sofort)
+		if isCivilWarHeldByGarrison(pCity):
+				return 0
+		return min(50, (50 - iLoyalty) * 2)
+
+
+def isCivilWarHeldByGarrison(pCity):
+		# PAE 7.23 zaehlt wie doCivilWarHarmUnits, ohne Schaden
+		iPlayer = pCity.getOwner()
+		pPlot = pCity.plot()
+		iUnits = 0
+		for i in range(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.getOwner() == iPlayer and pUnit.isMilitaryHappiness():
+						iUnits += 1
+		if pCity.isCapital() or pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_PROVINZPALAST")):
+				iUnits *= 2
+		return iUnits > 0 and pCity.getPopulation() <= iUnits
+
+
+def getCityCivilWarChance(pCity):
+		# PAE 7.23 fuer Anzeige und Rundenwurf
+		iLoyalty, iStrongest, bCanEnter, lLines = getLoyalty(pCity)
+		return iLoyalty, getLoyaltyCivilWarChance(pCity, iLoyalty, iStrongest != -1)
+
+
+def doLoyaltyCivilWarCheck(iPlayer):
+		# PAE 7.23 zu Rundenbeginn des Besitzers nach der Kapitulation
+		pPlayer = gc.getPlayer(iPlayer)
+		lCities = []
+		(loopCity, pIter) = pPlayer.firstCity(False)
+		while loopCity:
+				if not loopCity.isNone():
+						lCities.append(loopCity.getID())
+				(loopCity, pIter) = pPlayer.nextCity(pIter, False)
+		for iCity in lCities:
+				pCity = pPlayer.getCity(iCity)
+				if pCity is None or pCity.isNone():
+						continue
+				iLoyalty, iChance = getCityCivilWarChance(pCity)
+				if iChance > 0:
+						doStartCivilWar(pCity, iChance, "Loyalitaet %d, Chance %d" % (iLoyalty, iChance))
+
+
+def isRenegadeRazeAllowed():
+		# PAE 7.23 Option keine Staedte schleifen: Ueberlaufen und Kapitulation gelten, nur ohne Schleifen-Button
+		return not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_CITY_RAZING)
+
+
+def getLoyaltyRenegadeChance(iLoyalty):
+		# Ueberlaufen und Kapitulation: erst unter 50 Prozent, geviertelt, hoechstens 12
+		if iLoyalty >= 50:
+				return 0
+		return (50 - iLoyalty) / 4
+
+
+def isLastCity(pCity):
+		# PAE 7.23 die letzte Stadt eines Volkes laeuft nicht ueber und kapituliert nicht
+		return pCity.getOwner() != gc.getBARBARIAN_PLAYER() and gc.getPlayer(pCity.getOwner()).getNumCities() <= 1
+
+
+def getCityRenegadeChance(pCity, iLoyalty):
+		if isLastCity(pCity):
+				return 0
+		return getLoyaltyRenegadeChance(iLoyalty)
+
+
+def getLoyaltyLog(pCity):
+		# PAE 7.23 alle Einzelwerte ungleich 0 fuer das KI-Log
+		lLog = ["Start 50"]
+		getLoyalty(pCity, False, lLog)
+		return ", ".join(lLog)
+
+
+def getLoyaltyHelp(pCity):
+		# Mouseover des Loyalitaetsbalkens
+		return u"\n".join(getLoyalty(pCity, True)[3])
+
+
+def doCityChangesOwner(pCity, iNewOwner, LoserUnit, szAILog):
+		# PAE 7.23 gemeinsame Folgen von Ueberlaufen und Kapitulation: Gold, Stadtwechsel, Popup
+		iOldOwner = pCity.getOwner()
+		pOldPlayer = gc.getPlayer(iOldOwner)
+		pNewPlayer = gc.getPlayer(iNewOwner)
+		iX = pCity.getX()
+		iY = pCity.getY()
+		bCapitulation = LoserUnit is None
+		szCity = pCity.getName()
+		szLoyaltyLog = getLoyaltyLog(pCity)
+
+		# Goldvergabe
+		if pOldPlayer.getNumCities() > 0:
+				iGold = int(pOldPlayer.getGold() / pOldPlayer.getNumCities())
+				pOldPlayer.changeGold(-iGold)
+				pNewPlayer.changeGold(iGold)
+				if pNewPlayer.isHuman():
+						CyInterface().addMessage(iNewOwner, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_GOLD_1", ("", iGold)), None, 2, None, ColorTypes(8), 0, 0, False, False)
+				if pOldPlayer.isHuman():
+						CyInterface().addMessage(iOldOwner, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_GOLD_2", ("", iGold)), None, 2, None, ColorTypes(7), 0, 0, False, False)
+
+		szCiv = gc.getCivilizationInfo(pOldPlayer.getCivilizationType()).getType().replace("CIVILIZATION_", "")
+		gc.getGame().logAIDecision(1, "%s/P%d %s: %s geht an P%d | %s" % (szCiv, iOldOwner, szAILog, szCity.encode("latin-1", "replace"), iNewOwner, szLoyaltyLog))
+
+		doRenegadeCity(pCity, iNewOwner, LoserUnit)
+
+		pAcquiredCity = CyMap().plot(iX, iY).getPlotCity()
+		if pAcquiredCity is None or pAcquiredCity.isNone():
+				return
+
+		if pNewPlayer.isHuman():
+				if iNewOwner == gc.getGame().getActivePlayer():
+						CyAudioGame().Play2DSound('AS2D_REVOLTSTART')
+				# Textvarianten vorher ziehen, damit Erkunden das gleiche Popup lokal neu zeigen kann; Meldung 0 = Kapitulation
+				iRandText = 1 + CvUtil.myRandom(5, "TXT_KEY_MESSAGE_CITY_RENEGADE_1_")
+				if bCapitulation:
+						iRandText = 0
+				iRandKeep = 1 + CvUtil.myRandom(5, "TXT_KEY_POPUP_RENEGADE_CITY_KEEP_")
+				iRandRaze = 1 + CvUtil.myRandom(5, "TXT_KEY_POPUP_RENEGADE_CITY_RAZE_")
+				showRenegadeCityPopup(pAcquiredCity.getOwner(), pAcquiredCity.getID(), iOldOwner, iRandText * 100 + iRandKeep * 10 + iRandRaze)
+		elif not pNewPlayer.isBarbarian():
+				# 7.23 KI entscheidet erst in ihrer naechsten Runde ueber das Schleifen, hier kann der Kampf um die Stadt noch laufen
+				CvUtil.addScriptData(pAcquiredCity, "rz", 1)
+
+		if pOldPlayer.isHuman():
+				if iOldOwner == gc.getGame().getActivePlayer():
+						CyAudioGame().Play2DSound('AS2D_REVOLTSTART')
+				popupInfo = CyPopupInfo()
+				popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
+				if bCapitulation:
+						popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_CITY_CAPITULATION_2", (pAcquiredCity.getName(), )))
+				else:
+						iRand = 1 + CvUtil.myRandom(5, "TXT_KEY_MESSAGE_CITY_RENEGADE_2_")
+						popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_CITY_RENEGADE_2_"+str(iRand), (pAcquiredCity.getName(), )))
+				popupInfo.addPopup(iOldOwner)
+
+
+# 7.23 uebergelaufene Stadt schleifen: ganze POP als Sklaven, Beutegold wie beim Versklaven, fuer Popup und KI
+def doRazeRenegadeCity(pCity, pPlayer):
+		iNewPop, iBeute, iSlaves = getRenegadeLoot(pCity.getPopulation())
+		for _ in range(iBeute):
+				CvUtil.spawnUnit(gc.getInfoTypeForString("UNIT_GOLDKARREN"), pCity.plot(), pPlayer)
+		for _ in range(iSlaves):
+				CvUtil.spawnUnit(gc.getInfoTypeForString("UNIT_SLAVE"), pCity.plot(), pPlayer)
+		pPlayer.disband(pCity)
+
+
+# 7.23 KI: zuletzt uebergelaufene Staedte mit schlechter Lage schleifen, wenn daneben ein deutlich besserer Platz liegt
+def doRazeBadSiteCheck(iPlayer):
+		pPlayer = gc.getPlayer(iPlayer)
+		if pPlayer.isHuman() or pPlayer.isBarbarian():
+				return
+		lCities = []
+		(loopCity, pIter) = pPlayer.firstCity(False)
+		while loopCity:
+				if not loopCity.isNone() and CvUtil.getScriptData(loopCity, ["rz"], 0):
+						lCities.append(loopCity.getID())
+				(loopCity, pIter) = pPlayer.nextCity(pIter, False)
+		for iCity in lCities:
+				pCity = pPlayer.getCity(iCity)
+				if pCity is None or pCity.isNone():
+						continue
+				CvUtil.removeScriptData(pCity, "rz")
+				if pPlayer.AI_isRazeForBetterSite(pCity):
+						doRazeRenegadeCity(pCity, pPlayer)
+
+
+def doCapitulationCheck(iPlayer):
+		# PAE 7.23 Kapitulation: zu Rundenbeginn des Besitzers, Feind vor der Stadt und Loyalitaet unter 50
+		pPlayer = gc.getPlayer(iPlayer)
+		lCities = []
+		(loopCity, pIter) = pPlayer.firstCity(False)
+		while loopCity:
+				if not loopCity.isNone():
+						lCities.append(loopCity.getID())
+				(loopCity, pIter) = pPlayer.nextCity(pIter, False)
+		for iCity in lCities:
+				pCity = pPlayer.getCity(iCity)
+				if pCity is None or pCity.isNone():
+						continue
+				iLoyalty, iStrongest, bCanEnter, lLines = getLoyalty(pCity)
+				if iStrongest == -1 or not bCanEnter:
+						continue
+				iChance = getCityRenegadeChance(pCity, iLoyalty)
+				if iChance <= 0:
+						continue
+				if CvUtil.myRandom(100, "City capitulation") < iChance:
+						doCityChangesOwner(pCity, iStrongest, None, "KAPITULATION Loyalitaet %d Chance %d" % (iLoyalty, iChance))
+
+
+def doRenegadeOnCombatResult(pLoser, pCity, iWinnerPlayer):
+		# PAE 7.23 Ueberlaufen nach Loyalitaet: unter 50 Prozent Chance (50 - Loyalitaet) / 4 je gefallenem Verteidiger
+		# gilt fuer alle Staedte, auch Hauptstadt, Barbaren und Protective (dort nur Pluspunkt), nicht fuer die letzte Stadt eines Volkes
+		iLoyalty, iStrongest, bCanEnter, lLines = getLoyalty(pCity)
+		iChance = getCityRenegadeChance(pCity, iLoyalty)
+		if iChance <= 0:
 				return False
-
-		# ab PAE V: soll nur mehr Staedte betreffen
-		iBuilding = gc.getInfoTypeForString("BUILDING_STADT")
-		if pCity.isHasBuilding(iBuilding):
-				iLoserPlayer = pLoser.getOwner()
-				pLoserPlayer = gc.getPlayer(iLoserPlayer)
-				pWinnerPlayer = gc.getPlayer(iWinnerPlayer)
-				pLoserPlot = pLoser.plot()
-				# ab PAE V: ab Tech Enslavement / Sklaverei (removed)
-				#iTech = gc.getInfoTypeForString("TECH_ENSLAVEMENT")
-				iTeam = gc.getPlayer(pCity.getOwner()).getTeam()
-				pTeam = gc.getTeam(iTeam)
-				# if pTeam.isHasTech(iTech):
-
-				# Anz Einheiten im Umkreis von 1 Feld, mit denen man im Krieg ist (military units)
-				iUnitAnzahl = 0
-				iX = pLoserPlot.getX()
-				iY = pLoserPlot.getY()
-				for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
-						loopPlot = plotDirection(iX, iY, DirectionTypes(iI))
-						if loopPlot is not None and not loopPlot.isNone():
-								iRange = loopPlot.getNumUnits()
-								for iUnit in range(iRange):
-										pLoopUnit = loopPlot.getUnit(iUnit)
-										if pLoopUnit.isMilitaryHappiness():
-												if pTeam.isAtWar(gc.getPlayer(pLoopUnit.getOwner()).getTeam()):
-														iUnitAnzahl += 1
-
-				# Anz Einheiten in der Stadt (military units)
-				iPromoLoyal = gc.getInfoTypeForString("PROMOTION_LOYALITAT")
-				iUnitCity = 0
-				iChanceUnits = 0
-				iRange = pLoserPlot.getNumUnits()
-				for iUnit in range(iRange):
-						pLoopUnit = pLoserPlot.getUnit(iUnit)
-						if pLoopUnit.canFight():
-								iUnitCity += 1
-								# loyal units ?
-								if pLoopUnit.isHasPromotion(iPromoLoyal):
-										iChanceUnits += 3
-								else:
-										iChanceUnits += 1
-
-				bCityRenegade = False
-				if iUnitCity > 1 and iUnitCity * 4 < iUnitAnzahl and pCity.getPopulation() > 1:
-						# Per defense point +1%
-						iChanceDefense = pCity.getNaturalDefense() + pCity.getTotalDefense(0) - pCity.getDefenseDamage()
-						# Per happy smile +5%
-						iChanceHappiness = (pCity.happyLevel() - pCity.unhappyLevel(0)) * 2
-						# Wonders: 1st +20%, 2nd +16%, 3rd +12%, 8, 4, 0
-						iNumNWs = pCity.getNumNationalWonders()
-						if iNumNWs < 6:
-								iChanceNWs = iNumNWs * (11 - iNumNWs) * 2
-						else:
-								iChanceNWs = 60
-						iNumWWs = pCity.getNumWorldWonders()
-						if iNumWWs < 6:
-								iChanceWWs = iNumWWs * (11 - iNumWWs) * 2
-						else:
-								iChanceWWs = 60
-						# City population +5% each pop
-						iChancePop = pCity.getPopulation() * 2
-						# City connected with capital?
-						if not pCity.isConnectedToCapital(pCity.getOwner()):
-								iChancePop -= 10
-						else:
-								iChancePop += 10
-						# bei negativ Nahrung - !
-						iChancePop += pCity.foodDifference(1) * 5
-						# Abstand zur Hauptstadt
-						pCapitalCity = pLoserPlayer.getCapitalCity()
-						if not pCapitalCity.isNone() and pCapitalCity is not None:
-								iDistance = plotDistance(pCapitalCity.getX(), pCapitalCity.getY(), pCity.getX(), pCity.getY())
-						else:
-								iDistance = 50
-						# Total
-						iChanceTotal = iChanceUnits + iChanceDefense + iChanceHappiness + iChanceNWs + iChanceWWs + iChancePop - iUnitAnzahl - iDistance
-
-						if iChanceTotal < 100:
-								iChanceTotal = 100 - iChanceTotal
-								iRand = CvUtil.myRandom(100, "City renegades")
-								if iRand < iChanceTotal:
-										bCityRenegade = True
-						else:
-								# don't feel too safe
-								iChanceTotal = 1
-						iChanceTotal = int(iChanceTotal)
-
-						# Meldung an den Spieler
-						if not bCityRenegade and pWinnerPlayer.isHuman():
-								CyInterface().addMessage(iWinnerPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_RENEGADE_CHANCE", (pCity.getName(), iChanceTotal)), None, 2, None, ColorTypes(14), 0, 0, False, False)
-
-				# ***TEST***
-				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("hier 1",1)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-				# bCityRenegade = True # fuer testzwecke
-
-				if bCityRenegade:
-						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, u"Renegade city: "+str(pCity.getOwner()), None, 2, None, ColorTypes(10), 0, 0, False, False)
-						# Goldvergabe
-						if pLoserPlayer.getNumCities() > 0:
-								iGold = int(pLoserPlayer.getGold() / pLoserPlayer.getNumCities())
-								pLoserPlayer.changeGold(-iGold)
-								pWinnerPlayer.changeGold(iGold)
-								if pWinnerPlayer.isHuman():
-										CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_GOLD_1", ("", iGold)), None, 2, None, ColorTypes(8), 0, 0, False, False)
-								if pLoserPlayer.isHuman():
-										CyInterface().addMessage(iLoserPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_GOLD_2", ("", iGold)), None, 2, None, ColorTypes(7), 0, 0, False, False)
-						# City renegades
-						doRenegadeCity(pCity, iWinnerPlayer, pLoser)
-
-						# refresh the variable
-						pAcquiredCity = pLoserPlot.getPlotCity()
-						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, u"Acquired city: "+str(pAcquiredCity.getOwner()), None, 2, None, ColorTypes(10), 0, 0, False, False)
-
-						# Message
-						if pWinnerPlayer.isHuman():
-								if iWinnerPlayer == gc.getGame().getActivePlayer():
-										CyAudioGame().Play2DSound('AS2D_REVOLTSTART')
-								popupInfo = CyPopupInfo()
-								popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
-								iRand = 1 + CvUtil.myRandom(5, "TXT_KEY_MESSAGE_CITY_RENEGADE_1_")
-								popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_CITY_RENEGADE_1_"+str(iRand), (pAcquiredCity.getName(), )))
-
-								popupInfo.setData1(pAcquiredCity.getOwner())
-								popupInfo.setData2(pAcquiredCity.getID())
-								popupInfo.setData3(iLoserPlayer)
-								popupInfo.setOnClickedPythonCallback("popupRenegadeCity")  # EntryPoints/CvScreenInterface und CvGameUtils / 706
-								# Button 0: Keep
-								iRand = 1 + CvUtil.myRandom(5, "TXT_KEY_POPUP_RENEGADE_CITY_KEEP_")
-								popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_KEEP_"+str(iRand), ()),
-											",Art/Interface/Buttons/Actions/FoundCity.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,1,4")
-								# Button 1: Enslave
-								popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_ENSLAVE_1", ()),
-											",Art/Interface/Buttons/Civics/Slavery.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,2")
-								# Button 2: Raze
-								iRand = 1 + CvUtil.myRandom(5, "TXT_KEY_POPUP_RENEGADE_CITY_RAZE_")
-								popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_RAZE_"+str(iRand), ()),
-											",Art/Interface/Buttons/Builds/BuildCityRuins.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,9")
-								popupInfo.addPopup(iWinnerPlayer)
-
-						if pLoserPlayer.isHuman():
-								if iLoserPlayer == gc.getGame().getActivePlayer():
-										CyAudioGame().Play2DSound('AS2D_REVOLTSTART')
-								popupInfo = CyPopupInfo()
-								popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
-								iRand = 1 + CvUtil.myRandom(5, "TXT_KEY_MESSAGE_CITY_RENEGADE_2_")
-								popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_CITY_RENEGADE_2_"+str(iRand), (pAcquiredCity.getName(), )))
-								popupInfo.addPopup(iLoserPlayer)
-
-						return True
+		if CvUtil.myRandom(100, "City renegades") < iChance:
+				doCityChangesOwner(pCity, iWinnerPlayer, pLoser, "UEBERLAUFEN Loyalitaet %d Chance %d" % (iLoyalty, iChance))
+				return True
+		# Meldung an den Spieler
+		if gc.getPlayer(iWinnerPlayer).isHuman():
+				CyInterface().addMessage(iWinnerPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_RENEGADE_CHANCE", (pCity.getName(), iChance)), None, 2, None, ColorTypes(14), 0, 0, False, False)
 		return False
+
+
+# 7.23 Beute bei uebergelaufener Stadt: neue POP, Versklaven = verlorene POP als Sklaven und Beutegold, Schleifen = ganze POP als Sklaven und gleiches Beutegold
+def getRenegadeLoot(iPop):
+		if iPop > 2:
+				iNewPop = int(iPop / 2)
+		else:
+				iNewPop = 1
+		if iNewPop > iPop:
+				iNewPop = iPop
+		iEnslave = iPop - iNewPop
+		iRaze = iPop
+		return iNewPop, iEnslave, iRaze
+
+
+# 7.23 Popup fuer die uebergelaufene Stadt, iFlags = Textvarianten Meldung*100 + Behalten*10 + Schleifen
+def showRenegadeCityPopup(iWinnerPlayer, iCityID, iLoserPlayer, iFlags):
+		pCity = gc.getPlayer(iWinnerPlayer).getCity(iCityID)
+		if pCity is None or pCity.isNone():
+				return
+		iRandText = iFlags / 100
+		iRandKeep = (iFlags / 10) % 10
+		iRandRaze = iFlags % 10
+		iPop = pCity.getPopulation()
+		iNewPop, iEnslave, iRaze = getRenegadeLoot(iPop)
+		popupInfo = CyPopupInfo()
+		popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
+		# PAE 7.23 Meldung 0 = Kapitulation
+		if iRandText == 0:
+				popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_CITY_CAPITULATION_1", (pCity.getName(), )))
+		else:
+				popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_CITY_RENEGADE_1_"+str(iRandText), (pCity.getName(), )))
+		popupInfo.setData1(iWinnerPlayer)
+		popupInfo.setData2(iCityID)
+		popupInfo.setData3(iLoserPlayer)
+		popupInfo.setFlags(iFlags)
+		popupInfo.setOnClickedPythonCallback("popupRenegadeCity")  # EntryPoints/CvScreenInterface und CvGameUtils / 706
+		# Button 0: Keep
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_KEEP_"+str(iRandKeep), ()) + u" " + CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_KEEP_INFO", ()),
+					",Art/Interface/Buttons/Actions/FoundCity.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,1,4")
+		# Button 1: Enslave
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_ENSLAVE_1", ()) + u" " + CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_ENSLAVE_INFO", (iPop, iNewPop, iEnslave)),
+					",Art/Interface/Buttons/Civics/Slavery.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,2")
+		# Button 2: Raze, PAE 7.23 nicht mit GAMEOPTION_NO_CITY_RAZING (dann ist Stadteinsicht Button 2)
+		if isRenegadeRazeAllowed():
+				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_RAZE_"+str(iRandRaze), ()) + u" " + CyTranslator().getText("TXT_KEY_POPUP_RENEGADE_CITY_RAZE_INFO", (iRaze, iEnslave)),
+					",Art/Interface/Buttons/Builds/BuildCityRuins.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,8,9")
+		# Button 3: Stadt erst ansehen, nur lokal
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_CITY_WARNING_ANSWER3", ()), "Art/Interface/Buttons/Actions/Explore.dds")
+		popupInfo.addPopup(iWinnerPlayer)
 
 
 # ueberlaufende Stadt / City renegade
@@ -2157,6 +2695,11 @@ def doUnitSupply(pCity, iPlayer):
 
 		if iMaintainUnits <= 0:
 				return
+		iMaintainUnitsAll = iMaintainUnits
+		# PAE 7.23 Barbaren nur im ausfuehrlichen Log
+		iLogLevel = 1
+		if pPlayer.isBarbarian():
+				iLogLevel = 2
 
 		# ***TEST***
 		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("YieldRate " + pCity.getName(),pCity.getYieldRate(0))), None, 2, None, ColorTypes(10), 0, 0, False, False)
@@ -2211,9 +2754,13 @@ def doUnitSupply(pCity, iPlayer):
 				# 20%: -1 Pop wenn Pop > 3, 10% wenn Pop <= 3
 				# 10%: FEATURE_SEUCHE
 				iRand = CvUtil.myRandom(10, "seuche")
+				# PAE 7.23 fuer das KI-Log
+				iFoodBefore = pCity.getFood()
+				szCityEffect = "keine, Nahrungslager %d" % iFoodBefore
 				# - 1 Pop
 				if iRand < 2 and popCity > 3 or iRand < 1:
 						if pCity.getPopulation() > 1: pCity.changePopulation(-1)
+						szCityEffect = "1 Einwohner weniger"
 						# bCheckCityState = True
 						if pPlayer.isHuman():
 								CyInterface().addMessage(pCity.getOwner(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_UNITS_STARVATION_2", (pCity.getName(), (pCity.getYieldRate(
@@ -2221,14 +2768,17 @@ def doUnitSupply(pCity, iPlayer):
 				# Seuche
 				elif iRand == 2:
 						pCityPlot.setFeatureType(gc.getInfoTypeForString("FEATURE_SEUCHE"), 1)
+						szCityEffect = "Seuche"
 						if pPlayer.isHuman():
 								CyInterface().addMessage(pCity.getOwner(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_UNITS_STARVATION_3", (pCity.getName(), (pCity.getYieldRate(
 										0) * iFactor - iCityUnits)*(-1))), None, 2, "Art/Interface/Buttons/General/button_alert_new.dds", ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
 				# less food
 				elif pCity.getFood() > 10:
 						# Warnung und -20% Food Storage
-						iFoodStoreChange = pCity.getFood() / 100 * 20
+						# PAE 7.23 vorher getFood() / 100 * 20, das war bei weniger als 100 Nahrung immer 0
+						iFoodStoreChange = pCity.getFood() * 20 / 100
 						pCity.changeFood(-iFoodStoreChange)
+						szCityEffect = "Nahrungslager %d minus %d" % (iFoodBefore, iFoodStoreChange)
 						if pPlayer.isHuman():
 								CyInterface().addMessage(pCity.getOwner(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_UNITS_STARVATION_1", (pCity.getName(), (pCity.getYieldRate(
 										0) * iFactor - iCityUnits)*(-1))), None, 2, "Art/Interface/Buttons/General/button_alert_new.dds", ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
@@ -2237,6 +2787,10 @@ def doUnitSupply(pCity, iPlayer):
 				# Betrifft Einheiten
 				bCanJumpOutFromCity = canJumpOutFromCity(pCity)
 				iJumpedOut = 0
+				iHarm30 = 0
+				iSetOut = 0
+				iSet90 = 0
+				iBonusOut = 0
 				iMax = min(iMaintainUnits, len(lUnitsAll))
 				lUnits = lUnitsAll
 				for iI in range(iMax):
@@ -2247,6 +2801,7 @@ def doUnitSupply(pCity, iPlayer):
 						iDamage = pUnit.getDamage()
 						if iDamage < 70:
 								pUnit.changeDamage(30, False)
+								iHarm30 += 1
 								if gc.getPlayer(pUnit.getOwner()).isHuman():
 										CyInterface().addMessage(pUnit.getOwner(), True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_NOSUPPLY_CITY",
 										(pCity.getName(), pUnit.getName(), 30)), None, 2, None, ColorTypes(12), pUnit.getX(), pUnit.getY(), True, True)
@@ -2256,11 +2811,13 @@ def doUnitSupply(pCity, iPlayer):
 										pUnit.setDamage(85, pUnit.getOwner())
 								if bCanJumpOutFromCity:
 										pUnit.jumpToNearestValidPlot()
+										iSetOut += 1
 										if gc.getPlayer(pUnit.getOwner()).isHuman():
 												CyInterface().addMessage(pUnit.getOwner(), True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_UNITS_STARVATION_4",
 												(pCity.getName(), pUnit.getName())), None, 2, pUnit.getButton(), ColorTypes(12), pUnit.getX(), pUnit.getY(), True, True)
 								else:
 										pUnit.setDamage(90, pUnit.getOwner())
+										iSet90 += 1
 
 				# Wenn die Stadt durch Buildings stark heilt
 				if iJumpedOut == 0 and bCanJumpOutFromCity:
@@ -2275,9 +2832,21 @@ def doUnitSupply(pCity, iPlayer):
 										pUnit = lUnits[iRand]
 										lUnits.remove(pUnit)
 										pUnit.jumpToNearestValidPlot()
+										iBonusOut += 1
 										if pPlayer.isHuman():
 												CyInterface().addMessage(pCity.getOwner(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_UNITS_STARVATION_4",
 												(pCity.getName(), pUnit.getName())), "AS2D_STRIKE", 2, pUnit.getButton(), ColorTypes(7), pUnit.getX(), pUnit.getY(), True, True)
+
+				# PAE 7.23 KI-Log: was die Versorgung angerichtet hat
+				if not pPlayer.isHuman():
+						szCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType().replace("CIVILIZATION_", "")
+						if bCanJumpOutFromCity:
+								szOut = "frei"
+						else:
+								szOut = "versperrt, Feinde rundum"
+						gc.getGame().logAIDecision(iLogLevel, "%s/P%d VERSORGUNG %s (Python): %d von %d Einheiten, Stadt: %s, Einheiten: %d mit 30 Schaden, %d schwer verletzt hinaus, %d bleiben auf 90 Schaden, %d zusaetzlich hinaus, Weg hinaus %s" % (
+								szCiv, iPlayer, pCity.getName().encode("latin-1", "replace"), iCityUnits, iCityUnits - iMaintainUnitsAll, szCityEffect, iHarm30, iSetOut, iSet90, iBonusOut, szOut))
+
 
 
 def canJumpOutFromCity(pCity):
@@ -3063,7 +3632,7 @@ def doEmigrantSpawn(pCity):
 						bRevoltDangerWarning = True
 						text = CyTranslator().getText("TXT_KEY_MESSAGE_CITY_EMIGRANTS_4_WARNING", (pCity.getName(),))
 		elif pPlayer.getCommercePercent(0) > iTaxesLimit:
-				iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5)
+				iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 10) # 7.23 je 10 Prozent ein Zufriedener, vorher 5
 				# Pro Happy Citizen 5% Nachlass
 				iChance = iChance - pCity.happyLevel() + pCity.unhappyLevel(0)
 				bRevoltDanger = iChance > 0
@@ -3429,12 +3998,12 @@ def getCityFireProtection(pCity):
 		#	pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_LEVEE2"))
 		#	):
 		#	iChance = 5
-		# Zisterne: 50% Schutz +/- 10% je nach Pop
+		# Zisterne: 7.23 mindestens 50 Prozent, kleine Staedte mehr
 		elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_ZISTERNE")):
-			iChance += 11 - iCityPop
-		# Brunnen: 50% Schutz +/- 10% je nach Pop
+			iChance = max(5, 12 - iCityPop)
+		# Brunnen: 7.23 fest 50 Prozent
 		elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_BRUNNEN")):
-			iChance += 8 - iCityPop
+			iChance = 5
 		return iChance
 
 
@@ -3473,8 +4042,8 @@ def getCityFireBuildings(pCity):
 		return [
 				(gc.getInfoTypeForString("BUILDING_FEUERWEHR"), 90, False),
 				(gc.getInfoTypeForString("BUILDING_AQUEDUCT"), 80, False),
-				(gc.getInfoTypeForString("BUILDING_ZISTERNE"), max(0, min(100, (11 - iCityPop) * 10)), True),
-				(gc.getInfoTypeForString("BUILDING_BRUNNEN"), max(0, min(100, (8 - iCityPop) * 10)), True)
+				(gc.getInfoTypeForString("BUILDING_ZISTERNE"), max(50, min(100, (12 - iCityPop) * 10)), True),
+				(gc.getInfoTypeForString("BUILDING_BRUNNEN"), 50, False)
 		]
 
 
@@ -3540,11 +4109,15 @@ def getRevoltStatus(pCity, bFire=True):
 
 		bRevoltWarning = False
 		szBuffer = ""
+		iCivilWarChance = getCityCivilWarChance(pCity)[1]
 
 		if pCity.isDisorder():
 				szBuffer = localText.getText("TXT_KEY_ANGER_RESISTANCE", ()).upper()
 		elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
 				szBuffer = localText.getText("TXT_KEY_CONCEPT_CIVIL_WAR", ()).upper()
+		# PAE 7.23 Buergerkriegsgefahr bei Loyalitaet unter 50
+		elif iCivilWarChance > 0:
+				szBuffer = localText.getText("TXT_KEY_MAIN_REVOLT_LOYALTY", (CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), iCivilWarChance))
 		elif pCity.goodHealth() < pCity.badHealth(0) and iCityPop > 4:
 				if iCityPop > 8:
 						szBuffer = localText.getText("TXT_KEY_MAIN_UNHEALTHY_PEST", (CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), ()))
@@ -3597,7 +4170,7 @@ def getRevoltStatus(pCity, bFire=True):
 
 				# Hohe Steuern
 				if szBuffer == "" and pPlayer.getCommercePercent(0) > iTaxesLimit:
-						iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5)
+						iChance = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 10) # 7.23 je 10 Prozent ein Zufriedener, vorher 5
 						# Pro Happy Citizen 5% Nachlass
 						iChance = iChance - pCity.happyLevel() + pCity.unhappyLevel(0)
 						if iChance > 0:
@@ -3675,7 +4248,7 @@ def getEmigrationStatus(pCity):
 						szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_5", ("", 3))
 				else:
 						iTaxesLimit = getTaxesLimit(pPlayer)
-						iTax = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 5) - pCity.happyLevel() + pCity.unhappyLevel(0)
+						iTax = int((pPlayer.getCommercePercent(0) - iTaxesLimit) / 10) - pCity.happyLevel() + pCity.unhappyLevel(0)
 						if pPlayer.getCommercePercent(0) > iTaxesLimit and iTax > 0:
 								iChance = iTax
 								szBuffer = localText.getText("TXT_KEY_MAIN_EMIGRATE_DANGER_6", ("", iChance))
@@ -3755,6 +4328,19 @@ def doStadtbrand(pCity):
 				pCity.setNumRealBuilding(iBuilding, 0)
 		else:
 				CvUtil.changeBuildingHappyChange(pCity, iBuilding, +1)
+
+
+# 7.23: Stadtruinen werden als Baumaterial verbaut und verschwinden mit Chance 1 zu 20 je Runde
+def doCityRuinsDecay(pCity):
+		iBuilding = gc.getInfoTypeForString("BUILDING_CITY_RUINS")
+		if pCity.getNumRealBuilding(iBuilding) == 0:
+				return
+		if CvUtil.myRandom(20, "doCityRuinsDecay") == 0:
+				pCity.setNumRealBuilding(iBuilding, 0)
+				iPlayer = pCity.getOwner()
+				if gc.getPlayer(iPlayer).isHuman():
+						CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_CITY_RUINS_GONE", (pCity.getName(),)), None, 2,
+								gc.getBuildingInfo(iBuilding).getButton(), ColorTypes(8), pCity.getX(), pCity.getY(), True, True)
 
 
 def doRevoltShrink(pCity):
@@ -4213,7 +4799,8 @@ def doSettledSlavesAndReservists(pCity):
 
 		# Sklaven oder Gladiatoren: sobald das Christentum entdeckt wurde -> 2%
 		iReligion = gc.getInfoTypeForString("RELIGION_CHRISTIANITY")
-		if not bRevolt and PAE_Christen.canSpreadChristentumOverall():
+		# PAE 7.23: nur in Staedten mit Christentum
+		if not bRevolt and pCity.isHasReligion(iReligion) and PAE_Christen.canSpreadChristentumOverall():
 				if pPlayer.getStateReligion() != iReligion:
 
 						if pTeam.isHasTech(gc.getInfoTypeForString("TECH_HERESY")): 
@@ -4870,10 +5457,44 @@ def doCheckCityName(pCity):
 				Filename = "Cities_BarbaricumRiseOfGreece.txt"
 		elif sScenarioName == "EuropeMini":
 				Filename = "Cities_Europe_Mini.txt"
+		elif sScenarioName == "EuropeLargeCities" and CyMap().getGridWidth() == 90:
+				# PAE 7.23: Hellenic ist eine andere Karte als Europe Large
+				Filename = "Cities_Europe_Large_Hellenic.txt"
 		elif sScenarioName == "EuropeLarge" or sScenarioName == "EuropeLargeCities" or sScenarioName == "SchmelzEuro":
 				Filename = "Cities_Europe_Large.txt"
 		elif sScenarioName == "CivIIIRiseOfRome":
 				Filename = "Cities_CivIIIRiseOfRome.txt"
+		# PAE 7.23: weitere Europa- und Eurasia-Karten
+		elif sScenarioName == "EuropeSmall" or sScenarioName == "SmalNoddern":
+				Filename = "Cities_Europe_Small.txt"
+		elif sScenarioName == "Eurasia":
+				Filename = "Cities_Eurasia_I.txt"
+		elif sScenarioName == "EuropeStandard":
+				Filename = "Cities_Europe_Standard.txt"
+		elif sScenarioName == "EuropeMedium":
+				Filename = "Cities_Europe_Medium.txt"
+		elif sScenarioName == "MITTELMEER4000BC":
+				# St 17 und M 18 CIVs+Barbs teilen sich die Kennung
+				if CyMap().getGridWidth() == 64:
+						Filename = "Cities_Europe_Standard.txt"
+				elif CyMap().getGridWidth() == 84:
+						Filename = "Cities_Europe_Medium.txt"
+		elif sScenarioName == "EuropeXL" or sScenarioName == "600BC":
+				Filename = "Cities_Europe_XL.txt"
+		elif sScenarioName == "EurasiaXL":
+				Filename = "Cities_Eurasia_XL.txt"
+		elif sScenarioName == "EurasiaXXXLCivs":
+				Filename = "Cities_Eurasia_XXXL.txt"
+		elif sScenarioName == "" and CyMap().getMapScriptName().lower().find("wbsave") != -1:
+				# Eurasia-Karten ohne Kennung im Feld 0,0: nach Kartengroesse
+				iW = CyMap().getGridWidth()
+				iH = CyMap().getGridHeight()
+				if iW == 130 and iH == 70:
+						Filename = "Cities_Eurasia_XL.txt"
+				elif iW == 169 and iH == 91:
+						Filename = "Cities_Eurasia_XXL.txt"
+				elif iW == 205 and iH == 120:
+						Filename = "Cities_Eurasia_XXXL.txt"
 
 		if Filename != "":
 				# init
@@ -4987,6 +5608,11 @@ def doCheckCivilWar(pCity):
 				return False
 		if not pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
 				return False
+		# PAE 7.23: Barbaren haben keinen Buergerkrieg, Rest aus der Zeit vor der Uebernahme entfernen
+		if pCity.getOwner() == gc.getBARBARIAN_PLAYER():
+				logCivilWar(pCity, 1, "beendet, Grund: Stadt gehoert den Barbaren")
+				pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR"), 0)
+				return True
 		# check General oder Rhetoriker
 		if doCityCheckRevoltEnd(pCity):
 				return True
@@ -5018,6 +5644,10 @@ def doCheckCivilWar(pCity):
 		if iPop <= iMilitaryUnits + iUnitsExtraCalc or iChance < 5 or not bHuman and iChance < 20:
 				# ***TEST***
 				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("End Civil War",0)), None, 2, None, ColorTypes(10), 0, 0, False, False)
+				if iPop <= iMilitaryUnits + iUnitsExtraCalc:
+						logCivilWar(pCity, 1, "beendet, Grund: genug Einheiten gegen die Bevoelkerung")
+				else:
+						logCivilWar(pCity, 1, "beendet, Grund: Zufall")
 				pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR"), 0)
 				# Der Bürgerkrieg in %s wurde beendet.
 				if pPlayer.isHuman():
@@ -5043,6 +5673,7 @@ def doCheckCivilWar(pCity):
 				if iMilitaryUnits > 0 and iRand > iMilitaryUnits:
 						if iPop > 1:
 								pCity.changePopulation(-1)
+								logCivilWar(pCity, 2, "Einheiten siegen, 1 Einwohner weniger")
 						# Es wurden etliche Bürger in %s niedergemetzelt.
 						if pPlayer.isHuman():
 								CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_INFO_CIVIL_WAR_2", (pCity.getName(),)), None, 2,
@@ -5062,6 +5693,7 @@ def doCheckCivilWar(pCity):
 								# kill heavy injured unit
 								iRand = CvUtil.myRandom(len(lHarmedUnits), "iRandCityCivilWarUnitLost")
 
+								logCivilWar(pCity, 1, "Mob toetet %s" % gc.getUnitInfo(lHarmedUnits[iRand].getUnitType()).getType())
 								lHarmedUnits[iRand].kill(True, -1)
 								iMilitaryUnits -= 1
 
@@ -5083,6 +5715,7 @@ def doCheckCivilWar(pCity):
 
 				# Stadt wird barbarisch, wenn keine Einheiten mehr drin sind
 				if iMilitaryUnits <= 0:
+						logCivilWar(pCity, 1, "Stadt geht an die Barbaren, Grund: keine Einheiten mehr in der Stadt")
 						pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR"), 0)
 
 						# Negative Zufriedenheit auf Grund voriger Features komplett zurücksetzen
@@ -5107,8 +5740,11 @@ def doCheckCivilWar(pCity):
 						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("BarbarCity",1)), None, 2, None, ColorTypes(10), 0, 0, False, False)
 		return True
 
-def doStartCivilWar(pCity, iChance):
+def doStartCivilWar(pCity, iChance, szReason):
 		if pCity is None or pCity.isNone():
+				return
+		# PAE 7.23: nicht bei Barbaren, die Stadt ginge von Barbaren an Barbaren
+		if pCity.getOwner() == gc.getBARBARIAN_PLAYER():
 				return
 
 		if CvUtil.myRandom(100, "iRandStartCityCivilWar") < iChance:
@@ -5116,6 +5752,11 @@ def doStartCivilWar(pCity, iChance):
 				pPlayer = gc.getPlayer(iPlayer)
 				# ***TEST***
 				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Start Civil War",pCity.getPopulation())), None, 2, None, ColorTypes(10), 0, 0, False, False)
+				# PAE 7.23 KI-Log
+				if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
+						logCivilWar(pCity, 1, "flammt neu auf, Grund: %s" % szReason)
+				else:
+						logCivilWar(pCity, 1, "bricht aus, Grund: %s" % szReason)
 				pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR"), 1)
 				# Ein Bürgerkrieg ist in %s1 ausgebrochen!
 				if pPlayer.isHuman():
@@ -5123,7 +5764,8 @@ def doStartCivilWar(pCity, iChance):
 										gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")).getButton(), ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
 						popupInfo = CyPopupInfo()
 						popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
-						popupInfo.setText(CyTranslator().getText("TXT_KEY_INFO_CIVIL_WAR_5", (pCity.getName(),)))
+						# PAE 7.23: Popup mit Erklaerung, Kurzmeldung bleibt _5
+						popupInfo.setText(CyTranslator().getText("TXT_KEY_INFO_CIVIL_WAR_7", (pCity.getName(),)))
 						popupInfo.addPopup(iPlayer)
 
 				# Es gibt Städte, die haben Units > Pop. Das wäre sonst ohne Auswirkung.

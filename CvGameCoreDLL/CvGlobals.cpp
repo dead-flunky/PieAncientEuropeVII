@@ -163,6 +163,9 @@ m_bLFBUseSlidingScale(true),
 m_iLFBAdjustNumerator(1),
 m_iLFBAdjustDenominator(6),
 m_bLFBUseCombatOdds(true),
+m_iPAEAILog(0),
+m_iPAEBarbAttackers(0),
+m_iPAEBarbUnitPercent(0),
 m_iROUTE_FEATURE_GROWTH_MODIFIER(0),
 m_iFEATURE_GROWTH_MODIFIER(0),
 m_iMIN_CITY_RANGE(0),
@@ -2677,6 +2680,11 @@ void CvGlobals::cacheGlobals()
 	m_iLFBAdjustNumerator = getDefineINT("LFB_ADJUSTNUMERATOR");
 	m_iLFBAdjustDenominator = std::max(1, getDefineINT("LFB_ADJUSTDENOMINATOR"));
 	m_bLFBUseCombatOdds = (getDefineINT("LFB_USECOMBATODDS") != 0);
+
+	// 7.23 KI-Entscheidungsprotokoll
+	m_iPAEAILog = getDefineINT("PAE_AI_LOG");
+	m_iPAEBarbAttackers = getDefineINT("PAE_BARB_ATTACKERS_PER_CITY");
+	m_iPAEBarbUnitPercent = getDefineINT("PAE_BARB_UNIT_PERCENT");
 }
 
 int CvGlobals::getDefineINT( const char * szName ) const

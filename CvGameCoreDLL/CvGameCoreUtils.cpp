@@ -1479,6 +1479,27 @@ int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer
 
 	FAssert(iWorstCost != MAX_INT);
 
+	// 7.23 KI: Rundenende nicht in einer vollen eigenen Stadt, dort kostet die Versorgung 30 Prozent je Einheit und Einwohner
+	// Rom: Stapel 13 zog von T164 bis T218 alle 4 Runden durch die Stadt, heilte und blieb bei 3 Einwohnern
+	if (iWorstMovesLeft == 0 && !bPathDest && pToPlot->isCity() && pToPlot->getOwnerINLINE() == pSelectionGroup->getOwnerINLINE()
+		&& pSelectionGroup->AI_isControlled() && pSelectionGroup->plot() != pToPlot)
+	{
+		int iGroupMilitary = 0;
+		for (CLLNode<IDInfo>* pNode = pSelectionGroup->headUnitNode(); pNode != NULL; pNode = pSelectionGroup->nextUnitNode(pNode))
+		{
+			CvUnit* pGroupUnit = ::getUnit(pNode->m_data);
+			if (pGroupUnit != NULL && pGroupUnit->isMilitaryHappiness())
+			{
+				iGroupMilitary++;
+			}
+		}
+		CvCity* pSupplyCity = pToPlot->getPlotCity();
+		if (iGroupMilitary > 0 && PAECitySupplyCheckTurn(pSupplyCity) && PAECitySupplyUnits(pSupplyCity) + iGroupMilitary > PAECitySupplyLimit(pSupplyCity))
+		{
+			iWorstCost += PATH_MOVEMENT_WEIGHT * std::max(1, iWorstMax) * 3;
+		}
+	}
+
 	iWorstCost += PATH_STEP_WEIGHT;
 
 	if ((pFromPlot->getX_INLINE() != pToPlot->getX_INLINE()) && (pFromPlot->getY_INLINE() != pToPlot->getY_INLINE()))
@@ -2786,3 +2807,226 @@ int LFBcalculateCombatOdds(int iFirstStrikes, int iNeededRoundsAttacker, int iNe
 	return iOdds;
 }
 // lfb end
+
+// 7.23 PAE-Kampfprognose mit Kampfrunden (GAMEOPTION_NO_PAE_COMBAT aus):
+// wie CvUnit::resolveCombat: erst feste Erstschlaege (je Erstschlag halber Treffer, Ziel behaelt 1 TP),
+// dann hoechstens getCombatRounds Runden mit Treffer, Rueckzug des Angreifers und Kampflimit.
+// Liefert Toetungs- und Todeschance in Prozent sowie den erwarteten Schaden an beiden Einheiten in TP.
+// Erstschlag-Zufall als Mittelwert, Abwehrschuss ueber iAttackerExtraDamage wie getCombatOdds
+bool PAEisRoundCombat()
+{
+	return !GC.getGameINLINE().isOption(GAMEOPTION_NO_PAE_COMBAT);
+}
+
+// 7.23 Stadtversorgung wie PAE_City.doUnitSupply und getSupplyStatus
+int PAECitySupplyLimit(const CvCity* pCity)
+{
+	return std::max(5, pCity->getYieldRate(YIELD_FOOD));
+}
+
+int PAECitySupplyUnits(const CvCity* pCity)
+{
+	return pCity->plot()->plotCount(PUF_isMilitaryHappiness, -1, -1, pCity->getOwnerINLINE());
+}
+
+// 7.23 KI prueft die Versorgung einer Stadt nur jede 3. Runde, je Stadt versetzt. Dazwischen achtet sie nicht
+// auf das Limit, die Stadt darf voller werden (Schaden, Seuche wie beim Menschen); Pierre: nicht so berechnend
+bool PAECitySupplyCheckTurn(const CvCity* pCity)
+{
+	// 7.23 ab doppeltem Limit jede Runde, Lugdunum l32: Rom hatte 33 von 11 Einheiten, 22 bekamen je Runde 30 Schaden
+	if (PAECitySupplyUnits(pCity) >= 2 * PAECitySupplyLimit(pCity))
+	{
+		return true;
+	}
+	return ((GC.getGameINLINE().getGameTurn() + pCity->getID()) % 3) == 0;
+}
+
+// 7.23 Heimatstadt: die Stadt, der das Feld gehoert, sonst die naechste eigene auf derselben Landmasse
+CvCity* PAEBarbHomeCity(const CvUnit* pUnit)
+{
+	CvPlot* pPlot = pUnit->plot();
+	if (pPlot == NULL)
+	{
+		return NULL;
+	}
+	CvCity* pCity = pPlot->getPlotCity();
+	if (pCity == NULL)
+	{
+		pCity = pPlot->getWorkingCity();
+	}
+	if (pCity != NULL && pCity->getOwnerINLINE() == pUnit->getOwnerINLINE())
+	{
+		return pCity;
+	}
+	return GC.getMapINLINE().findCity(pUnit->getX_INLINE(), pUnit->getY_INLINE(), pUnit->getOwnerINLINE(), NO_TEAM, true);
+}
+
+// 7.23 der erste Bautrupp, dessen Heimatstadt diese Stadt ist
+CvUnit* PAEBarbCityWorker(const CvCity* pCity)
+{
+	int iLoop;
+	CvPlayer& kOwner = GET_PLAYER(pCity->getOwnerINLINE());
+	for (CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kOwner.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->AI_getUnitAIType() == UNITAI_WORKER && pLoopUnit->getDomainType() == DOMAIN_LAND && !pLoopUnit->isDead() && PAEBarbHomeCity(pLoopUnit) == pCity)
+		{
+			return pLoopUnit;
+		}
+	}
+	return NULL;
+}
+
+// 7.23 Sammelfeld neben der Stadt: eigenes Land ohne Feinde, beste Verteidigung, sonst das Stadtfeld
+CvPlot* PAECityGatherPlot(const CvCity* pCity)
+{
+	CvPlot* pBest = pCity->plot();
+	int iBestValue = 0;
+	for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+	{
+		CvPlot* pAdj = plotDirection(pCity->getX_INLINE(), pCity->getY_INLINE(), (DirectionTypes)iDir);
+		if (pAdj == NULL || pAdj->isWater() || pAdj->isImpassable() || pAdj->isPeak() || pAdj->isCity())
+		{
+			continue;
+		}
+		if (pAdj->getTeam() != pCity->getTeam() || pAdj->isVisibleEnemyUnit(pCity->getOwnerINLINE()))
+		{
+			continue;
+		}
+		if (pAdj->area() != pCity->area())
+		{
+			continue;
+		}
+		int iValue = 100 + pAdj->defenseModifier(pCity->getTeam(), false);
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBest = pAdj;
+		}
+	}
+	return pBest;
+}
+
+void PAEpredictCombat(CvUnit* pAttacker, CvUnit* pDefender, const CvPlot* pPlot, int& iKillPercent, int& iDeathPercent, int& iExpDefDamage, int& iExpAttDamage, int iAttackerExtraDamage)
+{
+	iKillPercent = 0;
+	iDeathPercent = 0;
+	iExpDefDamage = 0;
+	iExpAttDamage = 0;
+	if (pAttacker == NULL || pDefender == NULL || pPlot == NULL)
+	{
+		return;
+	}
+
+	int iAttMaxHP = pAttacker->maxHitPoints();
+	int iDefMaxHP = pDefender->maxHitPoints();
+	int iAttackerHP = std::max(1, pAttacker->currHitPoints() - iAttackerExtraDamage);
+	int iAttackerStrength = (pAttacker->maxCombatStr(NULL, NULL) * iAttackerHP) / std::max(1, iAttMaxHP);
+	int iAttackerFirepower = (pAttacker->maxCombatStr(NULL, NULL) + iAttackerStrength + 1) / 2;
+	int iDefenderStrength = pDefender->currCombatStr(pPlot, pAttacker);
+	int iDefenderFirepower = pDefender->currFirepower(pPlot, pAttacker);
+	if (iAttackerStrength + iDefenderStrength <= 0 || iAttackerFirepower + iDefenderFirepower <= 0)
+	{
+		return;
+	}
+
+	int iDieSides = GC.getDefineINT("COMBAT_DIE_SIDES");
+	int iDefenderOdds = (iDieSides * iDefenderStrength) / (iAttackerStrength + iDefenderStrength);
+	double fDefHit = (double)iDefenderOdds / (double)iDieSides;
+	int iStrengthFactor = (iAttackerFirepower + iDefenderFirepower + 1) / 2;
+	int iDamageToAttacker = std::max(1, (GC.getDefineINT("COMBAT_DAMAGE") * (iDefenderFirepower + iStrengthFactor)) / (iAttackerFirepower + iStrengthFactor));
+	int iDamageToDefender = std::max(1, (GC.getDefineINT("COMBAT_DAMAGE") * (iAttackerFirepower + iStrengthFactor)) / (iDefenderFirepower + iStrengthFactor));
+	int iLimit = pAttacker->combatLimit();
+	double fWithdraw = pAttacker->withdrawalProbability() / 100.0;
+
+	// Ausgangsschaden
+	int iAttDmg = iAttMaxHP - iAttackerHP;
+	int iDefDmg = pDefender->getDamage();
+	int iDefStart = iDefDmg;
+	int iAttStart = pAttacker->getDamage();
+
+	// feste Erstschlaege, Erwartungswert der Zufallserstschlaege
+	if (!pDefender->immuneToFirstStrikes())
+	{
+		int iFS = pAttacker->firstStrikes() * 2 + pAttacker->chanceFirstStrikes();
+		int iDmg = (iFS * (iDamageToDefender / 2)) / 2;
+		iDefDmg += std::min(iDmg, std::max(0, iDefMaxHP - 1 - iDefDmg));
+	}
+	if (!pAttacker->immuneToFirstStrikes())
+	{
+		int iFS = pDefender->firstStrikes() * 2 + pDefender->chanceFirstStrikes();
+		int iDmg = (iFS * (iDamageToAttacker / 2)) / 2;
+		iAttDmg += std::min(iDmg, std::max(0, iAttMaxHP - 1 - iAttDmg));
+	}
+
+	int iMaxRounds = PAEisRoundCombat() ? CvUnit::getCombatRounds(pAttacker, pDefender, pPlot) : 1000;
+	iMaxRounds = std::max(1, iMaxRounds);
+
+	// Zustaende: Schaden Angreifer, Schaden Verteidiger -> Wahrscheinlichkeit
+	std::map<int, double> mapStates;
+	mapStates[iAttDmg * 10000 + iDefDmg] = 1.0;
+	double fKill = 0.0;
+	double fDeath = 0.0;
+	double fExpDef = 0.0;
+	double fExpAtt = 0.0;
+
+	for (int iRound = 0; iRound < iMaxRounds && !mapStates.empty(); iRound++)
+	{
+		std::map<int, double> mapNext;
+		for (std::map<int, double>::iterator it = mapStates.begin(); it != mapStates.end(); ++it)
+		{
+			int iA = it->first / 10000;
+			int iD = it->first % 10000;
+			double fP = it->second;
+
+			// Verteidiger trifft
+			double fPHit = fP * fDefHit;
+			if (fPHit > 0.0)
+			{
+				if (iA + iDamageToAttacker >= iAttMaxHP)
+				{
+					// Rueckzug oder Tod
+					fExpDef += fPHit * iD;
+					fExpAtt += fPHit * fWithdraw * iA + fPHit * (1.0 - fWithdraw) * iAttMaxHP;
+					fDeath += fPHit * (1.0 - fWithdraw);
+				}
+				else
+				{
+					mapNext[(iA + iDamageToAttacker) * 10000 + iD] += fPHit;
+				}
+			}
+			// Angreifer trifft
+			double fPMiss = fP * (1.0 - fDefHit);
+			if (fPMiss > 0.0)
+			{
+				if (std::min(iDefMaxHP, iD + iDamageToDefender) > iLimit)
+				{
+					// Kampflimit: Verteidiger bleibt mit Limit-Schaden stehen
+					fExpDef += fPMiss * iLimit;
+					fExpAtt += fPMiss * iA;
+				}
+				else if (iD + iDamageToDefender >= iDefMaxHP)
+				{
+					fKill += fPMiss;
+					fExpDef += fPMiss * iDefMaxHP;
+					fExpAtt += fPMiss * iA;
+				}
+				else
+				{
+					mapNext[iA * 10000 + (iD + iDamageToDefender)] += fPMiss;
+				}
+			}
+		}
+		mapStates.swap(mapNext);
+	}
+	// Abbruch nach der letzten Runde
+	for (std::map<int, double>::iterator it = mapStates.begin(); it != mapStates.end(); ++it)
+	{
+		fExpDef += it->second * (it->first % 10000);
+		fExpAtt += it->second * (it->first / 10000);
+	}
+
+	iKillPercent = (int)(fKill * 100.0 + 0.5);
+	iDeathPercent = (int)(fDeath * 100.0 + 0.5);
+	iExpDefDamage = std::max(0, (int)(fExpDef + 0.5) - iDefStart);
+	iExpAttDamage = std::max(0, (int)(fExpAtt + 0.5) - iAttStart);
+}

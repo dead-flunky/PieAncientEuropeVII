@@ -199,7 +199,7 @@
 		</GameSpeedInfo>
 		<GameSpeedInfo>
 			<Type>GAMESPEED_PELOPONNESIAN</Type>
-			<Description>TXT_KEY_GAMESPEED_SPECIAL</Description>
+			<Description>TXT_KEY_GAMESPEED_PELOPONNESIAN</Description>
 			<Help>TXT_KEY_GAMESPEED_MARATHON_HELP</Help>
 			<iGrowthPercent>150</iGrowthPercent>
 			<iTrainPercent>150</iTrainPercent>
@@ -253,7 +253,7 @@
 		</GameSpeedInfo>
 		<GameSpeedInfo>
 			<Type>GAMESPEED_LIMESGERMANICUS</Type>
-			<Description>TXT_KEY_GAMESPEED_SPECIAL</Description>
+			<Description>TXT_KEY_GAMESPEED_LIMESGERMANICUS</Description>
 			<Help>TXT_KEY_GAMESPEED_SPECIAL</Help>
 			<iGrowthPercent>150</iGrowthPercent>
 			<iTrainPercent>150</iTrainPercent>
@@ -450,7 +450,7 @@
 		</GameSpeedInfo>
 		<GameSpeedInfo>
 			<Type>GAMESPEED_EURASIA_XL_52_CIVS</Type>
-			<Description>TXT_KEY_GAMESPEED_EURASIA_XL</Description>
+			<Description>TXT_KEY_GAMESPEED_EURASIA_XL_52_CIVS</Description>
 			<Help>TXT_KEY_GAMESPEED_SPECIAL</Help>
 			<iGrowthPercent>160</iGrowthPercent>
 			<iTrainPercent>160</iTrainPercent>

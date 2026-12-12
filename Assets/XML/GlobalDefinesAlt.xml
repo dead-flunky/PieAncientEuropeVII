@@ -31,11 +31,6 @@
 		<iDefineIntVal>65</iDefineIntVal>
 	</Define>
 	<Define>
-		<!-- 7.19.2 Klingelton zu Rundenbeginn des Menschen, AS2D_ALARM (kurzer Ton), AS2D_ALARM2 (langer Ton) -->
-		<DefineName>PAE_END_TURN_SOUND</DefineName>
-		<DefineTextVal>AS2D_ALARM2</DefineTextVal>
-	</Define>
-	<Define>
 		<!-- PAE chance of removing city ruins 1:x (CvCity.cpp) -->
 		<DefineName>PAE_CITY_RUINS_REMOVE_CHANCE</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
@@ -79,5 +74,25 @@
 		<!-- 7.22 Python-Aufrufe in CvCity doGrowth doCulture doPlotCulture doProduction doReligion doGreatPeople doMeltdown: 0 aus (Python-Funktionen sind leer), 1 an -->
 		<DefineName>PAE_USE_CITY_PYTHON_CALLBACKS</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.23 KI-Entscheidungsprotokoll Logs/PAE_AI_Decisions.log: 0 aus, 1 Entscheidungen, 2 auch Ablehnungen und Pruefungen ohne Ergebnis. Schreibt nur mit LoggingEnabled = 1 in der CivilizationIV.ini -->
+		<DefineName>PAE_AI_LOG</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.23 KI pluendert bei laengerer Belagerung das Umland der Stadt (Nahrungsressourcen, Bergminen): 1 an, 0 aus -->
+		<DefineName>PAE_AI_SIEGE_PILLAGE</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.23 Barbarenstaedte bauen hoechstens so viele Angreifer je Barbarenstadt im Gebiet. 0 ohne Grenze -->
+		<DefineName>PAE_BARB_ATTACKERS_PER_CITY</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.23 So viel Prozent der Bauauftraege einer verteidigten Barbarenstadt sind Angreifer oder Schiffe, der Rest Gebaeude, Forschung, Wohlstand. Mit Wuetenden Barbaren 10 mehr -->
+		<DefineName>PAE_BARB_UNIT_PERCENT</DefineName>
+		<iDefineIntVal>25</iDefineIntVal>
 	</Define>
 </Civ4Defines>

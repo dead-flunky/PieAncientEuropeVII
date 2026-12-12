@@ -51,7 +51,7 @@ public:
 
 	int AI_calculateAdjacentLandPlots(TeamTypes eTeam) const;
 	int AI_calculateCapitalProximity(TeamTypes eTeam) const;
-	int AI_calculatePlotWarValue(TeamTypes eTeam) const;
+	int AI_calculatePlotWarValue(TeamTypes eTeam, int* piBonusValue = NULL, int* piMissingValue = NULL) const; // 7.23 Rohstoffanteil fuer das KI-Log
 
 	bool AI_isWarPossible() const;
 	bool AI_isLandTarget(TeamTypes eTeam) const;
@@ -64,11 +64,12 @@ public:
 
 	int AI_chooseElection(const VoteSelectionData& kVoteSelectionData) const;
 
-	int AI_startWarVal(TeamTypes eTeam) const;
+	int AI_startWarVal(TeamTypes eTeam, CvString* pszDetail = NULL) const; // 7.23 Aufschluesselung fuer das KI-Log
 	int AI_endWarVal(TeamTypes eTeam) const;
 	bool AI_isHegemonThreat(TeamTypes eTeam) const; // 7.22 uebermaechtiges Reich
 	bool AI_isAnyMemberOverstretched() const; // 7.22
 	bool AI_isVassalWantsFreedom(TeamTypes eMaster) const; // 7.22 KI-Vasall will abfallen
+	int AI_getVassalFreedomScore(TeamTypes eMaster) const; // 7.23 Punkte dafuer, ab 4 Abfall
 	bool AI_isVassalRevolt(TeamTypes eMaster) const; // 7.22 Abfall mit Kriegserklaerung
 
 	int AI_techTradeVal(TechTypes eTech, TeamTypes eTeam) const;
@@ -191,6 +192,7 @@ protected:
 	int AI_dogpileWarRand() const;
 	int AI_makePeaceRand() const;
 	int AI_noWarAttitudeProb(AttitudeTypes eAttitude) const;
+	AttitudeTypes AI_getWarAttitude(TeamTypes eTeam) const; // 7.23 gegen Hegemon nachsichtiger
 
 	// 7.19.2 BBAI Siegstrategie
 	bool AI_isAnyMemberDoVictoryStrategy(int iVictoryStrategy) const;

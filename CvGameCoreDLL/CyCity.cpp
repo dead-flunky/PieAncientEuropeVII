@@ -4,6 +4,7 @@
 #include "CvGameCoreDLL.h"
 #include "CyCity.h"
 #include "CvCity.h"
+#include "CvCityAI.h"
 #include "CyPlot.h"
 #include "CyArea.h"
 #include "CyUnit.h"
@@ -2164,6 +2165,12 @@ bool CyCity::AI_isEmphasize(int iEmphasizeType)
 int CyCity::AI_countBestBuilds(CyArea* pArea)
 {
 	return m_pCity ? m_pCity->AI_countBestBuilds(pArea->getArea()) : -1;
+}
+
+// 7.23 Barbarenstadt in der Naehe, die erobert werden muss
+bool CyCity::AI_isBarbConquestNear()
+{
+	return m_pCity ? static_cast<CvCityAI*>(m_pCity)->AI_isBarbConquestNear() : false;
 }
 
 int CyCity::AI_cityValue()

@@ -804,7 +804,8 @@ def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
 		pPlayerCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType())
 		sFaktor = str(iFaktor)
 		iCost = 0
-		iImmobile = 1
+		# 7.23 Barbaren ziehen zuletzt, Sperre 1 lief vor dem Zug des Ziels ab
+		iImmobile = 2
 		# iSize = 0
 
 		# Do this only once per turn
@@ -1449,6 +1450,9 @@ def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
 
 def AI_doHireMercenaries(iPlayer, pCity, iMaintainUnits, iCityUnits, iEnemyUnits):
 		pPlayer = gc.getPlayer(iPlayer)
+		# 7.23 Barbaren kaufen keine Soeldner
+		if pPlayer.isBarbarian():
+				return
 		# Units amount 1:3
 		iMultiplikator = 3
 		if iMaintainUnits > 0 and iCityUnits * iMultiplikator <= iEnemyUnits and pPlayer.getGold() > 200:
@@ -1512,6 +1516,12 @@ def AI_doHireMercenaries(iPlayer, pCity, iMaintainUnits, iCityUnits, iEnemyUnits
 														else:
 																iTry += 1
 
+										# 7.23 KI-Log PAE_AI_Decisions.log
+										if iHiredUnits > 0:
+												szCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType().replace("CIVILIZATION_", "")
+												szCity = pCity.getName().encode("latin-1", "replace")
+												gc.getGame().logAIDecision(1, "%s/P%d SOELDNER in %s: %d angeheuert, eigene Einheiten %d, Feinde %d, Gold %d" % (szCiv, iPlayer, szCity, iHiredUnits, iCityUnits, iEnemyUnits, pPlayer.getGold()))
+
 
 def doHireMercenariesPopup(iCity, iTypeButton, iUnitButton, iPlayer):
 
@@ -1533,6 +1543,9 @@ def doHireMercenariesPopup(iCity, iTypeButton, iUnitButton, iPlayer):
 
 		# inits
 		lUnits = doHireMercenariesINIT(pPlayer, lNeighbors)
+		# 7.23 Schiffe nur in Kuestenstaedten
+		if not pCity.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN()):
+				lUnits[4] = []
 
 		lImmobile = [
 				3, 4, 2, 3, 3

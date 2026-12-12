@@ -691,6 +691,12 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 
 	bSave = false;
 
+	// 7.23 KI-Log: Handel
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILogTrade(trade, eFromPlayer, eToPlayer);
+	}
+
 	switch (trade.m_eItemType)
 	{
 	case TRADE_TECHNOLOGIES:
@@ -789,6 +795,11 @@ bool CvDeal::startTrade(TradeData trade, PlayerTypes eFromPlayer, PlayerTypes eT
 		break;
 
 	case TRADE_WAR:
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(1))
+		{
+			PAEAILog("%s KRIEGSBEITRITT gegen %s%s auf Bitte von %s", PAEAILogTeam(GET_PLAYER(eFromPlayer).getTeam()).c_str(), PAEAILogTeam((TeamTypes)trade.m_iData).c_str(), GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).AI_isHegemonThreat((TeamTypes)trade.m_iData) ? " (Hegemon)" : "", PAEAILogPlayer(eToPlayer).c_str());
+		}
 		GET_TEAM(GET_PLAYER(eFromPlayer).getTeam()).declareWar(((TeamTypes)trade.m_iData), true, NO_WARPLAN);
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)

@@ -228,6 +228,7 @@ namespace python = boost::python;
 #include "CvUnitAI.h"
 #include "PAEProfile.h" // 7.19.2 Zeitmessung
 #include "PAEUtils.h" // 7.19.2 Info-Typ-Zwischenspeicher
+#include "PAEAILog.h" // 7.23 KI-Entscheidungsprotokoll
 
 #ifdef FINAL_RELEASE
 // Undefine OutputDebugString in final release builds

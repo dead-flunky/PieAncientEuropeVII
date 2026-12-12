@@ -4,7 +4,8 @@
 from CvPythonExtensions import (CyGlobalContext, CyInterface,
 																CyTranslator, DirectionTypes,
 																ColorTypes, UnitAITypes, CyPopupInfo,
-																ButtonPopupTypes, CyAudioGame, plotXY,
+																ButtonPopupTypes, CyAudioGame, plotXY, plotDistance,
+																MissionTypes, MissionAITypes,
 																GameOptionTypes)
 # import CvEventInterface
 import CvUtil
@@ -690,6 +691,92 @@ def getPartisan(pPlayer):
 
 	iRand = CvUtil.myRandom(len(lPartisans), "getPartisan")
 	return lPartisans[iRand]
+
+# PAE 7.23 barbarische Handelskarren zwischen weit entfernten Barbarenstaedten, leichte Beute fuer die Voelker
+# ScriptData barbT: [Ziel X, Ziel Y, Start X, Start Y], am Ziel geht es zurueck
+def getBarbTradeTarget(pUnit, lCities):
+		pPlot = pUnit.plot()
+		lTargets = []
+		for loopCity in lCities:
+				if loopCity.plot().getArea() != pPlot.getArea():
+						continue
+				iDist = plotDistance(pPlot.getX(), pPlot.getY(), loopCity.getX(), loopCity.getY())
+				if iDist >= 8 and iDist <= 25:
+						lTargets.append(loopCity)
+		# hoechstens 3 Versuche, Wegsuche ist teuer
+		for _ in range(3):
+				if not lTargets:
+						break
+				pCity = lTargets.pop(CvUtil.myRandom(len(lTargets), "getBarbTradeTarget"))
+				if pUnit.generatePath(pCity.plot(), 0, False, None):
+						return pCity
+		return None
+
+
+def doBarbTrade():
+		iBarbPlayer = gc.getBARBARIAN_PLAYER()
+		pBarbPlayer = gc.getPlayer(iBarbPlayer)
+		lCities = CvUtil.getCities(pBarbPlayer)
+		if len(lCities) < 2:
+				return
+		iCarts = 0
+		(loopUnit, pIter) = pBarbPlayer.firstUnit(False)
+		while loopUnit:
+				if loopUnit.getUnitType() in L.LTradeUnits and not loopUnit.isDead():
+						iCarts += 1
+				(loopUnit, pIter) = pBarbPlayer.nextUnit(pIter, False)
+		# ein Karren, je 8 Staedte einer mehr, hoechstens 5
+		if iCarts >= min(5, 1 + len(lCities) // 8):
+				return
+
+		lStart = [loopCity for loopCity in lCities if loopCity.getPopulation() > 1]
+		if not lStart:
+				return
+		pCity = lStart[CvUtil.myRandom(len(lStart), "doBarbTradeStart")]
+		pTeam = gc.getTeam(pBarbPlayer.getTeam())
+		lDesert = [gc.getInfoTypeForString("TERRAIN_DESERT")]
+		if pCity.plot().getTerrainType() in lDesert and pTeam.isHasTech(gc.getInfoTypeForString("TECH_KAMELZUCHT")):
+				iUnit = gc.getInfoTypeForString("UNIT_CARAVAN")
+		elif pTeam.isHasTech(gc.getInfoTypeForString("TECH_THE_WHEEL2")):
+				iUnit = gc.getInfoTypeForString("UNIT_TRADE_MERCHANT")
+		else:
+				return
+
+		pUnit = pBarbPlayer.initUnit(iUnit, pCity.getX(), pCity.getY(), UnitAITypes.UNITAI_MERCHANT, DirectionTypes.DIRECTION_SOUTH)
+		pTarget = getBarbTradeTarget(pUnit, lCities)
+		if pTarget is None:
+				pUnit.kill(True, -1)
+				return
+		CvUtil.addScriptData(pUnit, "barbT", [pTarget.getX(), pTarget.getY(), pCity.getX(), pCity.getY()])
+		gc.getGame().logAIDecision(1, "Barbaren HANDELSKARREN von %s nach %s, %d Felder" % (
+				pCity.getName().encode("latin_1", "replace"), pTarget.getName().encode("latin_1", "replace"),
+				plotDistance(pCity.getX(), pCity.getY(), pTarget.getX(), pTarget.getY())))
+
+
+# Zug eines barbarischen Handelskarrens, True wenn erledigt, Karren ohne Auftrag loescht CvGameUtils
+def doBarbTradeMove(pUnit):
+		lRoute = CvUtil.getScriptData(pUnit, ["barbT"], [])
+		if not lRoute:
+				return False
+		iBarbPlayer = gc.getBARBARIAN_PLAYER()
+		(iX, iY, iX2, iY2) = lRoute
+		pTarget = gc.getMap().plot(iX, iY)
+		# am Ziel: zurueck zum Start
+		if pUnit.getX() == iX and pUnit.getY() == iY:
+				(iX, iY, iX2, iY2) = (iX2, iY2, iX, iY)
+				pTarget = gc.getMap().plot(iX, iY)
+				CvUtil.addScriptData(pUnit, "barbT", [iX, iY, iX2, iY2])
+		# Ziel erobert, zerstoert oder nicht erreichbar: neues Ziel suchen, sonst aufloesen
+		if not pTarget.isCity() or pTarget.getOwner() != iBarbPlayer or not pUnit.generatePath(pTarget, 0, False, None):
+				pCity = getBarbTradeTarget(pUnit, CvUtil.getCities(gc.getPlayer(iBarbPlayer)))
+				if pCity is None:
+						return False
+				pTarget = pCity.plot()
+				CvUtil.addScriptData(pUnit, "barbT", [pCity.getX(), pCity.getY(), pUnit.getX(), pUnit.getY()])
+		pUnit.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, pTarget.getX(), pTarget.getY(), 0, False, False, MissionAITypes.NO_MISSIONAI, pTarget, pUnit)
+		if not pUnit.isDead():
+				pUnit.finishMoves()
+		return True
 
 # PAE 7.15 hide sea monsters and make them rare/mystical
 # Kraken: 20%

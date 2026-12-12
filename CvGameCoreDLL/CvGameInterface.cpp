@@ -42,6 +42,17 @@ void CvGame::updateColoredPlots()
 		gDLL->getEngineIFace()->clearColoredPlots(PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 	}
 
+	// PAE 7.23: Stadtansicht per Doppelklick bei fremder Stadt mit Sonderauftrag wieder schliessen
+	if (gDLL->getInterfaceIFace()->isCityScreenUp())
+	{
+		CvCity* pScreenCity = gDLL->getInterfaceIFace()->getHeadSelectedCity();
+		if (pScreenCity != NULL && !pScreenCity->canOpenCityScreen())
+		{
+			gDLL->getInterfaceIFace()->clearSelectedCities();
+			return;
+		}
+	}
+
 	lResult = 0;
 	PAE_PYCALL(PYGameModule, "updateColoredPlots", NULL, &lResult);
 	if (lResult == 1)
@@ -804,7 +815,8 @@ bool CvGame::cyclePlotUnits(CvPlot* pPlot, bool bForward, bool bAuto, int iCount
 
 bool CvGame::selectCity(CvCity* pSelectCity, bool bCtrl, bool bAlt, bool bShift) const
 {
-	if (pSelectCity == NULL || !pSelectCity->canBeSelected())
+	// PAE 7.23: canOpenCityScreen, fremde Stadt mit Sonderauftrag nicht anklickbar
+	if (pSelectCity == NULL || !pSelectCity->canOpenCityScreen())
 	{
 		return false;
 	}

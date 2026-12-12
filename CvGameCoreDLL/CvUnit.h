@@ -907,9 +907,14 @@ protected:
 	void checkRemoveSelectionAfterAttack();
 	void resolveCombatRanged(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition& kBattle); // PAE
 
+public:
+	// 7.23 Flucht im Kampf: Chance aus Python PAE_Unit.getFleeChance, Verteidiger behaelt seine TP
+	int getPAEFleeChance(const CvUnit* pAttacker) const;
+	bool isDefenderFled() const;																						// Exposed to Python
 
 private:
 	int m_iCombatRounds; // PAE new combat system
+	bool m_bDefenderFled; // 7.23 nicht gespeichert, gilt nur vom Kampf bis zur Meldung an Python
 
 };
 

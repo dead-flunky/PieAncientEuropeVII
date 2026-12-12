@@ -819,7 +819,19 @@ void CyPlayer::setGold(int iNewValue)
 void CyPlayer::changeGold(int iChange)
 {
 	if (m_pPlayer)
+	{
+		// 7.23 KI-Log: Goldausgabe aus Python mit aufrufender Funktion, ab 20 Gold Stufe 1
+		if (iChange < 0 && PAE_AI_LOG_ON((iChange <= -20) ? 1 : 2) && !m_pPlayer->isHuman() && !m_pPlayer->isBarbarian())
+		{
+			PAEAILog("%s GOLD %d fuer %s, Rest %d", PAEAILogPlayer(m_pPlayer->getID()).c_str(), -iChange, PAEAILogPythonCaller().c_str(), m_pPlayer->getGold() + iChange);
+		}
+		// 7.23 Einnahmen aus Python, z. B. Warenverkauf doSellBonus, eigene Kategorie, damit GOLD-Auswertungen gleich bleiben
+		else if (iChange > 0 && PAE_AI_LOG_ON((iChange >= 20) ? 1 : 2) && !m_pPlayer->isHuman() && !m_pPlayer->isBarbarian())
+		{
+			PAEAILog("%s EINNAHME %d aus %s, Kasse %d", PAEAILogPlayer(m_pPlayer->getID()).c_str(), iChange, PAEAILogPythonCaller().c_str(), m_pPlayer->getGold() + iChange);
+		}
 		m_pPlayer->changeGold(iChange);
+	}
 }
 
 int CyPlayer::getGoldPerTurn()
@@ -2100,6 +2112,12 @@ void CyPlayer::AI_updateFoundValues(bool bStartingLoc)
 {
 	if (m_pPlayer)
 		m_pPlayer->AI_updateFoundValues(bStartingLoc);
+}
+
+// 7.23 uebernommene Stadt fuer einen besseren Platz daneben niederbrennen
+bool CyPlayer::AI_isRazeForBetterSite(CyCity* pCity)
+{
+	return (m_pPlayer && pCity) ? GET_PLAYER(m_pPlayer->getID()).AI_isRazeForBetterSite(pCity->getCity()) : false;
 }
 
 int CyPlayer::AI_foundValue(int iX, int iY, int iMinUnitRange/* = -1*/, bool bStartingLoc/* = false*/)

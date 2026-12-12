@@ -25,12 +25,18 @@ public:
 
 	void AI_assignWorkingPlots();
 	void AI_updateAssignWork();
+	int AI_bestDisplacedPlot(); // 7.23
+	void AI_returnDisplacedCitizens(); // 7.23
 
 	bool AI_avoidGrowth();
 	bool AI_ignoreGrowth();
 	int AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth, bool bRemove);
 
 	void AI_chooseProduction();
+	void AI_chooseProductionInner(); // 7.23 eigentliche Wahl, AI_chooseProduction schreibt das BAU-Log
+	bool AI_chooseWorkboat(); // 7.23 Arbeitsboot mit Wartezeit
+	UnitTypes AI_bestPAECityAttacker(); // 7.23 bester Stadtangreifer, der angreifen kann, ohne Belagerungswaffen
+	UnitTypes AI_bestPAESiegeUnit(); // 7.23 beste Belagerungswaffe
 
 	UnitTypes AI_bestUnit(bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR, UnitAITypes* peBestUnitAI = NULL);
 	UnitTypes AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync = false, AdvisorTypes eIgnoreAdvisor = NO_ADVISOR);
@@ -119,6 +125,9 @@ public:
 
 protected:
 
+	CvString m_szBauGrund; // 7.23 Grund der letzten Bauwahl fuer das BAU-Log, nicht gespeichert
+
+
 	int m_iEmphasizeAvoidGrowthCount;
 	int m_iEmphasizeGreatPeopleCount;
 
@@ -163,6 +172,19 @@ protected:
 	
 	bool AI_chooseUnit(UnitAITypes eUnitAI = NO_UNITAI);
 	bool AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI);
+public:
+	bool AI_isBarbConquestNear() const; // 7.23 Barbarenstadt in der Naehe, die erobert werden muss
+	int AI_campPlotValue(const CvPlot* pPlot) const; // 7.23 Wert eines Feldes fuer ein Jaegerlager, 0 ungeeignet
+	int AI_countOpenCamps() const; // 7.23 Lagerplaetze, die der Jaeger noch bauen soll
+	int AI_campRoom() const; // 7.23 Einwohner minus Modernisierungen im Stadtradius
+	UnitTypes AI_campHunter() const; // 7.23 baubarer Jaeger mit Lagerbau
+	BuildingTypes AI_barbFortification() const; // 7.23 Zaun oder Palisade, die sofort gebaut werden soll
+	void AI_disbandSurplusGuard(); // 7.23 volle Stadt: schwaechste Stadtwache ueber dem Bedarf aufloesen
+	int AI_countCamps() const; // 7.23 fertige Lager der Stadt
+	int AI_countHunters() const; // 7.23 Jaeger in und um die Stadt
+	bool AI_isEnemyNear(int iRange, bool bOnlyBarbs) const; // 7.23 ohne Tiere
+	bool AI_isWorkerLocked(); // 7.23 noch kein Bautrupp
+protected:
 	
 	bool AI_chooseDefender();
 	bool AI_chooseLeastRepresentedUnit(UnitTypeWeightArray &allowedTypes);

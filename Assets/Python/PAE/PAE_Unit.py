@@ -3020,176 +3020,224 @@ def doRankPromo(pWinner):
 
 
 
-def flee(pLoser, pWinner, iWinnerDamage):
+def getFleeData(pLoser, pWinner, iWinnerDamage):
 		"""
-		# Flucht der Einheit / Escape of units --------
-		# Defending unit only (inaktiv)
-		# Nur wenn die Einheit nicht desertiert hat: bUnitDone
-		# if not bUnitDone and not pLoser.isAttacking():
-		# PAE V: defending units in cities gets flight (hiding behind walls) with max 70%. units kept on the city plot
+		# PAE 7.23 Fluchtchance in Prozent und Ort der Flucht, fuer getFleeChance (SDK) und flee
+		# Rueckgabe: iChance, iMaxHealth, bIsCity, bIsVillage, bGeneralForm
 		"""
-		iWinnerPlayer = pWinner.getOwner()
-		pWinnerPlayer = gc.getPlayer(iWinnerPlayer)
-		iLoserPlayer = pLoser.getOwner()
-		pLoserPlayer = gc.getPlayer(iLoserPlayer)
-		bUnitFlucht = False
-		NewUnit = None
-
-		iMaxHealth = 5  # Standard: max 10% Gesundheit
-		iChance = 2  # Standard Fluchtchance: 20%
-		iChanceShipsAndRiders = 3  # Standard: 30%
+		iMaxHealth = 5  # Standard: max 5% Gesundheit
+		iChance = 20  # PAE 7.23 Chancen in Prozent statt Zehntel, Standard 20
+		iChanceShipsAndRiders = 30  # Standard: 30%
 
 		iGeneralForm = gc.getInfoTypeForString("PROMOTION_FORM_LEADER_POSITION")
 		bGeneralForm = False
+		bIsCity = False
+		bIsVillage = False
 
 		# Eine einzelne kaperbare Unit darf nicht fluechten
-		# if pLoser.getCaptureUnitType(pLoser.getOwner()) > -1 and pLoser.plot().getNumUnits() > 1:
-		# oder mit der UnitInfo CaptureClass? gc.getUnitInfo(pLoser.getUnitType()).getUnitCaptureClassType()
-		# PAE 6.16: Verlierer darf nicht angegriffen haben (zB von einer Stadt aufs Feld angreifen)
-		if not pLoser.isMadeAttack() and (pLoser.getCaptureUnitType(pLoser.getCivilizationType()) == -1 or pLoser.isHasPromotion(iGeneralForm)):
-				bIsCity = False
-				bIsVillage = False
-				pLoserPlot = pLoser.plot()
-				if pLoserPlot.isCity():
-						bIsCity = True
-						iCityStatus = PAE_City.getCityStatus(pLoserPlot.getPlotCity(), 0, 0, False)
+		# PAE 7.23 Verteidiger fliehen auch, wenn sie im eigenen Zug angegriffen haben, Sperre fuer Angreifer siehe flee
+		if pLoser.getCaptureUnitType(pLoser.getCivilizationType()) != -1 and not pLoser.isHasPromotion(iGeneralForm):
+				return 0, iMaxHealth, bIsCity, bIsVillage, bGeneralForm
 
-				# Tiere
-				if pLoser.getUnitAIType() == UnitAITypes.UNITAI_ANIMAL:
-						if pLoser.getUnitType() == gc.getInfoTypeForString("UNIT_UR") or pLoser.getLevel() > 2:
-								iChance = 8
-								iMaxHealth = 40
-						elif pLoser.getLevel() > 1:
-								iChance = 6
-								iMaxHealth = 30
-						else:
-								iChance = 4
-								iMaxHealth = 20
+		pLoserPlot = pLoser.plot()
+		iCityStatus = 0
+		if pLoserPlot.isCity():
+				bIsCity = True
+				iCityStatus = PAE_City.getCityStatus(pLoserPlot.getPlotCity(), 0, 0, False)
 
-				# nun nach Chance geordnet
-				# Promo Flucht III - 80%, max 20
-				elif pLoser.isHasPromotion(gc.getInfoTypeForString("PROMOTION_FLUCHT3")):
-						iChance = 8
+		# Tiere
+		if pLoser.getUnitAIType() == UnitAITypes.UNITAI_ANIMAL:
+				if pLoser.getUnitType() == gc.getInfoTypeForString("UNIT_UR") or pLoser.getLevel() > 2:
+						iChance = 80
+						iMaxHealth = 40
+				elif pLoser.getLevel() > 1:
+						iChance = 60
+						iMaxHealth = 30
+				else:
+						iChance = 40
 						iMaxHealth = 20
-				# Metropole
-				elif bIsCity and iCityStatus == 4:
-						iChance = 6
+
+		else:
+				# PAE 7.23 Promo und Ort getrennt, die hoehere Chance zaehlt samt ihrer Lebensenergie
+				if pLoser.isHasPromotion(gc.getInfoTypeForString("PROMOTION_FLUCHT3")):
+						iChance = 80
 						iMaxHealth = 20
-				# Promo Flucht II - 60%, max 15
 				elif pLoser.isHasPromotion(gc.getInfoTypeForString("PROMOTION_FLUCHT2")):
-						iChance = 6
+						iChance = 60
 						iMaxHealth = 15
-				# Provinzstadt
-				elif bIsCity and iCityStatus == 3:
-						iChance = 5
-						iMaxHealth = 18
-				# Stadt
-				elif bIsCity and iCityStatus == 2:
-						iChance = 4
-						iMaxHealth = 15
-				# Promo Flucht I - 40%, max 10
 				elif pLoser.isHasPromotion(gc.getInfoTypeForString("PROMOTION_FLUCHT1")):
-						iChance = 4
-				# Gemeinde
-				elif pLoserPlot.getImprovementType() == gc.getInfoTypeForString("IMPROVEMENT_TOWN"):
-						bIsVillage = True
-						iChance = 3
-						iMaxHealth = 15
-				elif (pLoserPlot.getImprovementType() == gc.getInfoTypeForString("IMPROVEMENT_VILLAGE")
-								or pLoserPlot.getImprovementType() == gc.getInfoTypeForString("IMPROVEMENT_VILLAGE_HILL")):
-						bIsVillage = True
-						iChance = 2
-						iMaxHealth = 12
+						iChance = 40
+				elif bIsCity:
+						iChance = 0
 
-				# Bei Schiffen eine Extra-Berechnung
-				if pLoser.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_NAVAL"):
-						if iWinnerDamage >= 50:
-								iChance = 8  # 80%: somit muss man womoeglich ein Schiff 2x angreifen, bevor es sinkt
-						elif iChance < 4:
-								iChance = iChanceShipsAndRiders
+				# Ort: Stadt 20, Provinzstadt 30, Metropole 40, auch ohne Mauer da Verteidiger die Gassen kennen
+				# Huette und Weiler 25, Dorf und Bergdorf 30, Gemeinde 35
+				iPlaceChance = 0
+				iPlaceHealth = 5
+				iImprovement = pLoserPlot.getImprovementType()
+				if bIsCity:
+						if iCityStatus == 4:
+								iPlaceChance = 40
+								iPlaceHealth = 20
+						elif iCityStatus == 3:
+								iPlaceChance = 30
+								iPlaceHealth = 18
+						else:
+								iPlaceChance = 20
+								iPlaceHealth = 15
+				elif iImprovement == gc.getInfoTypeForString("IMPROVEMENT_TOWN"):
+						bIsVillage = True
+						iPlaceChance = 35
+						iPlaceHealth = 15
+				elif iImprovement == gc.getInfoTypeForString("IMPROVEMENT_VILLAGE") or iImprovement == gc.getInfoTypeForString("IMPROVEMENT_VILLAGE_HILL"):
+						bIsVillage = True
+						iPlaceChance = 30
+						iPlaceHealth = 12
+				elif iImprovement in (gc.getInfoTypeForString("IMPROVEMENT_COTTAGE"), gc.getInfoTypeForString("IMPROVEMENT_COTTAGE_HILL"),
+															gc.getInfoTypeForString("IMPROVEMENT_HAMLET"), gc.getInfoTypeForString("IMPROVEMENT_HAMLET_HILL")):
+						iPlaceChance = 25
+				if iPlaceChance > iChance:
+						iChance = iPlaceChance
+						iMaxHealth = iPlaceHealth
 
-				# Berittene
-				elif iChance < 4 and pLoser.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_MOUNTED"):
+		# Bei Schiffen eine Extra-Berechnung
+		if pLoser.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_NAVAL"):
+				# PAE 7.23 Schiffe im Hafen verteidigen nicht und werden gekapert, siehe SDK canDefend, keine Flucht
+				if bIsCity:
+						iChance = 0
+				elif iWinnerDamage >= 50:
+						iChance = 80  # 80%: somit muss man womoeglich ein Schiff 2x angreifen, bevor es sinkt
+				elif iChance < iChanceShipsAndRiders:
 						iChance = iChanceShipsAndRiders
 
-				# Generals Formation
-				if pLoser.isHasPromotion(iGeneralForm):
-						iChance = 10
-						bGeneralForm = True
+		# Berittene, PAE 7.23 nicht in der Stadt
+		elif not bIsCity and iChance < iChanceShipsAndRiders and pLoser.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_MOUNTED"):
+				iChance = iChanceShipsAndRiders
 
-				iRand = CvUtil.myRandom(10, "Escape")
+		# Generals Formation
+		if pLoser.isHasPromotion(iGeneralForm):
+				iChance = 100
+				bGeneralForm = True
 
-				# ***TEST***
-				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST", ("Fluchtchance (Zeile 2924)", iRand)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST", ("Max Health (Zeile 2925)", iMaxHealth)), None, 2, None, ColorTypes(10), 0, 0, False, False)
+		return iChance, iMaxHealth, bIsCity, bIsVillage, bGeneralForm
 
-				if iRand < iChance:
-						bUnitFlucht = True
 
-						# Create a new unit
-						#pPlot = pLoser.plot()
-						#if pPlot.getNumUnits() == 1: pLoser.jumpToNearestValidPlot()
-						NewUnit = pLoserPlayer.initUnit(pLoser.getUnitType(), pLoser.getX(), pLoser.getY(), UnitAITypes(pLoser.getUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
-						if pLoser.isMadeAttack():
-								NewUnit.finishMoves()
+def getFleeChance(pLoser, pWinner, iWinnerDamage):
+		# PAE 7.23 fuer das SDK, CvUnit::getPAEFleeChance, Fluchtchance in Prozent
+		return getFleeData(pLoser, pWinner, iWinnerDamage)[0]
 
-						if pLoser.getUnitCombatType() != -1 or pLoser.getUnitAIType() == UnitAITypes.UNITAI_ANIMAL or pLoser.getUnitAIType() == UnitAITypes.UNITAI_EXPLORE:
 
-								if not bGeneralForm:
-										iRandHealth = 1 + CvUtil.myRandom(iMaxHealth, "EscapeHealth")
-										NewUnit.setDamage(100 - iRandHealth, -1)  # Max Health
-								NewUnit.setExperience(pLoser.getExperience(), -1)
-								NewUnit.setLevel(pLoser.getLevel())
+def doFleeMessages(pLoser, pWinner, bIsCity, bIsVillage):
+		iWinnerPlayer = pWinner.getOwner()
+		iLoserPlayer = pLoser.getOwner()
+		if gc.getPlayer(iLoserPlayer).isHuman():
+				if bIsVillage:
+						CyInterface().addMessage(iLoserPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_4", (pLoser.getName(),)), None, 2, None, ColorTypes(8), 0, 0, False, False)
+				elif bIsCity:
+						CyInterface().addMessage(iLoserPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_3", (pLoser.getName(),)), None, 2, None, ColorTypes(8), 0, 0, False, False)
+				else:
+						CyInterface().addMessage(iLoserPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE", (pLoser.getName(), pWinner.getName())), None, 2, None, ColorTypes(8), 0, 0, False, False)
+		if gc.getPlayer(iWinnerPlayer).isHuman():
+				if bIsVillage:
+						CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_4", (pLoser.getName(),)), None, 2, None, ColorTypes(13), 0, 0, False, False)
+				elif bIsCity:
+						CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_3", (pLoser.getName(),)), None, 2, None, ColorTypes(13), 0, 0, False, False)
+				else:
+						CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_2", (pLoser.getName(), pWinner.getName())), None, 2, None, ColorTypes(13), 0, 0, False, False)
 
-								# Check its promotions
-								iRange = gc.getNumPromotionInfos()
-								for iPromotion in range(iRange):
-										# init all promotions the unit had
-										if pLoser.isHasPromotion(iPromotion):
-												NewUnit.setHasPromotion(iPromotion, True)
 
-								if bGeneralForm:
-										NewUnit.setHasPromotion(iGeneralForm, False)
+def doFleePlot(pUnit, pPlot, pWinner):
+		# Fluchtplot: zufaelliges freies Nachbarfeld, sonst naechstes gueltiges Feld
+		# PAE 7.23 nie in eine feindliche Stadt und nie auf das Feld des Siegers, der unsichtbar sein kann
+		# False, wenn es kein Feld gibt: das SDK hat die Einheit dann geloescht, nicht mehr anfassen
+		iX = pPlot.getX()
+		iY = pPlot.getY()
+		plots = []
+		for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
+				loopPlot = plotDirection(iX, iY, DirectionTypes(iI))
+				if loopPlot is not None and not loopPlot.isNone() and pUnit.canMoveInto(loopPlot, 0, 0, 1):
+						if loopPlot.isEnemyCity(pUnit) or (loopPlot.getX() == pWinner.getX() and loopPlot.getY() == pWinner.getY()):
+								continue
+						plots.append(loopPlot)
+		if len(plots) == 0:
+				return pUnit.jumpToNearestValidPlot()
+		iPlot = CvUtil.myRandom(len(plots), "PAE_Unit_FluchtPlot")
+		pUnit.setXY(plots[iPlot].getX(), plots[iPlot].getY(), False, True, True)
+		return True
 
-						copyName(NewUnit, pLoser.getUnitType(), pLoser.getName())
 
-						# Fluchtplot
-						if not bIsCity and not bIsVillage:
-								iX = pLoserPlot.getX()
-								iY = pLoserPlot.getY()
-								plots = []
-								for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
-										loopPlot = plotDirection(iX, iY, DirectionTypes(iI))
-										if loopPlot is not None and not loopPlot.isNone() and pLoser.canMoveInto(loopPlot, 0, 0, 1):
-												plots.append(loopPlot)
-								if len(plots) == 0:
-										NewUnit.jumpToNearestValidPlot()
-								else:
-										iPlot = CvUtil.myRandom(len(plots), "PAE_Unit_FluchtPlot")
-										NewUnit.setXY(plots[iPlot].getX(), plots[iPlot].getY(), False, True, True)
+def doFled(pLoser, pWinner, iWinnerDamage):
+		# PAE 7.23 das SDK hat den Kampf vor dem toedlichen Treffer abgebrochen, die Einheit lebt mit ihren TP
+		# Generalsformation weg, ausserhalb von Stadt, Dorf und Gemeinde auf ein Nachbarfeld, Meldungen wie bisher
+		# False, wenn die Einheit kein Fluchtfeld fand und geloescht ist
+		iChance, iMaxHealth, bIsCity, bIsVillage, bGeneralForm = getFleeData(pLoser, pWinner, iWinnerDamage)
+		if bGeneralForm:
+				pLoser.setHasPromotion(gc.getInfoTypeForString("PROMOTION_FORM_LEADER_POSITION"), False)
+		doFleeMessages(pLoser, pWinner, bIsCity, bIsVillage)
+		if not bIsCity and not bIsVillage:
+				# letzter Wert True: neue eigene Gruppe, ohne Gruppe Ausnahme in canMoveInto und CtD
+				pLoser.joinGroup(None, True, True)
+				return doFleePlot(pLoser, pLoser.plot(), pWinner)
+		return True
 
-						if pLoserPlayer.isHuman():
-								if bIsVillage:
-										CyInterface().addMessage(iLoserPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_4", (NewUnit.getName(),)), None, 2, None, ColorTypes(8), 0, 0, False, False)
-								elif bIsCity:
-										CyInterface().addMessage(iLoserPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_3", (NewUnit.getName(),)), None, 2, None, ColorTypes(8), 0, 0, False, False)
-								else:
-										CyInterface().addMessage(iLoserPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE", (NewUnit.getName(), pWinner.getName())), None, 2, None, ColorTypes(8), 0, 0, False, False)
-						if pWinnerPlayer.isHuman():
-								if bIsVillage:
-										CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_4", (NewUnit.getName(),)), None, 2, None, ColorTypes(13), 0, 0, False, False)
-								elif bIsCity:
-										CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_3", (NewUnit.getName(),)), None, 2, None, ColorTypes(13), 0, 0, False, False)
-								else:
-										CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_2", (NewUnit.getName(), pWinner.getName())), None, 2, None, ColorTypes(13), 0, 0, False, False)
 
-						# if Unit was a leader (PROMOTION_LEADER)
-						if pLoser.getLeaderUnitType() > -1:
-								NewUnit.setLeaderUnitType(pLoser.getLeaderUnitType())
-								pLoser.setLeaderUnitType(-1)  # avoids ingame message "GG died in combat"
+def flee(pLoser, pWinner, iWinnerDamage):
+		"""
+		# Flucht der Einheit / Escape of units --------
+		# nur noch fuer Verlierer, die nicht verteidigen koennen: die Einheit ist gestorben und wird neu erzeugt
+		# Kampfeinheiten: siehe doFled, das SDK wuerfelt vor dem toedlichen Treffer
+		"""
+		pLoserPlayer = gc.getPlayer(pLoser.getOwner())
+		bUnitFlucht = False
+		NewUnit = None
 
-						# ***TEST***
-						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST", ("Einheit fluechtet (Zeile 2774)", iChance)), None, 2, None, ColorTypes(10), 0, 0, False, False)
+		# PAE 6.16: Verlierer darf nicht angegriffen haben, zB Schiff aus dem Hafen
+		if pLoser.isMadeAttack():
+				return bUnitFlucht, NewUnit
+
+		iChance, iMaxHealth, bIsCity, bIsVillage, bGeneralForm = getFleeData(pLoser, pWinner, iWinnerDamage)
+		if iChance > 0 and CvUtil.myRandom(100, "Escape") < iChance:
+				bUnitFlucht = True
+				pLoserPlot = pLoser.plot()
+				iGeneralForm = gc.getInfoTypeForString("PROMOTION_FORM_LEADER_POSITION")
+
+				# Create a new unit
+				NewUnit = pLoserPlayer.initUnit(pLoser.getUnitType(), pLoser.getX(), pLoser.getY(), UnitAITypes(pLoser.getUnitAIType()), DirectionTypes.DIRECTION_SOUTH)
+				if pLoser.isMadeAttack():
+						NewUnit.finishMoves()
+
+				if pLoser.getUnitCombatType() != -1 or pLoser.getUnitAIType() == UnitAITypes.UNITAI_ANIMAL or pLoser.getUnitAIType() == UnitAITypes.UNITAI_EXPLORE:
+
+						if not bGeneralForm:
+								iRandHealth = 1 + CvUtil.myRandom(iMaxHealth, "EscapeHealth")
+								NewUnit.setDamage(100 - iRandHealth, -1)  # Max Health
+						NewUnit.setExperience(pLoser.getExperience(), -1)
+						NewUnit.setLevel(pLoser.getLevel())
+
+						# Check its promotions
+						iRange = gc.getNumPromotionInfos()
+						for iPromotion in range(iRange):
+								# init all promotions the unit had
+								if pLoser.isHasPromotion(iPromotion):
+										NewUnit.setHasPromotion(iPromotion, True)
+
+						if bGeneralForm:
+								NewUnit.setHasPromotion(iGeneralForm, False)
+
+				copyName(NewUnit, pLoser.getUnitType(), pLoser.getName())
+
+				doFleeMessages(NewUnit, pWinner, bIsCity, bIsVillage)
+
+				# Fluchtplot
+				if not bIsCity and not bIsVillage:
+						if not doFleePlot(NewUnit, pLoserPlot, pWinner):
+								return False, None
+
+				# if Unit was a leader (PROMOTION_LEADER)
+				if pLoser.getLeaderUnitType() > -1:
+						NewUnit.setLeaderUnitType(pLoser.getLeaderUnitType())
+						pLoser.setLeaderUnitType(-1)  # avoids ingame message "GG died in combat"
+
 		return bUnitFlucht, NewUnit
 
 
@@ -3551,7 +3599,8 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 											loopCity.changeDefenseDamage(iDamage)
 
 								# Civil War (ab PAE 6.3.2)
-								PAE_City.doStartCivilWar(loopCity, 33)
+								# PAE 7.23 25 statt 33 Prozent, Diadochen: bis 8 Staedte auf einmal, leere fielen an Barbaren
+								PAE_City.doStartCivilWar(loopCity, 25, "Tod des Generals")
 
 						(loopCity, pIter) = pPlayer.nextCity(pIter, False)
 
@@ -3894,8 +3943,20 @@ def unsettledSlaves(iPlayer):
 						if pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_FOEDERALISMUS")):
 								iChance += 4
 						# Military units decrease odds
-						if pPlot.getNumDefenders(pUnit.getOwner()) > 0:
-								iChance -= 4
+						# PAE 7.23 in Stadt oder mit Verteidiger keine Flucht und kein Rebell
+						# Verteidiger von Team, Vasallen, Oberherr und Verteidigungspakt zaehlen
+						bProtected = pPlot.isCity()
+						iSlaveTeam = pPlayer.getTeam()
+						pSlaveTeam = gc.getTeam(iSlaveTeam)
+						for iLoop in range(pPlot.getNumUnits()):
+								pLoopUnit = pPlot.getUnit(iLoop)
+								if pLoopUnit.isDead() or not pLoopUnit.canDefend(pPlot):
+										continue
+								iLoopTeam = pLoopUnit.getTeam()
+								if iLoopTeam == iSlaveTeam or gc.getTeam(iLoopTeam).isVassal(iSlaveTeam) or pSlaveTeam.isVassal(iLoopTeam) or pSlaveTeam.isDefensivePact(iLoopTeam):
+										iChance -= 4
+										bProtected = True
+										break
 
 						if iChance > CvUtil.myRandom(100, "Stehende Sklaven"):
 								# wenn das Christentum gegruendet wurde / if christianity was found
@@ -3913,7 +3974,7 @@ def unsettledSlaves(iPlayer):
 										# ***TEST***
 										#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST", ("Sklave zu Christ. Missionar (Zeile 1275)", 1)), None, 2, None, ColorTypes(10), 0, 0, False, False)
 
-								else:
+								elif not bProtected:
 										# Ein Sklave auf fremden Terrain kann nicht rebellieren sondern verschwindet oder macht einen Fluchtversuch 50:50
 										if pPlot.getOwner() != pUnit.getOwner():
 												if pPlayer.isHuman():
@@ -4327,7 +4388,8 @@ def doLoserLoseHorse(pLoser, iWinnerPlayer):
 
 		if bDoIt:
 				iRand = CvUtil.myRandom(10, "mountedToMelee")
-				if iRand < 5 and iNewUnitType != -1:
+				# 7.23 ein General ist wirklich gefallen und lebt nicht zu Fuss weiter, Meldung und Aufruhr kamen schon
+				if iRand < 5 and iNewUnitType != -1 and pLoser.getLeaderUnitType() == -1:
 						# Create a new unit
 						NewUnit = pLoserPlayer.initUnit(iNewUnitType, pLoser.getX(), pLoser.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
 						NewUnit.setExperience(pLoser.getExperience(), -1)

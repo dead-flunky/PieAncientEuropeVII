@@ -177,6 +177,12 @@ def showOptionsScreen():
 		optionsScreen.interfaceScreen()
 
 
+# PAE 7.23 Fluchtchance fuer das SDK, CvUnit::getPAEFleeChance im PAE-Kampfsystem
+def getFleeChance(argsList):
+		pDefender, pAttacker, iAttackerDamage = argsList
+		return PAE_Unit.getFleeChance(pDefender, pAttacker, iAttackerDamage)
+
+
 #foreignAdvisor = CvForeignAdvisor.CvForeignAdvisor()
 foreignAdvisor = CvExoticForeignAdvisor.CvExoticForeignAdvisor()
 
@@ -1520,10 +1526,20 @@ def popupRenegadeCity(argsList):
 		iData1 = argsList[1]
 		iData2 = argsList[2]
 		iData3 = argsList[3]
-		# iData4 = argsList[4]
+		iFlags = argsList[4]
 
 		# iWinner , pCity.getID , iLoser
-		# iButtonId: Keep | Enslave | Raze
+		# iButtonId: Keep | Enslave | Raze | Erkunden
+		# 7.23 ohne Schleifen-Button (Option keine Staedte schleifen) ist Button 2 die Stadteinsicht
+		if iButtonId == 2 and not PAE_City.isRenegadeRazeAllowed():
+				iButtonId = 3
+		# 7.23 Erkunden: Stadtbildschirm oeffnen und Popup neu zeigen, ohne Netzmeldung
+		if iButtonId == 3:
+				pCity = gc.getPlayer(iData1).getCity(iData2)
+				if pCity is not None and not pCity.isNone():
+						CyInterface().selectCity(pCity, False)
+				PAE_City.showRenegadeCityPopup(iData1, iData2, iData3, iFlags)
+				return
 		CyMessageControl().sendModNetMessage(706, iData1, iData2, iData3, iButtonId)
 
 # Mercenaries -----------

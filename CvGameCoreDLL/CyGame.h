@@ -254,6 +254,7 @@ public:
 	int getMapRandNum(int iNum, TCHAR* pszLog);
 	CvRandom& getSorenRand();
 	int getSorenRandNum(int iNum, TCHAR* pszLog);
+	void logAIDecision(int iLevel, TCHAR* szText); // 7.23 KI-Log aus Python
 	int calculateSyncChecksum();
 	int calculateOptionsChecksum();
 	bool GetWorldBuilderMode() const;				// remove once CvApp is exposed

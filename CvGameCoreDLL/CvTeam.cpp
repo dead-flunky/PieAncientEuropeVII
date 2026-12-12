@@ -1172,6 +1172,13 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 
 	if (!isAtWar(eTeam))
 	{
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(1) && !isBarbarian() && !GET_TEAM(eTeam).isBarbarian())
+		{
+			// KI uebergibt meist keinen Plan, dann den laufenden zeigen
+			WarPlanTypes ePAEPlan = (eWarPlan != NO_WARPLAN) ? eWarPlan : GET_TEAM(getID()).AI_getWarPlan(eTeam);
+			PAEAILog("%s KRIEGSERKLAERUNG an %s, Plan %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eTeam).c_str(), PAEAILogWarPlan(ePAEPlan));
+		}
 		//FAssertMsg((isHuman() || isMinorCiv() || GET_TEAM(eTeam).isMinorCiv() || isBarbarian() || GET_TEAM(eTeam).isBarbarian() || AI_isSneakAttackReady(eTeam) || (GET_TEAM(eTeam).getAtWarCount(true) > 0) || !(GC.getGameINLINE().isFinalInitialized()) || gDLL->GetWorldBuilderMode() || getVassalCount() > 0  || isAVassal() || GET_TEAM(eTeam).getVassalCount() > 0  || GET_TEAM(eTeam).isAVassal() || getDefensivePactCount() > 0), "Possibly accidental AI war!!!");
 
 		for (pLoopDeal = GC.getGameINLINE().firstDeal(&iLoop); pLoopDeal != NULL; pLoopDeal = GC.getGameINLINE().nextDeal(&iLoop))
@@ -1503,6 +1510,11 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 
 	if (isAtWar(eTeam))
 	{
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(1) && !isBarbarian() && !GET_TEAM(eTeam).isBarbarian())
+		{
+			PAEAILog("%s FRIEDEN mit %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eTeam).c_str());
+		}
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if ((GET_PLAYER((PlayerTypes)iI).getTeam() == getID()) || (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam))
@@ -1670,6 +1682,11 @@ void CvTeam::meet(TeamTypes eTeam, bool bNewDiplo)
 {
 	if (!isHasMet(eTeam))
 	{
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(1) && getID() != eTeam && !isBarbarian() && !GET_TEAM(eTeam).isBarbarian() && !isMinorCiv() && !GET_TEAM(eTeam).isMinorCiv())
+		{
+			PAEAILog("%s TRIFFT %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eTeam).c_str());
+		}
 		makeHasMet(eTeam, bNewDiplo);
 		GET_TEAM(eTeam).makeHasMet(getID(), bNewDiplo);
 	}
@@ -3660,6 +3677,11 @@ void CvTeam::setDefensivePact(TeamTypes eIndex, bool bNewValue)
 
 	if (isDefensivePact(eIndex) != bNewValue)
 	{
+		// 7.23 KI-Log, beide Seiten setzen den Pakt, nur einmal schreiben
+		if (PAE_AI_LOG_ON(1) && getID() < eIndex)
+		{
+			PAEAILog("%s VERTEIDIGUNGSPAKT mit %s %s", PAEAILogTeam(getID()).c_str(), PAEAILogTeam(eIndex).c_str(), bNewValue ? "geschlossen" : "beendet");
+		}
 		m_abDefensivePact[eIndex] = bNewValue;
 
 		if ((getID() == GC.getGameINLINE().getActiveTeam()) || (eIndex == GC.getGameINLINE().getActiveTeam()))
@@ -3739,6 +3761,11 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 
 	if (isVassal(eIndex) != bNewValue)
 	{
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(1))
+		{
+			PAEAILog("%s %s %s%s", PAEAILogTeam(getID()).c_str(), bNewValue ? "WIRD VASALL von" : "FREI von Hegemon", PAEAILogTeam(eIndex).c_str(), (bNewValue && bCapitulated) ? ", kapituliert" : "");
+		}
 		// 7.19.2 Bonuswerte neu
 		PAEUpdateTeamBonusValues(getID());
 		PAEUpdateTeamBonusValues(eIndex);

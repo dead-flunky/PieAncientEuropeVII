@@ -555,7 +555,8 @@ def getHurricaneCost(kTriggeredData):
 		iBuilding = getHurricaneBuilding(kTriggeredData)
 		if iBuilding == -1:
 			return 0
-		return gc.getPlayer(kTriggeredData.ePlayer).getBuildingProductionNeeded(iBuilding) * 2
+		# PAE 7.23: Gold = Haemmer des Gebaeudes, hoechstens 100, vorher doppelte Haemmer, Anlegestelle kostete 100 Gold
+		return min(100, gc.getPlayer(kTriggeredData.ePlayer).getBuildingProductionNeeded(iBuilding))
 
 def getHelpHurricane1(argsList):
 		kTriggeredData = argsList[1]
@@ -2655,7 +2656,8 @@ def applyKilikien1(argsList):
 
 		plot = map.plotByIndex(listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Kilikien event location")])
 
-		iNumUnit1 = map.getWorldSize() + 2
+		# 7.23 weniger Kilikier, Duell 3 bis Riesig 5
+		iNumUnit1 = 3 + map.getWorldSize() / 2
 
 		iUnitType1 = gc.getInfoTypeForString('UNIT_KILIKIEN')
 		barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
@@ -2822,7 +2824,8 @@ def applyPiraten1(argsList):
 
 		plot = map.plotByIndex(listPlots[gc.getGame().getSorenRandNum(len(listPlots), "Piraten event location")])
 
-		iNumUnit1 = map.getWorldSize() + 4
+		# 7.23 weniger Piratenschiffe, Duell 2 bis Riesig 4
+		iNumUnit1 = 2 + map.getWorldSize() / 2
 
 		iTech1 = gc.getInfoTypeForString('TECH_RUDERER2')
 		iTech2 = gc.getInfoTypeForString('TECH_RUDERER3')

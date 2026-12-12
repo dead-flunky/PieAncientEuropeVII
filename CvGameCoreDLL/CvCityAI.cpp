@@ -193,6 +193,129 @@ void CvCityAI::AI_doTurn()
 	AI_doHurry();
 
 	AI_doEmphasize();
+
+	AI_disbandSurplusGuard();
+
+	// 7.23 Barbaren: Zaun oder Palisade moeglich geworden, laufenden Bau neu entscheiden
+	if (isBarbarian() && isProduction())
+	{
+		BuildingTypes eCurrent = getProductionBuilding();
+		if ((eCurrent == NO_BUILDING || (eCurrent != (BuildingTypes)PAE_INFO_TYPE("BUILDING_FENCES") && eCurrent != (BuildingTypes)PAE_INFO_TYPE("BUILDING_PALISADE")))
+			&& AI_barbFortification() != NO_BUILDING)
+		{
+			AI_setChooseProductionDirty(true);
+		}
+	}
+}
+
+// 7.23 volle Stadt ohne Gefahr: die schwaechste Stadtwache ueber dem Bedarf wird aufgeloest, eine je Pruefung
+// Stadtwachen verlassen die Stadt nie, l34: Athen blieb 290 Runden bei 1 bis 2 Einwohnern, 8 von 5 Einheiten
+void CvCityAI::AI_disbandSurplusGuard()
+{
+	if (isHuman() || isBarbarian() || !PAECitySupplyCheckTurn(this))
+	{
+		return;
+	}
+	int iUnits = PAECitySupplyUnits(this);
+	int iLimit = PAECitySupplyLimit(this);
+	if (iUnits <= iLimit || AI_isDanger())
+	{
+		return;
+	}
+	int iNeeded = AI_neededDefenders();
+	int iGuards = 0;
+	CvUnit* pWeakest = NULL;
+	CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || pLoopUnit->getOwnerINLINE() != getOwnerINLINE() || pLoopUnit->getDomainType() != DOMAIN_LAND
+			|| pLoopUnit->isCargo() || pLoopUnit->isDelayedDeath() || !pLoopUnit->isMilitaryHappiness() || !pLoopUnit->AI_isCityAIType())
+		{
+			continue;
+		}
+		iGuards++;
+		if (pWeakest == NULL || pLoopUnit->baseCombatStr() < pWeakest->baseCombatStr()
+			|| (pLoopUnit->baseCombatStr() == pWeakest->baseCombatStr() && pLoopUnit->getExperience() < pWeakest->getExperience()))
+		{
+			pWeakest = pLoopUnit;
+		}
+	}
+	if (pWeakest == NULL || iGuards <= iNeeded)
+	{
+		return;
+	}
+
+	// 7.23 erst in eine eigene Stadt ohne genug Verteidiger schicken, nur sonst aufloesen
+	// l35: Lugdunum und Treverer loesten 21 Wachen auf, die Heimatstaedte bauten sie nach
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pBestCity = NULL;
+	int iBestTurns = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		if (pLoopCity == this || pLoopCity->area() != area())
+		{
+			continue;
+		}
+		int iHave = pLoopCity->plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE())
+			+ kOwner.AI_plotTargetMissionAIs(pLoopCity->plot(), MISSIONAI_GUARD_CITY);
+		if (iHave >= pLoopCity->AI_minDefenders())
+		{
+			continue;
+		}
+		if (PAECitySupplyUnits(pLoopCity) >= PAECitySupplyLimit(pLoopCity))
+		{
+			continue;
+		}
+		int iPathTurns = 0;
+		if (pWeakest->generatePath(pLoopCity->plot(), 0, false, &iPathTurns) && iPathTurns <= 10 && iPathTurns < iBestTurns)
+		{
+			iBestTurns = iPathTurns;
+			pBestCity = pLoopCity;
+		}
+	}
+	if (pBestCity != NULL)
+	{
+		if (PAE_AI_LOG_ON(1))
+		{
+			PAEAILog("%s VERSORGUNG %s voll, %d von %d Einheiten: %s (ID %d) als %s zieht nach %s, %d Runden, Grund: %d Stadtwachen, gebraucht %d, dort fehlen Verteidiger", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+				PAEAILogName(getName().GetCString()).c_str(), iUnits, iLimit, GC.getUnitInfo(pWeakest->getUnitType()).getType(), pWeakest->getID(),
+				GC.getUnitAIInfo(pWeakest->AI_getUnitAIType()).getType(), PAEAILogName(pBestCity->getName().GetCString()).c_str(), iBestTurns, iGuards, iNeeded);
+		}
+		pWeakest->joinGroup(NULL);
+		pWeakest->AI_setUnitAIType(UNITAI_CITY_DEFENSE);
+		CvSelectionGroup* pGroup = pWeakest->getGroup();
+		pGroup->clearMissionQueue();
+		pGroup->setActivityType(ACTIVITY_AWAKE);
+		pGroup->pushMission(MISSION_MOVE_TO, pBestCity->getX_INLINE(), pBestCity->getY_INLINE(), 0, false, false, MISSIONAI_GUARD_CITY, pBestCity->plot());
+		return;
+	}
+
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILog("%s VERSORGUNG %s voll, %d von %d Einheiten: %s (ID %d) als %s aufgeloest, Grund: %d Stadtwachen, gebraucht %d, keine Gefahr, keine eigene Stadt ohne Verteidiger erreichbar", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+			PAEAILogName(getName().GetCString()).c_str(), iUnits, iLimit, GC.getUnitInfo(pWeakest->getUnitType()).getType(), pWeakest->getID(),
+			GC.getUnitAIInfo(pWeakest->AI_getUnitAIType()).getType(), iGuards, iNeeded);
+	}
+	pWeakest->kill(false);
+}
+
+// 7.23 Befestigung, die Barbaren sofort bauen: erst der Zaun, dann die Palisade
+BuildingTypes CvCityAI::AI_barbFortification() const
+{
+	BuildingTypes eFence = (BuildingTypes)PAE_INFO_TYPE("BUILDING_FENCES");
+	if (eFence != NO_BUILDING && canConstruct(eFence))
+	{
+		return eFence;
+	}
+	BuildingTypes ePalisade = (BuildingTypes)PAE_INFO_TYPE("BUILDING_PALISADE");
+	if (ePalisade != NO_BUILDING && canConstruct(ePalisade))
+	{
+		return ePalisade;
+	}
+	return NO_BUILDING;
 }
 
 
@@ -262,7 +385,7 @@ void CvCityAI::AI_assignWorkingPlots()
 	{
 		setWorkingPlot(CITY_HOME_PLOT, ((getPopulation() > 0) && canWork(pHomePlot)));
 	}
-	
+
 	// keep removing the worst citizen until we are not over the limit
 	while (extraPopulation() < 0)
 	{
@@ -275,14 +398,39 @@ void CvCityAI::AI_assignWorkingPlots()
 	
 	// extraSpecialists() is less than extraPopulation()
 	FAssertMsg(extraSpecialists() >= 0, "extraSpecialists() is expected to be non-negative (invalid Index)");
+
+	// 7.23 verlorene Felder zuerst wieder besetzen
+	AI_returnDisplacedCitizens();
 	
 	// do we have population unassigned
 	while (extraPopulation() > 0)
 	{
 		// (AI_addBestCitizen now handles forced specialist logic)
-		if (!AI_addBestCitizen(/*bWorkers*/ true, /*bSpecialists*/ true))
+		int iAddedPlot = -1;
+		SpecialistTypes eAddedSpecialist = NO_SPECIALIST;
+		if (!AI_addBestCitizen(/*bWorkers*/ true, /*bSpecialists*/ true, &iAddedPlot, &eAddedSpecialist))
 		{
 			break;
+		}
+		// 7.23 Spezialist nur als Ersatz fuer ein verlorenes Feld, hoechstens einer je Feld
+		if (eAddedSpecialist != NO_SPECIALIST && m_iDisplacedPlots != 0)
+		{
+			int iOpen = 0;
+			for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
+			{
+				if (m_iDisplacedPlots & (1 << iI))
+				{
+					iOpen++;
+				}
+			}
+			for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
+			{
+				iOpen -= m_paiDisplacedSpecialist[iI];
+			}
+			if (iOpen > 0)
+			{
+				m_paiDisplacedSpecialist[eAddedSpecialist]++;
+			}
 		}
 	}
 
@@ -343,11 +491,105 @@ void CvCityAI::AI_assignWorkingPlots()
 	// at this point, we should not be over the limit
 	FAssert((getWorkingPopulation() + getSpecialistPopulation()) <= (totalFreeSpecialists() + getPopulation()));
 
+	// 7.23 niemand wartet mehr auf sein Feld
+	if (m_iDisplacedPlots != 0 && angryPopulation() == 0)
+	{
+		int iWaiting = 0;
+		for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
+		{
+			iWaiting += m_paiDisplacedSpecialist[iI];
+		}
+		if (iWaiting == 0)
+		{
+			m_iDisplacedPlots = 0;
+		}
+	}
+
 	AI_setAssignWorkDirty(false);
 
 	if ((getOwnerINLINE() == GC.getGameINLINE().getActivePlayerInternal()) && isCitySelected())
 	{
 		gDLL->getInterfaceIFace()->setDirty(CitizenButtons_DIRTY_BIT, true);
+	}
+}
+
+
+// 7.23 bestes verlorenes Feld das wieder frei ist, sonst -1
+int CvCityAI::AI_bestDisplacedPlot()
+{
+	int iBestPlot = -1;
+	int iBestValue = MIN_INT;
+	bool bAvoidGrowth = AI_avoidGrowth();
+	bool bIgnoreGrowth = AI_ignoreGrowth();
+
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		if ((m_iDisplacedPlots & (1 << iI)) && !isWorkingPlot(iI))
+		{
+			CvPlot* pLoopPlot = getCityIndexPlot(iI);
+			if (pLoopPlot != NULL && canWork(pLoopPlot))
+			{
+				int iValue = AI_plotValue(pLoopPlot, bAvoidGrowth, /*bRemove*/ false, /*bIgnoreFood*/ false, bIgnoreGrowth);
+				if (iBestPlot == -1 || iValue > iBestValue)
+				{
+					iBestValue = iValue;
+					iBestPlot = iI;
+				}
+			}
+		}
+	}
+
+	return iBestPlot;
+}
+
+
+// 7.23 nach Aufruhr oder Feindeinheit wieder die Felder des Spielers besetzen
+void CvCityAI::AI_returnDisplacedCitizens()
+{
+	if (m_iDisplacedPlots == 0)
+	{
+		return;
+	}
+
+	if (!isHuman() || isCitizensAutomated())
+	{
+		clearDisplacedCitizens();
+		return;
+	}
+
+	int iI;
+	for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
+	{
+		m_paiDisplacedSpecialist[iI] = std::min(m_paiDisplacedSpecialist[iI], getSpecialistCount((SpecialistTypes)iI));
+	}
+
+	// Buerger ohne Arbeit, zB eben noch veraergert
+	while (extraPopulation() > 0)
+	{
+		int iPlot = AI_bestDisplacedPlot();
+		if (iPlot == -1)
+		{
+			break;
+		}
+		setWorkingPlot(iPlot, true);
+		m_iDisplacedPlots &= ~(1 << iPlot);
+	}
+
+	// Ersatz-Spezialisten, aber keine Gratis-Spezialisten abziehen
+	for (iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
+	{
+		while (m_paiDisplacedSpecialist[iI] > 0 && extraFreeSpecialists() < 0)
+		{
+			int iPlot = AI_bestDisplacedPlot();
+			if (iPlot == -1)
+			{
+				return;
+			}
+			changeSpecialistCount((SpecialistTypes)iI, -1);
+			m_paiDisplacedSpecialist[iI]--;
+			setWorkingPlot(iPlot, true);
+			m_iDisplacedPlots &= ~(1 << iPlot);
+		}
 	}
 }
 
@@ -597,9 +839,146 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 }
 
 
+// 7.23 BAU-Log: neuer Bauauftrag einer KI-Stadt, Prozesse nur ab Stufe 2
 void CvCityAI::AI_chooseProduction()
 {
+	OrderTypes eBeforeType = NO_ORDER;
+	int iBeforeData1 = -1;
+	int iBeforeData2 = -1;
+	CLLNode<OrderData>* pNode = headOrderQueueNode();
+	if (pNode != NULL)
+	{
+		eBeforeType = pNode->m_data.eOrderType;
+		iBeforeData1 = pNode->m_data.iData1;
+		iBeforeData2 = pNode->m_data.iData2;
+	}
+
+	AI_chooseProductionInner();
+
+	// 7.23 Barbaren nur im ausfuehrlichen Log
+	if (isHuman() || !PAE_AI_LOG_ON(isBarbarian() ? 2 : 1))
+	{
+		return;
+	}
+	pNode = headOrderQueueNode();
+	if (pNode == NULL)
+	{
+		return;
+	}
+	const OrderData& kOrder = pNode->m_data;
+	if (kOrder.eOrderType == eBeforeType && kOrder.iData1 == iBeforeData1 && kOrder.iData2 == iBeforeData2)
+	{
+		return;
+	}
+
+	CvString szCity = PAEAILogName(getName().GetCString());
+	CvString szPlayer = PAEAILogPlayer(getOwnerINLINE());
+	const char* szGrund = m_szBauGrund.empty() ? "unbekannt" : m_szBauGrund.c_str();
+	switch (kOrder.eOrderType)
+	{
+	case ORDER_TRAIN:
+		PAEAILog("%s BAU %s: %s als %s, %d Runden, Grund: %s", szPlayer.c_str(), szCity.c_str(), GC.getUnitInfo((UnitTypes)kOrder.iData1).getType(),
+			(kOrder.iData2 != NO_UNITAI) ? GC.getUnitAIInfo((UnitAITypes)kOrder.iData2).getType() : "NO_UNITAI", getProductionTurnsLeft(), szGrund);
+		break;
+	case ORDER_CONSTRUCT:
+		PAEAILog("%s BAU %s: %s, %d Runden, Grund: %s", szPlayer.c_str(), szCity.c_str(), GC.getBuildingInfo((BuildingTypes)kOrder.iData1).getType(), getProductionTurnsLeft(), szGrund);
+		break;
+	case ORDER_CREATE:
+		PAEAILog("%s BAU %s: %s, %d Runden, Grund: %s", szPlayer.c_str(), szCity.c_str(), GC.getProjectInfo((ProjectTypes)kOrder.iData1).getType(), getProductionTurnsLeft(), szGrund);
+		break;
+	case ORDER_MAINTAIN:
+		if (PAE_AI_LOG_ON(2))
+		{
+			PAEAILog("%s BAU %s: %s, Grund: %s", szPlayer.c_str(), szCity.c_str(), GC.getProcessInfo((ProcessTypes)kOrder.iData1).getType(), szGrund);
+		}
+		break;
+	default:
+		break;
+	}
+}
+
+// 7.23 bester Stadtangreifer, der angreifen kann (keine Belagerungswaffe, nicht nur Verteidigung)
+UnitTypes CvCityAI::AI_bestPAECityAttacker()
+{
+	static UnitCombatTypes eSiege = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_SIEGE");
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	UnitTypes eBest = NO_UNIT;
+	int iBestValue = 0;
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+		if (eLoopUnit == NO_UNIT)
+		{
+			continue;
+		}
+		CvUnitInfo& kInfo = GC.getUnitInfo(eLoopUnit);
+		if (kInfo.getDomainType() != DOMAIN_LAND || kInfo.isOnlyDefensive() || kInfo.getCombat() <= 0 || kInfo.getUnitCombatType() == eSiege || !canTrain(eLoopUnit))
+		{
+			continue;
+		}
+		int iValue = kPlayer.AI_unitValue(eLoopUnit, UNITAI_ATTACK_CITY, area());
+		if (iValue <= 0)
+		{
+			iValue = kPlayer.AI_unitValue(eLoopUnit, UNITAI_ATTACK, area());
+		}
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			eBest = eLoopUnit;
+		}
+	}
+	return eBest;
+}
+
+// 7.23 beste Belagerungswaffe nach Bombardieren, Stadtangriff und Staerke
+UnitTypes CvCityAI::AI_bestPAESiegeUnit()
+{
+	static UnitCombatTypes eSiege = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_SIEGE");
+	UnitTypes eBest = NO_UNIT;
+	int iBestValue = 0;
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		UnitTypes eLoopUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
+		if (eLoopUnit == NO_UNIT)
+		{
+			continue;
+		}
+		CvUnitInfo& kInfo = GC.getUnitInfo(eLoopUnit);
+		if (kInfo.getUnitCombatType() != eSiege || kInfo.getDomainType() != DOMAIN_LAND || !canTrain(eLoopUnit))
+		{
+			continue;
+		}
+		int iValue = kInfo.getBombardRate() * 10 + kInfo.getCityAttackModifier() + kInfo.getCombat() * 5 + 1;
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			eBest = eLoopUnit;
+		}
+	}
+	return eBest;
+}
+
+// 7.23 Arbeitsboot hoechstens alle 8 Runden je Volk: es wird beim Bauen verbraucht und sinkt in fremdem
+// oder neutralem Wasser (PAE_Unit, 1:8 je Zug), darum sonst Dauer-Nachbau (Patras 12 Boote in 30 Runden)
+bool CvCityAI::AI_chooseWorkboat()
+{
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (GC.getGameINLINE().getGameTurn() - kPlayer.AI_getLastWorkboatTurn() < 8)
+	{
+		return false;
+	}
+	if (AI_chooseUnit(UNITAI_WORKER_SEA))
+	{
+		kPlayer.AI_setLastWorkboatTurn(GC.getGameINLINE().getGameTurn());
+		return true;
+	}
+	return false;
+}
+
+void CvCityAI::AI_chooseProductionInner()
+{
 	PAE_PROFILE_SCOPE("Stadt AI_chooseProduction"); // 7.19.2 Zeitmessung
+	m_szBauGrund = ""; // 7.23 Grund fuer das BAU-Log
 	PROFILE_FUNC();
 
 	CvArea* pWaterArea;
@@ -617,6 +996,7 @@ void CvCityAI::AI_chooseProduction()
 	int iCulturePressure;
 
 	bDanger = AI_isDanger();
+	bool bWasProcess = isProductionProcess(); // 7.23 Barbaren
 	
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
 
@@ -684,6 +1064,7 @@ void CvCityAI::AI_chooseProduction()
 	long lResult=0;
 	PAE_PYCALL(PYGameModule, "AI_chooseProduction", argsList.makeFunctionArgs(), &lResult);
 	delete pyCity;	// python fxn must not hold on to this pointer
+	m_szBauGrund = "Python AI_chooseProduction";
 	if (lResult == 1)
 	{
 		return;
@@ -822,6 +1203,7 @@ void CvCityAI::AI_chooseProduction()
 	
 	
     // if we need to pop borders, then do that immediately if we have drama and can do it
+	m_szBauGrund = "Kultur: Grenzen muessen wachsen";
 	if ((iTargetCulturePerTurn > 0) && (getCultureLevel() <= (CultureLevelTypes) 1))
 	{
         if (AI_chooseProcess(COMMERCE_CULTURE))
@@ -831,6 +1213,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	// if we just captured this city, dont build a unit first
+	m_szBauGrund = "frisch erobert: erst Gebaeude";
 	if (isOccupation())
 	{
 		// pick granary or lighthouse, any duration
@@ -852,7 +1235,9 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
-	if (plot()->getNumDefenders(getOwnerINLINE()) == 0) // XXX check for other team's units?
+	m_szBauGrund = "keine Verteidiger in der Stadt";
+	// 7.23 Ballisten und Rammen zaehlen nicht, im Buergerkrieg zaehlt Python nur isMilitaryHappiness (l36 Petra)
+	if (plot()->plotCount(PUF_canDefend, -1, -1, getOwnerINLINE(), NO_TEAM, PUF_isMilitaryHappiness) == 0)
 	{
 		if (AI_chooseUnit(UNITAI_CITY_DEFENSE))
 		{
@@ -876,6 +1261,120 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 
+	// 7.23 Anfangsaera: Jaeger fuer den Lagerbau, einer je Stadt, zwei solange noch kein Lager steht
+	if (!isBarbarian() && !isHuman() && !bLandWar && !bAssault && kPlayer.getCurrentEra() == 0 && plot()->getNumDefenders(getOwnerINLINE()) >= std::min(2, AI_minDefenders()))
+	{
+		UnitTypes eHunter = AI_campHunter();
+		int iOpenCamps = (eHunter != NO_UNIT) ? AI_countOpenCamps() : 0;
+		if (iOpenCamps > 0)
+		{
+			int iHunters = AI_countHunters();
+			if (iHunters < ((iOpenCamps > 1 && AI_countCamps() == 0) ? 2 : 1))
+			{
+				m_szBauGrund.Format("Jaeger fuer den Lagerbau: %d Lagerplaetze offen, %d Jaeger vorhanden", iOpenCamps, iHunters);
+				if (AI_chooseUnit(eHunter, UNITAI_COUNTER))
+				{
+					return;
+				}
+			}
+		}
+	}
+
+	// 7.23 Zielstadt des Barbarenzugs wird niedergebrannt: Siedler fuer den besseren Platz daneben bereithalten
+	if (!bDanger && !bLandWar && !bAssault && !bFinancialTrouble && kPlayer.AI_isReserveSettlerNeeded(this))
+	{
+		CvCity* pRazeTarget = kPlayer.AI_getBarbCampaignTarget();
+		m_szBauGrund.Format("Siedler in Reserve: %s wird nach der Eroberung niedergebrannt", PAEAILogName(pRazeTarget->getName().GetCString()).c_str());
+		if (AI_chooseUnit(UNITAI_SETTLE))
+		{
+			return;
+		}
+	}
+
+	// 7.23 Barbarenfeldzug: Sammelstadt und nahe Staedte bauen Stadtangreifer, bis der Stapel steht
+	// Ohne Siedlungsplatz im Gebiet immer, sonst nur jede dritte Wahl und nicht statt eines Siedlers
+	// 7.23 auch bei Gefahr durch Barbaren, nur nicht bei Krieg gegen ein Volk im Gebiet
+	if (!bAssault && kPlayer.AI_barbCampaignAreaBlocked(pArea) == NULL)
+	{
+		CvCity* pBarbTarget = kPlayer.AI_getBarbCampaignTarget();
+		CvCity* pStaging = kPlayer.AI_getBarbCampaignStaging();
+		if (pBarbTarget != NULL && pStaging != NULL && pBarbTarget->area() == pArea)
+		{
+			if (pStaging == this || plotDistance(getX_INLINE(), getY_INLINE(), pBarbTarget->getX_INLINE(), pBarbTarget->getY_INLINE()) <= 8)
+			{
+				// 7.23 nur angriffsfaehige Stadtangreifer zaehlen, Belagerungswaffen extra (Rammbock greift nicht an)
+				int iSiegeHave = 0;
+				int iHave = kPlayer.AI_countAreaCityAttackers(pArea, &iSiegeHave);
+				int iDefenders = plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE());
+				bool bTurn = kPlayer.AI_isBarbCampaignPriority() || (iNumSettlers > 0 || iMaxSettlers == 0 || GC.getGameINLINE().getSorenRandNum(3, "AI Barbarenzug") == 0);
+				// 7.23 kleine Stadt bis 2 Einwohner: nur jeder zweite Auftrag fuer den Zug, sonst Wachstum und Ausbau
+				if (bTurn && !bDanger && getPopulation() <= 2 && GC.getGameINLINE().getSorenRandNum(2, "AI Barbarenzug klein") == 0)
+				{
+					bTurn = false;
+				}
+				// 7.23 Heiler fuer den Stapel regelt Python (cannotTrain, doAttackStackTakeHealer_AI)
+				if (bTurn && iHave < kPlayer.AI_getBarbCampaignStack() && iDefenders >= std::min(2, AI_minDefenders()))
+				{
+					// 7.23 hoechstens 2 Belagerungswaffen, erst ab 2 Kaempfern und nur gegen Stadt mit Verteidigungsbonus
+					if (iSiegeHave < 2 && iHave >= 2 && pBarbTarget->getDefenseModifier(false) > 0)
+					{
+						UnitTypes eSiegeUnit = AI_bestPAESiegeUnit();
+						if (eSiegeUnit != NO_UNIT)
+						{
+							m_szBauGrund.Format("Barbarenzug gegen %s: Belagerungswaffe, %d vorhanden, %d Kaempfer", PAEAILogName(pBarbTarget->getName().GetCString()).c_str(), iSiegeHave, iHave);
+							if (AI_chooseUnit(eSiegeUnit, UNITAI_ATTACK_CITY))
+							{
+								return;
+							}
+						}
+					}
+					m_szBauGrund.Format("Barbarenzug gegen %s: %d von %d Kaempfern%s", PAEAILogName(pBarbTarget->getName().GetCString()).c_str(), iHave, kPlayer.AI_getBarbCampaignStack(), kPlayer.AI_isBarbCampaignPriority() ? ", kein Siedlungsplatz" : "");
+					UnitTypes eAttacker = AI_bestPAECityAttacker();
+					if (eAttacker != NO_UNIT && AI_chooseUnit(eAttacker, UNITAI_ATTACK_CITY))
+					{
+						return;
+					}
+				}
+			}
+		}
+	}
+
+	// 7.23 Nachschub fuer eine laufende Belagerung einer Stadt eines Volkes (hoechstens 10 Felder entfernt):
+	// Kaempfer bis 2 je Verteidiger plus 3, bei Verteidigungsbonus der Stadt zusaetzlich bis zu 2 Belagerungswaffen
+	if (!bDanger && !isBarbarian())
+	{
+		CvCity* pSiegeCity = kPlayer.AI_getWarSiegeCity(pArea);
+		if (pSiegeCity != NULL && plotDistance(getX_INLINE(), getY_INLINE(), pSiegeCity->getX_INLINE(), pSiegeCity->getY_INLINE()) <= 10
+			&& plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE()) >= std::min(2, AI_minDefenders()))
+		{
+			int iSiegeDefenders = pSiegeCity->plot()->isVisible(getTeam(), false) ? pSiegeCity->plot()->getNumDefenders(pSiegeCity->getOwnerINLINE()) : 4;
+			int iSiegeHave = 0;
+			int iHave = kPlayer.AI_countAreaCityAttackers(pArea, &iSiegeHave);
+			int iWant = 2 * iSiegeDefenders + 3;
+			if (iHave < iWant)
+			{
+				if (iSiegeHave < 2 && pSiegeCity->getDefenseModifier(false) > 0)
+				{
+					UnitTypes eSiegeUnit = AI_bestPAESiegeUnit();
+					if (eSiegeUnit != NO_UNIT)
+					{
+						m_szBauGrund.Format("Belagerung von %s: Belagerungswaffe gegen Mauern, %d vorhanden", PAEAILogName(pSiegeCity->getName().GetCString()).c_str(), iSiegeHave);
+						if (AI_chooseUnit(eSiegeUnit, UNITAI_ATTACK_CITY))
+						{
+							return;
+						}
+					}
+				}
+				m_szBauGrund.Format("Belagerung von %s: Nachschub, %d von %d Kaempfern", PAEAILogName(pSiegeCity->getName().GetCString()).c_str(), iHave, iWant);
+				UnitTypes eAttacker = AI_bestPAECityAttacker();
+				if (eAttacker != NO_UNIT && AI_chooseUnit(eAttacker, UNITAI_ATTACK_CITY))
+				{
+					return;
+				}
+			}
+		}
+	}
+
 	// *********** PAE ***********************************
 	// PAE: Research & Wealth Process
 	// KI soll PROCESS_RESEARCH nutzen, wenn:
@@ -884,6 +1383,7 @@ void CvCityAI::AI_chooseProduction()
 	// - genug Verteidiger vorhanden sind
 	// - keine wichtigen Buildings fehlen
 	// - keine dringenden Einheiten notwendig sind
+	m_szBauGrund = "Frieden, genug Verteidiger und Militaer, keine wichtigen Gebaeude offen: Prozess";
 	if (!isBarbarian() && !bDanger && !bLandWar && !bAssault)
 	{
 		// 1. Genug Verteidiger in der Stadt?
@@ -912,6 +1412,7 @@ void CvCityAI::AI_chooseProduction()
 	// *********** PAE ***********************************
 
 
+	m_szBauGrund = "Barbarenstadt";
 	if (isBarbarian())
 	{
 
@@ -928,6 +1429,15 @@ void CvCityAI::AI_chooseProduction()
 			}
 		}
 
+		// 7.23 Zaun und Palisade sofort, sobald sie baubar sind, vor Bautrupp und Angreifern
+		BuildingTypes eFortification = AI_barbFortification();
+		if (eFortification != NO_BUILDING)
+		{
+			m_szBauGrund = "Barbarenstadt: Befestigung sofort";
+			pushOrder(ORDER_CONSTRUCT, eFortification, -1, false, false, false);
+			return;
+		}
+
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       09/19/09                                jdog5000      */
 /*                                                                                              */
@@ -936,7 +1446,8 @@ void CvCityAI::AI_chooseProduction()
 		//if (!bDanger && (iNeededWorkers > 0) && (AI_getWorkersNeeded() > 0) && (AI_getWorkersHave() == 0)) // BTS
 		//if (!bDanger && (iNeededWorkers > iExistingWorkers) && (AI_getWorkersNeeded() > 0) && (AI_getWorkersHave() == 0)) // jdog5000
 		// PAE: Barbaren bauen Bautrupps nur ab Pop 3
-		if (!bDanger && (iNeededWorkers > iExistingWorkers) && (AI_getWorkersNeeded() > 0) && (AI_getWorkersHave() == 0) && getPopulation() >= 3)
+		// 7.23 hoechstens einer je Stadt
+		if (!bDanger && (AI_getWorkersNeeded() > 0) && getPopulation() >= 3 && PAEBarbCityWorker(this) == NULL)
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -951,32 +1462,56 @@ void CvCityAI::AI_chooseProduction()
 		// PAE: Barbaren bauen Arbeitsboote nur ab Pop 2
 		if (!bDanger && (iNeededSeaWorkers > 0) && getPopulation() >= 2)
 		{
-			if (AI_chooseUnit(UNITAI_WORKER_SEA))
+			if (AI_chooseWorkboat())
 			{
 				return;
 			}
 		}
 
-		bChooseUnit = false;
-		if (GC.getGameINLINE().getSorenRandNum(100, "AI Build Unit Production") > AI_buildUnitProb())
+		// 7.23 Genug Angreifer im Gebiet oder Versorgung voll, Grenze wie PAE_City.doUnitSupply: keine Angreifer und keine Schiffe
+		bool bNoRaiders = (PAECitySupplyUnits(this) >= PAECitySupplyLimit(this));
+		if (!bNoRaiders && GC.getPAEBarbAttackers() > 0)
 		{
-
-			int iBarbarianFlags = 0;
-			iBarbarianFlags |= BUILDINGFOCUS_FOOD;
-			iBarbarianFlags |= BUILDINGFOCUS_PRODUCTION;
-			iBarbarianFlags |= BUILDINGFOCUS_EXPERIENCE;
-
-			if (AI_chooseBuilding(iBarbarianFlags))
-			{
-				return;
-			}
-
-			if (AI_chooseBuilding())
-			{
-				return;
-			}
+			int iRaiders = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK) + kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_PILLAGE) + kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK_CITY);
+			bNoRaiders = (iRaiders >= GC.getPAEBarbAttackers() * iNumCitiesInArea);
 		}
 
+		// 7.23 nur ein kleiner Teil der Bauauftraege sind Einheiten.
+		// Forschung und Wohlstand werden jede Runde neu entschieden, dort ist die Chance entsprechend kleiner
+		if (!bNoRaiders)
+		{
+			int iUnitPercent = GC.getPAEBarbUnitPercent();
+			if (GC.getGameINLINE().isOption(GAMEOPTION_RAGING_BARBARIANS))
+			{
+				iUnitPercent += 10;
+			}
+			bNoRaiders = (GC.getGameINLINE().getSorenRandNum(bWasProcess ? 500 : 100, "AI Barbaren Einheit") >= iUnitPercent);
+		}
+
+		if (bNoRaiders)
+		{
+			// 7.23 zwischendurch ein paar Runden Forschung oder Wohlstand, sonst ein Gebaeude, ohne Gebaeude wieder Forschung oder Wohlstand
+			CommerceTypes eCommerce = (GC.getGameINLINE().getSorenRandNum(2, "AI Barbaren Prozess") == 0) ? COMMERCE_GOLD : COMMERCE_RESEARCH;
+			bool bProcess = (GC.getGameINLINE().getSorenRandNum(100, "AI Barbaren Pause") < (bWasProcess ? 75 : 20));
+			m_szBauGrund = "Barbarenstadt: Pause, Forschung oder Wohlstand";
+			if (bProcess && (AI_chooseProcess(eCommerce) || AI_chooseProcess()))
+			{
+				return;
+			}
+			m_szBauGrund = "Barbarenstadt: Bauwerk statt Krieger";
+			if (AI_chooseBuilding(BUILDINGFOCUS_FOOD | BUILDINGFOCUS_PRODUCTION) || AI_chooseBuilding())
+			{
+				return;
+			}
+			m_szBauGrund = "Barbarenstadt: kein Bauwerk offen, Forschung oder Wohlstand";
+			if (AI_chooseProcess(eCommerce) || AI_chooseProcess())
+			{
+				return;
+			}
+			return;
+		}
+
+		m_szBauGrund.Format("Barbarenstadt: Angreifer, hoechstens %d im Gebiet", GC.getPAEBarbAttackers() * iNumCitiesInArea);
 		if (plot()->plotCount(PUF_isUnitAIType, UNITAI_ASSAULT_SEA, -1, getOwnerINLINE()) > 0)
 		{
 			if (AI_chooseUnit(UNITAI_ATTACK_CITY))
@@ -1023,8 +1558,8 @@ void CvCityAI::AI_chooseProduction()
 			return;
 		}
 
-		// BTS
-		if (AI_chooseUnit())
+		// 7.23 kein AI_chooseUnit mit freier Wahl, das brachte weitere Bautrupps und Stadtangreifer
+		if (AI_chooseBuilding() || AI_chooseProcess())
 		{
 			return;
 		}
@@ -1032,6 +1567,7 @@ void CvCityAI::AI_chooseProduction()
 		return;
 	}
 
+	m_szBauGrund = "Stadt ohne Kultur";
 	if (((iTargetCulturePerTurn > 0) || (getPopulation() > 5)) && (getCommerceRate(COMMERCE_CULTURE) == 0))
 	{
 		if (AI_chooseBuilding(BUILDINGFOCUS_CULTURE, 30))
@@ -1040,6 +1576,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "kein Bautrupp im Reich";
 	if ((iExistingWorkers == 0) && (!bDanger) && ((AI_getWorkersNeeded() > 0) || ((isCapital() && (GC.getGame().getElapsedGameTurns() < ((30 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent()) / 100))))))
 	{
 		int iLandBonuses = AI_countNumBonuses(NO_BONUS, /*bIncludeOurs*/ true, /*bIncludeNeutral*/ true, -1, /*bLand*/ true, /*bWater*/ false);
@@ -1053,7 +1590,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 		if ((iNeededSeaWorkers > 0) && (getPopulation() < 3))
 		{
-			if (AI_chooseUnit(UNITAI_WORKER_SEA))
+			if (AI_chooseWorkboat())
 			{
 				return;
 			}
@@ -1079,6 +1616,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Dominanzsieg: Gesundheit";
 	if (iPercentOfDomination >= 90)
 	{
 		if ((goodHealth() - badHealth(true, 0)) < 1)
@@ -1090,6 +1628,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Gefahr und weniger als 2 Angreifer im Gebiet";
 	if (bDanger && kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK) < 2)
 	{
 		if (AI_chooseUnit(UNITAI_ATTACK))
@@ -1100,6 +1639,7 @@ void CvCityAI::AI_chooseProduction()
 
 	if (bMaybeWaterArea)
 	{
+		m_szBauGrund = "Gefahr vom Wasser: Kriegsschiff";
 		if (kPlayer.AI_getNumTrainAIUnits(UNITAI_ATTACK_SEA) + kPlayer.AI_getNumTrainAIUnits(UNITAI_PIRATE_SEA) + kPlayer.AI_getNumTrainAIUnits(UNITAI_RESERVE_SEA) < 3)
 		{
 			if ((bMaybeWaterArea && kPlayer.AI_getWaterDanger(plot(), 4) > 0)
@@ -1122,6 +1662,8 @@ void CvCityAI::AI_chooseProduction()
 		// BTS
 		// if (NULL != pWaterArea)
 		// PAE getCurrentEra > 1
+		m_szBauGrund = "Seeerkundung oder Siedlerschiff";
+		// PAE Schiffe erst ab Eisenzeit
 		if (NULL != pWaterArea && kPlayer.getCurrentEra() > 1)
 		{
 			if (iAreaBestFoundValue == 0 || iWaterAreaBestFoundValue > iAreaBestFoundValue
@@ -1145,6 +1687,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Erfahrungsgebaeude, Produktion ueber 4";
 	if ((getDomainFreeExperience(DOMAIN_LAND) == 0) && (getYieldRate(YIELD_PRODUCTION) > 4))
 	{
 		if (AI_chooseBuilding(BUILDINGFOCUS_EXPERIENCE, (kPlayer.getCurrentEra() > 1) ? 0 : 7, 33))
@@ -1154,8 +1697,10 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	int iPlotSettlerCount = (iNumSettlers == 0) ? 0 : plot()->plotCount(PUF_isUnitAIType, UNITAI_SETTLE, -1, getOwnerINLINE());
-	int iPlotCityDefenderCount = plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE());
+	// 7.23 nur Wachen, die im Buergerkrieg zaehlen (isMilitaryHappiness), l36 Babylon
+	int iPlotCityDefenderCount = plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE(), NO_TEAM, PUF_isMilitaryHappiness);
 	//minimal defense.
+	m_szBauGrund = "Mindestverteidigung fuer Siedler in der Stadt";
 	if (iPlotCityDefenderCount <= iPlotSettlerCount)
 	{
 		if (AI_chooseUnit(UNITAI_CITY_DEFENSE))
@@ -1164,6 +1709,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Nebengebiet: Nahrung";
 	if (!bPrimaryArea)
 	{
 		if (AI_chooseBuilding(BUILDINGFOCUS_FOOD, 60, 10))
@@ -1172,12 +1718,14 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Produktionsgebaeude nach Aera";
 	if (!bDanger && ((kPlayer.getCurrentEra() > (GC.getGame().getStartEra() + iProductionRank / 2))) || (kPlayer.getCurrentEra() > (GC.getNumEraInfos() / 2)))
 	{
 		if (AI_chooseBuilding(BUILDINGFOCUS_PRODUCTION, 20, 15))
 		{
 			return;
 		}
+		m_szBauGrund = "zu wenig Bautrupps";
 		if ((iExistingWorkers < ((iNeededWorkers + 1) / 2)))
 		{
 			if (!bChooseWorker && AI_chooseUnit(UNITAI_WORKER))
@@ -1199,6 +1747,7 @@ void CvCityAI::AI_chooseProduction()
 	floatingDefenderTypes.push_back(std::make_pair(UNITAI_RESERVE, 100));
 	floatingDefenderTypes.push_back(std::make_pair(UNITAI_COLLATERAL, 100));
 
+	m_szBauGrund = "zu wenig bewegliche Verteidiger";
 	if (iTotalFloatingDefenders < ((iNeededFloatingDefenders + 1) / (bGetBetterUnits ? 3 : 2)))
 	{
 		if (AI_chooseLeastRepresentedUnit(floatingDefenderTypes))
@@ -1207,6 +1756,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "zu wenig Bautrupps";
 	if (!(iExistingWorkers == 0))
 	{
 		if (!bDanger && (iExistingWorkers < ((iNeededWorkers + 1) / 2)))
@@ -1221,6 +1771,7 @@ void CvCityAI::AI_chooseProduction()
 	
 	//do a check for one tile island type thing?
 	//this can be overridden by "wait and grow more"
+	m_szBauGrund = "Gefahr und kein Bautrupp";
 	if (bDanger && (iExistingWorkers == 0) && (isCapital() || (iNeededWorkers > 0) || (iNeededSeaWorkers > 0)))
 	{
 		if ((AI_countNumBonuses(NO_BONUS, /*bIncludeOurs*/ true, /*bIncludeNeutral*/ true, -1, /*bLand*/ true, /*bWater*/ false) > 0) || 
@@ -1234,20 +1785,21 @@ void CvCityAI::AI_chooseProduction()
 		}
 		if (iNeededSeaWorkers > 0)
 		{
-			if (AI_chooseUnit(UNITAI_WORKER_SEA))
+			if (AI_chooseWorkboat())
 			{
 				return;
 			}
 		}
 	}
 
+	m_szBauGrund = "Arbeitsboote fehlen";
 	if (pWaterArea != NULL)
 	{
 		if (iNeededSeaWorkers > 0)
 		{
 			if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_WORKER_SEA) < iNeededSeaWorkers)
 			{
-				if (AI_chooseUnit(UNITAI_WORKER_SEA))
+				if (AI_chooseWorkboat())
 				{
 					return;
 				}
@@ -1255,6 +1807,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Kulturziel nicht erreicht";
 	if (!bLandWar && !bAssault && (iTargetCulturePerTurn > getCommerceRate(COMMERCE_CULTURE)))
 	{
 		if (GC.getGameINLINE().getSorenRandNum(bAggressiveAI ? 3 : 2, "AI Culture Build") == 0)
@@ -1273,13 +1826,17 @@ void CvCityAI::AI_chooseProduction()
 		iMinFoundValue /= 2;
 	}
 
-	if (!bGetBetterUnits && (bIsCapitalArea) && (iAreaBestFoundValue < (iMinFoundValue * 2)))
+	m_szBauGrund = "Angriffsstapel: kaum gute Siedlungsplaetze im Hauptgebiet";
+	// 7.23 nicht waehrend eines Barbarenzugs im Gebiet, der baut selbst Stadtangreifer
+	CvCity* pBarbCampaignTarget = kPlayer.AI_getBarbCampaignTarget();
+	if (!bGetBetterUnits && (bIsCapitalArea) && (iAreaBestFoundValue < (iMinFoundValue * 2)) && (pBarbCampaignTarget == NULL || pBarbCampaignTarget->area() != pArea))
 	{
 		//Building an early city hunting stack.
 		int iAttackCityCount = kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK);
 		if (iAttackCityCount > 0)
 		{
-			if (iAttackCityCount < (3 + iBuildUnitProb / 10))
+			// 7.23 mit Barbarenstadt im Gebiet, aber ohne Barbarenzug, hoechstens 2 Angreifer auf Vorrat
+			if (iAttackCityCount < ((pArea->getCitiesPerPlayer(BARBARIAN_PLAYER) > 0) ? 2 : (3 + iBuildUnitProb / 10)))
 			{
 				if (AI_chooseUnit(UNITAI_ATTACK))
 				{
@@ -1311,6 +1868,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	//oppurunistic wonder build (1)
+	m_szBauGrund = "Wunder bei hoechstens 3 Staedten";
 	if (!bDanger && (!hasActiveWorldWonder()) && (kPlayer.getNumCities() <= 3))
 	{
 		int iWonderTime = GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getWonderConstructRand(), "Wonder Construction Rand");
@@ -1322,6 +1880,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Nebengebiet: Verwaltungsgebaeude";
 	if (!bDanger && !bIsCapitalArea && area()->getCitiesPerPlayer(getOwnerINLINE()) > iNumCapitalAreaCities)
 	{
 		if (AI_chooseBuilding(BUILDINGFOCUS_CAPITAL, 15))
@@ -1330,6 +1889,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Nahrungsgebaeude";
 	if (AI_chooseBuilding(BUILDINGFOCUS_FOOD, isCapital() ? 5 : 30, 30))
 	{
 		return;
@@ -1338,6 +1898,7 @@ void CvCityAI::AI_chooseProduction()
 
 	int iSpreadUnitThreshold = 1000;
 	iSpreadUnitThreshold += bLandWar ? 1000 : 0;
+	m_szBauGrund = "Missionar: Religion verbreiten";
 	// 7.19.2 Religionssieg, mehr Missionare
 	if (kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_RELIGION3))
 	{
@@ -1368,6 +1929,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Projekt in starker Produktionsstadt";
 	if (!bDanger && (iProductionRank <= ((kPlayer.getNumCities() / 5) + 1)))
 	{
 		if (AI_chooseProject())
@@ -1377,7 +1939,8 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	//minimal defense.
-	if (plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getOwnerINLINE()) < (AI_minDefenders() + iPlotSettlerCount))
+	m_szBauGrund = "Mindestverteidigung";
+	if (iPlotCityDefenderCount < (AI_minDefenders() + iPlotSettlerCount))
 	{
 		if (AI_chooseUnit(UNITAI_CITY_DEFENSE))
 		{
@@ -1386,6 +1949,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 
+	m_szBauGrund = "freier Siedlungsplatz: Siedler";
 	if ((iAreaBestFoundValue > iMinFoundValue) || (iWaterAreaBestFoundValue > iMinFoundValue))
 	{
 		if (pWaterArea != NULL)
@@ -1409,7 +1973,8 @@ void CvCityAI::AI_chooseProduction()
 				iSettlerSeaNeeded = std::min(1, iSettlerSeaNeeded);
 			}
 
-			if (kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_SETTLER_SEA) < iSettlerSeaNeeded)
+			// PAE 7.23 Siedlerschiff erst ab Eisenzeit
+			if (kPlayer.getCurrentEra() > 1 && kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_SETTLER_SEA) < iSettlerSeaNeeded)
 			{
 				if (AI_chooseUnit(UNITAI_SETTLER_SEA))
 				{
@@ -1439,6 +2004,7 @@ void CvCityAI::AI_chooseProduction()
 
 	//this is needed to build the cathedrals quickly
 	//also very good for giving cultural cities first dibs on wonders
+	m_szBauGrund = "Kultursieg: wichtige Kulturstadt";
 	if (bImportantCity && (iCultureRateRank <= iCulturalVictoryNumCultureCities))
 	{
 		if (iCultureRateRank == iCulturalVictoryNumCultureCities)
@@ -1462,6 +2028,7 @@ void CvCityAI::AI_chooseProduction()
 	{
 		if (bPrimaryArea)
 		{
+			m_szBauGrund = "kein Angreifer im Gebiet";
 			if (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_ATTACK) == 0)
 			{
 				if (AI_chooseUnit(UNITAI_ATTACK))
@@ -1472,17 +2039,21 @@ void CvCityAI::AI_chooseProduction()
 		}
 
 		// PAE scouts: && kPlayer.getCurrentEra() > 1
-		if (!bLandWar && !bDanger) // && kPlayer.getCurrentEra() > 1)
+		m_szBauGrund = "Erkunder fehlen";
+		// 7.23 hoechstens alle 30 Runden ein Erkunder je Volk, sonst bei viel unaufgedecktem Land endloser Nachbau
+		if (!bLandWar && !bDanger && GC.getGameINLINE().getGameTurn() - kPlayer.AI_getLastExplorerTurn() >= 30)
 		{
 			if (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_EXPLORE) < (kPlayer.AI_neededExplorers(pArea)))
 			{
 				if (AI_chooseUnit(UNITAI_EXPLORE))
 				{
+					kPlayer.AI_setLastExplorerTurn(GC.getGameINLINE().getGameTurn());
 					return;
 				}
 			}
 		}
 
+		m_szBauGrund = "Verteidigungskrieg: Verteidiger";
 		if (bDefenseWar)
 		{
 			if (GC.getGameINLINE().getSorenRandNum(100, "AI Train Defensive Unit (Panic)") > (bGetBetterUnits ? 60 : 40))
@@ -1500,12 +2071,14 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Nahrungsgebaeude";
 	if (AI_chooseBuilding(BUILDINGFOCUS_FOOD, 60, 10))
 	{
 		return;
 	}
 
 	//oppurunistic wonder build
+	m_szBauGrund = "Wunder (Gelegenheit)";
 	if (!bDanger && (!hasActiveWorldWonder() || (kPlayer.getNumCities() > 3)))
 	{
 		int iWonderTime = GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getWonderConstructRand(), "Wonder Construction Rand");
@@ -1518,6 +2091,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	// 7.19.2 Wundersieg, starke Produktionsstaedte bauen Siegwunder auch mit langer Bauzeit
+	m_szBauGrund = "Wundersieg";
 	if (!bDanger && kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_WONDER2) && findYieldRateRank(YIELD_PRODUCTION) <= (kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_WONDER3) ? 3 : 2))
 	{
 		BuildingTypes eVictoryWonder = AI_bestBuildingThreshold(BUILDINGFOCUS_WORLDWONDER, kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_WONDER3) ? 60 : 35);
@@ -1541,6 +2115,7 @@ void CvCityAI::AI_chooseProduction()
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
 	{
+		m_szBauGrund = "kein Bautrupp an dieser Stadt";
 		if ((AI_getWorkersNeeded() > 0) && (AI_getWorkersHave() == 0))
 		{
 			if (!bChooseWorker && AI_chooseUnit(UNITAI_WORKER))
@@ -1552,11 +2127,13 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	//essential economic builds
+	m_szBauGrund = "wichtige Wirtschaftsgebaeude";
 	if (AI_chooseBuilding(iEconomyFlags, 10, 25))
 	{
 		return;
 	}
 
+	m_szBauGrund = "Missionar: Religion verbreiten";
 	if (iBestSpreadUnitValue > ((iSpreadUnitThreshold * 60) / 100))
 	{
 		if (AI_chooseUnit(eBestSpreadUnit, UNITAI_MISSIONARY))
@@ -1614,6 +2191,7 @@ void CvCityAI::AI_chooseProduction()
     if (iUnitCostPercentage < (iMaxUnitSpending + 10))
 	{
 		int iBestSeaAssaultCapacity = 0;
+		m_szBauGrund = "Seeinvasion: Schiffe";
 		if (NULL != pWaterArea && (bAssault))
 		{
 			UnitTypes eBestAssaultUnit = NO_UNIT;  
@@ -1739,6 +2317,7 @@ void CvCityAI::AI_chooseProduction()
     UnitTypes eBestAttackAircraft = NO_UNIT;
     UnitTypes eBestMissile = NO_UNIT;
     
+	m_szBauGrund = "Luftwaffe";
 	if (iUnitCostPercentage < (iMaxUnitSpending + 4))
 	{
 		int iBestAirValue = kPlayer.AI_bestCityUnitAIValue(UNITAI_ATTACK_AIR, this, &eBestAttackAircraft);
@@ -1793,6 +2372,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 	
+	m_szBauGrund = "Atomwaffen";
 	if (!bAlwaysPeace && !(bLandWar || bAssault) && (kPlayer.AI_isDoStrategy(AI_STRATEGY_OWABWNW) || (GC.getGame().getSorenRandNum(12, "AI consider Nuke") == 0)))
 	{
 		int iTotalNukes = kPlayer.AI_totalUnitAIs(UNITAI_ICBM);
@@ -1813,6 +2393,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
     
+    m_szBauGrund = "Angriffstruppen: Krieg oder Kriegsvorbereitung";
     if ((!bImportantCity || bDefenseWar) && (iUnitCostPercentage < iMaxUnitSpending))
     {
         if (!bFinancialTrouble && !bGetBetterUnits && (bLandWar || ((bAssault || kPlayer.AI_isDoStrategy(AI_STRATEGY_DAGGER)) && !bAssaultAssist)))
@@ -1858,6 +2439,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 	
 	//Arr.
+	m_szBauGrund = "Piraten";
 	if ((pWaterArea != NULL) && !bLandWar && !bAssault)
 	{
 		int iPirateCount = kPlayer.AI_totalWaterAreaUnitAIs(pWaterArea, UNITAI_PIRATE_SEA);
@@ -1885,6 +2467,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 	
+	m_szBauGrund = "Spionageschiff";
 	if (!bLandWar)
 	{
 		if ((pWaterArea != NULL) && (iWaterPercent > 40))
@@ -1902,6 +2485,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 	
+	m_szBauGrund = "Missionar: Religion verbreiten";
 	if (iBestSpreadUnitValue > ((iSpreadUnitThreshold * 40) / 100))
 	{
 		if (AI_chooseUnit(eBestSpreadUnit, UNITAI_MISSIONARY))
@@ -1911,6 +2495,7 @@ void CvCityAI::AI_chooseProduction()
 		FAssertMsg(false, "AI_bestSpreadUnit should provide a valid unit when it returns true");
 	}
 		
+	m_szBauGrund = "bewegliche Verteidiger";
 	if (iTotalFloatingDefenders < iNeededFloatingDefenders)
 	{
 		if (GC.getGameINLINE().getSorenRandNum(100, "AI Build Floating Defender") < 50)
@@ -1925,6 +2510,7 @@ void CvCityAI::AI_chooseProduction()
 	int iNumSpies = (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_SPY));
 	int iNeededSpies = iNumCitiesInArea / 3;
 	iNeededSpies += isCapital() ? 1 : 0;
+	m_szBauGrund = "Spione fehlen";
 	if (iNumSpies < iNeededSpies)
 	{
 		if (GC.getGameINLINE().getSorenRandNum(100, "AI Train Spy") < 5 + 50 / (1 + iNumSpies))
@@ -1936,6 +2522,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 	
+	m_szBauGrund = "Landkrieg: Siedler";
 	if (bLandWar)
 	{
 		if (iNumSettlers < iMaxSettlers)
@@ -1953,6 +2540,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 	
+	m_szBauGrund = "Wunder in starker Produktionsstadt";
 	if ((iProductionRank <= ((kPlayer.getNumCities() > 8) ? 3 : 2))
 		&& (getPopulation() > 3))
 	{
@@ -2003,6 +2591,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 	
+	m_szBauGrund = "Luftwaffe";
 	if (iUnitCostPercentage < iMaxUnitSpending + 4)
 	{
 		if ((iAircraftHave * 2 >= iAircraftNeed) && (iAircraftHave < iAircraftNeed))
@@ -2016,6 +2605,7 @@ void CvCityAI::AI_chooseProduction()
 
 	if (!bLandWar)
 	{		
+		m_szBauGrund = "Kulturdruck";
 		if ((iCulturePressure > 90) || kPlayer.AI_isDoVictoryStrategy(AI_VICTORY_CULTURE2))
 		{
 			if (AI_chooseBuilding(BUILDINGFOCUS_CULTURE, 20))
@@ -2024,6 +2614,7 @@ void CvCityAI::AI_chooseProduction()
 			}
 		}
 
+		m_szBauGrund = "Missionarsschiff";
 		if (pWaterArea != NULL)
 		{
 			if (kPlayer.AI_totalAreaUnitAIs(pArea, UNITAI_MISSIONARY) > 0)
@@ -2040,6 +2631,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 
+	m_szBauGrund = "Stadt ohne Kultur";
 	if (getCommerceRateTimes100(COMMERCE_CULTURE) == 0)
 	{
 		if (AI_chooseBuilding(BUILDINGFOCUS_CULTURE, 30))
@@ -2059,6 +2651,7 @@ void CvCityAI::AI_chooseProduction()
 //		}
 //	}
 
+	m_szBauGrund = "Verteidigungsgebaeude: Gefahr oder Zufall nach Stadtgroesse";
 	if (!bAlwaysPeace && (bDanger || (GC.getGameINLINE().getSorenRandNum(30, "AI Build Defense") < getPopulation())))
 	{
 	    if (!bDanger)
@@ -2083,12 +2676,14 @@ void CvCityAI::AI_chooseProduction()
 	    }
 	}
 
+	m_szBauGrund = "Produktionsgebaeude";
 	if (AI_chooseBuilding(BUILDINGFOCUS_PRODUCTION, 20, 4))
 	{
 		return;
 	}
 	
 	//20 means 5g or ~2 happiness...
+	m_szBauGrund = "Wirtschaftsgebaeude";
 	if (AI_chooseBuilding(iEconomyFlags, 15, 20))
 	{
 		return;
@@ -2097,11 +2692,13 @@ void CvCityAI::AI_chooseProduction()
 
 	if (!bLandWar)
 	{
+		m_szBauGrund = "Frieden: Wirtschaftsgebaeude";
 		if (AI_chooseBuilding(iEconomyFlags, 40, 8))
 		{
 			return;
 		}
 
+		m_szBauGrund = "Kulturdruck";
 		if (iCulturePressure > 50)
 		{
 			if (AI_chooseBuilding(BUILDINGFOCUS_CULTURE, 60))
@@ -2111,6 +2708,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 
 		// PAE getCurrentEra > 1
+		m_szBauGrund = "Seeerkundung";
 		if (pWaterArea != NULL && kPlayer.getCurrentEra() > 1)
 		{
 			if (bPrimaryArea)
@@ -2125,6 +2723,7 @@ void CvCityAI::AI_chooseProduction()
 			}
 		}
 
+		m_szBauGrund = "Frieden: Produktionsgebaeude";
 		if (getBaseYieldRate(YIELD_PRODUCTION) >= 8)
 		{
 			if (AI_chooseBuilding(BUILDINGFOCUS_PRODUCTION, 80))
@@ -2134,6 +2733,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "kein Konter-Verteidiger in der Stadt";
 	if (plot()->plotCheck(PUF_isUnitAIType, UNITAI_CITY_COUNTER, -1, getOwnerINLINE()) == NULL)
 	{
 		if (AI_chooseUnit(UNITAI_CITY_COUNTER))
@@ -2143,6 +2743,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	// we do a similar check lower, in the landwar case
+	m_szBauGrund = "Finanznot: Goldgebaeude";
 	if (!bLandWar && bFinancialTrouble)
 	{
 		if (AI_chooseBuilding(BUILDINGFOCUS_GOLD))
@@ -2152,6 +2753,7 @@ void CvCityAI::AI_chooseProduction()
 	}
 
 	bChooseUnit = false;
+	m_szBauGrund = "Einheit nach Kriegslage und Budget";
 	if (iUnitCostPercentage < iMaxUnitSpending + 5)
 	{
 		if ((bLandWar) ||
@@ -2168,16 +2770,19 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}
 
+	m_szBauGrund = "Projekt, sonst nichts zu tun";
 	if (AI_chooseProject())
 	{
 		return;
 	}
 
+	m_szBauGrund = "irgendein Gebaeude, sonst nichts zu tun";
 	if (AI_chooseBuilding())
 	{
 		return;
 	}
 	
+	m_szBauGrund = "Endkrieg: Einheit";
 	if (!bChooseUnit && !bFinancialTrouble && kPlayer.AI_isDoStrategy(AI_STRATEGY_FINAL_WAR))
 	{
 		if (AI_chooseUnit())
@@ -2186,6 +2791,7 @@ void CvCityAI::AI_chooseProduction()
 		}
 	}		
 
+	m_szBauGrund = "nichts zu tun: Prozess";
 	if (AI_chooseProcess())
 	{
 		return;
@@ -2414,6 +3020,24 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 	iBestValue = 0;
 	eBestUnit = NO_UNIT;
 
+	// 7.23 keine Schiffe ausser Arbeitsbooten, solange Barbarenstaedte in der Naehe zu erobern sind
+	if (pWaterArea != NULL && AI_isBarbConquestNear())
+	{
+		for (iI = 0; iI < NUM_UNITAI_TYPES; iI++)
+		{
+			if (iI != UNITAI_WORKER_SEA && GET_PLAYER(getOwnerINLINE()).AI_unitAIDomainType((UnitAITypes)iI) == DOMAIN_SEA)
+			{
+				aiUnitAIVal[iI] = 0;
+			}
+		}
+	}
+
+	// 7.23 anfangs Jaeger statt Bautrupps
+	if (aiUnitAIVal[UNITAI_WORKER] > 0 && AI_isWorkerLocked())
+	{
+		aiUnitAIVal[UNITAI_WORKER] = 0;
+	}
+
 	for (iI = 0; iI < NUM_UNITAI_TYPES; iI++)
 	{
 		if (aiUnitAIVal[iI] > 0)
@@ -2487,9 +3111,25 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 	}
 	iBestOriginalValue = 0;
 
+	// 7.23 Stadtangreifer: Belagerungswaffen nur bis 2 im Gebiet oder 1 je 4 angriffsfaehige Stadtangreifer
+	// (Diadochen: Karthago 22, Rom 12 Rammboecke ueber den BTS-Weg Angriffstruppen)
+	static UnitCombatTypes eSiegeCombat = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_SIEGE");
+	bool bNoMoreSiege = false;
+	if (eUnitAI == UNITAI_ATTACK_CITY && !isHuman() && eSiegeCombat != NO_UNITCOMBAT)
+	{
+		int iSiegeHave = 0;
+		int iAttackHave = GET_PLAYER(getOwnerINLINE()).AI_countAreaCityAttackers(area(), &iSiegeHave);
+		bNoMoreSiege = (iSiegeHave >= std::max(2, iAttackHave / 4));
+	}
+
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 	{
 		eLoopUnit = ((UnitTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI)));
+
+		if (eLoopUnit != NO_UNIT && bNoMoreSiege && GC.getUnitInfo(eLoopUnit).getUnitCombatType() == eSiegeCombat)
+		{
+			continue;
+		}
 
 		if (eLoopUnit != NO_UNIT)
 		{
@@ -2521,6 +3161,11 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 	for (iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
 	{
 		eLoopUnit = ((UnitTypes)(GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI)));
+
+		if (eLoopUnit != NO_UNIT && bNoMoreSiege && GC.getUnitInfo(eLoopUnit).getUnitCombatType() == eSiegeCombat)
+		{
+			continue;
+		}
 
 		if (eLoopUnit != NO_UNIT)
 		{
@@ -3312,6 +3957,31 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 				{
 					FAssert(!(kBuilding.isCapital()));
 					iValue += ((calculateDistanceMaintenance() - 3) * iNumCitiesInArea);
+					// PAE 7.23 Loyalitaet: je Feld naeher am Regierungssitz 1 Prozent, max 50, KI wertet das doppelt
+					int iLoyaltyGain = 0;
+					int iLoopCity;
+					for (CvCity* pLoopCity = kOwner.firstCity(&iLoopCity); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoopCity))
+					{
+						if (pLoopCity->isGovernmentCenter())
+						{
+							continue;
+						}
+						int iOld = 50;
+						int iLoopGov;
+						for (CvCity* pGovCity = kOwner.firstCity(&iLoopGov); pGovCity != NULL; pGovCity = kOwner.nextCity(&iLoopGov))
+						{
+							if (pGovCity->isGovernmentCenter())
+							{
+								iOld = std::min(iOld, plotDistance(pGovCity->getX_INLINE(), pGovCity->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()));
+							}
+						}
+						int iNew = std::min(50, plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()));
+						if (iNew < iOld)
+						{
+							iLoyaltyGain += iOld - iNew;
+						}
+					}
+					iValue += iLoyaltyGain * 2;
 				}
 
 				if (kBuilding.isMapCentering())
@@ -4482,6 +5152,23 @@ bool CvCityAI::AI_isAirDefended(int iExtra)
 }
 
 
+// 7.23 Buergerkrieg: so viele Einheiten, wie Python zum Beenden braucht, Hauptstadt und Provinzpalast zaehlen doppelt
+// Diadochen l29/l30: Staedte ohne Einheiten fielen im Buergerkrieg sofort an die Barbaren
+static int PAECivilWarDefenders(const CvCity* pCity)
+{
+	static BuildingTypes eCivilWar = (BuildingTypes)PAE_INFO_TYPE("BUILDING_CIVIL_WAR");
+	static BuildingTypes eProvinz = (BuildingTypes)PAE_INFO_TYPE("BUILDING_PROVINZPALAST");
+	if (eCivilWar == NO_BUILDING || pCity->isBarbarian() || pCity->getNumRealBuilding(eCivilWar) <= 0)
+	{
+		return 0;
+	}
+	if (pCity->isCapital() || (eProvinz != NO_BUILDING && pCity->getNumRealBuilding(eProvinz) > 0))
+	{
+		return (pCity->getPopulation() + 1) / 2;
+	}
+	return pCity->getPopulation();
+}
+
 int CvCityAI::AI_neededDefenders()
 {
 	PROFILE_FUNC();
@@ -4588,6 +5275,12 @@ int CvCityAI::AI_neededDefenders()
 	
 	iDefenders = std::max(iDefenders, AI_minDefenders());
 
+	// 7.23 ohne Gefahr nicht mehr Verteidiger, als die Stadt versorgen kann, im Buergerkrieg schon
+	if (!AI_isDanger() && PAECivilWarDefenders(this) == 0)
+	{
+		iDefenders = std::min(iDefenders, PAECitySupplyLimit(this));
+	}
+
 	return iDefenders;
 }
 
@@ -4632,6 +5325,9 @@ int CvCityAI::AI_minDefenders()
 		}
 		if (bBorder) iDefenders++;
 	}
+
+	// 7.23 Buergerkrieg beenden
+	iDefenders = std::max(iDefenders, PAECivilWarDefenders(this));
 
 	// PAE: mindestens so viele Verteidiger wie iBarbarianDefenders des Schwierigkeitsgrads (CIV4HandicapInfo.xml)
 	iDefenders = std::max(iDefenders, GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getBarbarianInitialDefenders());
@@ -5448,6 +6144,11 @@ void CvCityAI::AI_updateBestBuild()
 			if (NULL != pLoopPlot && pLoopPlot->getWorkingCity() == this)
 			{
 				AI_bestPlotBuild(pLoopPlot, &(m_aiBestBuildValue[iI]), &(m_aeBestBuild[iI]), iFoodMultiplier, iProductionMultiplier, iCommerceMultiplier, bChop, iHappyAdjust, iHealthAdjust, iDesiredFoodChange);
+				// 7.23 Turm, Fort, Kastell direkt neben der Stadt ohne Ersatz abbauen, sonst Belagerungsfeld fuer Feinde
+				if (m_aeBestBuild[iI] == NO_BUILD && !isHuman() && pLoopPlot->isPAENextToCity(getOwnerINLINE()) && pLoopPlot->isPAETowerToReplace(getOwnerINLINE()) && !pLoopPlot->isVisibleEnemyUnit(getOwnerINLINE()))
+				{
+					pLoopPlot->setImprovementType(NO_IMPROVEMENT);
+				}
 				m_aiBestBuildValue[iI] *= 4;
 				m_aiBestBuildValue[iI] += 3 + iWorkerCount;  // to round up
 				m_aiBestBuildValue[iI] /= (4 + iWorkerCount);
@@ -5676,6 +6377,11 @@ void CvCityAI::AI_doHurry(bool bForce)
 	{
 		if (canHurry((HurryTypes)iI))
 		{
+			// 7.23 fair wie beim Menschen: mit Gold nur in Not kaufen, also bei Gefahr fuer die Stadt oder im Notfall
+			if (!bForce && !bDanger && GC.getHurryInfo((HurryTypes)iI).getGoldPerProduction() > 0)
+			{
+				continue;
+			}
 			if (bForce)
 			{
 				hurry((HurryTypes)iI);
@@ -6251,10 +6957,303 @@ void CvCityAI::AI_doEmphasize()
 }
 
 
+// 7.23 aufgedeckte Barbarenstadt im selben Gebiet hoechstens 6 Felder entfernt, die nicht bald durch Kultur faellt
+// Solange baut die KI hier keine Schiffe ausser Arbeitsbooten
+bool CvCityAI::AI_isBarbConquestNear() const
+{
+	if (isHuman() || isBarbarian())
+	{
+		return false;
+	}
+	int iLoop;
+	CvPlayer& kBarb = GET_PLAYER(BARBARIAN_PLAYER);
+	for (CvCity* pBarbCity = kBarb.firstCity(&iLoop); pBarbCity != NULL; pBarbCity = kBarb.nextCity(&iLoop))
+	{
+		if (pBarbCity->area() == area() && plotDistance(getX_INLINE(), getY_INLINE(), pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE()) <= 6
+			&& pBarbCity->isRevealed(getTeam(), false) && GET_PLAYER(getOwnerINLINE()).AI_cultureFlipTurns(pBarbCity, 50) == -1)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// 7.23 Jaegerlager: 0 ungeeignet, sonst hoeher ist besser
+// Auf Ressourcen ohne Zusatzertrag durch das Lager kommt keines, dort baut spaeter der Bautrupp
+int CvCityAI::AI_campPlotValue(const CvPlot* pPlot) const
+{
+	static BuildTypes eCamp = (BuildTypes)PAE_INFO_TYPE("BUILD_CAMP");
+	if (eCamp == NO_BUILD || pPlot == NULL || pPlot == plot() || pPlot->isWater() || pPlot->isCity())
+	{
+		return 0;
+	}
+	if (pPlot->getOwnerINLINE() != getOwnerINLINE() || pPlot->getWorkingCity() != this || pPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		return 0;
+	}
+	if (!GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eCamp, false, true))
+	{
+		return 0;
+	}
+	int iValue = 10;
+	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eCamp).getImprovement();
+	BonusTypes eBonus = pPlot->getBonusType(getTeam());
+	if (eBonus != NO_BONUS && eImprovement != NO_IMPROVEMENT)
+	{
+		int iBonusYield = 0;
+		for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)
+		{
+			iBonusYield += GC.getImprovementInfo(eImprovement).getImprovementBonusYield(eBonus, iI);
+		}
+		if (iBonusYield <= 0)
+		{
+			return 0;
+		}
+		iValue += 20 * iBonusYield;
+	}
+	iValue += 4 * pPlot->getYield(YIELD_FOOD) + 3 * pPlot->getYield(YIELD_PRODUCTION);
+	if (pPlot->isBeingWorked())
+	{
+		iValue += 5;
+	}
+	if (pPlot->getBuildProgress(eCamp) > 0)
+	{
+		iValue += 100;
+	}
+	return iValue;
+}
+
+// 7.23 Lagerbedarf: etwa so viele Modernisierungen wie Einwohner, mehr verfallen als Brachland.
+// Zaehlt alle Modernisierungen der Stadt, auch auf Feldern, die sie gerade nicht bewirtschaftet
+int CvCityAI::AI_campRoom() const
+{
+	int iRoom = getPopulation();
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = getCityIndexPlot(iI);
+		if (iI != CITY_HOME_PLOT && pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this && pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
+		{
+			iRoom--;
+		}
+	}
+	// 7.23 Anfangsaera: mindestens 2 Lager, auch wenn die Einwohner nicht reichen
+	// l27 Rom: 2 Einwohner, 1 Lager und Bautrupp-Felder, 130 Runden kein weiteres Lager
+	if (GET_PLAYER(getOwnerINLINE()).getCurrentEra() == 0)
+	{
+		iRoom = std::max(iRoom, 2 - AI_countCamps());
+	}
+	return std::max(0, iRoom);
+}
+
+// 7.23 offene Lagerplaetze: Einwohner minus alle Modernisierungen (vorher fest 2)
+int CvCityAI::AI_countOpenCamps() const
+{
+	static BuildTypes eCamp = (BuildTypes)PAE_INFO_TYPE("BUILD_CAMP");
+	if (eCamp == NO_BUILD)
+	{
+		return 0;
+	}
+	TechTypes eTech = (TechTypes)GC.getBuildInfo(eCamp).getTechPrereq();
+	if (eTech != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eTech))
+	{
+		return 0;
+	}
+	int iWant = AI_campRoom();
+	if (iWant <= 0)
+	{
+		return 0;
+	}
+	int iPlots = 0;
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = getCityIndexPlot(iI);
+		if (iI == CITY_HOME_PLOT || pLoopPlot == NULL || pLoopPlot->getWorkingCity() != this || pLoopPlot->isWater())
+		{
+			continue;
+		}
+		if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT && AI_campPlotValue(pLoopPlot) > 0)
+		{
+			iPlots++;
+		}
+	}
+	return std::max(0, std::min(iWant, iPlots));
+}
+
+// 7.23 fertige Lager der Stadt
+int CvCityAI::AI_countCamps() const
+{
+	static BuildTypes eCamp = (BuildTypes)PAE_INFO_TYPE("BUILD_CAMP");
+	int iCount = 0;
+	for (int iI = 0; eCamp != NO_BUILD && iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = getCityIndexPlot(iI);
+		if (pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this && pLoopPlot->getImprovementType() == (ImprovementTypes)GC.getBuildInfo(eCamp).getImprovement())
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+UnitTypes CvCityAI::AI_campHunter() const
+{
+	static UnitClassTypes eClass = (UnitClassTypes)PAE_INFO_TYPE("UNITCLASS_HUNTER");
+	static BuildTypes eCamp = (BuildTypes)PAE_INFO_TYPE("BUILD_CAMP");
+	if (eClass == NO_UNITCLASS || eCamp == NO_BUILD)
+	{
+		return NO_UNIT;
+	}
+	UnitTypes eUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eClass);
+	if (eUnit == NO_UNIT || !GC.getUnitInfo(eUnit).getBuilds(eCamp) || !canTrain(eUnit))
+	{
+		return NO_UNIT;
+	}
+	return eUnit;
+}
+
+int CvCityAI::AI_countHunters() const
+{
+	static BuildTypes eCamp = (BuildTypes)PAE_INFO_TYPE("BUILD_CAMP");
+	int iCount = 0;
+	for (int iI = 0; eCamp != NO_BUILD && iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = getCityIndexPlot(iI);
+		if (pLoopPlot == NULL)
+		{
+			continue;
+		}
+		CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->canFight() && pLoopUnit->getUnitInfo().getBuilds(eCamp))
+			{
+				iCount++;
+			}
+		}
+	}
+	return iCount;
+}
+
+// 7.23 sichtbare angreifende Feinde im Umkreis, Tiere zaehlen nicht
+bool CvCityAI::AI_isEnemyNear(int iRange, bool bOnlyBarbs) const
+{
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->area() != area() || pLoopPlot->isCity())
+			{
+				continue;
+			}
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+				pUnitNode = pLoopPlot->nextUnitNode(pUnitNode);
+				if (pLoopUnit != NULL && !pLoopUnit->isAnimal() && pLoopUnit->canAttack() && (!bOnlyBarbs || pLoopUnit->isBarbarian())
+					&& pLoopUnit->isEnemy(getTeam()) && !pLoopUnit->isInvisible(getTeam(), false))
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+// 7.23 die KI baut anfangs keine Bautrupps: erst muessen die Lager des Jaegers stehen
+// und keine Barbaren mehr nahe der Stadt sein, an der Grenze stoeren sie nicht
+bool CvCityAI::AI_isWorkerLocked()
+{
+	if (isHuman() || isBarbarian())
+	{
+		return false;
+	}
+	EraTypes eEra = GET_PLAYER(getOwnerINLINE()).getCurrentEra();
+	if (eEra > 1)
+	{
+		return false;
+	}
+	int iOpen = 0;
+	bool bBarbs = AI_isEnemyNear(2, true);
+	// 7.23 nur bis 2 Lager stehen, der Bedarf nach Einwohnern wuerde den Bautrupp sonst lange sperren
+	if (!bBarbs && eEra == 0 && AI_campHunter() != NO_UNIT && AI_countCamps() < 2)
+	{
+		iOpen = AI_countOpenCamps();
+	}
+	if (!bBarbs && iOpen == 0)
+	{
+		return false;
+	}
+	if (PAE_AI_LOG_ON(2) && PAEAILogOncePerTurn(getOwnerINLINE(), plot(), 6))
+	{
+		if (bBarbs)
+		{
+			PAEAILog("%s BAUTRUPP %s: keiner, Grund: Barbaren im Land", PAEAILogPlayer(getOwnerINLINE()).c_str(), PAEAILogName(getName().GetCString()).c_str());
+		}
+		else
+		{
+			PAEAILog("%s BAUTRUPP %s: keiner, Grund: noch %d Lager fuer den Jaeger offen", PAEAILogPlayer(getOwnerINLINE()).c_str(), PAEAILogName(getName().GetCString()).c_str(), iOpen);
+		}
+	}
+	return true;
+}
+
+// 7.23 Bausperre bei voller Versorgung fuer KI-Voelker, Barbaren haben bNoRaiders.
+// Rom l26: dauernd 8 bis 11 von 5 bis 7 Einheiten, Versorgung frass das Nahrungslager, Stadt wuchs 120 Runden nicht.
+// Ausnahmen: Gefahr, Mindestverteidigung, keine Landkampfeinheit
+static bool PAESupplyBlocksUnit(CvCityAI* pCity, UnitTypes eUnit, UnitAITypes eUnitAI)
+{
+	if (eUnit == NO_UNIT || pCity->isHuman() || pCity->isBarbarian())
+	{
+		return false;
+	}
+	const CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
+	if (kUnit.getDomainType() != DOMAIN_LAND || kUnit.getCombat() <= 0)
+	{
+		return false;
+	}
+	int iUnits = PAECitySupplyUnits(pCity);
+	int iLimit = PAECitySupplyLimit(pCity);
+	if (iUnits < iLimit)
+	{
+		return false;
+	}
+	if (eUnitAI == UNITAI_CITY_DEFENSE && pCity->plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, pCity->getOwnerINLINE()) < pCity->AI_minDefenders())
+	{
+		return false;
+	}
+	if (pCity->AI_isDanger())
+	{
+		return false;
+	}
+	if (PAE_AI_LOG_ON(1) && PAEAILogOncePerTurn(pCity->getOwnerINLINE(), pCity->plot(), 12))
+	{
+		PAEAILog("%s VERSORGUNG %s: keine %s als %s, Grund: Versorgung voll, %d von %d Einheiten, keine Gefahr", PAEAILogPlayer(pCity->getOwnerINLINE()).c_str(),
+			PAEAILogName(pCity->getName().GetCString()).c_str(), kUnit.getType(), (eUnitAI != NO_UNITAI) ? GC.getUnitAIInfo(eUnitAI).getType() : "NO_UNITAI", iUnits, iLimit);
+	}
+	return true;
+}
+
 bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 {
+	// 7.23 anfangs Jaeger statt Bautrupps
+	if (eUnitAI == UNITAI_WORKER && AI_isWorkerLocked())
+	{
+		return false;
+	}
+
 	PAE_PROFILE_SCOPE("Stadt AI_chooseUnit"); // 7.19.2 Zeitmessung
 	UnitTypes eBestUnit;
+
+	// 7.23 keine Schiffe ausser Arbeitsbooten, solange Barbarenstaedte in der Naehe zu erobern sind
+	if (eUnitAI != NO_UNITAI && eUnitAI != UNITAI_WORKER_SEA && GET_PLAYER(getOwnerINLINE()).AI_unitAIDomainType(eUnitAI) == DOMAIN_SEA && AI_isBarbConquestNear())
+	{
+		return false;
+	}
 
 	if (eUnitAI != NO_UNITAI)
 	{
@@ -6263,6 +7262,11 @@ bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 	else
 	{
 		eBestUnit = AI_bestUnit(false, NO_ADVISOR, &eUnitAI);
+	}
+
+	if (eBestUnit != NO_UNIT && PAESupplyBlocksUnit(this, eBestUnit, eUnitAI))
+	{
+		return false;
 	}
 
 	if (eBestUnit != NO_UNIT)
@@ -6296,6 +7300,10 @@ bool CvCityAI::AI_chooseUnit(UnitAITypes eUnitAI)
 bool CvCityAI::AI_chooseUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 {
 	PAE_PROFILE_SCOPE("Stadt AI_chooseUnit eUnit"); // 7.19.2 Zeitmessung
+	if (PAESupplyBlocksUnit(this, eUnit, eUnitAI))
+	{
+		return false;
+	}
 	if (eUnit != NO_UNIT)
 	{
 		
@@ -7993,6 +9001,41 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 				}
 			}
 
+			// 7.23 Wehranlagen ohne Ertrag nicht als Feldausbau, der Turm gewann sonst ueber den Natur-Ertrag.
+			if (bValid && GC.getImprovementInfo(eImprovement).getDefenseModifier() > 0)
+			{
+				ImprovementTypes eCheck = finalImprovementUpgrade(eImprovement);
+				if (eCheck == NO_IMPROVEMENT)
+				{
+					eCheck = eImprovement;
+				}
+				bool bYield = false;
+				for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+				{
+					if (pPlot->calculateImprovementYieldChange(eCheck, (YieldTypes)iJ, getOwnerINLINE(), false) > 0)
+					{
+						bYield = true;
+						break;
+					}
+				}
+				if (!bYield && (eNonObsoleteBonus == NO_BONUS || !GC.getImprovementInfo(eCheck).isImprovementBonusTrade(eNonObsoleteBonus)))
+				{
+					if (eImprovement != pPlot->getImprovementType())
+					{
+						bValid = false;
+					}
+				}
+			}
+
+			// 7.23 Turm, Fort, Kastell direkt neben der Stadt sind ein Belagerungsfeld: nicht bauen, vorhandene ersetzen
+			if (bValid && !isHuman() && CvPlot::isPAESiegeImprovement(eImprovement))
+			{
+				if (eImprovement == pPlot->getImprovementType() ? pPlot->isPAETowerToReplace(getOwnerINLINE()) : pPlot->isPAENextToCity(getOwnerINLINE()))
+				{
+					bValid = false;
+				}
+			}
+
 			if (bValid)
 			{
 				eFinalImprovement = finalImprovementUpgrade(eImprovement);
@@ -8192,7 +9235,14 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 
 					// PAE: KI baut Lager/Holzfaellerlager auch im Wald ohne Ressource. Die DLL bewertet nur Ertraege,
 					// der Nutzen (Wald bleibt bei Rodung erhalten, Holz, Jagd) steckt in Python.
-					if (!isHuman() && eNonObsoleteBonus == NO_BONUS && pPlot->getFeatureType() != NO_FEATURE)
+					// 7.23 Lager ohne Ressource nur bis etwa so viele Modernisierungen wie Einwohner (Brachland),
+					// vorher baute der Bautrupp jedes Waldfeld aus
+					bool bNoCamp = (!isHuman() && eNonObsoleteBonus == NO_BONUS && eFinalImprovement == eCamp && pPlot->getImprovementType() != eCamp && AI_campRoom() <= 0);
+					if (bNoCamp)
+					{
+						iValue = 0;
+					}
+					else if (!isHuman() && eNonObsoleteBonus == NO_BONUS && pPlot->getFeatureType() != NO_FEATURE)
 					{
 						if (eFinalImprovement == eCamp || eFinalImprovement == eLumberCamp)
 						{

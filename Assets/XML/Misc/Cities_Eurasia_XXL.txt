@@ -1,0 +1,517 @@
+# -------------------------------
+# City names for Eurasia XXL (169x91)
+# PAE 7.23, sources:
+#   PAE Eurasia XXL 35 CIVs: 50
+# -------------------------------
+# x=X-Coordinate OR fromX-toX
+# y=Y-Coordinate OR fromY-toY
+# name=cityname
+# The first entry that fits and whose name is not used yet is taken.
+# Pass 1: exact plot, pass 2: 3x3 plots, pass 3: 5x5 plots.
+# -------------------------------
+#
+# ------- Pass 1 -------
+# Ilercavones
+x=6
+y=30
+name=TXT_KEY_CITY_NAME_IBER02
+# Gaels
+x=8
+y=58
+name=TXT_KEY_CITY_NAME_B102
+# Ilergetae
+x=14
+y=17
+name=TXT_KEY_CITY_NAME_IBER01
+# Moors
+x=17
+y=10
+name=TXT_KEY_CITY_NAME_B90
+# Londinium
+x=20
+y=57
+name=TXT_KEY_CITY_NAME_C97
+# Barkeno
+x=24
+y=28
+name=Barkeno
+# Tolosa
+x=25
+y=38
+name=TXT_KEY_CITY_NAME_TOLOSA
+# Cirta
+x=26
+y=14
+name=TXT_KEY_CITY_NAME_C137
+# Bibracte
+x=26
+y=50
+name=TXT_KEY_CITY_NAME_BIBRACTE
+# Helvetii
+x=33
+y=44
+name=TXT_KEY_CITY_NAME_B54
+# Tribe of Cherusci
+x=33
+y=61
+name=TXT_KEY_CITY_NAME_C62
+# Treveri
+x=34
+y=53
+name=TXT_KEY_CITY_NAME_B96
+# Swedes
+x=37
+y=74
+name=TXT_KEY_CITY_NAME_B82
+# Clevsin
+x=39
+y=41
+name=TXT_KEY_CITY_NAME_ETRUS_01
+# Hallstatt
+x=45
+y=52
+name=TXT_KEY_CITY_NAME_HALLSTATT
+# Tribe of Goths
+x=45
+y=64
+name=TXT_KEY_CITY_NAME_GERMANIA_01
+# Carthage
+x=46
+y=20
+name=TXT_KEY_CITY_NAME_CARTHAGE
+# Rome
+x=47
+y=35
+name=TXT_KEY_CITY_NAME_ROME
+# Skadar
+x=50
+y=43
+name=TXT_KEY_CITY_NAME_ILLYRIA_01
+# Tribe of Vandals
+x=54
+y=61
+name=TXT_KEY_CITY_NAME_GERMANIA_02
+# Libyans
+x=61
+y=11
+name=TXT_KEY_CITY_NAME_B27
+# Sarmizegetusa
+x=63
+y=55
+name=TXT_KEY_CITY_NAME_DAKER_01
+# Pella
+x=65
+y=42
+name=TXT_KEY_CITY_NAME_PELLA
+# Barca
+x=72
+y=17
+name=TXT_KEY_CITY_NAME_LIBYA_01
+# Athens
+x=73
+y=33
+name=TXT_KEY_CITY_NAME_C33
+# Bastarnae
+x=73
+y=69
+name=TXT_KEY_CITY_NAME_B78
+# Sardis
+x=78
+y=38
+name=TXT_KEY_CITY_NAME_C11
+# Thracians
+x=78
+y=47
+name=TXT_KEY_CITY_NAME_B37
+# Chersonesos
+x=81
+y=60
+name=TXT_KEY_CITY_NAME_CHERSONESOS
+# Hattusa
+x=95
+y=51
+name=TXT_KEY_CITY_NAME_HITI_01
+# Kamenskoe
+x=95
+y=69
+name=TXT_KEY_CITY_NAME_SKYTHEN_01
+# Waset
+x=99
+y=17
+name=TXT_KEY_CITY_NAME_EGYPT_01
+# Byblos
+x=100
+y=40
+name=TXT_KEY_CITY_NAME_BYBLOS
+# Jerusalem
+x=102
+y=31
+name=TXT_KEY_CITY_NAME_C26
+# Tiflis
+x=107
+y=64
+name=TXT_KEY_CITY_NAME_TIFLIS
+# Meroe
+x=108
+y=5
+name=TXT_KEY_CITY_NAME_NUBIA_01
+# Babylon
+x=114
+y=46
+name=TXT_KEY_CITY_NAME_C130
+# Segedin
+x=117
+y=82
+name=TXT_KEY_CITY_NAME_HUN_01
+# Nisa
+x=121
+y=61
+name=TXT_KEY_CITY_NAME_PARTHER_01
+# Dara
+x=124
+y=70
+name=TXT_KEY_CITY_NAME_PARTHER_02
+# Adulis
+x=127
+y=3
+name=TXT_KEY_CITY_NAME_ADULIS
+# Eridu
+x=127
+y=45
+name=TXT_KEY_CITY_NAME_C108
+# Hajr
+x=128
+y=33
+name=Hajr
+# Sogdians
+x=133
+y=81
+name=TXT_KEY_CITY_NAME_B159
+# Sheba
+x=135
+y=15
+name=TXT_KEY_CITY_NAME_C106
+# Persepolis
+x=138
+y=52
+name=TXT_KEY_CITY_NAME_PERSEPOLIS
+# Pactyans
+x=147
+y=66
+name=TXT_KEY_CITY_NAME_B157
+# Maskat
+x=150
+y=49
+name=Maskat
+# Pataliputra
+x=153
+y=82
+name=TXT_KEY_CITY_NAME_PATALIPUTRA
+# Bucephalous
+x=160
+y=66
+name=TXT_KEY_CITY_NAME_PARTHER_10
+#
+# ------- Pass 2 -------
+x=5-7
+y=29-31
+name=TXT_KEY_CITY_NAME_IBER02
+x=7-9
+y=57-59
+name=TXT_KEY_CITY_NAME_B102
+x=13-15
+y=16-18
+name=TXT_KEY_CITY_NAME_IBER01
+x=16-18
+y=9-11
+name=TXT_KEY_CITY_NAME_B90
+x=19-21
+y=56-58
+name=TXT_KEY_CITY_NAME_C97
+x=23-25
+y=27-29
+name=Barkeno
+x=24-26
+y=37-39
+name=TXT_KEY_CITY_NAME_TOLOSA
+x=25-27
+y=13-15
+name=TXT_KEY_CITY_NAME_C137
+x=25-27
+y=49-51
+name=TXT_KEY_CITY_NAME_BIBRACTE
+x=32-34
+y=43-45
+name=TXT_KEY_CITY_NAME_B54
+x=32-34
+y=60-62
+name=TXT_KEY_CITY_NAME_C62
+x=33-35
+y=52-54
+name=TXT_KEY_CITY_NAME_B96
+x=36-38
+y=73-75
+name=TXT_KEY_CITY_NAME_B82
+x=38-40
+y=40-42
+name=TXT_KEY_CITY_NAME_ETRUS_01
+x=44-46
+y=51-53
+name=TXT_KEY_CITY_NAME_HALLSTATT
+x=44-46
+y=63-65
+name=TXT_KEY_CITY_NAME_GERMANIA_01
+x=45-47
+y=19-21
+name=TXT_KEY_CITY_NAME_CARTHAGE
+x=46-48
+y=34-36
+name=TXT_KEY_CITY_NAME_ROME
+x=49-51
+y=42-44
+name=TXT_KEY_CITY_NAME_ILLYRIA_01
+x=53-55
+y=60-62
+name=TXT_KEY_CITY_NAME_GERMANIA_02
+x=60-62
+y=10-12
+name=TXT_KEY_CITY_NAME_B27
+x=62-64
+y=54-56
+name=TXT_KEY_CITY_NAME_DAKER_01
+x=64-66
+y=41-43
+name=TXT_KEY_CITY_NAME_PELLA
+x=71-73
+y=16-18
+name=TXT_KEY_CITY_NAME_LIBYA_01
+x=72-74
+y=32-34
+name=TXT_KEY_CITY_NAME_C33
+x=72-74
+y=68-70
+name=TXT_KEY_CITY_NAME_B78
+x=77-79
+y=37-39
+name=TXT_KEY_CITY_NAME_C11
+x=77-79
+y=46-48
+name=TXT_KEY_CITY_NAME_B37
+x=80-82
+y=59-61
+name=TXT_KEY_CITY_NAME_CHERSONESOS
+x=94-96
+y=50-52
+name=TXT_KEY_CITY_NAME_HITI_01
+x=94-96
+y=68-70
+name=TXT_KEY_CITY_NAME_SKYTHEN_01
+x=98-100
+y=16-18
+name=TXT_KEY_CITY_NAME_EGYPT_01
+x=99-101
+y=39-41
+name=TXT_KEY_CITY_NAME_BYBLOS
+x=101-103
+y=30-32
+name=TXT_KEY_CITY_NAME_C26
+x=106-108
+y=63-65
+name=TXT_KEY_CITY_NAME_TIFLIS
+x=107-109
+y=4-6
+name=TXT_KEY_CITY_NAME_NUBIA_01
+x=113-115
+y=45-47
+name=TXT_KEY_CITY_NAME_C130
+x=116-118
+y=81-83
+name=TXT_KEY_CITY_NAME_HUN_01
+x=120-122
+y=60-62
+name=TXT_KEY_CITY_NAME_PARTHER_01
+x=123-125
+y=69-71
+name=TXT_KEY_CITY_NAME_PARTHER_02
+x=126-128
+y=2-4
+name=TXT_KEY_CITY_NAME_ADULIS
+x=126-128
+y=44-46
+name=TXT_KEY_CITY_NAME_C108
+x=127-129
+y=32-34
+name=Hajr
+x=132-134
+y=80-82
+name=TXT_KEY_CITY_NAME_B159
+x=134-136
+y=14-16
+name=TXT_KEY_CITY_NAME_C106
+x=137-139
+y=51-53
+name=TXT_KEY_CITY_NAME_PERSEPOLIS
+x=146-148
+y=65-67
+name=TXT_KEY_CITY_NAME_B157
+x=149-151
+y=48-50
+name=Maskat
+x=152-154
+y=81-83
+name=TXT_KEY_CITY_NAME_PATALIPUTRA
+x=159-161
+y=65-67
+name=TXT_KEY_CITY_NAME_PARTHER_10
+#
+# ------- Pass 3 -------
+x=4-8
+y=28-32
+name=TXT_KEY_CITY_NAME_IBER02
+x=6-10
+y=56-60
+name=TXT_KEY_CITY_NAME_B102
+x=12-16
+y=15-19
+name=TXT_KEY_CITY_NAME_IBER01
+x=15-19
+y=8-12
+name=TXT_KEY_CITY_NAME_B90
+x=18-22
+y=55-59
+name=TXT_KEY_CITY_NAME_C97
+x=22-26
+y=26-30
+name=Barkeno
+x=23-27
+y=36-40
+name=TXT_KEY_CITY_NAME_TOLOSA
+x=24-28
+y=12-16
+name=TXT_KEY_CITY_NAME_C137
+x=24-28
+y=48-52
+name=TXT_KEY_CITY_NAME_BIBRACTE
+x=31-35
+y=42-46
+name=TXT_KEY_CITY_NAME_B54
+x=31-35
+y=59-63
+name=TXT_KEY_CITY_NAME_C62
+x=32-36
+y=51-55
+name=TXT_KEY_CITY_NAME_B96
+x=35-39
+y=72-76
+name=TXT_KEY_CITY_NAME_B82
+x=37-41
+y=39-43
+name=TXT_KEY_CITY_NAME_ETRUS_01
+x=43-47
+y=50-54
+name=TXT_KEY_CITY_NAME_HALLSTATT
+x=43-47
+y=62-66
+name=TXT_KEY_CITY_NAME_GERMANIA_01
+x=44-48
+y=18-22
+name=TXT_KEY_CITY_NAME_CARTHAGE
+x=45-49
+y=33-37
+name=TXT_KEY_CITY_NAME_ROME
+x=48-52
+y=41-45
+name=TXT_KEY_CITY_NAME_ILLYRIA_01
+x=52-56
+y=59-63
+name=TXT_KEY_CITY_NAME_GERMANIA_02
+x=59-63
+y=9-13
+name=TXT_KEY_CITY_NAME_B27
+x=61-65
+y=53-57
+name=TXT_KEY_CITY_NAME_DAKER_01
+x=63-67
+y=40-44
+name=TXT_KEY_CITY_NAME_PELLA
+x=70-74
+y=15-19
+name=TXT_KEY_CITY_NAME_LIBYA_01
+x=71-75
+y=31-35
+name=TXT_KEY_CITY_NAME_C33
+x=71-75
+y=67-71
+name=TXT_KEY_CITY_NAME_B78
+x=76-80
+y=36-40
+name=TXT_KEY_CITY_NAME_C11
+x=76-80
+y=45-49
+name=TXT_KEY_CITY_NAME_B37
+x=79-83
+y=58-62
+name=TXT_KEY_CITY_NAME_CHERSONESOS
+x=93-97
+y=49-53
+name=TXT_KEY_CITY_NAME_HITI_01
+x=93-97
+y=67-71
+name=TXT_KEY_CITY_NAME_SKYTHEN_01
+x=97-101
+y=15-19
+name=TXT_KEY_CITY_NAME_EGYPT_01
+x=98-102
+y=38-42
+name=TXT_KEY_CITY_NAME_BYBLOS
+x=100-104
+y=29-33
+name=TXT_KEY_CITY_NAME_C26
+x=105-109
+y=62-66
+name=TXT_KEY_CITY_NAME_TIFLIS
+x=106-110
+y=3-7
+name=TXT_KEY_CITY_NAME_NUBIA_01
+x=112-116
+y=44-48
+name=TXT_KEY_CITY_NAME_C130
+x=115-119
+y=80-84
+name=TXT_KEY_CITY_NAME_HUN_01
+x=119-123
+y=59-63
+name=TXT_KEY_CITY_NAME_PARTHER_01
+x=122-126
+y=68-72
+name=TXT_KEY_CITY_NAME_PARTHER_02
+x=125-129
+y=1-5
+name=TXT_KEY_CITY_NAME_ADULIS
+x=125-129
+y=43-47
+name=TXT_KEY_CITY_NAME_C108
+x=126-130
+y=31-35
+name=Hajr
+x=131-135
+y=79-83
+name=TXT_KEY_CITY_NAME_B159
+x=133-137
+y=13-17
+name=TXT_KEY_CITY_NAME_C106
+x=136-140
+y=50-54
+name=TXT_KEY_CITY_NAME_PERSEPOLIS
+x=145-149
+y=64-68
+name=TXT_KEY_CITY_NAME_B157
+x=148-152
+y=47-51
+name=Maskat
+x=151-155
+y=80-84
+name=TXT_KEY_CITY_NAME_PATALIPUTRA
+x=158-162
+y=64-68
+name=TXT_KEY_CITY_NAME_PARTHER_10

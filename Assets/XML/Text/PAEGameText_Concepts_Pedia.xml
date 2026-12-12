@@ -1855,7 +1855,7 @@ When a city gets razed, another neighbour city will revolt.
 Excluded are capital cities, barbarian cities, and cities whose number of defenders is greater than or equal to the city pop.
 
 [ICON_BULLET] Taxes
-If taxes (depending on the form of government) exceed 50% or 75% and are no longer used for research, culture or espionage, the citizens of a city can revolt (AI is not affected).
+If taxes (depending on the form of government) exceed 50% or 75% and are no longer used for research, culture or espionage, the citizens of a city can revolt. For every 10% above that, the city needs one more happy citizen. This also applies to the AI.
 
 Excess happy citizens reduce the risk by 1%. Unhappy ones increase it.
 
@@ -1874,74 +1874,84 @@ When you have more unhappy citizens than happy ones, there is a chance of 3% to 
 [ICON_BULLET] During a revolt, there persists a chance of 30% that the population shrinks by 1 in the course of street fighting.
 [ICON_BULLET] If more than half of the cities are affected by a revolt, there is a chance of 33% to proclaim a national anarchy! The same with plague affected cities. The length of anarchy correlates to the number of affected cities.
 [ICON_BULLET] These small city revolts begin when a city has a higher population than 3. This supports the justification for small cities used as colonies just to earn more resources.
-[ICON_BULLET] A city revolt can be suppressed to only 2 turns, if the city gets occupied by units with the Garrison I promotion. This also applies to conquered cities.
+[ICON_BULLET] Each military unit that moves into a revolting city shortens the revolt by 1 turn (at least 2 turns remain). Heroes, generals with Rhetoric and Comes shorten it to 1 turn, see [LINK=CONCEPT_GREAT_GENERAL_ACTIONS]General actions[\LINK]. This only works with at least 1/3 movement point left and also applies to conquered cities. Every unit that enters a revolting city loses its remaining movement points.
 [ICON_BULLET] A city revolt can be prevented with a tribute (Popup).
 
 [ICON_BULLET] For the effects of a city revolt, see [LINK=CONCEPT_CIVIL_WAR]Civil War[\LINK].
 
-[H2]City surrender[\H2]
-Cities are able to deflect to the besieger. This does not apply to barbaric cities.
+[H2]City loyalty: defection and capitulation[\H2]
+Every city has a loyalty value, shown as a bar in the city screen. The mouseover lists all single values. Loyalty can exceed 100%, but cannot drop below 0%. If it falls below 50%, the city can change its owner:
+[ICON_BULLET] Defection: each time a defender is killed in the city. The city goes to the winner of the fight.
+[ICON_BULLET] Capitulation: every turn while enemy land units stand directly next to the city. The city goes to the strongest enemy.
+[ICON_BULLET] The chance is (50 - loyalty) / 4 in each case, so 12% at most.
+[ICON_BULLET] This applies to all cities, including capitals and barbarian cities. Only the last city of a nation never defects or capitulates.
+[ICON_BULLET] Civil war: each turn without enemies before the city a [LINK=CONCEPT_CIVIL_WAR]civil war[\LINK] can break out, chance (50 - loyalty) x 2, max. 50%. Not during a running civil war and not in barbarian cities. Not if at least as many units as citizens stand in the city (in the capital and with a provincial palace the units count double).
 
-Requirements:
-[ICON_BULLET] City status
-[ICON_BULLET] In a radius of one plot, there have to be at least the quadruple number of attacking military units (related to the defending units)
-[ICON_BULLET] Capitals are not affected, but provincial capitals are affected.
+Bonuses:
+[ICON_BULLET] Base value: 50%
+[ICON_BULLET] Population: +1% per point
+[ICON_BULLET] World wonders: 1 / 2 / 3 / 4 / 5 or more wonders = +10% / 18% / 24% / 28% / 30%
+[ICON_BULLET] National wonders: the same, added separately
+[ICON_BULLET] State religion in the city: +10%, another +10% as holy city of the state religion
+[ICON_BULLET] Trait Protective: +20%
+[ICON_BULLET] Capital: +20%, other cities connected to the capital: +10%
+[ICON_BULLET] Governor (provincial palace, Praefectura): +10%
+[ICON_BULLET] Founded by the owner: +10%
+[ICON_BULLET] Garrison: +1% per defender, +2% with the promotion allegiance, max. as much as the population
+[ICON_BULLET] Buildings: +3% each for courthouse, assembly, forum, agora, theater, odeon, victory monuments and public execution
+[ICON_BULLET] Happiness and health: +1% per surplus point each
+[ICON_BULLET] Food surplus: +1% per food, max. +10%
 
-Calculation:
-[ICON_BULLET] for each defending unit without the promotion allegiance: +1%
-[ICON_BULLET] for each defending unit with the promotion allegiance: +3%
-[ICON_BULLET] + natural defense (eg hills) in %
-[ICON_BULLET] + city defense in % (can be bombed down to zero[ICON_BULLET]
-[ICON_BULLET] + happy citizens +2%
-[ICON_BULLET] for each occupation time +1%
-[ICON_BULLET] for each occupation time in the capital +2%
-[ICON_BULLET] for each city population point +2%
-[ICON_BULLET] +/- for food production per turn * 5
-[ICON_BULLET] connected with capital: +10%, if not then -10%
-[ICON_BULLET] minus distance to capital (Plots). No capital -50%.
-[ICON_BULLET] for national wonders (max. 60%):
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +16%
-[TAB][ICON_BULLET] 3. +12%
-[TAB][ICON_BULLET] 4. +8%
-[TAB][ICON_BULLET] 5. +4%
-[ICON_BULLET] for world wonders (max. 60%)
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +16%
-[TAB][ICON_BULLET] 3. +12%
-[TAB][ICON_BULLET] 4. +8%
-[TAB][ICON_BULLET] 5. +4%
-[ICON_BULLET] Minus the number of attacking military units
+Penalties:
+[ICON_BULLET] Unhappiness and unhealthiness: -5% per missing point each
+[ICON_BULLET] Taxes above 50%: -1% per 2% above 50 (e.g. 60% = -5%, 100% = -25%)
+[ICON_BULLET] Foreign culture: -1% per 2%, max. -50%
+[ICON_BULLET] No state religion: state religion missing in the city, also if none is chosen: -10%, not with Henotheism
+[ICON_BULLET] No religion: the city has no religion at all: -10%
+[ICON_BULLET] Foreign religions: -10% each
+[ICON_BULLET] Food deficit: -2% per missing food
+[ICON_BULLET] Distance to the nearest seat of government (palace, provincial palace, Praefectura): -1% per plot, max. -50%
+[ICON_BULLET] Civil war: -25%
+[ICON_BULLET] Anarchy: -25%
+[ICON_BULLET] City fire: -10%
+[ICON_BULLET] Plague: -10%
+[ICON_BULLET] Barbarian cities have no penalty for taxes, missing state religion and anarchy.
 
-Example: a city with:
-[ICON_BULLET] 10 citizens: 10*2 = 20%
-[ICON_BULLET] equal unhappy and happy citizens: 0%
-[ICON_BULLET] 6 defending units, 4 with allegiance promotion: 3*1 + 4*3 = 15%
-[ICON_BULLET] hills: 25%
-[ICON_BULLET] bombed defense of 54%
-[ICON_BULLET] 2 wonders: 36%
-[ICON_BULLET] food production of -3 per turn (because of pillaged plots): -3 * 5 = -15%
-[ICON_BULLET] not connected with capital (because of destroyed roads and sea blockade): -10%
-[ICON_BULLET] distance to capital about 10 plots: -10%
+Under siege (only with enemy land units directly next to the city):
+[ICON_BULLET] Protection: -1% per 2% damage to the fortification, max. -50%. Always -25% without any fortification.
+[ICON_BULLET] Superiority: compares combat strength including promotions and hit points. -1% per 10% advantage of the enemy, +1% per 10% advantage of the garrison, max. 50%.
+[ICON_BULLET] War success: -1% per 5 points of advantage of the enemy, +1% per 5 points of your own advantage, max. 20%. Does not count with barbarians.
+
+Example:
+[ICON_BULLET] Base value: 50%
+[ICON_BULLET] 12 citizens: +12%
+[ICON_BULLET] 2 world wonders: +18%
+[ICON_BULLET] State religion, connection to the capital and founded by the owner: +30%
+[ICON_BULLET] 4 defenders, 1 of them loyal: +5%
+[ICON_BULLET] 2 buildings (courthouse, forum): +6%
+[ICON_BULLET] 60% taxes: -5%
+[ICON_BULLET] 1 foreign religion: -10%
+[ICON_BULLET] 10 plots to the nearest seat of government: -10%
 ----------------
-Sum: 115%
+Loyalty in peace: 96%
 
-The number of attacking units is 35.
+[ICON_BULLET] Fortification bombarded down to 20%: -40%
+[ICON_BULLET] Enemy 5 times as strong as the garrison (400% superiority): -40%
+[ICON_BULLET] War success of the enemy 25: -5%
+----------------
+Loyalty under siege: 11%
 
-115%-35% = 80%
+The chance is (50 - 11) / 4 = 9% per killed defender and per turn.
 
-For the city is therefore a 20% probability (100-80) to rebel.
-
-In the city screen it shows: Stability against the enemy: 80% (1:5)
-(1:5) means the relation of (Units in city : Attacker Units)
-
-Consquences of rebellion:
-[ICON_BULLET] The city gets under control by the attacker
+Consequences:
+[ICON_BULLET] The city gets under control of the enemy
+[ICON_BULLET] The enemy receives the city's share of the treasury (gold divided by number of cities)
 [ICON_BULLET] No building gets lost
-[ICON_BULLET] All surviving enemy units rebel (with their promotions)
+[ICON_BULLET] Units with the promotion allegiance flee from the city, all others defect with a chance of 80% (with their promotions)
 [ICON_BULLET] Inactive slaves become freed slaves
 [ICON_BULLET] The culture is transferred
-[ICON_BULLET] A neighbour city can revolt</English>
+[ICON_BULLET] A neighbour city can revolt
+[ICON_BULLET] The new owner can keep, enslave or raze the city</English>
 		<French>
 [H1]Tailles des villes et leurs statuts[\H1]
 Voir le concept [LINK=CONCEPT_KOLONIE_PROVINZ]Colonies et provinces[\LINK]
@@ -1995,7 +2005,7 @@ Quand une ville est d&#233;truite, une ville voisine suppl&#233;mentaire se r&#2
 Sont exclues les capitales, les villes barbares et les villes dont le nombre de d&#233;fenseurs est sup&#233;rieur ou &#233;gal &#224; la population de la ville.
 
 [ICON_BULLET] Taxes
-Si les imp&#244;ts (selon la forme de gouvernement) d&#233;passent 50 % ou 75 % et ne sont plus utilis&#233;s pour la recherche, la culture ou l'espionnage, les citoyens d'une ville peuvent se r&#233;volter (l'IA n'en est pas affect&#233;e).
+Si les imp&#244;ts (selon la forme de gouvernement) d&#233;passent 50 % ou 75 % et ne sont plus utilis&#233;s pour la recherche, la culture ou l'espionnage, les citoyens d'une ville peuvent se r&#233;volter. Par tranche de 10 % au-del&#224;, la ville a besoin d'un citoyen heureux de plus. Cela s'applique aussi &#224; l'IA.
 
 Le bonheur exc&#233;dentaire r&#233;duit ce risque de 1% par [ICON_HAPPY]. Le risque est augment&#233; de 1% par [ICON_UNHAPPY].
 
@@ -2015,74 +2025,84 @@ Quand vous avez des citoyens malheureux dans une ville, celle-ci peut se r&#233;
 [ICON_BULLET] Durant une r&#233;volte, il y a une probabilit&#233; de 30% par tour de voir la population r&#233;duite de 1 &#224; cause des &#233;meutes.
 [ICON_BULLET] Quand plus de la moiti&#233; des villes sont affect&#233;es par une r&#233;volte, une p&#233;riode d'anarchie peut se d&#233;clencher (probabilit&#233; de 33%). La dur&#233;e de l'anarchie est li&#233;e aux nombres de villes affect&#233;es.
 [ICON_BULLET] Seules les villes avec une population de 4 ou plus peuvent &#234;tre affect&#233;es par ces r&#233;voltes.
-[ICON_BULLET] Une r&#233;volte de la ville peut &#234;tre r&#233;prim&#233;e pour durer 2 tours, si la ville est occup&#233;e par des unit&#233;s avec la promotion Garrison I. Cela s'applique &#233;galement aux villes conquises.
+[ICON_BULLET] Chaque unit&#233; militaire qui entre dans une ville en r&#233;volte r&#233;duit la r&#233;volte d'un tour (au moins 2 tours restent). Les h&#233;ros, les g&#233;n&#233;raux avec Rh&#233;torique et les Comes la r&#233;duisent &#224; 1 tour, voir [LINK=CONCEPT_GREAT_GENERAL_ACTIONS]Actions g&#233;n&#233;rales[\LINK]. Cela ne fonctionne qu'avec au moins 1/3 de point de mouvement restant et s'applique &#233;galement aux villes conquises. Toute unit&#233; qui entre dans une ville en r&#233;volte perd ses points de mouvement restants.
 [ICON_BULLET] Une r&#233;volte peut &#234;tre &#233;vit&#233;e en versant un don &#224; la ville (propos&#233; par une fen&#234;tre popup)
 
 [ICON_BULLET] Effets d'une r&#233;volte urbaine, voir [LINK=CONCEPT_CIVIL_WAR]Guerre civile[\LINK].
 
-[H2]Capitulation de la ville[\H2]
-Les villes peuvent se rendre &#224; l'assi&#233;geant. Cela ne s'applique pas aux villes barbares.
+[H2]Loyaut&#233; de la ville : d&#233;fection et capitulation[\H2]
+Chaque ville poss&#232;de une loyaut&#233;, affich&#233;e par une barre dans l'&#233;cran de la ville. L'infobulle d&#233;taille toutes les valeurs. La loyaut&#233; peut d&#233;passer 100%, mais ne descend pas sous 0%. Si elle passe sous 50%, la ville peut changer de propri&#233;taire :
+[ICON_BULLET] D&#233;fection : &#224; chaque d&#233;fenseur tu&#233; dans la ville. La ville revient au vainqueur du combat.
+[ICON_BULLET] Capitulation : &#224; chaque tour, tant que des unit&#233;s terrestres ennemies se trouvent juste &#224; c&#244;t&#233; de la ville. La ville revient &#224; l'ennemi le plus fort.
+[ICON_BULLET] La probabilit&#233; est &#224; chaque fois de (50 - loyaut&#233;) / 4, donc 12% au maximum.
+[ICON_BULLET] Cela vaut pour toutes les villes, y compris les capitales et les villes barbares. Seule la derni&#232;re ville d'un peuple ne fait jamais d&#233;fection et ne capitule jamais.
+[ICON_BULLET] Guerre civile : chaque tour sans ennemis devant la ville, une [LINK=CONCEPT_CIVIL_WAR]guerre civile[\LINK] peut &#233;clater, chance (50 - loyaut&#233;) x 2, max. 50%. Pas pendant une guerre civile en cours ni dans les villes barbares. Pas non plus si la ville abrite au moins autant d'unit&#233;s que d'habitants (dans la capitale et avec un palais provincial, les unit&#233;s comptent double).
 
-Requis :
-[ICON_BULLET] Le statut de [LINK=BUILDING_STADT]Ville[\LINK]
-[ICON_BULLET] Dans un rayon d'une case, il doit y avoir 4 fois plus d'unit&#233;s assi&#233;geantes que d'unit&#233;s en garnison
-[ICON_BULLET] Les capitales ne sont pas affect&#233;es
+Bonus :
+[ICON_BULLET] Valeur de base : 50%
+[ICON_BULLET] Population : +1% par point
+[ICON_BULLET] Merveilles du monde : 1 / 2 / 3 / 4 / 5 merveilles ou plus = +10% / 18% / 24% / 28% / 30%
+[ICON_BULLET] Merveilles nationales : de m&#234;me, compt&#233;es s&#233;par&#233;ment
+[ICON_BULLET] Religion d'&#201;tat dans la ville : +10%, et encore +10% si elle est la ville sainte de la religion d'&#201;tat
+[ICON_BULLET] Trait Protecteur : +20%
+[ICON_BULLET] Capitale : +20%, autres villes connect&#233;es &#224; la capitale : +10%
+[ICON_BULLET] Gouverneur (palais provincial, Praefectura) : +10%
+[ICON_BULLET] Ville fond&#233;e par le propri&#233;taire : +10%
+[ICON_BULLET] Garnison : +1% par d&#233;fenseur, +2% avec la promotion all&#233;geance, au plus autant que la population
+[ICON_BULLET] B&#226;timents : +3% chacun pour tribunal, assembl&#233;e, forum, agora, th&#233;&#226;tre, od&#233;on, monuments de victoire et ex&#233;cution publique
+[ICON_BULLET] Bonheur et sant&#233; : +1% par point exc&#233;dentaire
+[ICON_BULLET] Exc&#233;dent de nourriture : +1% par nourriture, max. +10%
 
-Mode de calcul :
-[ICON_BULLET] pour chaque unit&#233; en garnison sans la promotion all&#233;geance : +1%
-[ICON_BULLET] pour chaque unit&#233; en garnison avec la promotion all&#233;geance : +3%
-[ICON_BULLET] + d&#233;fenses naturelles (par exemple les collines) : + % de d&#233;fense
-[ICON_BULLET] + d&#233;fenses non naturelles (remparts, ...) : + % d&#233;fense (apr&#232;s bombardement)
-[ICON_BULLET] + [ICON_HAPPY] exc&#233;dentaire +2%
-[ICON_BULLET] pour chaque r&#233;volte d&#233;clar&#233;e +1%
-[ICON_BULLET] pour chaque r&#233;volte d&#233;clar&#233;e dans la capitale +2%
-[ICON_BULLET] pour chaque point de population +2%
-[ICON_BULLET] +/- exc&#233;dent en nourriture par tour * 5
-[ICON_BULLET] connect&#233;e &#224; la capitale : +10%, sinon : -10%
-[ICON_BULLET] moins la distance jusqu'&#224; la capitale (nb cases). Si pas de capitale -50%.
-[ICON_BULLET] pour les merveilles nationales (max. 60%):
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +36%
-[TAB][ICON_BULLET] 3. +48%
-[TAB][ICON_BULLET] 4. +56%
-[TAB][ICON_BULLET] 5. +60%
-[ICON_BULLET] pour les merveilles mondiales (max. 60%)
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +36%
-[TAB][ICON_BULLET] 3. +48%
-[TAB][ICON_BULLET] 4. +56%
-[TAB][ICON_BULLET] 5. +60%
-[ICON_BULLET] moins le nombre d'unit&#233;s assi&#233;geantes
+Malus :
+[ICON_BULLET] M&#233;contentement et insalubrit&#233; : -5% par point manquant
+[ICON_BULLET] Imp&#244;ts au-dessus de 50% : -1% par tranche de 2% au-del&#224; de 50 (par ex. 60% = -5%, 100% = -25%)
+[ICON_BULLET] Culture &#233;trang&#232;re : -1% par tranche de 2%, max. -50%
+[ICON_BULLET] Pas de religion d'&#201;tat : la religion d'&#201;tat manque dans la ville, m&#234;me si aucune n'est choisie : -10%, pas avec l'H&#233;noth&#233;isme
+[ICON_BULLET] Pas de religion : la ville n'a aucune religion : -10%
+[ICON_BULLET] Religions &#233;trang&#232;res : -10% chacune
+[ICON_BULLET] D&#233;ficit de nourriture : -2% par nourriture manquante
+[ICON_BULLET] Distance jusqu'au si&#232;ge du gouvernement le plus proche (palais, palais provincial, Praefectura) : -1% par case, max. -50%
+[ICON_BULLET] Guerre civile : -25%
+[ICON_BULLET] Anarchie : -25%
+[ICON_BULLET] Incendie : -10%
+[ICON_BULLET] &#201;pid&#233;mie : -10%
+[ICON_BULLET] Les villes barbares n'ont pas de malus pour les imp&#244;ts, l'absence de religion d'&#201;tat et l'anarchie.
 
-Exemple: pour une ville avec :
-[ICON_BULLET] Population de 10 : 10*2 = 20%
-[ICON_BULLET] Pas de citoyens malheureux : 0%
-[ICON_BULLET] 7 unit&#233;s en garnison dont 4 avec la promotion all&#233;geance : 3*1 + 4*3 = 15%
-[ICON_BULLET] Collines : 25%
-[ICON_BULLET] D&#233;fenses apr&#232;s bombardement : 54%
-[ICON_BULLET] 2 merveilles : 36%
-[ICON_BULLET] Production de nourriture de -3 par tour : -3 * 5 = -15%
-[ICON_BULLET] Pas de connexion &#224; la capitale (&#224; cause des routes d&#233;truites et d'un blocus maritime) : -10%
-[ICON_BULLET] Distance de la capitale de 10 cases : -10%
+En &#233;tat de si&#232;ge (seulement avec des unit&#233;s terrestres ennemies juste &#224; c&#244;t&#233; de la ville) :
+[ICON_BULLET] Protection : -1% par tranche de 2% de d&#233;g&#226;ts aux fortifications, max. -50%. Toujours -25% sans fortification.
+[ICON_BULLET] Sup&#233;riorit&#233; : compare la puissance de combat avec promotions et points de vie. -1% par tranche de 10% d'avantage de l'ennemi, +1% par tranche de 10% d'avantage de la garnison, max. 50%.
+[ICON_BULLET] Succ&#232;s de guerre : -1% par 5 points d'avance de l'ennemi, +1% par 5 points d'avance propre, max. 20%. Ne compte pas avec les barbares.
+
+Exemple :
+[ICON_BULLET] Valeur de base : 50%
+[ICON_BULLET] Population de 12 : +12%
+[ICON_BULLET] 2 merveilles du monde : +18%
+[ICON_BULLET] Religion d'&#201;tat, connexion &#224; la capitale et ville fond&#233;e par le propri&#233;taire : +30%
+[ICON_BULLET] 4 d&#233;fenseurs, dont 1 loyal : +5%
+[ICON_BULLET] 2 b&#226;timents (tribunal, forum) : +6%
+[ICON_BULLET] 60% d'imp&#244;ts : -5%
+[ICON_BULLET] 1 religion &#233;trang&#232;re : -10%
+[ICON_BULLET] 10 cases jusqu'au si&#232;ge du gouvernement le plus proche : -10%
 ----------------
-Somme : 115%
+Loyaut&#233; en temps de paix : 96%
 
-Nombre d'unit&#233;s assi&#233;geantes : 35
+[ICON_BULLET] Fortifications bombard&#233;es jusqu'&#224; 20% : -40%
+[ICON_BULLET] Ennemi 5 fois plus fort que la garnison (400% de sup&#233;riorit&#233;) : -40%
+[ICON_BULLET] Succ&#232;s de guerre de l'ennemi 25 : -5%
+----------------
+Loyaut&#233; en &#233;tat de si&#232;ge : 11%
 
-115%-35% = 80%
+La probabilit&#233; est de (50 - 11) / 4 = 9% par d&#233;fenseur tu&#233; et par tour.
 
-La ville a donc une chance de 20% (100-80) de se rendre &#224; l'ennemi
-
-L'&#233;cran de la ville montre alors : Loyaut&#233; : 80% (1:5)
-(1:5) montre le ratio "Unit&#233;s en garnison / unit&#233;s assi&#233;geantes"
-
-Cons&#233;quences de la reddition :
-[ICON_BULLET] La ville passe sous contr&#244;le de l'assi&#233;geant
+Cons&#233;quences :
+[ICON_BULLET] La ville passe sous contr&#244;le de l'ennemi
+[ICON_BULLET] Il re&#231;oit la part de la ville dans le tr&#233;sor (or divis&#233; par le nombre de villes)
 [ICON_BULLET] Aucun b&#226;timent n'est d&#233;truit
-[ICON_BULLET] Les unit&#233;s survivantes en garnison passent sous contr&#244;le du nouveau propri&#233;taire
-[ICON_BULLET] Les esclaves non-affect&#233;s sont lib&#233;r&#233;s
+[ICON_BULLET] Les unit&#233;s avec la promotion all&#233;geance fuient la ville, toutes les autres font d&#233;fection avec une probabilit&#233; de 80% (avec leurs promotions)
+[ICON_BULLET] Les esclaves non affect&#233;s sont lib&#233;r&#233;s
 [ICON_BULLET] Le niveau de culture est transf&#233;r&#233; au nouveau propri&#233;taire
 [ICON_BULLET] Une ville voisine peut se r&#233;volter
+[ICON_BULLET] Le nouveau propri&#233;taire peut garder la ville, l'asservir ou la raser
 		</French>
 		<German>
 [H1]Stadtgr&#246;&#223;en und deren Status: [LINK=CONCEPT_KOLONIE_PROVINZ]Kolonien und Provinzen[\LINK][\H1]
@@ -2139,7 +2159,7 @@ Wird diese Stadt niedergebrannt, revoltiert auf jeden Fall (noch) eine Nachbarst
 Ausgenommen sind Hauptst&#228;dte, barbarische St&#228;dte und St&#228;dte, deren Anzahl an Verteidigern gr&#246;&#223;er oder gleich der Stadt-Pop ist.
 
 [ICON_BULLET] Steuern
-Wenn die Steuern (je nach Staatsform) &#252;ber 50% oder 75% nicht mehr f&#252;r Forschung, Kultur oder Spionage eingesetzt werden, k&#246;nnen die B&#252;rger einer Stadt revoltieren (KI ist nicht davon betroffen).
+Wenn die Steuern (je nach Staatsform) &#252;ber 50% oder 75% nicht mehr f&#252;r Forschung, Kultur oder Spionage eingesetzt werden, k&#246;nnen die B&#252;rger einer Stadt revoltieren. Je 10% dar&#252;ber braucht die Stadt einen zufriedenen B&#252;rger mehr. Das gilt auch f&#252;r die KI.
 
 &#220;bersch&#252;ssige gl&#252;ckliche B&#252;rger senken das Risiko jeweils um 1%. Ungl&#252;ckliche steigern es.
 
@@ -2159,75 +2179,84 @@ Gibt es mehr ungl&#252;ckliche B&#252;rger als gl&#252;ckliche in der Stadt, so 
 [ICON_BULLET] Sind mehr als die H&#228;lfte der St&#228;dte von Revolten betroffen, besteht eine Chance von 33%, dass eine nationale Anarchie ausgerufen wird!
 [TAB] Dasselbe gilt f&#252;r Seuchen befallene St&#228;dte. Die Dauer der Anarchie entspricht der Anzahl der betroffenen St&#228;dte.
 [ICON_BULLET] Diese kleine Revolten werden erst ab einer Stadtgr&#246;&#223;e von 4 berechnet. Dieser Fakt unterst&#252;tzt die Gr&#252;ndung von Koloniest&#228;dten f&#252;r den Abbau von Ressourcen.
-[ICON_BULLET] Eine Stadtrevolte kann auf 2 Runden niedergeschlagen werden, sofern die Stadt von Einheiten besetzt wird, die die Bef&#246;rderung Garnison I haben. Dies gilt auch f&#252;r eroberte St&#228;dte.
+[ICON_BULLET] Jede Milit&#228;reinheit, die in eine revoltierende Stadt zieht, verk&#252;rzt die Revolte um 1 Runde (mind. 2 Runden bleiben). Helden, Gener&#228;le mit Rhetorik und Comes verk&#252;rzen sie auf 1 Runde, siehe [LINK=CONCEPT_GREAT_GENERAL_ACTIONS]Generalsaktionen[\LINK]. Das klappt nur mit mind. 1/3 Bewegungspunkt Rest und gilt auch f&#252;r eroberte St&#228;dte. Jede Einheit, die eine revoltierende Stadt betritt, verliert ihre restlichen Bewegungspunkte.
 [ICON_BULLET] Eine Stadtrevolte kann mit einer Sonderzahlung verhindert werden (Popup).
 
 [ICON_BULLET] Auswirkungen einer Stadtrevolte siehe [LINK=CONCEPT_CIVIL_WAR]B&#252;rgerkrieg[\LINK].
 
-[H2]Kapitulierende St&#228;dte[\H2]
-St&#228;dte k&#246;nnen zum Belagerer &#252;berlaufen. Dies gilt nicht f&#252;r barbarische St&#228;dte.
+[H2]Loyalit&#228;t der Stadt: &#220;berlaufen und Kapitulation[\H2]
+Jede Stadt hat eine Loyalit&#228;t, der Balken steht im Stadtbildschirm. Der Mouseover zeigt alle Einzelwerte. Die Loyalit&#228;t kann &#252;ber 100% liegen, aber nicht unter 0%. Sinkt sie unter 50%, kann die Stadt den Besitzer wechseln:
+[ICON_BULLET] &#220;berlaufen: bei jedem Verteidiger, der in der Stadt f&#228;llt. Die Stadt geht an den Sieger des Kampfes.
+[ICON_BULLET] Kapitulation: jede Runde, solange feindliche Landeinheiten direkt neben der Stadt stehen. Die Stadt geht an den st&#228;rksten Feind.
+[ICON_BULLET] Die Chance betr&#228;gt jeweils (50 - Loyalit&#228;t) / 4, also h&#246;chstens 12%.
+[ICON_BULLET] Das gilt f&#252;r alle St&#228;dte, auch f&#252;r Hauptst&#228;dte und barbarische St&#228;dte. Nur die letzte Stadt eines Volkes l&#228;uft nie &#252;ber und kapituliert nie.
+[ICON_BULLET] B&#252;rgerkrieg: Jede Runde ohne Feinde vor der Stadt kann ein [LINK=CONCEPT_CIVIL_WAR]B&#252;rgerkrieg[\LINK] ausbrechen, Chance (50 - Loyalit&#228;t) x 2, max. 50%. Nicht w&#228;hrend eines laufenden B&#252;rgerkriegs und nicht in barbarischen St&#228;dten. Auch nicht, wenn mindestens so viele Einheiten wie Einwohner in der Stadt stehen (in der Hauptstadt und mit Provinzpalast z&#228;hlen die Einheiten doppelt).
 
-Voraussetzungen:
-[ICON_BULLET] Stadtstatus
-[ICON_BULLET] In einem Radius von einem Feld um die Stadt muss sich-in Bezug auf die Verteidiger-mindestens die 4-fache Anzahl an feindlichen Milit&#228;reinheiten befinden
-[ICON_BULLET] Hauptst&#228;dte sind davon nicht betroffen, Provinzhauptst&#228;dte jedoch schon
+Pluspunkte:
+[ICON_BULLET] Grundwert: 50%
+[ICON_BULLET] Bev&#246;lkerung: +1% je Punkt
+[ICON_BULLET] Weltwunder: 1 / 2 / 3 / 4 / ab 5 Wunder = +10% / 18% / 24% / 28% / 30%
+[ICON_BULLET] Nationalwunder: ebenso, wird extra dazugez&#228;hlt
+[ICON_BULLET] Staatsreligion in der Stadt: +10%, als heilige Stadt der Staatsreligion weitere +10%
+[ICON_BULLET] Eigenschaft Sch&#252;tzend: +20%
+[ICON_BULLET] Hauptstadt: +20%, andere St&#228;dte mit Anbindung an die Hauptstadt: +10%
+[ICON_BULLET] Statthalter (Provinzpalast, Praefectura): +10%
+[ICON_BULLET] Eigene Gr&#252;ndung: +10%
+[ICON_BULLET] Garnison: +1% je Verteidiger, +2% mit Loyalit&#228;tsbef&#246;rderung, h&#246;chstens so viel wie Einwohner
+[ICON_BULLET] Geb&#228;ude: je +3% f&#252;r Gerichtsgeb&#228;ude, Versammlung, Forum, Agora, Theater, Odeon, Siegesdenkm&#228;ler und &#214;ffentliche Hinrichtung
+[ICON_BULLET] Zufriedenheit und Gesundheit: je +1% pro &#252;bersch&#252;ssigem Punkt
+[ICON_BULLET] Nahrungs&#252;berschuss: +1% je Nahrung, max. +10%
 
-Berechnung:
-[ICON_BULLET] f&#252;r jede Verteidigungseinheit ohne Loyalit&#228;tsbef&#246;rderung: +1%
-[ICON_BULLET] f&#252;r jede Verteidigungseinheit mit Loyalit&#228;tsbef&#246;rderung: +3%
-[ICON_BULLET] + nat&#252;rliche Verteidigung (zB H&#252;gel) in %
-[ICON_BULLET] + Stadtbefestigung in % (kann mittels Bombardieren auf 0 gesenkt werden)
-[ICON_BULLET] f&#252;r jeden gl&#252;cklichen B&#252;rger +2%
-[ICON_BULLET] f&#252;r jeden Stadtbev&#246;lkerungspunkt +2%
-[ICON_BULLET] bei Stadtrevolte +1% pro Dauer
-[ICON_BULLET] bei Stadtrevolte in der Hauptstadt +2% pro dessen Dauer
-[ICON_BULLET] +/- f&#252;r Nahrungsproduktion pro Runde * 5
-[ICON_BULLET] verbunden mit der Hauptstadt: +10%, wenn nicht dann -10%
-[ICON_BULLET] minus Abstand zur Hauptstadt (Plots). Keine Hauptstadt -50%.
-[ICON_BULLET] f&#252;r Nationalwunder (max. 60%):
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +16%
-[TAB][ICON_BULLET] 3. +12%
-[TAB][ICON_BULLET] 4. +8%
-[TAB][ICON_BULLET] 5. +4%
-[ICON_BULLET] f&#252;r Weltwunder (max. 60%)
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +16%
-[TAB][ICON_BULLET] 3. +12%
-[TAB][ICON_BULLET] 4. +8%
-[TAB][ICON_BULLET] 5. +4%
-[TAB][ICON_BULLET] 5. +4%
-[ICON_BULLET] Minus der Anzahl aller angreifenden Milit&#228;reinheiten
+Abz&#252;ge:
+[ICON_BULLET] Unzufriedenheit und Ungesundheit: je -5% pro fehlendem Punkt
+[ICON_BULLET] Steuern &#252;ber 50%: -1% je 2% &#252;ber 50 (zB 60% = -5%, 100% = -25%)
+[ICON_BULLET] Fremde Kultur: -1% je 2%, max. -50%
+[ICON_BULLET] Keine Staatsreligion: Staatsreligion fehlt in der Stadt, auch wenn keine gew&#228;hlt ist: -10%, nicht mit Henotheismus
+[ICON_BULLET] Keine Religion: die Stadt hat gar keine Religion: -10%
+[ICON_BULLET] Fremde Religionen: je -10%
+[ICON_BULLET] Nahrungsdefizit: -2% je fehlender Nahrung
+[ICON_BULLET] Entfernung zum n&#228;chsten Regierungssitz (Palast, Provinzpalast, Praefectura): -1% je Feld, max. -50%
+[ICON_BULLET] B&#252;rgerkrieg: -25%
+[ICON_BULLET] Anarchie: -25%
+[ICON_BULLET] Stadtbrand: -10%
+[ICON_BULLET] Seuche: -10%
+[ICON_BULLET] Barbarische St&#228;dte haben keinen Abzug f&#252;r Steuern, fehlende Staatsreligion und Anarchie.
 
-Beispiel: Eine Stadt mit:
-[ICON_BULLET] 10 Einwohner: 10*2 = 20%
-[ICON_BULLET] gleich viel g&#252;ckliche wie ungl&#252;ckliche B&#252;rger: +0%
-[ICON_BULLET] 6 Verteidiger, 4 mit Loyalit&#228;tsbef&#246;rderung: 3*1 + 4*3 = 15%
-[ICON_BULLET] H&#252;gel: 25%
-[ICON_BULLET] heruntergebombte Verteidigung von 54%
-[ICON_BULLET] 2 Wunder: 36%
-[ICON_BULLET] Nahrungsproduktion von -3 pro Runde (weil Umfeld gepl&#252;ndert): -3 * 5 = -15%
-[ICON_BULLET] Nicht verbunden mit der Hauptstadt (wegen zerst&#246;rter Stra&#223;en und Meeresblockade): -10%
-[ICON_BULLET] Abstand zur Hauptstadt etwa 10 Plots: -10%
+Unter Belagerung (nur mit feindlichen Landeinheiten direkt neben der Stadt):
+[ICON_BULLET] Schutz: -1% je 2% Schaden an der Befestigung, max. -50%. Ohne Befestigung immer -25%.
+[ICON_BULLET] &#220;bermacht: Verglichen wird die Kampfst&#228;rke mit Bef&#246;rderungen und Lebenspunkten. Je 10% Vorsprung des Feindes -1%, je 10% Vorsprung der Garnison +1%, max. 50%.
+[ICON_BULLET] Kriegserfolg: -1% je 5 Punkte Vorsprung des Feindes, +1% je 5 Punkte eigener Vorsprung, max. 20%. Z&#228;hlt nicht bei Barbaren.
+
+Beispiel:
+[ICON_BULLET] Grundwert: 50%
+[ICON_BULLET] 12 Einwohner: +12%
+[ICON_BULLET] 2 Weltwunder: +18%
+[ICON_BULLET] Staatsreligion, Hauptstadtanbindung und eigene Gr&#252;ndung: +30%
+[ICON_BULLET] 4 Verteidiger, davon 1 loyal: +5%
+[ICON_BULLET] 2 Geb&#228;ude (Gerichtsgeb&#228;ude, Forum): +6%
+[ICON_BULLET] 60% Steuern: -5%
+[ICON_BULLET] 1 fremde Religion: -10%
+[ICON_BULLET] 10 Felder zum n&#228;chsten Regierungssitz: -10%
 ----------------
-Summe: 115%
+Loyalit&#228;t im Frieden: 96%
 
-Die Anzahl an angreifenden Einheiten betr&#228;gt 35.
+[ICON_BULLET] Befestigung auf 20% heruntergeschossen: -40%
+[ICON_BULLET] Feind 5-mal so stark wie die Garnison (400% &#220;bermacht): -40%
+[ICON_BULLET] Kriegserfolg des Feindes 25: -5%
+----------------
+Loyalit&#228;t unter Belagerung: 11%
 
-115%-35% = 80%
+Die Chance betr&#228;gt (50 - 11) / 4 = 9% je gefallenem Verteidiger und je Runde.
 
-F&#252;r die Stadt besteht daher eine 20% Wahrscheinlichkeit (100-80) &#252;berzulaufen.
-
-Im Stadtbildschirm wird angezeigt: Stabilit&#228;t vor dem Feind: 80% (1:5)
-(1:5) bedeutet das Einheitenverh&#228;ltnis (Stadtverteidiger : Angreifer)
-
-Auswirkung beim &#220;berlauf:
-[ICON_BULLET] Die Stadt steht unter Kontrolle des Angreifers
+Auswirkungen:
+[ICON_BULLET] Die Stadt steht unter Kontrolle des Feindes
+[ICON_BULLET] Er erh&#228;lt den Anteil der Stadt an der Staatskasse (Gold geteilt durch Anzahl der St&#228;dte)
 [ICON_BULLET] Es werden keine Geb&#228;ude zerst&#246;rt
-[ICON_BULLET] Alle restlichen stationierten Einheiten laufen ebenfalls &#252;ber (mit Bef&#246;rderungen)
+[ICON_BULLET] Einheiten mit Loyalit&#228;tsbef&#246;rderung fliehen aus der Stadt, alle anderen laufen mit 80% Chance &#252;ber (mit Bef&#246;rderungen)
 [ICON_BULLET] Stehende Sklaven werden zu befreiten Sklaven
 [ICON_BULLET] Die Kultur wird &#252;bernommen
 [ICON_BULLET] Eine Nachbarstadt kann revoltieren
+[ICON_BULLET] Der neue Besitzer kann die Stadt behalten, versklaven oder zerst&#246;ren
 		</German>
 		<Italian>
 [H1] dimensioni della citt&#224; e il loro stato : [LINK=CONCEPT_KOLONIE_PROVINZ] colonie e province [\LINK] [\H1]
@@ -2283,7 +2312,7 @@ Se questa citt&#224; bruciata , non si ribellarono sicuramente ( ancora) una cit
 Sono escluse le citt&#224; capitali, le citt&#224; barbare e le citt&#224; il cui numero di difensori &#232; maggiore o uguale alla popolazione della citt&#224;.
 
 [ICON_BULLET] Imposte
-Se le tasse (a seconda della forma di governo) superano il 50% o il 75% e non vengono pi&#249; utilizzate per la ricerca, la cultura o lo spionaggio, i cittadini di una citt&#224; possono ribellarsi (l'IA non ne &#232; influenzata).
+Se le tasse (a seconda della forma di governo) superano il 50% o il 75% e non vengono pi&#249; utilizzate per la ricerca, la cultura o lo spionaggio, i cittadini di una citt&#224; possono ribellarsi. Per ogni 10% in pi&#249;, la citt&#224; ha bisogno di un cittadino felice in pi&#249;. Questo vale anche per l'IA.
 
 Cittadini felici in eccesso riducono il rischio dell'1% . Infelice aumentarla .
 
@@ -2303,75 +2332,84 @@ Se ci sono cittadini pi&#249; infelici come felici in citt&#224; , per cui vi &#
 [ICON_BULLET] Se pi&#249; della met&#224; delle citt&#224; di rivolte colpite , c'&#232; una probabilit&#224; del 33 % che l'anarchia nazionale proclamata !
 [TAB] Lo stesso vale citt&#224; infestate di epidemie . Il periodo di anarchia corrisponde al numero delle citt&#224; colpite .
 [ICON_BULLET] Questo piccolo rivolte sono calcolati solo da una dimensione di citt&#224; di 4 . Questo fatto supporta la fondazione delle citt&#224; colonia per lo sfruttamento delle risorse .
-[ICON_BULLET] Una rivolta della citt&#224; pu&#242; essere soppressa a soli 2 turni, se la citt&#224; viene occupata da unit&#224; con la promozione Garrison I. Ci&#242; vale anche per le citt&#224; conquistate.
+[ICON_BULLET] Ogni unit&#224; militare che entra in una citt&#224; in rivolta riduce la rivolta di 1 turno (rimangono almeno 2 turni). Eroi, generali con Retorica e Comes la riducono a 1 turno, vedi [LINK=CONCEPT_GREAT_GENERAL_ACTIONS]Azioni generali[\LINK]. Funziona solo con almeno 1/3 di punto movimento rimasto e vale anche per le citt&#224; conquistate. Ogni unit&#224; che entra in una citt&#224; in rivolta perde i punti movimento rimanenti.
 [ICON_BULLET] Una rivolta citt&#224; pu&#242; essere prevenuta con un pagamento speciale ( popup) .
 
 [ICON_BULLET] Effetti di una rivolta cittadina vedi [LINK=CONCEPT_CIVIL_WAR]Guerra civile[\LINK].
 
-[H2]La citt&#224; si arrende[\H2]
-Le citt&#224; possono superare un avversario. Questo non si applica alle citt&#224; barbare.
+[H2]Lealt&#224; della citt&#224;: defezione e capitolazione[\H2]
+Ogni citt&#224; ha una lealt&#224;, mostrata da una barra nella schermata della citt&#224;. Passando il mouse si vedono tutti i singoli valori. La lealt&#224; pu&#242; superare il 100%, ma non scende sotto lo 0%. Se scende sotto il 50%, la citt&#224; pu&#242; cambiare proprietario:
+[ICON_BULLET] Defezione: per ogni difensore che cade nella citt&#224;. La citt&#224; passa al vincitore del combattimento.
+[ICON_BULLET] Capitolazione: ogni turno, finch&#233; unit&#224; terrestri nemiche si trovano accanto alla citt&#224;. La citt&#224; passa al nemico pi&#249; forte.
+[ICON_BULLET] La probabilit&#224; &#232; in entrambi i casi (50 - lealt&#224;) / 4, quindi al massimo 12%.
+[ICON_BULLET] Vale per tutte le citt&#224;, anche per le capitali e le citt&#224; barbare. Solo l'ultima citt&#224; di un popolo non diserta e non capitola mai.
+[ICON_BULLET] Guerra civile: ogni turno senza nemici davanti alla citt&#224; pu&#242; scoppiare una [LINK=CONCEPT_CIVIL_WAR]guerra civile[\LINK], probabilit&#224; (50 - lealt&#224;) x 2, max. 50%. Non durante una guerra civile in corso e non nelle citt&#224; barbare. Nemmeno se in citt&#224; ci sono almeno tante unit&#224; quanti abitanti (nella capitale e con un palazzo provinciale le unit&#224; contano il doppio).
 
-requisiti:
-[ICON_BULLET] lo status di citt&#224;
-[ICON_BULLET] deve essere in-situato rispetto al Defender almeno 4 volte il numero di unit&#224; militari nemiche entro un raggio di un campo intorno alla citt&#224;
-[ICON_BULLET] capitali non sono interessati , capoluoghi di provincia , tuttavia , gi&#224;
+Bonus:
+[ICON_BULLET] Valore di base: 50%
+[ICON_BULLET] Popolazione: +1% per punto
+[ICON_BULLET] Meraviglie del mondo: 1 / 2 / 3 / 4 / 5 o pi&#249; meraviglie = +10% / 18% / 24% / 28% / 30%
+[ICON_BULLET] Meraviglie nazionali: allo stesso modo, contate separatamente
+[ICON_BULLET] Religione di Stato nella citt&#224;: +10%, altri +10% se &#232; la citt&#224; santa della religione di Stato
+[ICON_BULLET] Tratto Protettivo: +20%
+[ICON_BULLET] Capitale: +20%, altre citt&#224; collegate alla capitale: +10%
+[ICON_BULLET] Governatore (palazzo provinciale, Praefectura): +10%
+[ICON_BULLET] Citt&#224; fondata dal proprietario: +10%
+[ICON_BULLET] Guarnigione: +1% per difensore, +2% con la promozione lealt&#224;, al massimo quanto la popolazione
+[ICON_BULLET] Edifici: +3% ciascuno per tribunale, assemblea, foro, agor&#224;, teatro, odeon, monumenti alla vittoria ed esecuzione pubblica
+[ICON_BULLET] Felicit&#224; e salute: +1% per ogni punto in eccesso
+[ICON_BULLET] Eccedenza di cibo: +1% per unit&#224; di cibo, max. +10%
 
-calcolo:
-[ICON_BULLET] per ogni unit&#224; di difesa senza promozione di fedelt&#224;: +1 %
-[ICON_BULLET] per ogni unit&#224; di difesa con la promozione di fedelt&#224;: +3 %
-[ICON_BULLET] + difese naturali ( es. collina ) in%
-[ICON_BULLET] + fortificazione in% (pu&#242; essere abbassata bombardando 0 )
-[ICON_BULLET] per ogni cittadino felice +2 %
-[ICON_BULLET] per ogni citt&#224; il punto della popolazione +2 %
-[ICON_BULLET] alla citt&#224; di rivolta +1 % per periodo
-[ICON_BULLET] in rivolta nella capitale del 2 % per la sua durata
-[ICON_BULLET] +/- per la produzione di alimenti per round * 5
-[ICON_BULLET] collegata alla capitale : 10 % , se non poi -10 %
-[ICON_BULLET] minus distanza di capitale ( terreni ) . No capitale -50 % .
-[ICON_BULLET] per Nazionali Wonders ( max. 60 % ) :
-[TAB] [ICON_BULLET] 1 +20 %
-[TAB] [ICON_BULLET] 2 +16 %
-[TAB] [ICON_BULLET] 3 +12 %
-[TAB] [ICON_BULLET] 4 +8 %
-[TAB] [ICON_BULLET] 5 +4 %
-[ICON_BULLET] per Wonders ( max. 60 % )
-[TAB] [ICON_BULLET] 1 +20 %
-[TAB] [ICON_BULLET] 2 +16 %
-[TAB] [ICON_BULLET] 3 +12 %
-[TAB] [ICON_BULLET] 4 +8 %
-[TAB] [ICON_BULLET] 5 +4 %
-[TAB] [ICON_BULLET] 5 +4 %
-[ICON_BULLET] meno il numero totale di attaccare unit&#224; militari
+Malus:
+[ICON_BULLET] Infelicit&#224; e insalubrit&#224;: -5% per ogni punto mancante
+[ICON_BULLET] Tasse oltre il 50%: -1% ogni 2% oltre il 50 (ad es. 60% = -5%, 100% = -25%)
+[ICON_BULLET] Cultura straniera: -1% ogni 2%, max. -50%
+[ICON_BULLET] Nessuna religione di Stato: la religione di Stato manca in citt&#224;, anche se non ne &#232; scelta nessuna: -10%, non con l'Enoteismo
+[ICON_BULLET] Nessuna religione: la citt&#224; non ha alcuna religione: -10%
+[ICON_BULLET] Religioni straniere: -10% ciascuna
+[ICON_BULLET] Deficit di cibo: -2% per ogni unit&#224; di cibo mancante
+[ICON_BULLET] Distanza dalla sede di governo pi&#249; vicina (palazzo, palazzo provinciale, Praefectura): -1% per casella, max. -50%
+[ICON_BULLET] Guerra civile: -25%
+[ICON_BULLET] Anarchia: -25%
+[ICON_BULLET] Incendio: -10%
+[ICON_BULLET] Epidemia: -10%
+[ICON_BULLET] Le citt&#224; barbare non hanno malus per tasse, mancanza di religione di Stato e anarchia.
 
-Esempio : Una citt&#224; con :
-[ICON_BULLET] 10 abitanti : 10 * 2 = 20 %
-[ICON_BULLET] &#232; molto g&#252;ckliche come cittadini infelici : +0 %
-[ICON_BULLET] 6 difensori , 4 con la promozione di fedelt&#224; : 3 * 1 + 4 * 3 = 15 %
-[ICON_BULLET] Hill : 25 %
-[ICON_BULLET] heruntergebombte difesa del 54 %
-[ICON_BULLET] 2 miracoli : 36 %
-[ICON_BULLET] produzione alimentare da -3 per ogni turno ( perch&#233; l'ambiente saccheggiato ) : -3 * 5 = -15 %
-[ICON_BULLET] Non collegato alla capitale ( a causa delle strade distrutte e blocco marittimo ) : -10 %
-[ICON_BULLET] Distanza dal capoluogo circa 10 piazzole: 10 %
+Sotto assedio (solo con unit&#224; terrestri nemiche accanto alla citt&#224;):
+[ICON_BULLET] Protezione: -1% ogni 2% di danni alle fortificazioni, max. -50%. Sempre -25% senza fortificazioni.
+[ICON_BULLET] Superiorit&#224;: confronta la forza di combattimento con promozioni e punti vita. -1% ogni 10% di vantaggio del nemico, +1% ogni 10% di vantaggio della guarnigione, max. 50%.
+[ICON_BULLET] Successo bellico: -1% ogni 5 punti di vantaggio del nemico, +1% ogni 5 punti di vantaggio proprio, max. 20%. Non conta con i barbari.
+
+Esempio:
+[ICON_BULLET] Valore di base: 50%
+[ICON_BULLET] 12 abitanti: +12%
+[ICON_BULLET] 2 meraviglie del mondo: +18%
+[ICON_BULLET] Religione di Stato, collegamento alla capitale e citt&#224; fondata dal proprietario: +30%
+[ICON_BULLET] 4 difensori, di cui 1 leale: +5%
+[ICON_BULLET] 2 edifici (tribunale, foro): +6%
+[ICON_BULLET] Tasse al 60%: -5%
+[ICON_BULLET] 1 religione straniera: -10%
+[ICON_BULLET] 10 caselle dalla sede di governo pi&#249; vicina: -10%
 ----------------
-Totale : 115 %
+Lealt&#224; in pace: 96%
 
-Il numero di unit&#224; attaccanti &#232; di 35
+[ICON_BULLET] Fortificazioni bombardate fino al 20%: -40%
+[ICON_BULLET] Nemico 5 volte pi&#249; forte della guarnigione (400% di superiorit&#224;): -40%
+[ICON_BULLET] Successo bellico del nemico 25: -5%
+----------------
+Lealt&#224; sotto assedio: 11%
 
-115 % -35 % = 80 %
+La probabilit&#224; &#232; (50 - 11) / 4 = 9% per ogni difensore caduto e per ogni turno.
 
-Per la citt&#224; , quindi, vi &#232; una probabilit&#224; del 20 % ( 100-80 ) a traboccare .
-
-Nella schermata citt&#224; viene visualizzato : Stabilit&#224; del nemico : 80 % ( 1:5 )
-( 1:5 ) si intende il rapporto unit&#224; ( Citt&#224; Defender : Attacker )
-
-Impatto overflow :
-[ICON_BULLET] La citt&#224; &#232; sotto il controllo dell'attaccante
-[ICON_BULLET] Non ci sono edifici distrutti
-[ICON_BULLET] Tutte le unit&#224; rimanenti di stanza funzionare anche oltre ( con le promozioni )
-Essere [ICON_BULLET] Standing schiavo di schiavi liberati
-[ICON_BULLET] La cultura &#232; presa
+Conseguenze:
+[ICON_BULLET] La citt&#224; passa sotto il controllo del nemico
+[ICON_BULLET] Il nemico riceve la quota della citt&#224; del tesoro (oro diviso per il numero di citt&#224;)
+[ICON_BULLET] Nessun edificio viene distrutto
+[ICON_BULLET] Le unit&#224; con la promozione lealt&#224; fuggono dalla citt&#224;, tutte le altre disertano con una probabilit&#224; dell'80% (con le loro promozioni)
+[ICON_BULLET] Gli schiavi inattivi diventano schiavi liberati
+[ICON_BULLET] La cultura viene trasferita
 [ICON_BULLET] Una citt&#224; vicina pu&#242; rivoltarsi
+[ICON_BULLET] Il nuovo proprietario pu&#242; tenere la citt&#224;, schiavizzarla o raderla al suolo
 		</Italian>
 		<Spanish>
 [H1]Tama&#241;o de ciudades y sus estatus: [LINK=CONCEPT_KOLONIE_PROVINZ]colonias y provincias[\LINK][\H1]
@@ -2425,7 +2463,7 @@ Cuando una ciudad es arrasada, una ciudad vecina entra en revuelta.
 Se excluyen las ciudades capitales, las ciudades b&#225;rbaras y las ciudades cuyo n&#250;mero de defensores sea mayor o igual a la poblaci&#243;n de la ciudad.
 
 [ICON_BULLET] Impuestos
-Si los impuestos (seg&#250;n la forma de gobierno) superan el 50% o el 75% y ya no se utilizan para la investigaci&#243;n, la cultura o el espionaje, los ciudadanos de una ciudad pueden rebelarse (la IA no se ve afectada por esto).
+Si los impuestos (seg&#250;n la forma de gobierno) superan el 50% o el 75% y ya no se utilizan para la investigaci&#243;n, la cultura o el espionaje, los ciudadanos de una ciudad pueden rebelarse. Por cada 10% adicional, la ciudad necesita un ciudadano feliz m&#225;s. Esto tambi&#233;n se aplica a la IA.
 
 Los ciudadanos felices adicionales reducen el riesgo en 1%. Los infelices lo aumentan.
 
@@ -2444,74 +2482,84 @@ Si tienes m&#225;s ciudadanos infelices que felices, hay una probabilidad del 3%
 [ICON_BULLET] Durante una revuelta, hay una posibilidad del 30% de que la poblaci&#243;n se reduzca en 1 por las peleas que suceden en las calles.
 [ICON_BULLET] Si m&#225;s de la mitad de las ciudades del imperio est&#225;n afectadas por una revuelta, hay una probabilidad del 33% de proclamar &#161;una anarqu&#237;a nacional! Lo mismo sucede si las ciudades est&#225;n afectadas por la peste. La duraci&#243;n de la anarqu&#237;a se relaciona con el n&#250;mero de ciudades afectadas por las revueltas.
 [ICON_BULLET] Estas revueltas de peque&#241;as ciudades se calculan cuando una ciudad tiene una poblaci&#243;n superior a 3. Esto ayuda a que las colonias sean &#250;tiles para ganar recursos.
-[ICON_BULLET] Una revuelta de la ciudad se puede suprimir a solo 2 vueltas, si la ciudad consigue ocupada por las unidades con la promoci&#243;n de la guarnici&#243;n I. Esto tambi&#233;n se aplica a las ciudades conquistadas.
+[ICON_BULLET] Cada unidad militar que entra en una ciudad en revuelta acorta la revuelta en 1 turno (quedan al menos 2 turnos). Los h&#233;roes, los generales con Ret&#243;rica y los Comes la reducen a 1 turno, ver [LINK=CONCEPT_GREAT_GENERAL_ACTIONS]Acciones generales[\LINK]. Solo funciona con al menos 1/3 de punto de movimiento restante y tambi&#233;n se aplica a las ciudades conquistadas. Toda unidad que entra en una ciudad en revuelta pierde sus puntos de movimiento restantes.
 [ICON_BULLET] La revuelta de una ciudad puede ser prevenida con un tributo (Ventana emergente).
 
 [ICON_BULLET] Efectos de una revuelta en la ciudad ver [LINK=CONCEPT_CIVIL_WAR]Guerra Civil[\LINK].
 
-[H2]Ciudades que desertan[\H2]
-Las ciudades pueden desertar y pasarse al bando enemigo. Esto no se aplica a las ciudades b&#225;rbaras.
+[H2]Lealtad de la ciudad: deserci&#243;n y capitulaci&#243;n[\H2]
+Cada ciudad tiene una lealtad, que se muestra como barra en la pantalla de la ciudad. Al pasar el rat&#243;n se ven todos los valores. La lealtad puede superar el 100%, pero no baja del 0%. Si cae por debajo del 50%, la ciudad puede cambiar de due&#241;o:
+[ICON_BULLET] Deserci&#243;n: por cada defensor que cae en la ciudad. La ciudad pasa al vencedor del combate.
+[ICON_BULLET] Capitulaci&#243;n: cada turno, mientras haya unidades terrestres enemigas justo al lado de la ciudad. La ciudad pasa al enemigo m&#225;s fuerte.
+[ICON_BULLET] La probabilidad es en ambos casos (50 - lealtad) / 4, es decir, un 12% como m&#225;ximo.
+[ICON_BULLET] Esto se aplica a todas las ciudades, tambi&#233;n a las capitales y a las ciudades b&#225;rbaras. Solo la &#250;ltima ciudad de un pueblo nunca deserta ni capitula.
+[ICON_BULLET] Guerra civil: cada turno sin enemigos ante la ciudad puede estallar una [LINK=CONCEPT_CIVIL_WAR]guerra civil[\LINK], probabilidad (50 - lealtad) x 2, m&#225;x. 50%. No durante una guerra civil en curso ni en ciudades b&#225;rbaras. Tampoco si en la ciudad hay al menos tantas unidades como habitantes (en la capital y con un palacio provincial las unidades cuentan doble).
 
-Requisitos:
-[ICON_BULLET] Estado de la ciudad
-[ICON_BULLET] En el radio de una casilla, tiene que haber al menos el cu&#225;druple n&#250;mero de unidades militares atacantes (en relaci&#243;n a las unidades defensoras)
-[ICON_BULLET] Las capitales no est&#225;n afectadas, pero las capitales de provincias s&#237;
+Bonificaciones:
+[ICON_BULLET] Valor base: 50%
+[ICON_BULLET] Poblaci&#243;n: +1% por punto
+[ICON_BULLET] Maravillas del mundo: 1 / 2 / 3 / 4 / 5 o m&#225;s maravillas = +10% / 18% / 24% / 28% / 30%
+[ICON_BULLET] Maravillas nacionales: igual, se suman por separado
+[ICON_BULLET] Religi&#243;n de Estado en la ciudad: +10%, y otro +10% si es la ciudad santa de la religi&#243;n de Estado
+[ICON_BULLET] Rasgo Protector: +20%
+[ICON_BULLET] Capital: +20%, otras ciudades conectadas con la capital: +10%
+[ICON_BULLET] Gobernador (palacio provincial, Praefectura): +10%
+[ICON_BULLET] Ciudad fundada por el due&#241;o: +10%
+[ICON_BULLET] Guarnici&#243;n: +1% por defensor, +2% con el ascenso lealtad, como m&#225;ximo tanto como la poblaci&#243;n
+[ICON_BULLET] Edificios: +3% cada uno por tribunal, asamblea, foro, &#225;gora, teatro, ode&#243;n, monumentos de victoria y ejecuci&#243;n p&#250;blica
+[ICON_BULLET] Felicidad y salud: +1% por cada punto excedente
+[ICON_BULLET] Excedente de alimentos: +1% por alimento, m&#225;x. +10%
 
-C&#225;lculo:
-[ICON_BULLET] Por cada unidad defensora que no tenga el ascenso lealtad: +1%
-[ICON_BULLET] Por cada unidad defensora que tenga el ascenso lealtad: +3%
-[ICON_BULLET] + defensa natural en % (ejemplo colinas)
-[ICON_BULLET] + defensa de la ciudad en % (puede ser bajada a cero)
-[ICON_BULLET] + ciudadanos felices +2%
-[ICON_BULLET] Por cada tiempo de ocupaci&#243;n +1%
-[ICON_BULLET] Por cada tiempo de ocupaci&#243;n en la capital +2%
-[ICON_BULLET] Por cada punto de poblaci&#243;n +2%
-[ICON_BULLET] +/- la producci&#243;n de comida por turno * 5
-[ICON_BULLET] conectada con la capital: +10%, si no lo est&#225; -10%
-[ICON_BULLET] minus distancia a la capital (Casillas). Sin capital -50%.
-[ICON_BULLET] por maravillas nacionales (m&#225;x. 60%):
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +16%
-[TAB][ICON_BULLET] 3. +12%
-[TAB][ICON_BULLET] 4. +8%
-[TAB][ICON_BULLET] 5. +4%
-[ICON_BULLET] por maravillas mundiales (m&#225;x. 60%)
-[TAB][ICON_BULLET] 1. +20%
-[TAB][ICON_BULLET] 2. +16%
-[TAB][ICON_BULLET] 3. +12%
-[TAB][ICON_BULLET] 4. +8%
-[TAB][ICON_BULLET] 5. +4%
-[ICON_BULLET] Menos el n&#250;mero de unidades militares atacantes
+Penalizaciones:
+[ICON_BULLET] Infelicidad e insalubridad: -5% por cada punto que falta
+[ICON_BULLET] Impuestos por encima del 50%: -1% por cada 2% por encima de 50 (p. ej. 60% = -5%, 100% = -25%)
+[ICON_BULLET] Cultura extranjera: -1% por cada 2%, m&#225;x. -50%
+[ICON_BULLET] Sin religi&#243;n de Estado: falta la religi&#243;n de Estado en la ciudad, aunque no se haya elegido ninguna: -10%, no con el Henote&#237;smo
+[ICON_BULLET] Sin religi&#243;n: la ciudad no tiene ninguna religi&#243;n: -10%
+[ICON_BULLET] Religiones extranjeras: -10% cada una
+[ICON_BULLET] D&#233;ficit de alimentos: -2% por cada alimento que falta
+[ICON_BULLET] Distancia a la sede de gobierno m&#225;s pr&#243;xima (palacio, palacio provincial, Praefectura): -1% por casilla, m&#225;x. -50%
+[ICON_BULLET] Guerra civil: -25%
+[ICON_BULLET] Anarqu&#237;a: -25%
+[ICON_BULLET] Incendio: -10%
+[ICON_BULLET] Epidemia: -10%
+[ICON_BULLET] Las ciudades b&#225;rbaras no tienen penalizaci&#243;n por impuestos, falta de religi&#243;n de Estado ni anarqu&#237;a.
 
-Ejemplo: una ciudad con:
-[ICON_BULLET] 10 ciudadanos: 10*2 = 20%
-[ICON_BULLET] Igual n&#250;mero de ciudadanos felices e infelices: 0%
-[ICON_BULLET] 6 unidades defensoras, 4 con el ascenso lealtad: 3*1 + 4*3 = 15%
-[ICON_BULLET] Colinas: 25%
-[ICON_BULLET] Bombardeo de defensa: 54%
-[ICON_BULLET] 2 maravillas: 36%
-[ICON_BULLET] La producci&#243;n de alimentos de la ciudad es de -3 por turno (por las casillas saqueadas): -3 * 5 = -15%
-[ICON_BULLET] Por no estar conectada con la capital (Por la destrucci&#243;n de caminos y bloqueo mar&#237;timo): -10%
-[ICON_BULLET] Por distancia con la capital sobre 10 casillas: -10%
+Bajo asedio (solo con unidades terrestres enemigas justo al lado de la ciudad):
+[ICON_BULLET] Protecci&#243;n: -1% por cada 2% de da&#241;o en la fortificaci&#243;n, m&#225;x. -50%. Sin fortificaci&#243;n siempre -25%.
+[ICON_BULLET] Superioridad: compara la fuerza de combate con ascensos y puntos de vida. -1% por cada 10% de ventaja del enemigo, +1% por cada 10% de ventaja de la guarnici&#243;n, m&#225;x. 50%.
+[ICON_BULLET] &#201;xito b&#233;lico: -1% por cada 5 puntos de ventaja del enemigo, +1% por cada 5 puntos de ventaja propia, m&#225;x. 20%. No cuenta con los b&#225;rbaros.
+
+Ejemplo:
+[ICON_BULLET] Valor base: 50%
+[ICON_BULLET] 12 habitantes: +12%
+[ICON_BULLET] 2 maravillas del mundo: +18%
+[ICON_BULLET] Religi&#243;n de Estado, conexi&#243;n con la capital y ciudad fundada por el due&#241;o: +30%
+[ICON_BULLET] 4 defensores, 1 de ellos leal: +5%
+[ICON_BULLET] 2 edificios (tribunal, foro): +6%
+[ICON_BULLET] 60% de impuestos: -5%
+[ICON_BULLET] 1 religi&#243;n extranjera: -10%
+[ICON_BULLET] 10 casillas hasta la sede de gobierno m&#225;s pr&#243;xima: -10%
 ----------------
-Suma: 115%
+Lealtad en paz: 96%
 
-El n&#250;mero de unidades atacantes es 35.
+[ICON_BULLET] Fortificaci&#243;n bombardeada hasta el 20%: -40%
+[ICON_BULLET] Enemigo 5 veces m&#225;s fuerte que la guarnici&#243;n (400% de superioridad): -40%
+[ICON_BULLET] &#201;xito b&#233;lico del enemigo 25: -5%
+----------------
+Lealtad bajo asedio: 11%
 
-115%-35% = 80%
+La probabilidad es (50 - 11) / 4 = 9% por cada defensor ca&#237;do y por turno.
 
-Para esta ciudad hay una probabilidad del 20% (100-80) de desertar.
-
-En la pantalla de ciudad mostrar&#237;a: Estabilidad contra el enemigo: 80% (1:5)
-(1:5) Est&#225; relaci&#243;n significa (Unidades en la ciudad : Unidades atacantes)
-
-Consecuencias de la deserci&#243;n:
-[ICON_BULLET] La ciudad pasa a ser controlada por el atacante
+Consecuencias:
+[ICON_BULLET] La ciudad pasa a ser controlada por el enemigo
+[ICON_BULLET] El enemigo recibe la parte del tesoro que corresponde a la ciudad (oro dividido por el n&#250;mero de ciudades)
 [ICON_BULLET] Ning&#250;n edificio se pierde
-[ICON_BULLET] Todas las unidades enemigas se vuelven renegados (con sus respectivos ascensos)
-[ICON_BULLET] Los esclavos inactivos se convierten el esclavos libres
+[ICON_BULLET] Las unidades con el ascenso lealtad huyen de la ciudad, todas las dem&#225;s desertan con una probabilidad del 80% (con sus ascensos)
+[ICON_BULLET] Los esclavos inactivos se convierten en esclavos libres
 [ICON_BULLET] La cultura es transferida
 [ICON_BULLET] Una ciudad vecina puede entrar en una revuelta
+[ICON_BULLET] El nuevo due&#241;o puede conservar la ciudad, esclavizarla o arrasarla
 
 
 &#161;Atenci&#243;n!
@@ -2550,16 +2598,16 @@ The population rises up against the stationed troops and a fight breaks out betw
 
 5. No impact (AI: chance 1:2, HI: chance 1:4)
 
-6. The civil war ends without effects (AI: chance 1:10, HI: chance: 1:20)
+6. The civil war ends without effects (AI: chance 1:5, HI: chance 1:20)
 
 7. Attention: The city becomes barbaric when the last unit dies or no unit is stationed in the city
 
 
 [H2]Measures to restore order:[\H2]
 
-1. A general enters the city
+1. A general or a unit with Rhetoric is stationed in the city at the start of the turn
 
-2. A unit with rhetoric promotion enters the city
+2. A hero, a general with Rhetoric or a Comes enters the city (with at least 1/3 movement point left)
 
 3. Population = stationed military units*
 
@@ -2598,16 +2646,16 @@ La population se soul&#232;ve contre les troupes stationn&#233;es et une bataill
 
 5. Sans cons&#233;quence (AI: chance 1:2, HI: chance 1:4)
 
-6. La guerre civile se termine sans effets (AI: chance 1:10, HI: chance: 1:20)
+6. La guerre civile se termine sans effets (AI: chance 1:5, HI: chance 1:20)
 
 7. Attention: La ville devient barbare lorsque la derni&#232;re unit&#233; meurt ou qu'aucune unit&#233; n'est stationn&#233;e dans la ville.
 
 
 [H2]Mesures de r&#233;tablissement de l'ordre publique:[\H2]
 
-1. Un G&#233;n&#233;ral entre en ville
+1. Un G&#233;n&#233;ral ou une unit&#233; avec Rh&#233;torique se trouve dans la ville au d&#233;but du tour
 
-2. Une unit&#233; avec Rh&#233;torique entre en ville
+2. Un h&#233;ros, un G&#233;n&#233;ral avec Rh&#233;torique ou un Comes entre en ville (avec au moins 1/3 de point de mouvement restant)
 
 3. Population = unit&#233;s militaires en garnison*
 
@@ -2647,16 +2695,16 @@ Die Bev&#246;lkerung erhebt sich gegen die stationierten Truppen und es kommt zu
 
 5. Keine Auswirkungen (KI: Chance 1:2, HI: Chance 1:4)
 
-6. Der B&#252;rgerkrieg wird ohne weiteres beendet (KI: Chance 1:10, HI: Chance: 1:20)
+6. Der B&#252;rgerkrieg wird ohne weiteres beendet (KI: Chance 1:5, HI: Chance 1:20)
 
 7. Vorsicht: Die Stadt wird barbarisch, wenn die letzte Einheit stirbt oder keine Einheit in der Stadt stationiert ist
 
 
 [H2]Ma&#223;nahmen zur Wiederherstellung der Ordnung:[\H2]
 
-1. Ein General betritt die Stadt
+1. Ein General oder eine Einheit mit Rhetorik steht zu Rundenbeginn in der Stadt
 
-2. Eine Einheit mit Rhetorik betritt die Stadt
+2. Ein Held, ein General mit Rhetorik oder ein Comes betritt die Stadt (mit mind. 1/3 Bewegungspunkt Rest)
 
 3. Bev&#246;lkerung = stationierte Milit&#228;reinheiten*
 
@@ -2696,16 +2744,16 @@ La popolazione insorge contro le truppe di stanza e scoppia una battaglia tra un
 
 5. Nessun impatto (AI: chance 1:2, HI: chance 1:4)
 
-6. La guerra civile finisce senza effetti (AI: chance 1:10, HI: chance: 1:20)
+6. La guerra civile finisce senza effetti (AI: chance 1:5, HI: chance 1:20)
 
 7. Attenzione: la citt&#224; diventa barbara quando l'ultima unit&#224; muore o quando nessuna unit&#224; &#232; di stanza nella citt&#224;
 
 
 [H2]Misure per ristabilire l'ordine:[\H2]
 
-1. Un generale entra in citt&#224;
+1. Un generale o un'unit&#224; con Retorica si trova in citt&#224; all'inizio del turno
 
-2. Un'unit&#224; con promozione retorica entra in citt&#224;
+2. Un eroe, un generale con Retorica o un Comes entra in citt&#224; (con almeno 1/3 di punto movimento rimasto)
 
 3. Popolazione = unit&#224; militari stazionate*
 
@@ -2745,16 +2793,16 @@ La poblaci&#243;n se rebela contra las tropas estacionadas y estalla una batalla
 
 5. Sin impacto (AI: probabilidad 1:2, HI: probabilidad 1:4)
 
-6. La guerra civil termina sin efectos (AI: chance 1:10, HI: chance: 1:20)
+6. La guerra civil termina sin efectos (AI: chance 1:5, HI: chance 1:20)
 
 7. Precauci&#243;n: la ciudad se vuelve b&#225;rbara cuando la &#250;ltima unidad muere o no hay ninguna unidad estacionada en la ciudad
 
 
 [H2]Medidas para restablecer el orden:[\H2]
 
-1. Un general entra en la ciudad
+1. Un general o una unidad con Ret&#243;rica est&#225; en la ciudad al comienzo del turno
 
-2. Ingresa a la ciudad una unidad con promoci&#243;n ret&#243;rica
+2. Un h&#233;roe, un general con Ret&#243;rica o un Comes entra en la ciudad (con al menos 1/3 de punto de movimiento restante)
 
 3. Poblaci&#243;n = unidades militares estacionadas*
 
@@ -2808,7 +2856,7 @@ Battle on land:
 
 18) Slaves: defeated units can be enslaved (from Tech: Enslavement). Slaves can be used for many productive things. See [LINK=CONCEPT_SLAVE]Units: Slaves[\LINK].
 
-19) Deflecting cities: If a unit is defeated in a city, the number of defenders and besieders is compared. If the ratio is more than 1: 4, the city can surrender. This does not apply to barbaric cities.
+19) City loyalty: If the loyalty of a city falls below 50%, it can defect when a defender is killed or capitulate to besiegers next to the city. This also applies to capitals and barbarian cities. See [LINK=CONCEPT_CITIES]Cities[\LINK].
 
 20) Conquered cities cause unrest in neighboring enemy cities if the number of defenders is less than the city pop. Thus, as once Alexander the Great, with fast units, one can occupy several easily defended cities in a very short time. This does not apply to barbaric cities.
 
@@ -2946,7 +2994,7 @@ Combat sur terre :
 
 18) Esclaves : une unit&#233; victorieuse peut asservir son adversaire (Tech. : Esclavage). Les esclaves sont utiles pour quantit&#233;s d'activit&#233;s de production. Voir [LINK=CONCEPT_SLAVE]Unit&#233;s : Esclaves[\LINK].
 
-19) D&#233;fection d'une ville : lorsqu'une unit&#233; en garnison est vaincue, les nombres de d&#233;fenseurs et d'assaillants sont compar&#233;s. Si le rapport est de 1 pour 4 ou plus en faveur des assi&#233;geants, la ville risque de faire d&#233;fection. Ne s'applique pas aux villes barbares.
+19) Loyaut&#233; de la ville : si la loyaut&#233; d'une ville passe sous 50%, elle peut faire d&#233;fection quand un d&#233;fenseur est tu&#233; ou capituler devant des assi&#233;geants &#224; c&#244;t&#233; de la ville. Cela vaut aussi pour les capitales et les villes barbares. Voir [LINK=CONCEPT_CITIES]Villes[\LINK].
 
 20) La conqu&#234;te d'une ville d&#233;stabilise ses voisines si le nombre de d&#233;fenseurs est inf&#233;rieur &#224; la population de la ville. Tel le fit Alexandre le Grand, il est possible de tirer parti de ces r&#233;voltes en capturant rapidement plusieurs cit&#233;s peu d&#233;fendues gr&#226;ce &#224; des troupes rapides. Ne s'applique pas aux villes barbares.
 
@@ -3084,7 +3132,7 @@ Kampf zu Land:
 
 18) Sklaven: Besiegte Einheiten k&#246;nnen versklavt werden (ab Tech: Sklaventum). Sklaven k&#246;nnen f&#252;r viele produktive Sachen eingesetzt werden. Siehe [LINK=CONCEPT_SLAVE]Einheiten: Sklaven[\LINK].
 
-19) &#220;berlaufende St&#228;dte: Wird eine Einheit in einer Stadt besiegt, so werden die Anzahl der Verteidiger und Belagerer verglichen. Liegt das Verh&#228;ltnis &#252;ber 1:4 so kann die Stadt &#252;berlaufen. Dies gilt nicht f&#252;r barbarische St&#228;dte.
+19) Loyalit&#228;t der Stadt: Sinkt die Loyalit&#228;t einer Stadt unter 50%, kann sie beim Tod eines Verteidigers &#252;berlaufen oder vor Belagerern neben der Stadt kapitulieren. Das gilt auch f&#252;r Hauptst&#228;dte und barbarische St&#228;dte. Siehe [LINK=CONCEPT_CITIES]St&#228;dte[\LINK].
 
 20) Eroberte St&#228;dte verursachen Unruhen in benachbarten gegnerischen St&#228;dten, wenn die Anzahl der Verteidiger weniger als die Stadt-Pop betr&#228;gt. Sodass man, wie einst Alexander der Gro&#223;e, mit schnellen Einheiten in k&#252;rzester Zeit mehrere leicht verteidigte St&#228;dte einnehmen kann. Dies gilt nicht f&#252;r barbarische St&#228;dte.
 
@@ -3224,7 +3272,7 @@ Unit&#224;-Classifica esperienza[\LINK]
 
 18) Schiavi: un'unit&#224; vittoriosa pu&#242; rendere schiavo il suo avversario (Tecnologia: Schiavit&#249;). Gli schiavi sono utili per molte attivit&#224; produttive. Vedere [LINK=CONCEPT_SLAVE]Unit&#224;: Schiavo[\LINK].
 
-19) Defezione della citt&#224;: quando un'unit&#224; presidiata viene sconfitta, viene confrontato il numero di difensori e attaccanti. Se il rapporto &#232; 1:4 o pi&#249; a favore degli assedianti, la citt&#224; potrebbe arrendersi. Non si applica alle citt&#224; barbariche.
+19) Lealt&#224; della citt&#224;: se la lealt&#224; di una citt&#224; scende sotto il 50%, pu&#242; disertare quando cade un difensore o capitolare davanti agli assedianti accanto alla citt&#224;. Vale anche per le capitali e le citt&#224; barbare. Vedi [LINK=CONCEPT_CITIES]Citt&#224;[\LINK].
 
 20) La conquista di una citt&#224; destabilizza le citt&#224; nemiche vicine se il numero di difensori &#232; inferiore alla popolazione della citt&#224;. Come fece Alessandro Magno, &#232; possibile trarre vantaggio da queste rivolte catturando rapidamente diverse citt&#224; mal difese in poco tempo. Non si applica alle citt&#224; barbariche.
 
@@ -3361,7 +3409,7 @@ Batallas terrestres:
 
 18) Esclavos: Unidades derrotadas pueden ser esclavizadas (desde la tecnolog&#237;a: Esclavitud). Los esclavos pueden ser usados para muchas tareas productivas. Ver [LINK=CONCEPT_SLAVE]Unidades: Esclavos[\LINK].
 
-19) Ciudades desertoras: Si una unidad es derrotada en una ciudad, el n&#250;mero de defensores y atacantes se compara. Si la proporci&#243;n es m&#225;s de 1 : 4, la ciudad puede rendirse. Esto no se aplica a las ciudades b&#225;rbaras.
+19) Lealtad de la ciudad: si la lealtad de una ciudad cae por debajo del 50%, puede desertar cuando cae un defensor o capitular ante sitiadores junto a la ciudad. Esto tambi&#233;n se aplica a las capitales y a las ciudades b&#225;rbaras. V&#233;ase [LINK=CONCEPT_CITIES]Ciudades[\LINK].
 
 20) Ciudades conquistadas causan disturbios en las ciudades vecinas enemigas si el n&#250;mero de defensores es menor que la poblaci&#243;n de la ciudad. As&#237;, tal y como hizo una vez Alejandro Magno, con unidades r&#225;pidas, uno puede ocupar varias ciudades f&#225;cilmente en muy poco tiempo. Esto no se aplica a las ciudades b&#225;rbaras.
 
@@ -3464,12 +3512,12 @@ Se puede desactivar con la opci&#243;n de juego "Sin disparo defensivo de las un
 
 PAE includes its own experience system (ranking) where certain types can be successively gained automatically in victorious battle. Except for the first rank these are not selectable with XP points as usual.
 
-1st rank: Trained     (+5% strength, 80% chance*)
+1st rank: Trained   (+5% strength, 80% chance*)
 2nd rank: Experienced (+5% strength, 70% chance*)
-3rd rank: Seasoned   (+5% strength, 60% chance*)
-4th rank: Veteran    (+5% strength, 50% chance*)
-5th rank: Elite       (+5% strength, 40% chance*)
-6th rank: Legendary  (+5% strength, 30% chance*)
+3rd rank: Seasoned  (+5% strength, 60% chance*)
+4th rank: Veteran  (+5% strength, 50% chance*)
+5th rank: Elite    (+5% strength, 40% chance*)
+6th rank: Legendary (+5% strength, 30% chance*)
 
 *The chance that the unit receives this promotion automatically in a victorious battle.
 
@@ -3527,12 +3575,12 @@ If a unit fights on its own, this property is removed first. After that, one lev
 
 PAE a son propre syst&#232;me de rang, qui avance automatiquement apr&#232;s une victoire. Sauf pour la premi&#232;re ces promotions ne peuvent pas &#234;tre achet&#233;es avec les points d'exp&#233;rience.
 
-1er rang : entra&#238;n&#233;    (+5% force, 80% de chance*)
+1er rang : entra&#238;n&#233;  (+5% force, 80% de chance*)
 2nd rang : exp&#233;riment&#233; (+5% force, 70% de chance*)
-3&#232; rang :  aguerri  (+5% force, 60% de chance*)
-4&#232; rang :  v&#233;t&#233;ran    (+5% force, 50% de chance*)
-5&#232; rang :  &#233;lite       (+5% force, 40% de chance*)
-6&#232; rang :  l&#233;gendaire  (+5% force, 30% de chance*)
+3&#232; rang : aguerri (+5% force, 60% de chance*)
+4&#232; rang : v&#233;t&#233;ran  (+5% force, 50% de chance*)
+5&#232; rang : &#233;lite    (+5% force, 40% de chance*)
+6&#232; rang : l&#233;gendaire (+5% force, 30% de chance*)
 
 *Chance que l'unit&#233; gagne la promotion apr&#232;s une victoire.
 
@@ -3591,11 +3639,11 @@ Si une unit&#233; est "Peu fiable", cette promotion est supprim&#233;e en premie
 
 PAE beinhaltet ein eigenes Erfahrungssystem (Rang), wo bestimmte Bef&#246;rderungen nacheinander automatisch im siegreichen Kampf dazugewonnen werden k&#246;nnen. Bis auf die 1. Stufe sind diese nicht wie gew&#246;hnlich mit XP-Punkten ausw&#228;hlbar.
 
-1. Rang: Trainiert  (+5% St&#228;rke, 80% Chance*)
-2. Rang: Erfahren  (+5% St&#228;rke, 70% Chance*)
+1. Rang: Trainiert (+5% St&#228;rke, 80% Chance*)
+2. Rang: Erfahren (+5% St&#228;rke, 70% Chance*)
 3. Rang: Routiniert (+5% St&#228;rke, 60% Chance*)
-4. Rang: Veteran  (+5% St&#228;rke, 50% Chance*)
-5. Rang: Elite     (+5% St&#228;rke, 40% Chance*)
+4. Rang: Veteran (+5% St&#228;rke, 50% Chance*)
+5. Rang: Elite   (+5% St&#228;rke, 40% Chance*)
 6. Rang: Legend&#228;r (+5% St&#228;rke, 30% Chance*)
 
 *Die Chance, dass die Einheit bei siegreichem Kampf diese Bef&#246;rderung automatisch erh&#228;lt. 
@@ -3655,12 +3703,12 @@ Bei "unzuverl&#228;ssigen" Einheiten wird zuerst diese Eigenschaft entfernt. Dan
 
 PAE ha un sistema di un'esperienza privata ( Rank) , in cui alcuni tipi possono essere successivamente acquisita automaticamente nella battaglia vittoriosa . Fino a 1 Palcoscenico , questi non sono selezionabili come al solito con punti XP .
 
-1 Classifica : Trains     ( forza +5 % , 80 % di probabilit&#224; * )
+1 Classifica : Trains   ( forza +5 % , 80 % di probabilit&#224; * )
 2 Classifica : Experienced ( forza +5 % , 70 % di probabilit&#224; * )
 3 Classifica : Experienced ( forza +5 % , 60 % possibilit&#224; * )
-4 Classifica : Veteran    ( forza +5 % , 50 % possibilit&#224; * )
-5 Classifica : Elite      ( forza +5 % , 40 % di probabilit&#224; * )
-6 Classifica : Legendary  ( forza +5 % , 30 % di possibilit&#224; * )
+4 Classifica : Veteran  ( forza +5 % , 50 % possibilit&#224; * )
+5 Classifica : Elite   ( forza +5 % , 40 % di probabilit&#224; * )
+6 Classifica : Legendary ( forza +5 % , 30 % di possibilit&#224; * )
 
 * La possibilit&#224; che l'apparecchio ricever&#224; automaticamente questa promozione in una battaglia vittoriosa.
 
@@ -3718,12 +3766,12 @@ Se un'unit&#224; combatte "inaffidabile", questa propriet&#224; viene rimossa pe
 
 PAE incluye su propio sistema de experiencia (rangos) donde pueden ser ganados ciertos tipos sucesivamente en los combates victoriosos. &#201;stas no son las normalmente seleccionables con PE.
 
-Rango 1º: Entrenada    (+5% fuerza, 80% de probabilidad*)
+Rango 1º: Entrenada  (+5% fuerza, 80% de probabilidad*)
 Rango 2º: Experimentada (+5% fuerza, 70% de probabilidad*)
-Rango 3º: Aguerrida     (+5% fuerza, 60% de probabilidad*)
-Rango 4º: Veterana     (+5% fuerza, 50% de probabilidad*)
-Rango 5º: &#201;lite         (+5% fuerza, 40% de probabilidad*)
-Rango 6º: Legendaria    (+5% fuerza, 30% de probabilidad*)
+Rango 3º: Aguerrida   (+5% fuerza, 60% de probabilidad*)
+Rango 4º: Veterana   (+5% fuerza, 50% de probabilidad*)
+Rango 5º: &#201;lite     (+5% fuerza, 40% de probabilidad*)
+Rango 6º: Legendaria  (+5% fuerza, 30% de probabilidad*)
 
 *La probabilidad que la unidad recibe este ascenso en un combate victorioso.
 
@@ -5018,7 +5066,7 @@ Content:
 Requirement: Tech Pillage
 Available for: Mounted Units
 Effect:
-[ICON_BULLET] +10%[ICON_HEALTHY] for units on the same tile (this conforms to the Medic II promotion). A supply wagon with Medic III cancels this effect.
+[ICON_BULLET] +2%[ICON_HEALTHY] for units on the same tile. A supply wagon with Medic III cancels this effect.
 
 In the mercenary and soldier jargon, Forage named the purchase of food and also the pillaging, which includes plunder, rape and massacre.
 
@@ -5230,7 +5278,7 @@ Contenu:
 Condition: Tech. Pillage
 Disponible pour: Unit&#233;s mont&#233;es
 effet:
-[ICON_BULLET] 10 % [ICON_HEALTHY] pour les unit&#233;s sur la m&#234;me case ( cela correspond &#224; la promotion Infirmier II ) . Un chariot de ravitaillement avec Infirmier III annule cet effet .
+[ICON_BULLET] +2 % [ICON_HEALTHY] pour les unit&#233;s sur la m&#234;me case. Un chariot de ravitaillement avec Infirmier III annule cet effet .
 
 Dans le jargon des mercenaires et des soldats, le fourrage d&#233;signe l'achat de nourriture comme le pillage , qui comprend la mise &#224; sac , le viol et les massacres.
 
@@ -5441,7 +5489,7 @@ Inhalt:
 Vorausetzung: Tech Brandschatzen
 Verf&#252;gbar f&#252;r: Berittene Einheiten
 Auswirkung: 
-[ICON_BULLET] +10%[ICON_HEALTHY] f&#252;r Einheiten auf demselben Plot (dies entspricht einer Sanit&#228;ter II Bef&#246;rderung).
+[ICON_BULLET] +2%[ICON_HEALTHY] f&#252;r Einheiten auf demselben Plot.
 Versorgungskarren mit Sanit&#228;ter III heben diese Wirkung auf.
 
 Mit Fourage wurde im S&#246;ldner- und Soldatenjargon die Lebensmittelbeschaffung und auch das Pl&#252;ndern bezeichnet, wozu Brandschatzen, Vergewaltigung und Massaker geh&#246;rten.
@@ -5659,7 +5707,7 @@ contenuto :
 Requisito : Tech Saccheggio
 Disponibile per : unit&#224; montate
 effetto:
-[ICON_BULLET] +10 % [ICON_HEALTHY] per le unit&#224; sulla stessa piastrella ( questo &#232; conforme alla promozione Medic II ) . Un carro di fornitura con Medic III annulla questo effetto .
+[ICON_BULLET] +2 % [ICON_HEALTHY] per le unit&#224; sulla stessa piastrella. Un carro di fornitura con Medic III annulla questo effetto .
 
 Nel mercenario e soldato gergo , Mangimi nominato l'acquisto di cibo e anche il saccheggio , che comprende rapina , stupro e massacro .
 
@@ -5872,7 +5920,7 @@ Contenido:
 Requisitos: Tecnolog&#237;a saqueo
 Disponible para: Unidades montadas
 Efectos:
-[ICON_BULLET] +10%[ICON_HEALTHY] para unidades en la misma casilla (esto se adapta al ascenso M&#233;dica II). Una caravana de suministros con M&#233;dica III cancela este efecto.
+[ICON_BULLET] +2%[ICON_HEALTHY] para unidades en la misma casilla. Una caravana de suministros con M&#233;dica III cancela este efecto.
 
 En la jerga de soldados y mercenarios, forrajear nombra la adquisici&#243;n de comida y tambi&#233;n el pillaje, que incluye el saqueo, violaciones y masacres.
 
@@ -6150,26 +6198,31 @@ Las bonificaciones [ICON_UNHAPPY] o [ICON_HAPPY] caducan con el tiempo (probabil
 		<Tag>TXT_KEY_CONCEPT_GET_BONUS_OF_NEUTRAL_PLOTS_PEDIA</Tag>
 		<English>[H1]Bonus resources on neutral terrain[\H1]
 Bonus resources on neutral (and even on own) terrain can be managed by a Trading Post. The Trading Post is buildable with a trade wagon or a trade caravan. The unit is dissolved and it creates a trading post and a road.
-If the Trading Post post is taken over by the culture of a foreign nation, the trading post is dissolved.</English>
+If the Trading Post is taken over by the culture of a foreign nation, the trading post is dissolved.
+Barbarians do not tear down external trading posts. Only trading posts within the radius of a city can be pillaged by them.</English>
 		<French>
 [H1]Ressources bonus en territoire neutre[\H1]
 Les ressources de bonus sur un terrain neutre (ou dans vos fronti&#232;res) peuvent &#234;tre g&#233;r&#233;es par un Poste de traite. Le Poste de traite peut &#234;tre construit par une charrette commerciale ou une caravane. L'unit&#233; est dissoute et cr&#233;e un comptoir commercial et une route.
 Si le comptoir est repris par la culture d'un pays &#233;tranger, il est dissout.
+Les barbares ne d&#233;truisent pas les comptoirs ext&#233;rieurs. Seuls les comptoirs situ&#233;s dans le rayon d'une ville peuvent &#234;tre pill&#233;s par eux.
 		</French>
 		<German>
 [H1]Bonusressourcen auf neutralem Gel&#228;nde[\H1]
 Bonusressourcen auf neutralem (und auch auf eigenem) Terrain k&#246;nnen mit einem Handelsposten bewirtschaftet werden. Dieser ist baubar mit einem Handelskarren oder einer Handelskarawane. Die Einheit wird dabei aufgel&#246;st. Dabei entsteht ein Handelsposten und eine Stra&#223;e.
 Wird der Handelsposten von der Kultur einer fremden Nation &#252;bernommen, wird der Handelsposten aufgel&#246;st.
+Barbaren rei&#223;en externe Handelsposten nicht ab. Nur Handelsposten im Einzugsbereich einer Stadt k&#246;nnen von ihnen gepl&#252;ndert werden.
 		</German>
 		<Italian>
 [H1]Risorse bonus su un terreno neutro[\H1]
 Le risorse bonus su terreno neutro (e anche sul proprio) possono essere gestite da un posto di commercio. Il Posto di commercio &#232; costruibile con un vagone commerciale o una roulotte commerciale. L'unit&#224; &#232; dissolta e crea un posto di commercio e una strada.
 Se il posto di commercio estero &#232; occupato dalla cultura di una nazione straniera, il posto viene sciolto.
+I barbari non distruggono i posti di commercio esterni. Possono saccheggiare solo i posti di commercio nel raggio di una citt&#224;.
 		</Italian>
 		<Spanish>
 [H1]Recursos en casillas neutrales[\H1]
 Los recursos de bonificaci&#243;n en un terreno neutral (e incluso en el propio) pueden gestionarse mediante un puesto de comercio. El puesto comercial se puede construir con un carro comercial o una caravana comercial. La unidad se disuelve y crea un puesto de comercio y una carretera.
 Si la cultura de una naci&#243;n extranjera asume el puesto de comercio exterior, el puesto se disuelve.
+Los b&#225;rbaros no destruyen los puestos de comercio exteriores. Solo pueden saquear los puestos de comercio situados dentro del radio de una ciudad.
 		</Spanish>
 	</TEXT>
 	<TEXT>
@@ -6332,7 +6385,7 @@ Generals can order "scorched earth" to be left behind. If you are facing an invi
 On enemy territory, forests can be set on fire. Burnt forest remains, weakening the health and economy of the nearby city. This can also be used to thwart the enemy's military retreat zones.
 
 [H2]End City Revolts[\H2]
-A general embodies order and discipline, and heroes enjoy high prestige. If a general unit or hero is moved to a revolting city (e.g., immediately after its conquest), the remaining revolt is immediately reduced to one turn.
+A general embodies order and discipline, and heroes enjoy high prestige. If a hero, a general with Rhetoric or a Comes moves into a revolting city (e.g., immediately after its conquest) with at least 1/3 movement point left, the remaining revolt is immediately reduced to one turn and a civil war ends at once. If a general (even without Rhetoric) is in the city at the start of the turn, revolt and civil war end completely.
 
 [H2]Become Governor[\H2]
 General units and heroes can establish themselves as governors in a provincial capital: +5 [ICON_COMMERCE] + 1 [ICON_HAPPY]
@@ -6372,7 +6425,7 @@ Les g&#233;n&#233;raux peuvent ordonner la mise en place d'une strat&#233;gie de
 En territoire ennemi, les for&#234;ts peuvent &#234;tre incendi&#233;es. Les for&#234;ts br&#251;l&#233;es affaiblissent la sant&#233; et l'&#233;conomie de la ville voisine. Cela peut &#233;galement servir &#224; perturber les zones de retraite militaire ennemies.
 
 [H2]Mettre fin aux r&#233;voltes[\H2]
-Un g&#233;n&#233;ral incarne l'ordre et la discipline, et les h&#233;ros jouissent d'un grand prestige. Si une unit&#233; g&#233;n&#233;rale ou un h&#233;ros est d&#233;plac&#233; vers une ville en r&#233;volte (par exemple, imm&#233;diatement apr&#232;s sa conqu&#234;te), la r&#233;volte restante est imm&#233;diatement r&#233;duite &#224; un tour.
+Un g&#233;n&#233;ral incarne l'ordre et la discipline, et les h&#233;ros jouissent d'un grand prestige. Si un h&#233;ros, un g&#233;n&#233;ral avec Rh&#233;torique ou un Comes entre dans une ville en r&#233;volte (par exemple, imm&#233;diatement apr&#232;s sa conqu&#234;te) avec au moins 1/3 de point de mouvement restant, la r&#233;volte restante est imm&#233;diatement r&#233;duite &#224; un tour et une guerre civile prend fin aussit&#244;t. Si un g&#233;n&#233;ral (m&#234;me sans Rh&#233;torique) se trouve dans la ville au d&#233;but du tour, la r&#233;volte et la guerre civile prennent fin compl&#232;tement.
 
 [H2]Devenir gouverneur[\H2]
 Les unit&#233;s g&#233;n&#233;rales et les h&#233;ros peuvent s'&#233;tablir comme gouverneurs d'une capitale provinciale : +5 [ICON_COMMERCE] + 1 [ICON_HAPPY]
@@ -6413,7 +6466,7 @@ Gener&#228;le k&#246;nnen veranlassen "Verbrannte Erde" zur&#252;ckzulassen. Fal
 Auf gegnerischem Gebiet k&#246;nnen die W&#228;lder in Brand gesteckt werden. Zur&#252;ck bleibt verbrannter Wald, was die Gesundheit und die Wirtschaft der nahegelegenen Stadt schw&#228;cht. Weiters k&#246;nnen damit milit&#228;rische R&#252;ckzugszonen f&#252;r den Gegner vereitelt werden.
 
 [H2]Stadtrevolten beenden[\H2]
-Ein General verk&#246;rpert Ordnung und Disziplin, und Helden genie&#223;en hohes Ansehen. Wird eine Generalseinheit oder ein Held in eine revoltierende Stadt verlegt (z.B. unmittelbar nach deren Eroberung) reduziert sich die verbleibende Revolte sofort auf eine Runde.
+Ein General verk&#246;rpert Ordnung und Disziplin, und Helden genie&#223;en hohes Ansehen. Zieht ein Held, ein General mit Rhetorik oder ein Comes in eine revoltierende Stadt (z.B. unmittelbar nach deren Eroberung) und hat dabei noch mind. 1/3 Bewegungspunkt &#252;brig, reduziert sich die verbleibende Revolte sofort auf eine Runde und ein B&#252;rgerkrieg endet sofort. Steht ein General (auch ohne Rhetorik) zu Rundenbeginn in der Stadt, enden Revolte und B&#252;rgerkrieg ganz.
 
 [H2]Statthalter werden[\H2]
 Generalseinheiten und Helden sind f&#228;hig sich als Statthalter in einer Provinzhauptstadt niederzulassen: +5 [ICON_COMMERCE] + 1 [ICON_HAPPY]
@@ -6455,7 +6508,7 @@ I generali possono ordinare di lasciare la "terra bruciata". Se stai affrontando
 In territorio nemico, le foreste possono essere incendiate. Le foreste bruciate rimangono, indebolendo la salute e l'economia della citt&#224; vicina. Questo pu&#242; anche essere usato per ostacolare le zone di ritirata militare nemiche.
 
 [H2]Porre fine alle rivolte cittadine[\H2]
-Un generale incarna l'ordine e la disciplina, e gli eroi godono di grande prestigio. Se un'unit&#224; generale o un eroe viene spostato in una citt&#224; in rivolta (ad esempio, subito dopo la sua conquista), la rivolta rimanente viene immediatamente ridotta a un turno.
+Un generale incarna l'ordine e la disciplina, e gli eroi godono di grande prestigio. Se un eroe, un generale con Retorica o un Comes entra in una citt&#224; in rivolta (ad esempio, subito dopo la sua conquista) con almeno 1/3 di punto movimento rimasto, la rivolta rimanente viene immediatamente ridotta a un turno e una guerra civile termina subito. Se un generale (anche senza Retorica) si trova in citt&#224; all'inizio del turno, rivolta e guerra civile terminano del tutto.
 
 [H2]Diventa governatore[\H2]
 Unit&#224; generali ed eroi possono insediarsi come governatori in un capoluogo di provincia: +5 [ICON_COMMERCE] + 1 [ICON_HAPPY]
@@ -6496,7 +6549,7 @@ Los generales pueden ordenar que se abandone la "tierra quemada". Si te enfrenta
 En territorio enemigo, se pueden incendiar bosques. El bosque quemado permanece, debilitando la salud y la econom&#237;a de la ciudad cercana. Esto tambi&#233;n puede usarse para frustrar las zonas de retirada militar del enemigo.
 
 [H2]Fin de Revueltas en la Ciudad[\H2]
-Un general representa el orden y la disciplina, y los h&#233;roes gozan de gran prestigio. Si una unidad de general o un h&#233;roe se mueve a una ciudad en rebeli&#243;n (por ejemplo, inmediatamente despu&#233;s de su conquista), la revuelta restante se reduce inmediatamente a un turno.
+Un general representa el orden y la disciplina, y los h&#233;roes gozan de gran prestigio. Si un h&#233;roe, un general con Ret&#243;rica o un Comes entra en una ciudad en rebeli&#243;n (por ejemplo, inmediatamente despu&#233;s de su conquista) con al menos 1/3 de punto de movimiento restante, la revuelta restante se reduce inmediatamente a un turno y una guerra civil termina de inmediato. Si un general (incluso sin Ret&#243;rica) est&#225; en la ciudad al comienzo del turno, la revuelta y la guerra civil terminan por completo.
 
 [H2]Convertirse en Gobernador[\H2]
 Las unidades de general y los h&#233;roes pueden establecerse como gobernadores en una capital provincial: +5 [ICON_COMMERCE] + 1 [ICON_HAPPY]
@@ -6645,10 +6698,11 @@ Further information:
 Nature reclaims everything!
 
 [ICON_BULLET]An improvement in a city radius that is not worked by any citizen falls into disrepair over time: each turn with a chance of 2%.
+[ICON_BULLET]This only happens in cities that are smaller than their highest population so far (e.g. after conquest, famine or plague). In growing cities you can safely improve plots in advance.
 [ICON_BULLET]Only improvements that have existed for more than 25 turns are affected.
 [ICON_BULLET]Cottages and their upgrades (hamlet, village, town) never fall fallow: people still live there, even if the city does not work the plot.
 [ICON_BULLET]Also excluded are plots with a resource as well as towers, forts, limes, castella, trading posts, latifundia and colonates.
-[ICON_BULLET]Tip: Only improve as many plots as your cities can work.</English>
+[ICON_BULLET]Tip: If a city shrinks, its unused improvements will gradually fall into disrepair.</English>
 		<French>
 Les am&#233;nagements requi&#232;rent de l'argent ainsi que la technologie ad&#233;quate pour &#234;tre construits.
 
@@ -6716,10 +6770,11 @@ Informations compl&#233;mentaires :
 La nature reprend tout !
 
 [ICON_BULLET]Un am&#233;nagement dans le rayon d'une ville qui n'est exploit&#233; par aucun citoyen tombe en ruine avec le temps : chaque tour avec une probabilit&#233; de 2%.
+[ICON_BULLET]Cela ne se produit que dans les villes plus petites que leur population maximale atteinte (par ex. apr&#232;s une conqu&#234;te, une famine ou une &#233;pid&#233;mie). Dans les villes en croissance, vous pouvez am&#233;nager des cases &#224; l'avance sans risque.
 [ICON_BULLET]Seuls les am&#233;nagements existant depuis plus de 25 tours sont concern&#233;s.
 [ICON_BULLET]Les cottages et leurs &#233;volutions (hameau, village, ville) ne tombent jamais en friche : des gens y vivent toujours, m&#234;me si la ville n'exploite pas la case.
 [ICON_BULLET]Sont &#233;galement exclues les cases avec une ressource ainsi que les tours, les forteresses, le limes, les castella, les comptoirs, les latifundia et les colonats.
-[ICON_BULLET]Conseil : n'am&#233;nagez que les cases que vos villes peuvent exploiter.
+[ICON_BULLET]Conseil : si une ville r&#233;tr&#233;cit, ses am&#233;nagements inutilis&#233;s tombent peu &#224; peu en ruine.
 		</French>
 		<German>
 Modernisierungen kosten Geld und ben&#246;tigen bestimmte Technologien!
@@ -6788,10 +6843,11 @@ Weitere Informationen:
 Die Natur holt sich alles zur&#252;ck!
 
 [ICON_BULLET]Eine Modernisierung im Stadtradius, die von keinem B&#252;rger bewirtschaftet wird, verf&#228;llt mit der Zeit: jede Runde mit einer Chance von 2%.
+[ICON_BULLET]Das gilt nur in St&#228;dten, die kleiner sind als ihre bisherige H&#246;chstgr&#246;&#223;e (z. B. nach Eroberung, Hunger oder Seuche). In wachsenden St&#228;dten kann man Felder gefahrlos vorausbauen.
 [ICON_BULLET]Betroffen sind nur Modernisierungen, die schon l&#228;nger als 25 Runden bestehen.
 [ICON_BULLET]H&#252;tten und ihre Ausbaustufen (Weiler, Dorf, Gemeinde) werden nie zu Brachland: Dort leben weiterhin Menschen, auch wenn die Stadt das Feld nicht bewirtschaftet.
 [ICON_BULLET]Ebenfalls ausgenommen sind Felder mit einer Ressource sowie T&#252;rme, Festungen, Limes, Kastelle, Handelsposten, Latifundien und Kolonate.
-[ICON_BULLET]Tipp: Modernisiere nur so viele Felder, wie deine St&#228;dte bewirtschaften k&#246;nnen.
+[ICON_BULLET]Tipp: Schrumpft eine Stadt, verfallen ihre ungenutzten Modernisierungen nach und nach.
 		</German>
 		<Italian>
 Aggiornamenti costano e richiedono una certa tecnologia !
@@ -6858,10 +6914,11 @@ Per maggiori informazioni :
 La natura si riprende tutto!
 
 [ICON_BULLET]Un miglioramento nel raggio di una citt&#224; che non viene lavorato da nessun cittadino va in rovina col tempo: ogni turno con una probabilit&#224; del 2%.
+[ICON_BULLET]Accade solo nelle citt&#224; pi&#249; piccole della loro popolazione massima raggiunta (ad es. dopo una conquista, una carestia o un'epidemia). Nelle citt&#224; in crescita puoi migliorare i riquadri in anticipo senza rischi.
 [ICON_BULLET]Sono interessati solo i miglioramenti che esistono da pi&#249; di 25 turni.
 [ICON_BULLET]Le capanne e i loro sviluppi (frazione, villaggio, paese) non diventano mai incolti: vi abita ancora gente, anche se la citt&#224; non lavora il riquadro.
 [ICON_BULLET]Sono esclusi anche i riquadri con una risorsa e le torri, i forti, il limes, i castella, le stazioni commerciali, i latifondi e i colonati.
-[ICON_BULLET]Consiglio: migliora solo i riquadri che le tue citt&#224; possono lavorare.
+[ICON_BULLET]Consiglio: se una citt&#224; si riduce, i suoi miglioramenti inutilizzati vanno a poco a poco in rovina.
 		</Italian>
 		<Spanish>
 &#161;Las mejoras cuestan dinero y requieren una determinada tecnolog&#237;a!
@@ -6928,10 +6985,11 @@ Informaci&#243;n &#250;til:
 &#161;La naturaleza lo recupera todo!
 
 [ICON_BULLET]Una mejora en el radio de una ciudad que no es trabajada por ning&#250;n ciudadano se deteriora con el tiempo: cada turno con una probabilidad del 2%.
+[ICON_BULLET]Solo ocurre en ciudades m&#225;s peque&#241;as que su poblaci&#243;n m&#225;xima alcanzada (p. ej. tras una conquista, una hambruna o una epidemia). En las ciudades en crecimiento puedes mejorar casillas por adelantado sin riesgo.
 [ICON_BULLET]Solo afecta a las mejoras que existen desde hace m&#225;s de 25 turnos.
 [ICON_BULLET]Las villas y sus mejoras (caser&#237;o, aldea, pueblo) nunca quedan en barbecho: all&#237; sigue viviendo gente, aunque la ciudad no trabaje la casilla.
 [ICON_BULLET]Tambi&#233;n quedan excluidas las casillas con un recurso as&#237; como las torres, los fuertes, el limes, los castella, los puestos comerciales, los latifundios y los colonatos.
-[ICON_BULLET]Consejo: mejora solo las casillas que tus ciudades puedan trabajar.
+[ICON_BULLET]Consejo: si una ciudad se reduce, sus mejoras sin usar se deterioran poco a poco.
 		</Spanish>
 	</TEXT>
 	<TEXT>
@@ -7085,6 +7143,26 @@ Cults already in the city: 0 / 1 / 2 / 3 / 4 / 5
 Own city: 100% / 93% / 86% / 80% / 73% / 66%
 Foreign city: 100% / 91% / 82% / 73% / 64% / 55%
 
+[H2]Cult Centres[\H2]
+The Cult Centre stands in the city where a cult was founded. Only the founder receives its culture: if the city is conquered, the Cult Centre remains, but gives the new owner no culture. Two Cult Centres also yield a bonus for every city in the world in which their cult is present.
+[ICON_BULLET]Fertility cult: [LINK=BUILDING_CORPORATION_2]Cult Centre[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Cult of Isis: [LINK=BUILDING_CORPORATION_1]Cult Centre[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Cult of Indra: [LINK=BUILDING_CORPORATION_9]Cult Centre[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Cult of Cybele: [LINK=BUILDING_CORPORATION_3]Cult Centre[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Cult of Mithras: [LINK=BUILDING_CORPORATION_4]Cult Centre[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Cult of Heroes: [LINK=BUILDING_CORPORATION_5]Cult Centre[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Cult of Dionysus: [LINK=BUILDING_CORPORATION_8]Theater of Dionysus[\LINK]: +2 [ICON_CULTURE], +1 [ICON_CULTURE] per city with this cult
+[ICON_BULLET]Hellenism: [LINK=BUILDING_CORPORATION_7]Cult Centre[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Cosmogony: [LINK=BUILDING_CORPORATION_6]Great Mouseion of Alexandria[\LINK]: +4 [ICON_CULTURE], +1 [ICON_RESEARCH] per city with this cult (until [LINK=TECH_KONZIL2]2nd Ecumenical Council[\LINK])
+
+[H2]Monotheistic religions[\H2]
+In cities with [LINK=RELIGION_ZORO]Zoroastrianism[\LINK], [LINK=RELIGION_JUDAISM]Judaism[\LINK], [LINK=RELIGION_CHRISTIANITY]Christianity[\LINK] or [LINK=RELIGION_ISLAM]Islam[\LINK], cults and their cult buildings (except wonders) can be expelled. This happens more often with [LINK=TECH_HERESY]Prohibition &#38; Persecution[\LINK] and under [LINK=CIVIC_EXCLUSIVE]Exclusivism[\LINK], and less often with the [LINK=TECH_TOLERANZ]Edict of Toleration[\LINK]. A Cult Centre remains as long as its cult is present in the city; after that it can be destroyed as a pagan institution. Details: [LINK=CONCEPT_RELIGION]Religious Conflicts, Phase 3[\LINK].
+The sanctuaries of these religions stand in their holy city (the Apostolic Palace in any Christian city). As with the Cult Centres, only the founder receives their culture; the gold per city goes to the current owner.
+[ICON_BULLET]Zoroastrianism: [LINK=BUILDING_ZORO_SHRINE]Atas Bahram Temple[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Judaism: [LINK=BUILDING_JEWISH_SHRINE]Temple of Solomon[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] per city with this religion
+[ICON_BULLET]Christianity: [LINK=BUILDING_CHRISTIAN_SHRINE]The Church of the Nativity[\LINK]: +4 [ICON_CULTURE]; [LINK=BUILDING_APOSTOLIC_PALACE]The Apostolic Palace[\LINK] (wonder, from [LINK=TECH_PAPSTTUM]Papacy[\LINK]): +8 [ICON_CULTURE], +4 [ICON_ESPIONAGE], +1 [ICON_GOLD] per city with this religion
+[ICON_BULLET]Islam: [LINK=BUILDING_ISLAMIC_SHRINE]Dome of the Rock[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] per city with this religion
+
 [H2]Cult buildings[\H2]
 Some cults or cultures unlock certain buildings:
 [ICON_BULLET]Cult of Isis: [LINK=BUILDING_CORP1]Temple of Isis[\LINK]
@@ -7108,12 +7186,12 @@ Les conditions requises pour fonder un culte d&#233;pendent de celui-ci. Il faut
 [ICON_BULLET]Cosmogonie : Technologie [LINK=TECH_HELIO]H&#233;liocentrisme[\LINK] + Philosophe illustre
 
 [H2]B&#233;n&#233;fices des cultes[\H2]
-Plus la ville a acc&#232;s &#224; des ressources li&#233;es &#224; un culte, plus le bonus qu'il apporte &#224; la ville est grand. N&#233;anmoins, son co&#251;t de maintien p&#232;se sur les d&#233;penses d'entretien locales. La ville accueillant le centre d'un culte b&#233;n&#233;ficie d'un bonus de culture pour chaque ville dans laquelle son culte est pr&#233;sent.
+Plus la ville a acc&#232;s &#224; des ressources li&#233;es &#224; un culte, plus le bonus qu'il apporte &#224; la ville est grand. N&#233;anmoins, son co&#251;t de maintien p&#232;se sur les d&#233;penses d'entretien locales.
 
 Le profit ou le co&#251;t d'une r&#233;colte s'&#233;l&#232;ve &#224; un maximum de 20 biens bonus par r&#233;colte et par culte. Cela signifie que les tr&#232;s riches ne peuvent pas avoir des rendements utopiques ou des co&#251;ts d'entretien inutiles.
 
 [H2]R&#233;pandre un culte[\H2]
-Une fois un culte fond&#233;, la ville peut produire les cultistes correspondants. Ces derniers peuvent r&#233;pandre le culte dans les villes ayant les pr&#233;requis n&#233;cessaires, &#224; savoir l'acc&#232;s &#224; une ressource li&#233;e au culte et parfois une religion particuli&#232;re. Implanter un culte dans une nouvelle ville co&#251;te de l'argent, imm&#233;diatement et en prix d'entretien, mais peut apporter un gain d'influence culturelle &#224; la ville fondatrice du culte.
+Une fois un culte fond&#233;, la ville peut produire les cultistes correspondants. Ces derniers peuvent r&#233;pandre le culte dans les villes ayant les pr&#233;requis n&#233;cessaires, &#224; savoir l'acc&#232;s &#224; une ressource li&#233;e au culte et parfois une religion particuli&#232;re. Implanter un culte dans une nouvelle ville co&#251;te de l'argent, imm&#233;diatement et en prix d'entretien.
 Certains choix de doctrines entravent l'&#233;tablissement de cultes &#233;trangers dans vos villes.
 
 [ICON_BULLET]La premi&#232;re implantation d'un culte dans une ville de votre propre empire r&#233;ussit toujours (100%). Ensuite, vous pouvez former vous-m&#234;me des cultistes de ce culte.
@@ -7121,6 +7199,26 @@ Certains choix de doctrines entravent l'&#233;tablissement de cultes &#233;trang
 Cultes d&#233;j&#224; pr&#233;sents dans la ville : 0 / 1 / 2 / 3 / 4 / 5
 Ville propre : 100% / 93% / 86% / 80% / 73% / 66%
 Ville &#233;trang&#232;re : 100% / 91% / 82% / 73% / 64% / 55%
+
+[H2]Centres de culte[\H2]
+Le centre de culte se trouve dans la ville o&#249; le culte a &#233;t&#233; fond&#233;. Seul le fondateur re&#231;oit sa culture : si la ville est conquise, le centre de culte reste debout, mais ne rapporte aucune culture au nouveau propri&#233;taire. Deux centres de culte rapportent en plus un bonus pour chaque ville du monde o&#249; leur culte est pr&#233;sent.
+[ICON_BULLET]Culte de la fertilit&#233; : [LINK=BUILDING_CORPORATION_2]Centre de culte[\LINK] : +2 [ICON_CULTURE]
+[ICON_BULLET]Culte d'Isis : [LINK=BUILDING_CORPORATION_1]Centre de culte[\LINK] : +2 [ICON_CULTURE]
+[ICON_BULLET]Culte d'Indra : [LINK=BUILDING_CORPORATION_9]Centre de culte[\LINK] : +2 [ICON_CULTURE]
+[ICON_BULLET]Culte de Cyb&#232;le : [LINK=BUILDING_CORPORATION_3]Centre de culte[\LINK] : +2 [ICON_CULTURE]
+[ICON_BULLET]Culte de Mithra : [LINK=BUILDING_CORPORATION_4]Centre de culte[\LINK] : +2 [ICON_CULTURE]
+[ICON_BULLET]Culte des H&#233;ros : [LINK=BUILDING_CORPORATION_5]Centre de culte[\LINK] : +2 [ICON_CULTURE]
+[ICON_BULLET]Culte de Dionysos : [LINK=BUILDING_CORPORATION_8]Th&#233;&#226;tre de Dionysos[\LINK] : +2 [ICON_CULTURE], +1 [ICON_CULTURE] par ville ayant ce culte
+[ICON_BULLET]Hell&#233;nisme : [LINK=BUILDING_CORPORATION_7]Centre de culte[\LINK] : +4 [ICON_CULTURE]
+[ICON_BULLET]Cosmogonie : [LINK=BUILDING_CORPORATION_6]Grand Mouse&#238;on d'Alexandrie[\LINK] : +4 [ICON_CULTURE], +1 [ICON_RESEARCH] par ville ayant ce culte (jusqu'au [LINK=TECH_KONZIL2]2&#232;me Concile oecum&#233;nique[\LINK])
+
+[H2]Religions monoth&#233;istes[\H2]
+Dans les villes pratiquant le [LINK=RELIGION_ZORO]Zoroastrisme[\LINK], le [LINK=RELIGION_JUDAISM]Juda&#239;sme[\LINK], le [LINK=RELIGION_CHRISTIANITY]Christianisme[\LINK] ou l'[LINK=RELIGION_ISLAM]Islam[\LINK], les cultes et leurs b&#226;timents (sauf les merveilles) peuvent &#234;tre chass&#233;s. Cela arrive plus souvent avec [LINK=TECH_HERESY]Interdiction &#38; pers&#233;cution[\LINK] et sous l'[LINK=CIVIC_EXCLUSIVE]Exclusivisme[\LINK], et moins souvent avec l'[LINK=TECH_TOLERANZ]Edit de tol&#233;rance[\LINK]. Un centre de culte reste debout tant que son culte est pr&#233;sent dans la ville ; ensuite, il peut &#234;tre d&#233;truit en tant qu'institution pa&#239;enne. D&#233;tails : [LINK=CONCEPT_RELIGION]Conflits religieux, phase 3[\LINK].
+Les sanctuaires de ces religions se trouvent dans leur ville sainte (le Palais apostolique dans n'importe quelle ville chr&#233;tienne). Comme pour les centres de culte, seul le fondateur re&#231;oit leur culture ; l'or par ville revient au propri&#233;taire actuel.
+[ICON_BULLET]Zoroastrisme : [LINK=BUILDING_ZORO_SHRINE]Temple d'Atas Bahram[\LINK] : +4 [ICON_CULTURE]
+[ICON_BULLET]Juda&#239;sme : [LINK=BUILDING_JEWISH_SHRINE]Le Temple de Salomon[\LINK] : +4 [ICON_CULTURE], +1 [ICON_GOLD] par ville ayant cette religion
+[ICON_BULLET]Christianisme : [LINK=BUILDING_CHRISTIAN_SHRINE]La Basilique de la Nativit&#233;[\LINK] : +4 [ICON_CULTURE] ; [LINK=BUILDING_APOSTOLIC_PALACE]Palais apostolique[\LINK] (merveille, &#224; partir de [LINK=TECH_PAPSTTUM]Papaut&#233;[\LINK]) : +8 [ICON_CULTURE], +4 [ICON_ESPIONAGE], +1 [ICON_GOLD] par ville ayant cette religion
+[ICON_BULLET]Islam : [LINK=BUILDING_ISLAMIC_SHRINE]D&#244;me du Rocher[\LINK] : +4 [ICON_CULTURE], +1 [ICON_GOLD] par ville ayant cette religion
 
 [H2]B&#226;timents sp&#233;cifiques[\H2]
 Les cultes et cultures peuvent donner acc&#232;s &#224; des b&#226;timents sp&#233;cifiques :
@@ -7152,7 +7250,7 @@ F&#252;r die Gr&#252;ndung eines Kults m&#252;ssen jeweils eine oder mehrere bes
 Der Gewinn bzw. die Kosten einen Ertrages belaufen sich bei maximal 20 Bonusg&#252;ter pro Ertrag pro Kult. Damit kann es bei Gro&#223;reichen zu keine utopischen Ertr&#228;gen oder verlustreichen Unterhaltskosten kommen.
 
 [H2]Einen Kult expandieren[\H2]
-[ICON_BULLET]Nach der Ansiedelung eines Kults in einer Stadt k&#246;nnen dort Kult-Anh&#228;nger ausgebildet werden. Diese sorgen daf&#252;r, dass der Kult auch au&#223;erhalb der Stadt, in der sich ihr Zentrum befindet, sesshaft wird. Durch die Ausbildung eines Kult-Anh&#228;ngers und dessen Entsendung in eine Stadt mit den geeigneten Ressourcen k&#246;nnen Sie den Einfluss Ihrer Kulte erh&#246;hen und den Einfluss (in Form von Kultur) des Kultzentrums steigern.
+[ICON_BULLET]Nach der Ansiedelung eines Kults in einer Stadt k&#246;nnen dort Kult-Anh&#228;nger ausgebildet werden. Diese sorgen daf&#252;r, dass der Kult auch au&#223;erhalb der Stadt, in der sich ihr Zentrum befindet, sesshaft wird. Durch die Ausbildung eines Kult-Anh&#228;ngers und dessen Entsendung in eine Stadt mit den geeigneten Ressourcen k&#246;nnen Sie den Einfluss Ihrer Kulte erh&#246;hen.
 [ICON_BULLET]Sobald der Anh&#228;nger den Kult in einer anderen Stadt ansiedelt, wird ein bestimmter Goldbetrag aus Ihrer Schatzkammer entfernt.
 [ICON_BULLET]Mit bestimmten Staatsformen k&#246;nnen Sie fremde Kulte daran hindern, sich in Ihren St&#228;dten niederzulassen.
 [ICON_BULLET]Die erste Ansiedelung eines Kults in einer Stadt des eigenen Reiches gelingt immer (100%). Danach k&#246;nnen Sie selbst Kult-Anh&#228;nger dieses Kults ausbilden.
@@ -7160,6 +7258,26 @@ Der Gewinn bzw. die Kosten einen Ertrages belaufen sich bei maximal 20 Bonusg&#2
 Kulte bereits in der Stadt: 0 / 1 / 2 / 3 / 4 / 5
 Eigene Stadt: 100% / 93% / 86% / 80% / 73% / 66%
 Fremde Stadt: 100% / 91% / 82% / 73% / 64% / 55%
+
+[H2]Kultzentren[\H2]
+Das Kultzentrum steht in der Stadt, in der ein Kult gegr&#252;ndet wurde. Seine Kultur erh&#228;lt nur der Gr&#252;nder: Wird die Stadt erobert, bleibt das Kultzentrum stehen, bringt dem neuen Besitzer aber keine Kultur. Zwei Kultzentren bringen zus&#228;tzlich einen Ertrag f&#252;r jede Stadt auf der Welt, in der ihr Kult verbreitet ist.
+[ICON_BULLET]Fruchtbarkeitskult: [LINK=BUILDING_CORPORATION_2]Kultzentrum[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Isis-Kult: [LINK=BUILDING_CORPORATION_1]Kultzentrum[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Indra-Kult: [LINK=BUILDING_CORPORATION_9]Kultzentrum[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Kybele-Kult: [LINK=BUILDING_CORPORATION_3]Kultzentrum[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Mithras-Kult: [LINK=BUILDING_CORPORATION_4]Kultzentrum[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Heroenkult: [LINK=BUILDING_CORPORATION_5]Kultzentrum[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Dionysos-Kult: [LINK=BUILDING_CORPORATION_8]Dionysostheater[\LINK]: +2 [ICON_CULTURE], +1 [ICON_CULTURE] je Stadt mit diesem Kult
+[ICON_BULLET]Hellenismus: [LINK=BUILDING_CORPORATION_7]Kultzentrum[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Kosmogonie: [LINK=BUILDING_CORPORATION_6]Gro&#223;es Museion von Alexandria[\LINK]: +4 [ICON_CULTURE], +1 [ICON_RESEARCH] je Stadt mit diesem Kult (bis [LINK=TECH_KONZIL2]2. &#214;kumenisches Konzil[\LINK])
+
+[H2]Monotheistische Religionen[\H2]
+In St&#228;dten mit [LINK=RELIGION_ZORO]Zoroastrismus[\LINK], [LINK=RELIGION_JUDAISM]Judentum[\LINK], [LINK=RELIGION_CHRISTIANITY]Christentum[\LINK] oder [LINK=RELIGION_ISLAM]Islam[\LINK] k&#246;nnen Kulte samt ihren Kultgeb&#228;uden (ausgenommen Wunder) vertrieben werden. Mit [LINK=TECH_HERESY]Verbot &#38; Verfolgung[\LINK] und unter [LINK=CIVIC_EXCLUSIVE]Exklusivismus[\LINK] geschieht das h&#228;ufiger, mit dem [LINK=TECH_TOLERANZ]Toleranzedikt[\LINK] seltener. Ein Kultzentrum bleibt bestehen, solange sein Kult in der Stadt ist; danach kann es als pagane Einrichtung zerst&#246;rt werden. N&#228;heres unter [LINK=CONCEPT_RELIGION]Religionskonflikte, Phase 3[\LINK].
+Die Heiligt&#252;mer dieser Religionen stehen in ihrer Heiligen Stadt (der Apostolische Palast in einer beliebigen christlichen Stadt). Wie bei den Kultzentren erh&#228;lt ihre Kultur nur der Gr&#252;nder; das Gold je Stadt bekommt der jeweilige Besitzer.
+[ICON_BULLET]Zoroastrismus: [LINK=BUILDING_ZORO_SHRINE]Atas Bahram-Tempel[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Judentum: [LINK=BUILDING_JEWISH_SHRINE]Salomons Tempel[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] je Stadt mit dieser Religion
+[ICON_BULLET]Christentum: [LINK=BUILDING_CHRISTIAN_SHRINE]Geburtskirche[\LINK]: +4 [ICON_CULTURE]; [LINK=BUILDING_APOSTOLIC_PALACE]Apostolischer Palast[\LINK] (Wunder, ab [LINK=TECH_PAPSTTUM]Papsttum[\LINK]): +8 [ICON_CULTURE], +4 [ICON_ESPIONAGE], +1 [ICON_GOLD] je Stadt mit dieser Religion
+[ICON_BULLET]Islam: [LINK=BUILDING_ISLAMIC_SHRINE]Felsendom[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] je Stadt mit dieser Religion
 
 [H2]Kultgeb&#228;ude[\H2]
 Manche Kulte schalten bestimmte Geb&#228;ude frei:
@@ -7191,7 +7309,7 @@ Per l'istituzione di un culto di una o pi&#249; risorse specifiche di una citt&#
 Il profitto o il costo di un raccolto ammonta al massimo a 20 beni bonus per raccolto e per culto. Ci&#242; significa che le persone molto ricche non possono avere rendimenti utopici o costi di mantenimento inutili.
 
 [H2] Un culto expand [\H2]
-[ICON_BULLET] Dopo l'insediamento di un culto in una citt&#224; seguaci del culto pu&#242; essere addestrato l&#236; . Questi assicurano che il culto di fuori della citt&#224; in cui si trova il suo centro , &#232; risolta . A causa della formazione di un rimorchio culto e la sua implementazione in una citt&#224; con le giuste risorse , &#232; possibile aumentare l'impatto dei vostri culti e di aumentare l'impatto ( in termini di cultura ), del centro di culto .
+[ICON_BULLET] Dopo l'insediamento di un culto in una citt&#224; seguaci del culto pu&#242; essere addestrato l&#236; . Questi assicurano che il culto di fuori della citt&#224; in cui si trova il suo centro , &#232; risolta . A causa della formazione di un rimorchio culto e la sua implementazione in una citt&#224; con le giuste risorse , &#232; possibile aumentare l'impatto dei vostri culti.
 [ICON_BULLET] Una volta che il rimorchio si deposita il culto in una citt&#224; diversa , una certa quantit&#224; di oro viene rimosso dal tesoro .
 [ICON_BULLET] Con alcune forme di governo , &#232; possibile evitare culti stranieri in mente di stabilirsi nelle vostre citt&#224; .
 [ICON_BULLET]Il primo insediamento di un culto in una citt&#224; del proprio impero riesce sempre (100%). In seguito potrete addestrare voi stessi i seguaci di questo culto.
@@ -7199,6 +7317,26 @@ Il profitto o il costo di un raccolto ammonta al massimo a 20 beni bonus per rac
 Culti gi&#224; presenti nella citt&#224;: 0 / 1 / 2 / 3 / 4 / 5
 Citt&#224; propria: 100% / 93% / 86% / 80% / 73% / 66%
 Citt&#224; straniera: 100% / 91% / 82% / 73% / 64% / 55%
+
+[H2]Centri di culto[\H2]
+Il centro di culto si trova nella citt&#224; in cui un culto &#232; stato fondato. Solo il fondatore ne riceve la cultura: se la citt&#224; viene conquistata, il centro di culto resta in piedi, ma non d&#224; cultura al nuovo proprietario. Due centri di culto forniscono inoltre un bonus per ogni citt&#224; del mondo in cui il loro culto &#232; presente.
+[ICON_BULLET]Culto della Fertilit&#224;: [LINK=BUILDING_CORPORATION_2]Centro di culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto di Iside: [LINK=BUILDING_CORPORATION_1]Centro di culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto di Indra: [LINK=BUILDING_CORPORATION_9]Centro di culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto di Cibele: [LINK=BUILDING_CORPORATION_3]Centro di culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Mitraismo: [LINK=BUILDING_CORPORATION_4]Centro di culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto degli Eroi: [LINK=BUILDING_CORPORATION_5]Centro di culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto di Dioniso: [LINK=BUILDING_CORPORATION_8]Teatro di Dioniso[\LINK]: +2 [ICON_CULTURE], +1 [ICON_CULTURE] per ogni citt&#224; con questo culto
+[ICON_BULLET]Ellenismo: [LINK=BUILDING_CORPORATION_7]Centro di culto[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Cosmogonia: [LINK=BUILDING_CORPORATION_6]Grande Museo di Alessandria[\LINK]: +4 [ICON_CULTURE], +1 [ICON_RESEARCH] per ogni citt&#224; con questo culto (fino a [LINK=TECH_KONZIL2]2. Consiglio ecumenico[\LINK])
+
+[H2]Religioni monoteiste[\H2]
+Nelle citt&#224; con [LINK=RELIGION_ZORO]Zoroastrismo[\LINK], [LINK=RELIGION_JUDAISM]Ebraismo[\LINK], [LINK=RELIGION_CHRISTIANITY]Cristianesimo[\LINK] o [LINK=RELIGION_ISLAM]Islam[\LINK] i culti e i loro edifici (tranne le meraviglie) possono essere scacciati. Ci&#242; accade pi&#249; spesso con [LINK=TECH_HERESY]Proibizione e persecuzione[\LINK] e sotto l'[LINK=CIVIC_EXCLUSIVE]Esclusivismo[\LINK], e meno spesso con l'[LINK=TECH_TOLERANZ]Editto di Serdica[\LINK]. Un centro di culto resta finch&#233; il suo culto &#232; presente nella citt&#224;; dopo pu&#242; essere distrutto come istituzione pagana. Dettagli: [LINK=CONCEPT_RELIGION]Conflitti religiosi, fase 3[\LINK].
+I santuari di queste religioni si trovano nella loro citt&#224; santa (il Palazzo Apostolico in una qualsiasi citt&#224; cristiana). Come per i centri di culto, solo il fondatore ne riceve la cultura; l'oro per citt&#224; va al proprietario attuale.
+[ICON_BULLET]Zoroastrismo: [LINK=BUILDING_ZORO_SHRINE]Tempio di Atas Bahram[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Ebraismo: [LINK=BUILDING_JEWISH_SHRINE]Il Tempio di Salomone[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] per ogni citt&#224; con questa religione
+[ICON_BULLET]Cristianesimo: [LINK=BUILDING_CHRISTIAN_SHRINE]La Chiesa della Nativit&#224;[\LINK]: +4 [ICON_CULTURE]; [LINK=BUILDING_APOSTOLIC_PALACE]Palazzo Apostolico[\LINK] (meraviglia, da [LINK=TECH_PAPSTTUM]Papato[\LINK]): +8 [ICON_CULTURE], +4 [ICON_ESPIONAGE], +1 [ICON_GOLD] per ogni citt&#224; con questa religione
+[ICON_BULLET]Islam: [LINK=BUILDING_ISLAMIC_SHRINE]Cupola della Roccia[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] per ogni citt&#224; con questa religione
 
 [H2] edifici di culto [\H2]
 Alcuni culti girare alcuni edifici libero :
@@ -7237,6 +7375,26 @@ Cuando un seguidor difunde un culto a una nueva ciudad, quita una cierta cantida
 Cultos ya presentes en la ciudad: 0 / 1 / 2 / 3 / 4 / 5
 Ciudad propia: 100% / 93% / 86% / 80% / 73% / 66%
 Ciudad extranjera: 100% / 91% / 82% / 73% / 64% / 55%
+
+[H2]Centros de culto[\H2]
+El centro de culto se encuentra en la ciudad donde se fund&#243; el culto. Solo el fundador recibe su cultura: si la ciudad es conquistada, el centro de culto permanece, pero no da cultura al nuevo propietario. Dos centros de culto dan adem&#225;s un bonus por cada ciudad del mundo en la que su culto est&#225; presente.
+[ICON_BULLET]Culto de la Fertilidad: [LINK=BUILDING_CORPORATION_2]Centro de culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto de Isis: [LINK=BUILDING_CORPORATION_1]Centro de culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto de Indra: [LINK=BUILDING_CORPORATION_9]Centro de culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto de Cibeles: [LINK=BUILDING_CORPORATION_3]Centro de culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto de Mitras: [LINK=BUILDING_CORPORATION_4]Centro de culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto de H&#233;roes: [LINK=BUILDING_CORPORATION_5]Centro de culto[\LINK]: +2 [ICON_CULTURE]
+[ICON_BULLET]Culto de Dioniso: [LINK=BUILDING_CORPORATION_8]Teatro de Dioniso[\LINK]: +2 [ICON_CULTURE], +1 [ICON_CULTURE] por ciudad con este culto
+[ICON_BULLET]Helenismo: [LINK=BUILDING_CORPORATION_7]Centro de culto[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Cosmogon&#237;a: [LINK=BUILDING_CORPORATION_6]Gran Musei&#243;n de Alejandr&#237;a[\LINK]: +4 [ICON_CULTURE], +1 [ICON_RESEARCH] por ciudad con este culto (hasta [LINK=TECH_KONZIL2]2. Concilio Ecum&#233;nico[\LINK])
+
+[H2]Religiones monote&#237;stas[\H2]
+En las ciudades con [LINK=RELIGION_ZORO]Zoroastrismo[\LINK], [LINK=RELIGION_JUDAISM]Juda&#237;smo[\LINK], [LINK=RELIGION_CHRISTIANITY]Cristianismo[\LINK] o [LINK=RELIGION_ISLAM]Islam[\LINK], los cultos y sus edificios (excepto las maravillas) pueden ser expulsados. Esto ocurre con m&#225;s frecuencia con [LINK=TECH_HERESY]Prohibici&#243;n y persecuci&#243;n[\LINK] y bajo el [LINK=CIVIC_EXCLUSIVE]Exclusivismo[\LINK], y con menos frecuencia con el [LINK=TECH_TOLERANZ]Edicto de Tolerancia[\LINK]. Un centro de culto permanece mientras su culto est&#233; presente en la ciudad; despu&#233;s puede ser destruido como instituci&#243;n pagana. Detalles: [LINK=CONCEPT_RELIGION]Conflictos religiosos, fase 3[\LINK].
+Los santuarios de estas religiones se encuentran en su ciudad santa (el Palacio Apost&#243;lico en cualquier ciudad cristiana). Como en los centros de culto, solo el fundador recibe su cultura; el oro por ciudad lo recibe el propietario actual.
+[ICON_BULLET]Zoroastrismo: [LINK=BUILDING_ZORO_SHRINE]Templo de Atas Bahram[\LINK]: +4 [ICON_CULTURE]
+[ICON_BULLET]Juda&#237;smo: [LINK=BUILDING_JEWISH_SHRINE]Templo de Salom&#243;n[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] por ciudad con esta religi&#243;n
+[ICON_BULLET]Cristianismo: [LINK=BUILDING_CHRISTIAN_SHRINE]Iglesia de la Natividad[\LINK]: +4 [ICON_CULTURE]; [LINK=BUILDING_APOSTOLIC_PALACE]El Palacio Apost&#243;lico[\LINK] (maravilla, a partir de [LINK=TECH_PAPSTTUM]Papado[\LINK]): +8 [ICON_CULTURE], +4 [ICON_ESPIONAGE], +1 [ICON_GOLD] por ciudad con esta religi&#243;n
+[ICON_BULLET]Islam: [LINK=BUILDING_ISLAMIC_SHRINE]C&#250;pula de la Roca[\LINK]: +4 [ICON_CULTURE], +1 [ICON_GOLD] por ciudad con esta religi&#243;n
 
 [H2]Edificios de los cultos[\H2]
 Algunos cultos o culturas desbloquean ciertos edificios:
@@ -8928,14 +9086,14 @@ Sin escolta, el comerciante puede perder sus mercanc&#237;as o morir. Con una es
 		<Tag>TXT_KEY_CONCEPT_NATURAL_DISASTERS_PEDIA</Tag>
 		<English>[H1]Natural disasters[\H1]
 
-[H2]Fog (every 25 turns)[\H2]
+[H2]Fog (on average every 25 turns)[\H2]
 [ICON_BULLET]only from 600 BC
 [ICON_BULLET]25% defense bonus
 [ICON_BULLET]only at ocean and coast tiles
 [ICON_BULLET]slows ships down
 
-[H2]Sea storm (every 60 turns)[\H2]
-[ICON_BULLET]every 30 turns from 600 BC
+[H2]Sea storm (on average every 60 turns)[\H2]
+[ICON_BULLET]on average every 30 turns from 400 BC
 [ICON_BULLET]-2 [ICON_FOOD], -2 [ICON_COMMERCE]
 [ICON_BULLET]units suffer 50 damage per round
 [ICON_BULLET]only at ocean and coast tiles
@@ -8971,13 +9129,13 @@ Sin escolta, el comerciante puede perder sus mercanc&#237;as o morir. Con una es
 [ICON_BULLET]-25% defense
 [ICON_BULLET]can spread
 
-[H2]Tornado (every 60 rounds)[\H2]
-[ICON_BULLET]every 30 rounds from 600 BC
+[H2]Tornado (on average every 60 turns)[\H2]
+[ICON_BULLET]on average every 30 turns from 400 BC
 [ICON_BULLET]-1 [ICON_FOOD], -2 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]units suffer 40 damage per round
 [ICON_BULLET]slows units down
 
-[H2]Sandstorm (every 90 rounds)[\H2]
+[H2]Sandstorm (on average every 90 turns)[\H2]
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]units suffer 20 damage per round
 [ICON_BULLET]-0,25 [ICON_UNHEALTHY] in cities
@@ -8985,8 +9143,8 @@ Sin escolta, el comerciante puede perder sus mercanc&#237;as o morir. Con una es
 [ICON_BULLET]only at desert tiles and nearby coast and plains tiles
 [ICON_BULLET]can spread
 
-[H2]Locus infestation (every 60 rounds)[\H2]
-[ICON_BULLET]every 30 rounds from 600 BC
+[H2]Locust infestation (on average every 60 turns)[\H2]
+[ICON_BULLET]on average every 30 turns from 400 BC
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]units suffer 10 damage per round
 [ICON_BULLET]-0,5 [ICON_UNHEALTHY] in cities
@@ -9019,7 +9177,7 @@ Sin escolta, el comerciante puede perder sus mercanc&#237;as o morir. Con una es
 
 
 [H1]Earthquakes, Volcano eruptions, Comets and Meteorites[\H1]
-Natural disasters occur every 120 turns until 400?BC, then every 60 turns. If you play with the "Armageddon" game option, this interval is cut in half.
+Natural disasters occur on average every 120 turns until 400 BC, then on average every 60 turns. They strike at random times, with at most one event per turn. If you play with the "Armageddon" game option, this interval is cut in half.
 In this interval, one of the four catastrophes will be chosen randomly.
 
 [H2]Earthquakes (3:8)[\H2]
@@ -9092,14 +9250,14 @@ Effects:
 		<French>
 [H1] Catastrophes naturelles [\H1]
 
-[H2] Brouillard (tous les 25 tours) [\H2]
+[H2] Brouillard (en moyenne tous les 25 tours) [\H2]
 [ICON_BULLET] &#224; partir de 600 av. J.-C.
 [ICON_BULLET] bonus de d&#233;fense de 25%
 [ICON_BULLET] uniquement sur les zones marines et c&#244;ti&#232;res
 [ICON_BULLET] Ralentit les navires
 
-[H2] Temp&#234;te de mer (tous les 60 tours) [\H2]
-[ICON_BULLET] &#224; partir de 600 av. tous les 30 tours
+[H2] Temp&#234;te de mer (en moyenne tous les 60 tours) [\H2]
+[ICON_BULLET] &#224; partir de 400 av. J.-C. en moyenne tous les 30 tours
 [ICON_BULLET] -2 [ICON_FOOD] -2 [ICON_COMMERCE]
 [ICON_BULLET] 50 d&#233;g&#226;ts par tour aux unit&#233;s
 [ICON_BULLET] uniquement sur les zones maritimes et c&#244;ti&#232;res
@@ -9135,13 +9293,13 @@ Effects:
 [ICON_BULLET] -25 % d&#233;fense
 [ICON_BULLET] peut se propager
 
-[H2] Tornades (tous les 60 tours) [\H2]
-[ICON_BULLET] &#224; partir de 600 av. tous les 30 tours
+[H2] Tornades (en moyenne tous les 60 tours) [\H2]
+[ICON_BULLET] &#224; partir de 400 av. J.-C. en moyenne tous les 30 tours
 [ICON_BULLET] -1 [ICON_FOOD] -2 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET] 40 d&#233;g&#226;ts par tour aux unit&#233;s
 [ICON_BULLET] Ralentit les unit&#233;s
 
-[H2] Temp&#234;te de sable (tous les 90 tours) [\H2]
+[H2] Temp&#234;te de sable (en moyenne tous les 90 tours) [\H2]
 [ICON_BULLET] -1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET] 20 d&#233;g&#226;ts par tour aux unit&#233;s
 [ICON_BULLET] -0,25 [ICON_UNHEALTHY] dans les villes
@@ -9149,8 +9307,8 @@ Effects:
 [ICON_BULLET] seulement sur des parcelles de d&#233;sert, ainsi que sur les c&#244;tes et les plaines voisines
 [ICON_BULLET] peut se propager
 
-[H2] Sauterelles (tous les 60 tours) [\H2]
-[ICON_BULLET] &#224; partir de 600 av. tous les 30 tours
+[H2] Sauterelles (en moyenne tous les 60 tours) [\H2]
+[ICON_BULLET] &#224; partir de 400 av. J.-C. en moyenne tous les 30 tours
 [ICON_BULLET] -1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET] 10 d&#233;g&#226;ts par tour aux unit&#233;s
 [ICON_BULLET] -0,5 [ICON_UNHEALTHY] dans les villes
@@ -9183,7 +9341,7 @@ Effects:
 
 
 [H1] S&#233;ismes, &#233;ruptions volcaniques, com&#232;tes et m&#233;t&#233;orites [\H1]
-Des catastrophes naturelles surviennent tous les 120 tours jusqu'en 400 av. J.-C., puis tous les 60 tours. Si vous activez l'option de jeu "Armageddon", cet intervalle est r&#233;duit de moiti&#233;.
+Des catastrophes naturelles surviennent en moyenne tous les 120 tours jusqu'en 400 av. J.-C., puis en moyenne tous les 60 tours. Elles frappent &#224; des moments al&#233;atoires, avec au plus un &#233;v&#233;nement par tour. Si vous activez l'option de jeu "Armageddon", cet intervalle est r&#233;duit de moiti&#233;.
 A ces intervalles, l'une de ces catastrophes naturelles sera s&#233;lectionn&#233;e au hasard.
 
 [H2]S&#233;ismes (3:8)[\H2]
@@ -9257,14 +9415,14 @@ Effets :
 		<German>
 [H1]Naturkatastrophen[\H1]
 
-[H2]Nebel (alle 25 Runden)[\H2]
+[H2]Nebel (im Schnitt alle 25 Runden)[\H2]
 [ICON_BULLET]erst ab 600 v.Chr.
 [ICON_BULLET]25% Verteidigungsbonus
 [ICON_BULLET]nur auf Meeres- und K&#252;stenfeldern
 [ICON_BULLET]verlangsamt Schiffe
 
-[H2]Seesturm (alle 60 Runden)[\H2]
-[ICON_BULLET]ab 600 v.Chr. alle 30 Runden
+[H2]Seesturm (im Schnitt alle 60 Runden)[\H2]
+[ICON_BULLET]ab 400 v.Chr. im Schnitt alle 30 Runden
 [ICON_BULLET]-2 [ICON_FOOD], -2 [ICON_COMMERCE]
 [ICON_BULLET]50 Schaden pro Runde an Einheiten
 [ICON_BULLET]nur auf Meeres- und K&#252;stenfeldern
@@ -9300,13 +9458,13 @@ Effets :
 [ICON_BULLET]-25% Verteidigung
 [ICON_BULLET]kann sich ausbreiten
 
-[H2]Tornado (alle 60 Runden)[\H2]
-[ICON_BULLET]ab 600 v.Chr. alle 30 Runden
+[H2]Tornado (im Schnitt alle 60 Runden)[\H2]
+[ICON_BULLET]ab 400 v.Chr. im Schnitt alle 30 Runden
 [ICON_BULLET]-1 [ICON_FOOD], -2 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]40 Schaden pro Runde an Einheiten
 [ICON_BULLET]verlangsamt Einheiten
 
-[H2]Sandsturm (alle 90 Runden)[\H2]
+[H2]Sandsturm (im Schnitt alle 90 Runden)[\H2]
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]20 Schaden pro Runde an Einheiten
 [ICON_BULLET]-0,25 [ICON_UNHEALTHY] in St&#228;dten
@@ -9314,8 +9472,8 @@ Effets :
 [ICON_BULLET]nur auf W&#252;stenplots, sowie benachbarten K&#252;sten- und Ebenenplots
 [ICON_BULLET]kann sich ausbreiten
 
-[H2]Heuschreckenplage (alle 60 Runden)[\H2]
-[ICON_BULLET]ab 600 v.Chr. alle 30 Runden
+[H2]Heuschreckenplage (im Schnitt alle 60 Runden)[\H2]
+[ICON_BULLET]ab 400 v.Chr. im Schnitt alle 30 Runden
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]10 Schaden pro Runde an Einheiten
 [ICON_BULLET]-0,5 [ICON_UNHEALTHY] in St&#228;dten
@@ -9348,7 +9506,7 @@ Effets :
 
 
 [H1]Erdbeben, Vulkanausbr&#252;che, Kometen und Meteoriten[\H1]
-Naturkatastrophen ereigneten sich bis 400 v. Chr. alle 120 Runden, danach alle 60 Runden. Spielt man mit der Option "Armageddon", halbiert sich dieses Intervall.
+Naturkatastrophen ereignen sich bis 400 v. Chr. im Schnitt alle 120 Runden, danach im Schnitt alle 60 Runden. Sie treten zu zuf&#228;lligen Zeitpunkten auf, h&#246;chstens ein Ereignis je Runde. Spielt man mit der Option "Armageddon", halbiert sich dieses Intervall.
 In diesem Intervall wird eine dieser Naturkatastrophen per Zufall ausgew&#228;hlt.
 
 [H2]Erdbeben (3:8)[\H2]
@@ -9422,14 +9580,14 @@ Auswirkungen:
 		<Italian>
 [H1]Disastri naturali[\H1]
 
-[H2]Nebbia (ogni 25 turni)[\H2]
+[H2]Nebbia (in media ogni 25 turni)[\H2]
 [ICON_BULLET]Solo dal 600 a.C.
 [ICON_BULLET]Bonus di difesa del 25%
 [ICON_BULLET]Solo sulle caselle oceano e costa
 [ICON_BULLET]Rallenta le navi
 
-[H2]Tempesta marina (ogni 60 turni)[\H2]
-[ICON_BULLET]Ogni 30 turni dal 600 a.C.
+[H2]Tempesta marina (in media ogni 60 turni)[\H2]
+[ICON_BULLET]In media ogni 30 turni dal 400 a.C.
 [ICON_BULLET]-2 [ICON_FOOD], -2 [ICON_COMMERCE]
 [ICON_BULLET]Le unit&#224; subiscono 50 danni per turno
 [ICON_BULLET]Solo sulle caselle oceano e costa
@@ -9465,13 +9623,13 @@ Auswirkungen:
 [ICON_BULLET]-25% di difesa
 [ICON_BULLET]pu&#242; Diffusione
 
-[H2]Tornado (ogni 60 turni)[\H2]
-[ICON_BULLET]ogni 30 turni dal 600 a.C.
+[H2]Tornado (in media ogni 60 turni)[\H2]
+[ICON_BULLET]in media ogni 30 turni dal 400 a.C.
 [ICON_BULLET]-1 [ICON_FOOD], -2 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]le unit&#224; subiscono 40 danni per turno
 [ICON_BULLET]rallenta le unit&#224;
 
-[H2]Tempesta di sabbia (ogni 90 turni)[\H2]
+[H2]Tempesta di sabbia (in media ogni 90 turni)[\H2]
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]le unit&#224; subiscono 20 danni per turno
 [ICON_BULLET]-0,25 [ICON_UNHEALTHY] nelle citt&#224;
@@ -9479,8 +9637,8 @@ Auswirkungen:
 [ICON_BULLET]solo sulle caselle del deserto e sulle caselle costiere e pianeggianti vicine
 [ICON_BULLET]pu&#242; diffondersi
 
-[H2]Infestazione del locus (ogni 60 round)[\H2]
-[ICON_BULLET]ogni 30 round dal 600 a.C.
+[H2]Invasione di locuste (in media ogni 60 turni)[\H2]
+[ICON_BULLET]in media ogni 30 turni dal 400 a.C.
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]le unit&#224; subiscono 10 danni per round
 [ICON_BULLET]-0,5 [ICON_UNHEALTHY] nelle citt&#224;
@@ -9512,7 +9670,7 @@ Auswirkungen:
 [ICON_BULLET]le citt&#224; perdono fino al 50% della loro popolazione, le unit&#224; possono essere danneggiate/uccise (meno che fuori dalle citt&#224;) e gli edifici distrutti. Il danno alle citt&#224; diminuisce con la distanza dalla costa; le citt&#224; costruite su colline E dotate di mura subiscono meno danni.
 
 [H1]Terremoti, eruzioni vulcaniche, comete e meteoriti[\H1]
-I disastri naturali si verificano ogni 120 turni fino al 400 a.C., poi ogni 60 turni. Se si gioca con l'opzione di gioco "Armageddon", questo intervallo si dimezza.
+I disastri naturali si verificano in media ogni 120 turni fino al 400 a.C., poi in media ogni 60 turni. Colpiscono in momenti casuali, al massimo un evento per turno. Se si gioca con l'opzione di gioco "Armageddon", questo intervallo si dimezza.
 In questo intervallo, una delle quattro catastrofi verr&#224; scelta casualmente.
 
 [H2]Terremoti (3:8)[\H2]
@@ -9588,14 +9746,14 @@ Effetti:
 [H1]Desastres naturales[\H1]
 
 
-[H2]Niebla (cada 25 turnos)[\H2]
+[H2]Niebla (de media cada 25 turnos)[\H2]
 [ICON_BULLET]s&#243;lo desde el 600 a.C.
 [ICON_BULLET]25% de bonificaci&#243;n a la defensa
 [ICON_BULLET]s&#243;lo en casillas de oc&#233;ano y de costa
 [ICON_BULLET]ralentiza barcos
 
-[H2]Tormentas marinas (cada 60 turnos)[\H2]
-[ICON_BULLET]cada 30 turnos desde el 600 a.C.
+[H2]Tormentas marinas (de media cada 60 turnos)[\H2]
+[ICON_BULLET]de media cada 30 turnos desde el 400 a.C.
 [ICON_BULLET]-2 [ICON_FOOD], -2 [ICON_COMMERCE]
 [ICON_BULLET]las unidades sufren 50 de da&#241;o por turno
 [ICON_BULLET]s&#243;lo en casillas de oc&#233;ano y de costa
@@ -9631,20 +9789,20 @@ Effetti:
 [ICON_BULLET]-25% de defensa
 [ICON_BULLET]se puede propagar
 
-[H2]Tornado (cada 60 turnos)[\H2]
-[ICON_BULLET]cada 30 turnos desde el 600 a.C.
+[H2]Tornado (de media cada 60 turnos)[\H2]
+[ICON_BULLET]de media cada 30 turnos desde el 400 a.C.
 [ICON_BULLET]-1 [ICON_FOOD], -2 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]las unidades sufren 40 de da&#241;o por turno
 [ICON_BULLET]ralentiza a las unidades
 
-[H2]Tormenta de arena (cada 90 turnos)[\H2]
+[H2]Tormenta de arena (de media cada 90 turnos)[\H2]
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]las unidades sufren 20 de da&#241;o por turno
 [ICON_BULLET]-0.25 [ICON_UNHEALTHY] en ciudades
 [ICON_BULLET]ralentiza a las unidades
 
-[H2]Plaga de langostas (cada 60 turnos)[\H2]
-[ICON_BULLET]cada 30 de turnos desde el 600 a.C.
+[H2]Plaga de langostas (de media cada 60 turnos)[\H2]
+[ICON_BULLET]de media cada 30 turnos desde el 400 a.C.
 [ICON_BULLET]-1 [ICON_FOOD], -1 [ICON_PRODUCTION], -1 [ICON_COMMERCE]
 [ICON_BULLET]las unidades sufren 10 de da&#241;o por turno
 [ICON_BULLET]-0,5 [ICON_UNHEALTHY] en ciudades
@@ -9676,7 +9834,7 @@ Effetti:
 [ICON_BULLET]las ciudades pierden hasta el 50% de su poblaci&#243;n, las unidades pueden ser da&#241;adas/matadas (menos que fuera de las ciudades) y los edificios destruidos. El da&#241;o en las ciudades se reduce con la distancia a la costa, las ciudades que son construidas en colinas Y tienen murallas sufren menos da&#241;os.
 
 [H1]Terremotos, erupciones volc&#225;nicas, meteoritos y cometas[\H1]
-Los desastres naturales ocurren cada 120 turnos hasta el a&#241;o 400 a. C., y luego cada 60 turnos. Si juegas con la opci&#243;n de juego "Armaged&#243;n", este intervalo se reduce a la mitad.
+Los desastres naturales ocurren de media cada 120 turnos hasta el a&#241;o 400 a. C., y luego de media cada 60 turnos. Golpean en momentos aleatorios, con como m&#225;ximo un evento por turno. Si juegas con la opci&#243;n de juego "Armaged&#243;n", este intervalo se reduce a la mitad.
 En este intervalo, uno de las cuatro cat&#225;strofes ser&#225; elegida aleatoriamente.
 
 
@@ -13105,7 +13263,14 @@ If traders conduct several successful trade transactions with cities, a trade ro
 
 [ICON_BULLET] Extremely durable (cannot be destroyed by natural disasters)
 [ICON_BULLET] Maximum movement points for units ([ICON_MOVES]* 4)
-[ICON_BULLET] Economy +1 [ICON_COMMERCE]</English>
+[ICON_BULLET] Economy +1 [ICON_COMMERCE]
+
+
+[H2]6. Road building on foreign territory[\H2]
+If a worker completes a road on a plot that belongs to another civilization, its attitude towards you may improve.
+
+[ICON_BULLET] Chance per completed road: 20%, attitude of the plot owner +1
+[ICON_BULLET] Only for AI civilizations you are not at war with (not for barbarians)</English>
 		<French>
 D&#232;s l'Antiquit&#233;, les chemins n'&#233;taient pas planifi&#233;s, mais us&#233;s par le passage : troupeaux, marchands et voyageurs ont progressivement trac&#233; des sentiers dans le paysage au fil des si&#232;cles. Ce n'est qu'avec l'av&#232;nement de la s&#233;dentarisation, le d&#233;veloppement du commerce et l'expansion militaire que les civilisations ont mis au point des techniques syst&#233;matiques de construction de routes. PAE reproduit cette &#233;volution historique dans ses m&#233;canismes de jeu. Les routes constituent un syst&#232;me dynamique qui &#233;volue au gr&#233; des technologies, du commerce et de la culture.
 
@@ -13152,6 +13317,13 @@ Si les marchands effectuent plusieurs transactions commerciales fructueuses avec
 [ICON_BULLET] Extr&#234;mement r&#233;sistantes (insensibles aux catastrophes naturelles)
 [ICON_BULLET] Points de mouvement maximum pour les unit&#233;s ([ICON_MOVES]* 4)
 [ICON_BULLET] &#201;conomie +1 [ICON_COMMERCE]
+
+
+[H2]6. Construction de routes en territoire &#233;tranger[\H2]
+Si un ouvrier ach&#232;ve une route sur une parcelle appartenant &#224; une autre civilisation, l'attitude de celle-ci envers vous peut s'am&#233;liorer.
+
+[ICON_BULLET] Chance par route achev&#233;e : 20%, attitude du propri&#233;taire +1
+[ICON_BULLET] Uniquement pour les civilisations IA avec lesquelles vous n'&#234;tes pas en guerre (pas pour les barbares)
 		</French>
 		<German>
 Schon in der fr&#252;hen Antike entstanden Wege nicht durch Planung, sondern durch Nutzung: Viehherden, H&#228;ndler und Reisende traten &#252;ber Jahre hinweg Pfade in die Landschaft. Erst mit der Sesshaftigkeit, wachsendem Handel und milit&#228;rischen Expansionen entwickelten Kulturen systematische Stra&#223;enbau-Techniken. PAE bildet diese historische Entwicklung spielmechanisch nach. Stra&#223;en sind ein dynamisches System, das sich mit Technologie, Handel und Kultur weiterentwickelt.
@@ -13199,6 +13371,13 @@ Wenn H&#228;ndler mehrere erfolgreiche Handelsgesch&#228;fte mit St&#228;dten du
 [ICON_BULLET] Extrem langlebig (k&#246;nnen nicht durch Naturkatastrophen zerst&#246;rt werden)
 [ICON_BULLET] Maximale Bewegungspunkte f&#252;r Einheiten ([ICON_MOVES]* 4)
 [ICON_BULLET] Wirtschaft +1 [ICON_COMMERCE]
+
+
+[H2]6. Stra&#223;enbau auf fremdem Gebiet[\H2]
+Stellt ein Arbeiter eine Stra&#223;e auf einem Feld fertig, das einer anderen Zivilisation geh&#246;rt, kann sich deren Haltung zu dir verbessern.
+
+[ICON_BULLET] Chance je fertiger Stra&#223;e: 20%, Haltung des Feldbesitzers +1
+[ICON_BULLET] Nur bei KI-Zivilisationen, mit denen kein Krieg herrscht (nicht bei Barbaren)
 		</German>
 		<Italian>
 Anche nell'antichit&#224;, i sentieri non venivano creati attraverso la pianificazione, ma attraverso l'uso: mandrie di bestiame, commercianti e viaggiatori tracciavano gradualmente sentieri nel paesaggio nel corso degli anni. Fu solo con l'avvento della vita sedentaria, la crescita del commercio e l'espansione militare che le culture svilupparono tecniche sistematiche di costruzione di strade. PAE riproduce questo sviluppo storico nelle sue meccaniche di gioco. Le strade sono un sistema dinamico che si evolve con la tecnologia, il commercio e la cultura.
@@ -13246,6 +13425,13 @@ Se i mercanti effettuano diverse transazioni commerciali di successo con le citt
 [ICON_BULLET] Estremamente resistenti (non possono essere distrutte da calamit&#224; naturali)
 [ICON_BULLET] Punti movimento massimi per le unit&#224; ([ICON_MOVES]* 4)
 [ICON_BULLET] Economia +1 [ICON_COMMERCE]
+
+
+[H2]6. Costruzione di strade in territorio straniero[\H2]
+Se un lavoratore completa una strada su un appezzamento che appartiene a un'altra civilt&#224;, il suo atteggiamento nei tuoi confronti pu&#242; migliorare.
+
+[ICON_BULLET] Probabilit&#224; per strada completata: 20%, atteggiamento del proprietario +1
+[ICON_BULLET] Solo per civilt&#224; IA con cui non sei in guerra (non per i barbari)
 		</Italian>
 		<Spanish>
 Incluso en la antig&#252;edad, los caminos no se creaban mediante la planificaci&#243;n, sino mediante el uso: reba&#241;os de ganado, comerciantes y viajeros fueron abriendo senderos en el paisaje a lo largo de los a&#241;os. Fue solo con la llegada de la vida sedentaria, el creciente comercio y la expansi&#243;n militar que las culturas desarrollaron t&#233;cnicas sistem&#225;ticas de construcci&#243;n de caminos. PAE reproduce este desarrollo hist&#243;rico en su mec&#225;nica de juego. Los caminos son un sistema din&#225;mico que evoluciona con la tecnolog&#237;a, el comercio y la cultura.
@@ -13293,6 +13479,13 @@ Si los comerciantes realizan varias transacciones comerciales exitosas con ciuda
 [ICON_BULLET] Extremadamente duraderas (no pueden ser destruidas por desastres naturales)
 [ICON_BULLET] Puntos de movimiento m&#225;ximos para unidades ([ICON_MOVES]* 4)
 [ICON_BULLET] Econom&#237;a +1 [ICON_COMMERCE]
+
+
+[H2]6. Construcci&#243;n de caminos en territorio extranjero[\H2]
+Si un trabajador completa un camino en una parcela que pertenece a otra civilizaci&#243;n, su actitud hacia ti puede mejorar.
+
+[ICON_BULLET] Probabilidad por camino completado: 20%, actitud del propietario +1
+[ICON_BULLET] Solo para civilizaciones IA con las que no est&#225;s en guerra (no para los b&#225;rbaros)
 		</Spanish>
 	</TEXT>
 	<TEXT>

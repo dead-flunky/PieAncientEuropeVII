@@ -1,6 +1,7 @@
 // plot.cpp
 
 #include "CvGameCoreDLL.h"
+#include "PAEAILog.h"
 #include "CvPlot.h"
 #include "CvCity.h"
 #include "CvUnit.h"
@@ -25,6 +26,288 @@
 #include "CyArgsList.h"
 #include "CvDLLPythonIFaceBase.h"
 #include "CvEventReporter.h"
+
+// 7.23 Via Romana: die DLL legt die Arme je Feld fest, die EXE fragt beim Aufbau nur die 8 Nachbarn ab.
+// Kantenmitten und Ecken werden fuer alle beteiligten Felder gleich entschieden, daher keine Sackgassen.
+// 2x2-Ring bleibt stehen, volle Flaechen wie BTS, an Strassen anderer Art die BTS-Tabelle.
+// CIV4RouteModelInfos: Via Romana zeichnet genau die gemeldeten Nachbarn, alle 8 = Huegelring.
+static bool s_bRAInit = false;
+static const CvPlot* s_pRAInitPlot = NULL;
+static int s_iRAArms = 0;
+static RouteTypes s_eRAInitRoute = NO_ROUTE;
+// BTS-Modelltabelle: Nachbarmaske -> gezeichnete Arme, Bit je DirectionTypes
+static const unsigned char s_aiRABTSArms[256] = {
+	  0,   1,   2,   3,   4,   5,   6,   5,   8,   9,  10,  11,  12,   9,  10,  11,
+	 16,  17,  18,  19,  20,  17,  18,  19,  24,  25,  26,  27,  20,  25,  26,  27,
+	 32,  33,  34,  35,  36,  37,  38,  39,  40,  41,  42,  43,  44,  41,  42,  43,
+	 48,  49,  50,  51,  36,  33,  34,  35,  40,  41,  42,  43,  44,  41,  34,  43,
+	 64,  65,  66,  66,  68,  68,  70,  70,  72,  73,  74,  74,  76,  72,  74,  74,
+	 80,  17,  82,  18,  68, 170,  66, 170,  72,   9,  74,  10,  76, 170,  74, 170,
+	 96,  33,  98,  34, 100,  36, 102,  38, 104,  41, 106,  42, 108,  40, 106,  42,
+	 80,  49, 114,  50, 100, 170,  98, 170, 104,  41, 106,  42, 108, 170,  98, 170,
+	128, 129, 130, 130, 132, 132, 134, 134, 136, 137, 138, 138, 140, 136, 138, 136,
+	144, 145, 146, 146, 148, 144, 146, 146, 152, 153, 154, 154, 156, 152, 154, 152,
+	160, 161, 162, 162, 164, 164, 166, 166, 168, 169, 170, 170, 172, 168, 170, 170,
+	176, 177, 178, 178, 164, 160, 162, 162, 168, 169, 170, 170, 172, 168, 170, 170,
+	192,  65, 194, 194, 196, 196, 198, 198, 200, 201, 202, 202, 204, 200, 202, 202,
+	144, 145, 146, 146, 132, 170, 130, 170, 136, 137, 138, 138, 140, 170, 138, 170,
+	160, 161, 162,  34, 164, 164, 166,  38, 168, 169, 170, 170, 172, 168, 170, 170,
+	176, 177, 178, 178, 164, 170, 162, 170, 136, 137, 170, 170, 172, 170, 170, 170
+};
+static RouteTypes raRoman()
+{
+	return (RouteTypes)PAE_INFO_TYPE("ROUTE_ROMAN_ROAD");
+}
+static RouteTypes raRoute(int iX, int iY)
+{
+	CvPlot* pPlot = GC.getMapINLINE().plotINLINE(iX, iY);
+	if (pPlot == NULL)
+	{
+		return NO_ROUTE;
+	}
+	return pPlot->getRevealedRouteType(GC.getGameINLINE().getActiveTeam(), true);
+}
+static bool raRoad(int iX, int iY, int iDir)
+{
+	return raRoute(iX + GC.getPlotDirectionX()[iDir], iY + GC.getPlotDirectionY()[iDir]) != NO_ROUTE;
+}
+static bool raInterior(int iX, int iY)
+{
+	for (int iD = 0; iD < NUM_DIRECTION_TYPES; ++iD)
+	{
+		if (!raRoad(iX, iY, iD))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+static int raBTSArms(int iX, int iY)
+{
+	int iMask = 0;
+	for (int iD = 0; iD < NUM_DIRECTION_TYPES; ++iD)
+	{
+		if (raRoad(iX, iY, iD))
+		{
+			iMask |= (1 << iD);
+		}
+	}
+	return s_aiRABTSArms[iMask];
+}
+// Feld gehoert zu einem vollen 2x2-Block
+static bool raInBlock(int iX, int iY)
+{
+	for (int iDX = -1; iDX <= 0; ++iDX)
+	{
+		for (int iDY = -1; iDY <= 0; ++iDY)
+		{
+			if (raRoute(iX + iDX, iY + iDY) != NO_ROUTE && raRoute(iX + iDX + 1, iY + iDY) != NO_ROUTE &&
+				raRoute(iX + iDX, iY + iDY + 1) != NO_ROUTE && raRoute(iX + iDX + 1, iY + iDY + 1) != NO_ROUTE)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+// Kantenmitte zum geraden Nachbarn iDir: fehlt nur in voller Flaeche oder wie BTS ohne vollen 2x2-Block daneben
+static bool raMidRule(int iX, int iY, int iDir)
+{
+	if (!raRoad(iX, iY, iDir))
+	{
+		return false;
+	}
+	bool b1a = raRoad(iX, iY, (iDir + 6) % 8);
+	bool b1b = raRoad(iX, iY, (iDir + 7) % 8);
+	bool b2a = raRoad(iX, iY, (iDir + 2) % 8);
+	bool b2b = raRoad(iX, iY, (iDir + 1) % 8);
+	bool bFull1 = b1a && b1b;
+	bool bFull2 = b2a && b2b;
+	if (bFull1 && bFull2)
+	{
+		return !(raInterior(iX, iY) || raInterior(iX + GC.getPlotDirectionX()[iDir], iY + GC.getPlotDirectionY()[iDir]));
+	}
+	if (bFull1 || bFull2)
+	{
+		return true;
+	}
+	if ((b1a || b1b) && (b2a || b2b))
+	{
+		// Anschluss an einen 2x2-Ring bleibt gerade
+		return raInBlock(iX, iY) || raInBlock(iX + GC.getPlotDirectionX()[iDir], iY + GC.getPlotDirectionY()[iDir]);
+	}
+	return true;
+}
+static bool raMidArm(int iX, int iY, int iDir)
+{
+	RouteTypes eQ = raRoute(iX + GC.getPlotDirectionX()[iDir], iY + GC.getPlotDirectionY()[iDir]);
+	if (eQ == NO_ROUTE)
+	{
+		return false;
+	}
+	if (eQ != raRoman())
+	{
+		// andere Strassenart: so wie die EXE dort zeichnet
+		return ((raBTSArms(iX + GC.getPlotDirectionX()[iDir], iY + GC.getPlotDirectionY()[iDir]) >> ((iDir + 4) % 8)) & 1) != 0;
+	}
+	return raMidRule(iX, iY, iDir);
+}
+// Arm zur Ecke iDir (schraeg) nach der Regel
+static bool raCornerRule(int iX, int iY, int iDir)
+{
+	int iA = (iDir + 7) % 8;
+	int iB = (iDir + 1) % 8;
+	bool bO = raRoad(iX, iY, iDir);
+	bool bA = raRoad(iX, iY, iA);
+	bool bB = raRoad(iX, iY, iB);
+	if (bO && !bA && !bB)
+	{
+		return true;
+	}
+	if (bO && bA && bB)
+	{
+		return !(raMidRule(iX, iY, iA) && raMidRule(iX, iY, iB));
+	}
+	if (bO)
+	{
+		return true;
+	}
+	if (bA && bB)
+	{
+		return !raMidRule(iX, iY, iA) && !raMidRule(iX, iY, iB);
+	}
+	return false;
+}
+// Alle Arme an einer Ecke: Bit 0 Feld selbst, 1 gerader Nachbar iDir-1, 2 schraeger Nachbar, 3 gerader Nachbar iDir+1
+static int raCornerArms(int iX, int iY, int iDir)
+{
+	int aiX[4], aiY[4], aiD[4];
+	int iA = (iDir + 7) % 8;
+	int iB = (iDir + 1) % 8;
+	aiX[0] = iX; aiY[0] = iY; aiD[0] = iDir;
+	aiX[1] = iX + GC.getPlotDirectionX()[iA]; aiY[1] = iY + GC.getPlotDirectionY()[iA]; aiD[1] = (iDir + 2) % 8;
+	aiX[2] = iX + GC.getPlotDirectionX()[iDir]; aiY[2] = iY + GC.getPlotDirectionY()[iDir]; aiD[2] = (iDir + 4) % 8;
+	aiX[3] = iX + GC.getPlotDirectionX()[iB]; aiY[3] = iY + GC.getPlotDirectionY()[iB]; aiD[3] = (iDir + 6) % 8;
+	bool bRoman = true;
+	int i;
+	for (i = 0; i < 4; ++i)
+	{
+		RouteTypes eR = raRoute(aiX[i], aiY[i]);
+		if (eR != NO_ROUTE && eR != raRoman())
+		{
+			bRoman = false;
+		}
+	}
+	int iMask = 0;
+	for (i = 0; i < 4; ++i)
+	{
+		if (raRoute(aiX[i], aiY[i]) == NO_ROUTE)
+		{
+			continue;
+		}
+		bool bArm = bRoman ? raCornerRule(aiX[i], aiY[i], aiD[i]) : (((raBTSArms(aiX[i], aiY[i]) >> aiD[i]) & 1) != 0);
+		if (bArm)
+		{
+			iMask |= (1 << i);
+		}
+	}
+	if (!bRoman)
+	{
+		// mit anderer Strassenart: BTS-Tabelle, ein Einzelarm wird von einer Via Romana ergaenzt oder entfaellt
+		if (iMask == 1 || iMask == 2 || iMask == 4 || iMask == 8)
+		{
+			int iSingle = (iMask == 1) ? 0 : ((iMask == 2) ? 1 : ((iMask == 4) ? 2 : 3));
+			if (raRoute(aiX[iSingle], aiY[iSingle]) == raRoman())
+			{
+				iMask = 0;
+			}
+			else
+			{
+				for (i = 0; i < 4; ++i)
+				{
+					if (raRoute(aiX[i], aiY[i]) == raRoman())
+					{
+						iMask |= (1 << i);
+						break;
+					}
+				}
+			}
+		}
+	}
+	else
+	{
+		// Schraege ueber einen Fluss entfaellt, ein einzelner Rest-Arm ebenso
+		for (i = 0; i < 2; ++i)
+		{
+			int iBits = (1 << i) | (1 << (i + 2));
+			if ((iMask & iBits) == iBits)
+			{
+				CvPlot* pPlot = GC.getMapINLINE().plotINLINE(aiX[i], aiY[i]);
+				if (pPlot != NULL && pPlot->isRiverCrossing((DirectionTypes)aiD[i]))
+				{
+					iMask &= ~iBits;
+				}
+			}
+		}
+		if (iMask == 1 || iMask == 2 || iMask == 4 || iMask == 8)
+		{
+			iMask = 0;
+		}
+	}
+	return iMask;
+}
+static int raPlotArms(const CvPlot* pPlot)
+{
+	int iX = pPlot->getX_INLINE();
+	int iY = pPlot->getY_INLINE();
+	// Huegelring: Huegel oder Gipfel, rundherum Via Romana, kein Fluss
+	if (pPlot->isHills() || pPlot->isPeak())
+	{
+		bool bRing = true;
+		for (int iD = 0; iD < NUM_DIRECTION_TYPES && bRing; ++iD)
+		{
+			if (raRoute(iX + GC.getPlotDirectionX()[iD], iY + GC.getPlotDirectionY()[iD]) != raRoman() || pPlot->isRiverCrossing((DirectionTypes)iD))
+			{
+				bRing = false;
+			}
+		}
+		if (bRing)
+		{
+			return 255;
+		}
+	}
+	int iMask = 0;
+	for (int iD = 0; iD < NUM_DIRECTION_TYPES; iD += 2)
+	{
+		if (raMidArm(iX, iY, iD))
+		{
+			iMask |= (1 << iD);
+		}
+		if (raCornerArms(iX, iY, iD + 1) & 1)
+		{
+			iMask |= (1 << (iD + 1));
+		}
+	}
+	return iMask;
+}
+// Antwort an die EXE waehrend des Aufbaus: -2 = keine Aenderung
+static int raHookRoute(const CvPlot* pPlot, int iReal)
+{
+	if (!s_bRAInit || s_pRAInitPlot == NULL || pPlot == s_pRAInitPlot)
+	{
+		return -2;
+	}
+	DirectionTypes eDir = directionXY(s_pRAInitPlot, pPlot);
+	if (eDir == NO_DIRECTION)
+	{
+		return -2;
+	}
+	if (((s_iRAArms >> eDir) & 1) == 0)
+	{
+		return (int)NO_ROUTE;
+	}
+	return (iReal != (int)NO_ROUTE) ? iReal : (int)s_eRAInitRoute;
+}
 
 #define STANDARD_MINIMAP_ALPHA		(0.6f)
 
@@ -556,6 +839,17 @@ bool CvPlot::isFallowDecayPossible() const
 	}
 
 	if (!isPotentialCityWork() || isBeingWorked())
+	{
+		return false;
+	}
+
+	// 7.22 nur in geschrumpften Staedten, Vorausbauen bei wachsenden Staedten bleibt straffrei, Define 0 schaltet aus
+	if (GC.getDefineINT("PAE_UNWORKED_PLOT_REMOVE_CHANCE") <= 0)
+	{
+		return false;
+	}
+	CvCity* pWorkingCity = getWorkingCity();
+	if (pWorkingCity == NULL || pWorkingCity->getPopulation() >= pWorkingCity->getHighestPopulation())
 	{
 		return false;
 	}
@@ -3914,6 +4208,11 @@ bool CvPlot::canHaveFeature(FeatureTypes eFeature) const
 
 bool CvPlot::isRoute() const
 {
+	int iHook = raHookRoute(this, m_eRouteType);
+	if (iHook != -2)
+	{
+		return iHook != (int)NO_ROUTE;
+	}
 	return (getRouteType() != NO_ROUTE);
 }
 
@@ -5111,6 +5410,40 @@ PlayerTypes CvPlot::getOwner() const
 }
 
 
+// 7.23 Ersatz, wenn weder die neue Stadt noch die Hauptstadt einen Verteidiger ausbilden kann
+// staerkster Stadtverteidiger, den der Spieler bauen darf und schon hat oder der kein Bonusgut braucht
+static UnitTypes PAEFallbackDefender(const CvPlayer& kPlayer)
+{
+	UnitTypes eBest = NO_UNIT;
+	int iBest = 0;
+	for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); iClass++)
+	{
+		UnitTypes eLoop = (UnitTypes)GC.getCivilizationInfo(kPlayer.getCivilizationType()).getCivilizationUnits(iClass);
+		if (eLoop == NO_UNIT || isLimitedUnitClass((UnitClassTypes)iClass))
+		{
+			continue;
+		}
+		CvUnitInfo& kUnit = GC.getUnitInfo(eLoop);
+		if (kUnit.getDomainType() != DOMAIN_LAND || kUnit.isNoDefensiveBonus() || !kUnit.getUnitAIType(UNITAI_CITY_DEFENSE) || kUnit.getCombat() <= iBest || !kPlayer.canTrain(eLoop))
+		{
+			continue;
+		}
+		bool bNeedsBonus = (kUnit.getPrereqAndBonus() != NO_BONUS);
+		for (int iI = 0; iI < GC.getNUM_UNIT_PREREQ_OR_BONUSES() && !bNeedsBonus; iI++)
+		{
+			bNeedsBonus = (kUnit.getPrereqOrBonuses(iI) != NO_BONUS);
+		}
+		if (bNeedsBonus && kPlayer.getUnitClassCount((UnitClassTypes)iClass) == 0)
+		{
+			continue;
+		}
+		iBest = kUnit.getCombat();
+		eBest = eLoop;
+	}
+	return eBest;
+}
+
+
 void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotGroup)
 {
 	PROFILE_FUNC();
@@ -5179,6 +5512,29 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 				if (eBestUnit == NO_UNIT)
 				{
 					eBestUnit = pNewCity->AI_bestUnitAI(UNITAI_ATTACK);
+				}
+
+				// 7.23 neue Stadt kann selbst nichts ausbilden: Einheit, die die Hauptstadt stellen kann, sonst stand die Stadt leer
+				bool bFromCapital = false;
+				if (eBestUnit == NO_UNIT)
+				{
+					CvCity* pCapital = GET_PLAYER(eNewValue).getCapitalCity();
+					if (pCapital != NULL && pCapital != pNewCity)
+					{
+						eBestUnit = pCapital->AI_bestUnitAI(UNITAI_CITY_DEFENSE);
+						bFromCapital = (eBestUnit != NO_UNIT);
+					}
+				}
+				bool bFallback = false;
+				if (eBestUnit == NO_UNIT)
+				{
+					eBestUnit = PAEFallbackDefender(GET_PLAYER(eNewValue));
+					bFallback = (eBestUnit != NO_UNIT);
+				}
+				if (PAE_AI_LOG_ON(1) && eNewValue != BARBARIAN_PLAYER)
+				{
+					PAEAILog("%s KULTURWECHSEL %s bei %d,%d: Gratisverteidiger %s%s", PAEAILogPlayer(eNewValue).c_str(), PAEAILogName(pNewCity->getName().GetCString()).c_str(), getX_INLINE(), getY_INLINE(),
+						(eBestUnit != NO_UNIT) ? GC.getUnitInfo(eBestUnit).getType() : "keiner, Grund: kein Verteidiger erforscht", bFromCapital ? ", Grund: Stadt kann nichts ausbilden, Typ der Hauptstadt" : (bFallback ? ", Grund: auch Hauptstadt kann nichts ausbilden, staerkster erforschter Verteidiger" : ""));
 				}
 
 				if (eBestUnit != NO_UNIT)
@@ -5377,6 +5733,99 @@ bool CvPlot::isHills() const
 bool CvPlot::isPeak() const
 {
 	return (getPlotType() == PLOT_PEAK);
+}
+
+// 7.23 Pass: mindestens zwei Berge und zwei offene Landfelder daneben, wie Stadt-Pass in AI_targetCityValue
+bool CvPlot::isPAEPass() const
+{
+	if (isWater() || isPeak())
+	{
+		return false;
+	}
+	int iPeaks = 0;
+	int iOpenLand = 0;
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacentPlot != NULL && !pAdjacentPlot->isWater())
+		{
+			if (pAdjacentPlot->isPeak())
+			{
+				iPeaks++;
+			}
+			else
+			{
+				iOpenLand++;
+			}
+		}
+	}
+	return (iPeaks >= 2 && iOpenLand >= 2);
+}
+
+// 7.23 Landesinneres: alle Landfelder im Umkreis iRange gehoeren ePlayer, Wasser zaehlt nicht als Grenze
+bool CvPlot::isPAEInterior(PlayerTypes ePlayer, int iRange) const
+{
+	if (ePlayer == NO_PLAYER || getOwnerINLINE() != ePlayer)
+	{
+		return false;
+	}
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL && !pLoopPlot->isWater() && pLoopPlot->getOwnerINLINE() != ePlayer)
+			{
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+// 7.23 Feld grenzt an eine Stadt von ePlayer
+bool CvPlot::isPAENextToCity(PlayerTypes ePlayer) const
+{
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+		if (pAdjacentPlot != NULL && pAdjacentPlot->isCity() && pAdjacentPlot->getOwnerINLINE() == ePlayer)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// 7.23 Turm, Fort oder Kastell
+bool CvPlot::isPAESiegeImprovement(ImprovementTypes eImp)
+{
+	return (eImp != NO_IMPROVEMENT && (eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_TURM") || eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_TURM2")
+		|| eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_FORT") || eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_FORT2")
+		|| eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_KASTELL")));
+}
+
+// 7.23 Wehranlage soll weg: Turm, Fort, Kastell direkt neben eigener Stadt, Turm auch im Landesinneren ohne Pass
+bool CvPlot::isPAETowerToReplace(PlayerTypes ePlayer) const
+{
+	if (ePlayer == NO_PLAYER || getOwnerINLINE() != ePlayer)
+	{
+		return false;
+	}
+	ImprovementTypes eImp = getImprovementType();
+	if (!isPAESiegeImprovement(eImp))
+	{
+		return false;
+	}
+	if (isPAENextToCity(ePlayer))
+	{
+		return true;
+	}
+	if (eImp != (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_TURM") && eImp != (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_TURM2"))
+	{
+		return false;
+	}
+	return (!isPAEPass() && isPAEInterior(ePlayer, 3));
 }
 
 
@@ -6120,6 +6569,11 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 
 RouteTypes CvPlot::getRouteType() const
 {
+	int iHook = raHookRoute(this, m_eRouteType);
+	if (iHook != -2)
+	{
+		return (RouteTypes)iHook;
+	}
 	return (RouteTypes)m_eRouteType;
 }
 
@@ -6192,15 +6646,33 @@ void CvPlot::updateCityRoute(bool bUpdatePlotGroup)
 	{
 		FAssertMsg(isOwned(), "isOwned is expected to be true");
 
-		eCityRoute = GET_PLAYER(getOwnerINLINE()).getBestRoute();
-
-		if (eCityRoute == NO_ROUTE)
+		// PAE 7.23: Stadt bekommt hoechstens die normale Strasse, bessere Wege muss man selbst hineinbauen
+		eCityRoute = ((RouteTypes)(GC.getDefineINT("INITIAL_CITY_ROUTE_TYPE")));
+		int iMaxValue = 2;
+		RouteTypes eRoad = (RouteTypes)GC.getInfoTypeForString("ROUTE_ROAD");
+		if (eRoad != NO_ROUTE)
 		{
-			eCityRoute = ((RouteTypes)(GC.getDefineINT("INITIAL_CITY_ROUTE_TYPE")));
+			iMaxValue = GC.getRouteInfo(eRoad).getValue();
+		}
+		for (int iI = 0; iI < GC.getNumBuildInfos(); iI++)
+		{
+			RouteTypes eLoopRoute = (RouteTypes)GC.getBuildInfo((BuildTypes)iI).getRoute();
+			if (eLoopRoute != NO_ROUTE && GC.getRouteInfo(eLoopRoute).getValue() <= iMaxValue)
+			{
+				TechTypes eTech = (TechTypes)GC.getBuildInfo((BuildTypes)iI).getTechPrereq();
+				if (eTech == NO_TECH || GET_TEAM(getTeam()).isHasTech(eTech))
+				{
+					if (eCityRoute == NO_ROUTE || GC.getRouteInfo(eLoopRoute).getValue() > GC.getRouteInfo(eCityRoute).getValue())
+					{
+						eCityRoute = eLoopRoute;
+					}
+				}
+			}
 		}
 
 		//WTP fixing small bugs in City Founding on Roads
-		if(getRouteType() < eCityRoute)
+		// PAE 7.23: Vergleich ueber iValue statt Typ-ID
+		if (eCityRoute != NO_ROUTE && (getRouteType() == NO_ROUTE || GC.getRouteInfo(getRouteType()).getValue() < GC.getRouteInfo(eCityRoute).getValue()))
 		{
 			setRouteType(eCityRoute, bUpdatePlotGroup);
 		}
@@ -6358,6 +6830,11 @@ void CvPlot::updateWorkingCity()
 	{
 		if (pOldWorkingCity != NULL)
 		{
+			// 7.23 Feld verloren zB Aufruhr, Grenze, andere Stadt
+			if (pOldWorkingCity->isWorkingPlot(this))
+			{
+				pOldWorkingCity->noteDisplacedCitizen(pOldWorkingCity->getCityPlotIndex(this));
+			}
 			pOldWorkingCity->setWorkingPlot(this, false);
 		}
 
@@ -7703,6 +8180,12 @@ bool CvPlot::isRiverCrossing(DirectionTypes eIndex) const
 		return false;
 	}
 
+	// 7.23 Via Romana: beim Aufbau entscheidet die DLL ueber Fluesse (raCornerArms)
+	if (s_bRAInit)
+	{
+		return false;
+	}
+
 	return m_abRiverCrossing[eIndex];
 }
 
@@ -8297,7 +8780,6 @@ void CvPlot::updateRouteSymbol(bool bForce, bool bAdjacent)
 
 	CvPlot* pAdjacentPlot;
 	RouteTypes eRoute;
-	int iI;
 
 	if (!GC.IsGraphicsInitialized())
 	{
@@ -8306,14 +8788,20 @@ void CvPlot::updateRouteSymbol(bool bForce, bool bAdjacent)
 
 	if (bAdjacent)
 	{
-		for (iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
+		// 7.23 Via Romana: Arme haengen von 2 Feldern Umkreis ab
+		for (int iDX = -2; iDX <= 2; ++iDX)
 		{
-			pAdjacentPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
-
-			if (pAdjacentPlot != NULL)
+			for (int iDY = -2; iDY <= 2; ++iDY)
 			{
-				pAdjacentPlot->updateRouteSymbol(bForce, false);
-				//pAdjacentPlot->setLayoutDirty(true);
+				if (iDX == 0 && iDY == 0)
+				{
+					continue;
+				}
+				pAdjacentPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pAdjacentPlot != NULL)
+				{
+					pAdjacentPlot->updateRouteSymbol(bForce, false);
+				}
 			}
 		}
 	}
@@ -8332,7 +8820,17 @@ void CvPlot::updateRouteSymbol(bool bForce, bool bAdjacent)
 		m_pRouteSymbol = gDLL->getRouteIFace()->createRoute();
 		FAssertMsg(m_pRouteSymbol != NULL, "m_pRouteSymbol is not expected to be equal with NULL");
 
+		// 7.23 Via Romana: Arme vorab festlegen, die EXE fragt dann die Nachbarn ab
+		if (eRoute == raRoman())
+		{
+			s_iRAArms = raPlotArms(this);
+			s_eRAInitRoute = eRoute;
+			s_pRAInitPlot = this;
+			s_bRAInit = true;
+		}
 		gDLL->getRouteIFace()->init(m_pRouteSymbol, 0, 0, eRoute, this);
+		s_bRAInit = false;
+		s_pRAInitPlot = NULL;
 		setLayoutDirty(true);
 	}
 	else

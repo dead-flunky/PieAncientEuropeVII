@@ -336,6 +336,7 @@ void CyUnitPythonInterface1(python::class_<CyUnit>& x)
 		.def("setImmobileTimer", &CyUnit::setImmobileTimer, "void (int iNewValue)")
 
 		.def("isMadeAttack", &CyUnit::isMadeAttack, "bool ()")
+		.def("isDefenderFled", &CyUnit::isDefenderFled, "bool ()") // 7.23 Verteidiger dieses Angreifers ist geflohen
 		.def("setMadeAttack", &CyUnit::setMadeAttack, "void (bool bNewValue)")
 		.def("isMadeInterception", &CyUnit::isMadeInterception, "bool ()")
 		.def("setMadeInterception", &CyUnit::setMadeInterception, "void (bool bNewValue)")

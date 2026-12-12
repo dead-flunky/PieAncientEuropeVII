@@ -1033,6 +1033,198 @@
 		<Spanish>Bretones</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B142</Tag>
+		<English>Lucanians</English>
+		<French>Lucaniens</French>
+		<German>Lukaner</German>
+		<Italian>Lucani</Italian>
+		<Spanish>Lucanos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B143</Tag>
+		<English>Bruttians</English>
+		<French>Bruttiens</French>
+		<German>Bruttier</German>
+		<Italian>Bruzi</Italian>
+		<Spanish>Brucios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B144</Tag>
+		<English>Huns</English>
+		<French>Huns</French>
+		<German>Hunnen</German>
+		<Italian>Unni</Italian>
+		<Spanish>Hunos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B145</Tag>
+		<English>Carpi</English>
+		<French>Carpes</French>
+		<German>Karpen</German>
+		<Italian>Carpi</Italian>
+		<Spanish>Carpos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B146</Tag>
+		<English>Coritani</English>
+		<French>Corieltauves</French>
+		<German>Coritaner</German>
+		<Italian>Coritani</Italian>
+		<Spanish>Coritanos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B147</Tag>
+		<English>Issedones</English>
+		<French>Issed&#233;ons</French>
+		<German>Issedonen</German>
+		<Italian>Issedoni</Italian>
+		<Spanish>Isedones</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B148</Tag>
+		<English>Alans</English>
+		<French>Alains</French>
+		<German>Alanen</German>
+		<Italian>Alani</Italian>
+		<Spanish>Alanos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B149</Tag>
+		<English>Sabirs</English>
+		<French>Sabires</French>
+		<German>Sabiren</German>
+		<Italian>Sabiri</Italian>
+		<Spanish>Sabires</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B150</Tag>
+		<English>Caereni</English>
+		<French>Caereni</French>
+		<German>Caerener</German>
+		<Italian>Caereni</Italian>
+		<Spanish>Caerenos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B151</Tag>
+		<English>Roxolani</English>
+		<French>Roxolans</French>
+		<German>Roxolanen</German>
+		<Italian>Roxolani</Italian>
+		<Spanish>Roxolanos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B152</Tag>
+		<English>Iazyges</English>
+		<French>Iazyges</French>
+		<German>Jazygen</German>
+		<Italian>Iazigi</Italian>
+		<Spanish>Y&#225;cigos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B153</Tag>
+		<English>Lexovii</English>
+		<French>Lexoviens</French>
+		<German>Lexovier</German>
+		<Italian>Lessovi</Italian>
+		<Spanish>Lexovios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B154</Tag>
+		<English>Gangaridai</English>
+		<French>Gangarides</French>
+		<German>Gangariden</German>
+		<Italian>Gangaridi</Italian>
+		<Spanish>Gang&#225;ridas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B155</Tag>
+		<English>Galatians</English>
+		<French>Galates</French>
+		<German>Galater</German>
+		<Italian>Galati</Italian>
+		<Spanish>G&#225;latas</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B156</Tag>
+		<English>Colchians</English>
+		<French>Colchidiens</French>
+		<German>Kolcher</German>
+		<Italian>Colchi</Italian>
+		<Spanish>Colcos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B157</Tag>
+		<English>Pactyans</English>
+		<French>Pactyes</French>
+		<German>Paktyer</German>
+		<Italian>Pattii</Italian>
+		<Spanish>Pactios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B158</Tag>
+		<English>Pannonians</English>
+		<French>Pannoniens</French>
+		<German>Pannonier</German>
+		<Italian>Pannoni</Italian>
+		<Spanish>Panonios</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B159</Tag>
+		<English>Sogdians</English>
+		<French>Sogdiens</French>
+		<German>Sogder</German>
+		<Italian>Sogdiani</Italian>
+		<Spanish>Sogdianos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B160</Tag>
+		<English>Aedui</English>
+		<French>&#201;duens</French>
+		<German>H&#228;duer</German>
+		<Italian>Edui</Italian>
+		<Spanish>Eduos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B161</Tag>
+		<English>Triballi</English>
+		<French>Triballes</French>
+		<German>Triballer</German>
+		<Italian>Triballi</Italian>
+		<Spanish>Tribalos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B162</Tag>
+		<English>Boii</English>
+		<French>Bo&#239;ens</French>
+		<German>Boier</German>
+		<Italian>Boi</Italian>
+		<Spanish>Boyos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B163</Tag>
+		<English>Gabali</English>
+		<French>Gabales</French>
+		<German>Gabaler</German>
+		<Italian>Gabali</Italian>
+		<Spanish>G&#225;balos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B164</Tag>
+		<English>Umbrians</English>
+		<French>Ombriens</French>
+		<German>Umbrer</German>
+		<Italian>Umbri</Italian>
+		<Spanish>Umbros</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_B165</Tag>
+		<English>Goths</English>
+		<French>Goths</French>
+		<German>Goten</German>
+		<Italian>Goti</Italian>
+		<Spanish>Godos</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_B15</Tag>
 		<English>Hurrians</English>
 		<French>Hourrites</French>
@@ -2322,11 +2514,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_C107</Tag>
-		<English>NONE</English>
-		<French>NONE</French>
-		<German>NONE</German>
-		<Italian>NONE</Italian>
-		<Spanish>NONE</Spanish>
+		<English>Shabwa</English>
+		<French>Shabwa</French>
+		<German>Shabwa</German>
+		<Italian>Shabwa</Italian>
+		<Spanish>Shabwa</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_C108</Tag>
@@ -2631,6 +2823,198 @@
 		<German>Darioritum</German>
 		<Italian>Darioritum</Italian>
 		<Spanish>Darioritum</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C142</Tag>
+		<English>Potentia</English>
+		<French>Potentia</French>
+		<German>Potentia</German>
+		<Italian>Potentia</Italian>
+		<Spanish>Potentia</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C143</Tag>
+		<English>Consentia</English>
+		<French>Consentia</French>
+		<German>Consentia</German>
+		<Italian>Consentia</Italian>
+		<Spanish>Consentia</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C144</Tag>
+		<English>Itil</English>
+		<French>Itil</French>
+		<German>Itil</German>
+		<Italian>Itil</Italian>
+		<Spanish>Itil</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C145</Tag>
+		<English>Petrodava</English>
+		<French>Petrodava</French>
+		<German>Petrodava</German>
+		<Italian>Petrodava</Italian>
+		<Spanish>Petrodava</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C146</Tag>
+		<English>Lindum</English>
+		<French>Lindum</French>
+		<German>Lindum</German>
+		<Italian>Lindum</Italian>
+		<Spanish>Lindum</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C147</Tag>
+		<English>Sarkel</English>
+		<French>Sarkel</French>
+		<German>Sarkel</German>
+		<Italian>Sarkel</Italian>
+		<Spanish>Sarkel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C148</Tag>
+		<English>Sarai</English>
+		<French>Sarai</French>
+		<German>Sarai</German>
+		<Italian>Sarai</Italian>
+		<Spanish>Sarai</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C149</Tag>
+		<English>Suwar</English>
+		<French>Suwar</French>
+		<German>Suwar</German>
+		<Italian>Suwar</Italian>
+		<Spanish>Suwar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C150</Tag>
+		<English>Apor Crosan</English>
+		<French>Apor Crosan</French>
+		<German>Apor Crosan</German>
+		<Italian>Apor Crosan</Italian>
+		<Spanish>Apor Crosan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C151</Tag>
+		<English>Aliobrix</English>
+		<French>Aliobrix</French>
+		<German>Aliobrix</German>
+		<Italian>Aliobrix</Italian>
+		<Spanish>Aliobrix</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C152</Tag>
+		<English>Partiscum</English>
+		<French>Partiscum</French>
+		<German>Partiscum</German>
+		<Italian>Partiscum</Italian>
+		<Spanish>Partiscum</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C153</Tag>
+		<English>Noviomagus Lexoviorum</English>
+		<French>Noviomagus Lexoviorum</French>
+		<German>Noviomagus Lexoviorum</German>
+		<Italian>Noviomagus Lexoviorum</Italian>
+		<Spanish>Noviomagus Lexoviorum</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C154</Tag>
+		<English>Chandraketugarh</English>
+		<French>Chandraketugarh</French>
+		<German>Chandraketugarh</German>
+		<Italian>Chandraketugarh</Italian>
+		<Spanish>Chandraketugarh</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C155</Tag>
+		<English>Ancyra</English>
+		<French>Ancyra</French>
+		<German>Ancyra</German>
+		<Italian>Ancyra</Italian>
+		<Spanish>Ancyra</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C156</Tag>
+		<English>Dioscurias</English>
+		<French>Dioscurias</French>
+		<German>Dioskurias</German>
+		<Italian>Dioscuriade</Italian>
+		<Spanish>Dioscurias</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C157</Tag>
+		<English>Kabura</English>
+		<French>Kabura</French>
+		<German>Kabura</German>
+		<Italian>Kabura</Italian>
+		<Spanish>Kabura</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C158</Tag>
+		<English>Gorsium</English>
+		<French>Gorsium</French>
+		<German>Gorsium</German>
+		<Italian>Gorsium</Italian>
+		<Spanish>Gorsium</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C159</Tag>
+		<English>Maracanda</English>
+		<French>Maracanda</French>
+		<German>Marakanda</German>
+		<Italian>Maracanda</Italian>
+		<Spanish>Maracanda</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C160</Tag>
+		<English>Augustodunum</English>
+		<French>Augustodunum</French>
+		<German>Augustodunum</German>
+		<Italian>Augustodunum</Italian>
+		<Spanish>Augustodunum</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C161</Tag>
+		<English>Oescus</English>
+		<French>Oescus</French>
+		<German>Oescus</German>
+		<Italian>Oescus</Italian>
+		<Spanish>Oescus</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C162</Tag>
+		<English>Bononia</English>
+		<French>Bononia</French>
+		<German>Bononia</German>
+		<Italian>Bononia</Italian>
+		<Spanish>Bononia</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C163</Tag>
+		<English>Anderitum</English>
+		<French>Anderitum</French>
+		<German>Anderitum</German>
+		<Italian>Anderitum</Italian>
+		<Spanish>Anderitum</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C164</Tag>
+		<English>Iguvium</English>
+		<French>Iguvium</French>
+		<German>Iguvium</German>
+		<Italian>Iguvium</Italian>
+		<Spanish>Iguvium</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_C165</Tag>
+		<English>Calisia</English>
+		<French>Calisia</French>
+		<German>Calisia</German>
+		<Italian>Calisia</Italian>
+		<Spanish>Calisia</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_C15</Tag>
@@ -4187,7 +4571,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GERMANIA_16</Tag>
 		<English>Tribe of Usipeters</English>
-		<French>Tribu des Angles</French>
+		<French>Tribu des Usip&#232;tes</French>
 		<German>Stamm der Usipeter</German>
 		<Italian>Trib&#249; degli Usipeti</Italian>
 		<Spanish>Tribu de los Us&#237;petes</Spanish>
@@ -4386,11 +4770,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GERMANIA_41</Tag>
-		<English>Tribe of Jazygen</English>
-		<French>Tribu des Jazygen</French>
+		<English>Tribe of Iazyges</English>
+		<French>Tribu des Iazyges</French>
 		<German>Stamm der Jazygen</German>
-		<Italian>Trib&#249; dei Jazygi</Italian>
-		<Spanish>Tribu de los Jazygos</Spanish>
+		<Italian>Trib&#249; degli Iazigi</Italian>
+		<Spanish>Tribu de los Y&#225;cigos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_NAME_GERMANIA_42</Tag>
@@ -9274,11 +9658,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CITY136</Tag>
-		<English>Pictons</English>
-		<French>Pictones</French>
-		<German>Piktonen</German>
-		<Italian>Pictoni</Italian>
-		<Spanish>Pictono</Spanish>
+		<English>Picts</English>
+		<French>Pictes</French>
+		<German>Pikten</German>
+		<Italian>Pitti</Italian>
+		<Spanish>Pictos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LIMES_CITY137</Tag>

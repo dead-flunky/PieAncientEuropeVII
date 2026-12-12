@@ -1438,9 +1438,15 @@ void CyUnit::setImmobileTimer(int iNewValue)
 	}
 }
 
-bool CyUnit::isMadeAttack()	 
+bool CyUnit::isMadeAttack()
 {
 	return m_pUnit ? m_pUnit->isMadeAttack() : false;
+}
+
+// 7.23 Verteidiger dieses Angreifers ist geflohen, nur waehrend onCombatResult gueltig
+bool CyUnit::isDefenderFled()
+{
+	return m_pUnit ? m_pUnit->isDefenderFled() : false;
 }
 
 void CyUnit::setMadeAttack(bool bNewValue)

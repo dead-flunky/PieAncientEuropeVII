@@ -258,27 +258,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_BUY_WATER_OIL</Tag>
-		<English>Equip unit with an [COLOR_HIGHLIGHT_TEXT]Oil[COLOR_REVERT] (promotion) for %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+10% healing for all units on the same plot[NEWLINE][ICON_BULLET]+1 Movement</English>
-		<French>Equiper l'unit&#233; avec de l'[COLOR_HIGHLIGHT_TEXT]Huile[COLOR_REVERT] (promotion) pour %d1 [ICON_GOLD].[NEWLINE][ICON_BULLET]Soigne les unit&#233;s dans la m&#234;me case de +10% d&#233;g&#226;ts/tour[NEWLINE][ICON_BULLET]Mouvement +1</French>
-		<German>Einheit f&#252;r %d1[ICON_GOLD] mit einem [COLOR_HIGHLIGHT_TEXT]Wellen-&#214;l[COLOR_REVERT] (Bef&#246;rderung) ausstatten.[NEWLINE][ICON_BULLET]+10% Heilung f&#252;r alle Einheiten auf demselben Feld[NEWLINE][ICON_BULLET]+1 Bewegung</German>
-		<Italian>Equipaggia l'unit&#224; per %d1[ICON_GOLD] con un [COLOR_HIGHLIGHT_TEXT]Olio d'onda[COLOR_REVERT](promozione)[NEWLINE][ICON_BULLET]+10% di cura per tutte le unit&#224; nello stesso spazio[NEWLINE][ICON_BULLET]+1 movimento</Italian>
-		<Spanish>Equipar unidad con un [COLOR_HIGHLIGHT_TEXT]Aceite[COLOR_REVERT] (ascenso) por %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+10% de curaci&#243;n para todas las unidades en la misma casilla[NEWLINE][ICON_BULLET]+1 de movimiento</Spanish>
+		<English>Equip unit with an [COLOR_HIGHLIGHT_TEXT]Oil[COLOR_REVERT] (promotion) for %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+2% healing for all units on the same plot[NEWLINE][ICON_BULLET]+1 Movement</English>
+		<French>Equiper l'unit&#233; avec de l'[COLOR_HIGHLIGHT_TEXT]Huile[COLOR_REVERT] (promotion) pour %d1 [ICON_GOLD].[NEWLINE][ICON_BULLET]Soigne les unit&#233;s dans la m&#234;me case de +2% d&#233;g&#226;ts/tour[NEWLINE][ICON_BULLET]Mouvement +1</French>
+		<German>Einheit f&#252;r %d1[ICON_GOLD] mit einem [COLOR_HIGHLIGHT_TEXT]Wellen-&#214;l[COLOR_REVERT] (Bef&#246;rderung) ausstatten.[NEWLINE][ICON_BULLET]+2% Heilung f&#252;r alle Einheiten auf demselben Feld[NEWLINE][ICON_BULLET]+1 Bewegung</German>
+		<Italian>Equipaggia l'unit&#224; per %d1[ICON_GOLD] con un [COLOR_HIGHLIGHT_TEXT]Olio d'onda[COLOR_REVERT](promozione)[NEWLINE][ICON_BULLET]+2% di cura per tutte le unit&#224; nello stesso spazio[NEWLINE][ICON_BULLET]+1 movimento</Italian>
+		<Spanish>Equipar unidad con un [COLOR_HIGHLIGHT_TEXT]Aceite[COLOR_REVERT] (ascenso) por %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+2% de curaci&#243;n para todas las unidades en la misma casilla[NEWLINE][ICON_BULLET]+1 de movimiento</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_BUY_WATER_OIL_2</Tag>
-		<English>For the purchase of an [COLOR_HIGHLIGHT_TEXT]Oil[COLOR_REVERT] (promotion) you need %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+10% healing for all units on the same plot[NEWLINE][ICON_BULLET]+1 Movement</English>
-		<French>Vous avez besoin de %d1 [ICON_GOLD] pour acheter de l'[COLOR_HIGHLIGHT_TEXT]Huile[COLOR_REVERT] (promotion).[NEWLINE][ICON_BULLET]Soigne les unit&#233;s dans la m&#234;me case de +10% d&#233;g&#226;ts/tour[NEWLINE][ICON_BULLET]Mouvement +1</French>
-		<German>F&#252;r den Kauf eines [COLOR_HIGHLIGHT_TEXT]Wellen-&#214;ls[COLOR_REVERT] (Bef&#246;rderung) sind %d1[ICON_GOLD] notwendig.[NEWLINE][ICON_BULLET]+10% Heilung f&#252;r alle Einheiten auf demselben Feld[NEWLINE][ICON_BULLET]+1 Bewegung</German>
-		<Italian>Per acquistare un [COLOR_HIGHLIGHT_TEXT]Olio d'onda[COLOR_REVERT] (promozione) hai bisogno di %d1[ICON_GOLD][NEWLINE][ICON_BULLET]+ 10% di cura per tutte le unit&#224; nello stesso spazio[NEWLINE][ICON_BULLET]+1 movimento</Italian>
-		<Spanish>Para la adquisici&#243;n de [COLOR_HIGHLIGHT_TEXT]Aceite[COLOR_REVERT] (ascenso) necesitas %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+10% de curaci&#243;n para todas las unidades en la misma casilla[NEWLINE][ICON_BULLET]+1 de movimiento</Spanish>
+		<English>For the purchase of an [COLOR_HIGHLIGHT_TEXT]Oil[COLOR_REVERT] (promotion) you need %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+2% healing for all units on the same plot[NEWLINE][ICON_BULLET]+1 Movement</English>
+		<French>Vous avez besoin de %d1 [ICON_GOLD] pour acheter de l'[COLOR_HIGHLIGHT_TEXT]Huile[COLOR_REVERT] (promotion).[NEWLINE][ICON_BULLET]Soigne les unit&#233;s dans la m&#234;me case de +2% d&#233;g&#226;ts/tour[NEWLINE][ICON_BULLET]Mouvement +1</French>
+		<German>F&#252;r den Kauf eines [COLOR_HIGHLIGHT_TEXT]Wellen-&#214;ls[COLOR_REVERT] (Bef&#246;rderung) sind %d1[ICON_GOLD] notwendig.[NEWLINE][ICON_BULLET]+2% Heilung f&#252;r alle Einheiten auf demselben Feld[NEWLINE][ICON_BULLET]+1 Bewegung</German>
+		<Italian>Per acquistare un [COLOR_HIGHLIGHT_TEXT]Olio d'onda[COLOR_REVERT] (promozione) hai bisogno di %d1[ICON_GOLD][NEWLINE][ICON_BULLET]+2% di cura per tutte le unit&#224; nello stesso spazio[NEWLINE][ICON_BULLET]+1 movimento</Italian>
+		<Spanish>Para la adquisici&#243;n de [COLOR_HIGHLIGHT_TEXT]Aceite[COLOR_REVERT] (ascenso) necesitas %d1[ICON_GOLD].[NEWLINE][ICON_BULLET]+2% de curaci&#243;n para todas las unidades en la misma casilla[NEWLINE][ICON_BULLET]+1 de movimiento</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_BUY_WATER_OIL_3</Tag>
-		<English>For the purchase of an [COLOR_HIGHLIGHT_TEXT]Oil[COLOR_REVERT] (promotion) you need [ICON_GOLD], [COLOR_HIGHLIGHT_TEXT]Olives[COLOR_REVERT] and the ranking of [COLOR_HIGHLIGHT_TEXT]Battlewise[COLOR_REVERT] (promotion).[NEWLINE][ICON_BULLET]+10% healing for all units on the same plot[NEWLINE][ICON_BULLET]+1 Movement</English>
-		<French>Pour l'achat d'[COLOR_HIGHLIGHT_TEXT]Huile[COLOR_REVERT] (promotion), vous avez besoin de [ICON_GOLD] et d'[COLOR_HIGHLIGHT_TEXT]Olives[COLOR_REVERT] et la promotion [COLOR_HIGHLIGHT_TEXT]Exp&#233;riment&#233;[COLOR_REVERT].[NEWLINE][ICON_BULLET]Soigne les unit&#233;s dans la m&#234;me case de +10% d&#233;g&#226;ts/tour[NEWLINE][ICON_BULLET]Mouvement +1</French>
-		<German>F&#252;r den Kauf eines [COLOR_HIGHLIGHT_TEXT]Wellen-&#214;ls[COLOR_REVERT] (Bef&#246;rderung) sind [ICON_GOLD], [COLOR_HIGHLIGHT_TEXT]Oliven[COLOR_REVERT] und der Status [COLOR_HIGHLIGHT_TEXT]Kampferfahren[COLOR_REVERT] (Bef&#246;rderung) notwendig.[NEWLINE][ICON_BULLET]+10% Heilung f&#252;r alle Einheiten auf demselben Feld[NEWLINE][ICON_BULLET]+1 Bewegung</German>
-		<Italian>Per acquistare un [COLOR_HIGHLIGHT_TEXT]Olio[COLOR_REVERT] (promozione) hai bisogno di [ICON_GOLD], [COLOR_HIGHLIGHT_TEXT]Olive[COLOR_REVERT] e la classifica di [COLOR_HIGHLIGHT_TEXT]Battlewise[COLOR_REVERT] (promozione).[NEWLINE][ICON_BULLET]+10% di cure per tutte le unit&#224; sullo stesso appezzamento[NEWLINE][ICON_BULLET]+1 Movimento</Italian>
-		<Spanish>Para la adquisici&#243;n del [COLOR_HIGHLIGHT_TEXT]aceite[COLOR_REVERT] (ascenso) necesitas [ICON_GOLD] y [COLOR_HIGHLIGHT_TEXT]aceite de oliva[COLOR_REVERT] y el rango de [COLOR_HIGHLIGHT_TEXT]experimentada[COLOR_REVERT] (ascenso).[NEWLINE][ICON_BULLET]+10% de curaci&#243;n para todas las unidades en la misma casilla[NEWLINE][ICON_BULLET]+1 de movimiento</Spanish>
+		<English>For the purchase of an [COLOR_HIGHLIGHT_TEXT]Oil[COLOR_REVERT] (promotion) you need [ICON_GOLD], [COLOR_HIGHLIGHT_TEXT]Olives[COLOR_REVERT] and the ranking of [COLOR_HIGHLIGHT_TEXT]Battlewise[COLOR_REVERT] (promotion).[NEWLINE][ICON_BULLET]+2% healing for all units on the same plot[NEWLINE][ICON_BULLET]+1 Movement</English>
+		<French>Pour l'achat d'[COLOR_HIGHLIGHT_TEXT]Huile[COLOR_REVERT] (promotion), vous avez besoin de [ICON_GOLD] et d'[COLOR_HIGHLIGHT_TEXT]Olives[COLOR_REVERT] et la promotion [COLOR_HIGHLIGHT_TEXT]Exp&#233;riment&#233;[COLOR_REVERT].[NEWLINE][ICON_BULLET]Soigne les unit&#233;s dans la m&#234;me case de +2% d&#233;g&#226;ts/tour[NEWLINE][ICON_BULLET]Mouvement +1</French>
+		<German>F&#252;r den Kauf eines [COLOR_HIGHLIGHT_TEXT]Wellen-&#214;ls[COLOR_REVERT] (Bef&#246;rderung) sind [ICON_GOLD], [COLOR_HIGHLIGHT_TEXT]Oliven[COLOR_REVERT] und der Status [COLOR_HIGHLIGHT_TEXT]Kampferfahren[COLOR_REVERT] (Bef&#246;rderung) notwendig.[NEWLINE][ICON_BULLET]+2% Heilung f&#252;r alle Einheiten auf demselben Feld[NEWLINE][ICON_BULLET]+1 Bewegung</German>
+		<Italian>Per acquistare un [COLOR_HIGHLIGHT_TEXT]Olio[COLOR_REVERT] (promozione) hai bisogno di [ICON_GOLD], [COLOR_HIGHLIGHT_TEXT]Olive[COLOR_REVERT] e la classifica di [COLOR_HIGHLIGHT_TEXT]Battlewise[COLOR_REVERT] (promozione).[NEWLINE][ICON_BULLET]+2% di cure per tutte le unit&#224; sullo stesso appezzamento[NEWLINE][ICON_BULLET]+1 Movimento</Italian>
+		<Spanish>Para la adquisici&#243;n del [COLOR_HIGHLIGHT_TEXT]aceite[COLOR_REVERT] (ascenso) necesitas [ICON_GOLD] y [COLOR_HIGHLIGHT_TEXT]aceite de oliva[COLOR_REVERT] y el rango de [COLOR_HIGHLIGHT_TEXT]experimentada[COLOR_REVERT] (ascenso).[NEWLINE][ICON_BULLET]+2% de curaci&#243;n para todas las unidades en la misma casilla[NEWLINE][ICON_BULLET]+1 de movimiento</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_DISBAND_CITY</Tag>
@@ -986,6 +986,22 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<German>[ICON_BULLET]Gr&#252;ndet den [LINK=literal]%s1_corporation[\LINK]</German>
 		<Italian>[ICON_BULLET]Fonda la [LINK=literal]%s1_corporation[\LINK]</Italian>
 		<Spanish>[ICON_BULLET]Incorpora [LINK=literal]%s1_corporation[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_EURASIA_XL_52_CIVS</Tag>
+		<English>Gamespeed Eurasia XL 52 Civs</English>
+		<French>Vitesse de jeu Eurasia XL 52 Civs</French>
+		<German>Gamespeed Eurasia XL 52 Civs</German>
+		<Italian>Gamespeed Eurasia XL 52 Civs</Italian>
+		<Spanish>Gamespeed Eurasia XL 52 Civs</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_PELOPONNESIAN</Tag>
+		<English>Gamespeed Peloponnesian War</English>
+		<French>Vitesse de jeu Guerre du P&#233;loponn&#232;se</French>
+		<German>Gamespeed Peloponnesischer Krieg</German>
+		<Italian>Velocit&#224; di gioco Guerra del Peloponneso</Italian>
+		<Spanish>Velocidad del juego Guerra del Peloponeso</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GET_XP_BY_SLAVE_LOSE</Tag>
@@ -2677,11 +2693,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INFO_CIVIL_WAR_5</Tag>
-		<English>[ICON_STRENGTH] A civil war has broken out in %s1_city! The civil war ends when you have at least as many units as there are citizens (pop) in the city.</English>
-		<French>[ICON_STRENGTH] Une guerre civile a &#233;clat&#233; dans %s1_city ! Elle se terminera lorsque vous aurez au moins autant d'unit&#233;s qu'il y a de population dans la ville.</French>
-		<German>[ICON_STRENGTH] Ein B&#252;rgerkrieg ist in %s1_city ausgebrochen! Der B&#252;rgerkrieg wird beendet, wenn du mindestens genauso viele Einheiten wie B&#252;rger (Pop) in der Stadt stehen hast.</German>
-		<Italian>[ICON_STRENGTH] Una guerra civile &#232; scoppiata in %s1_city! La guerra civile finisce quando hai almeno tante unit&#224; quanti sono i cittadini (pop) in citt&#224;.</Italian>
-		<Spanish>[ICON_STRENGTH] &#161;Ha estallado una guerra civil en %s1_city! La guerra civil termina cuando tienes al menos tantas unidades como ciudadanos (pop) en la ciudad.</Spanish>
+		<English>[ICON_STRENGTH] A civil war has broken out in %s1_city!</English>
+		<French>[ICON_STRENGTH] Une guerre civile a &#233;clat&#233; dans %s1_city !</French>
+		<German>[ICON_STRENGTH] Ein B&#252;rgerkrieg ist in %s1_city ausgebrochen!</German>
+		<Italian>[ICON_STRENGTH] Una guerra civile &#232; scoppiata in %s1_city!</Italian>
+		<Spanish>[ICON_STRENGTH] &#161;Ha estallado una guerra civil en %s1_city!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INFO_CIVIL_WAR_6</Tag>
@@ -2948,28 +2964,12 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<Spanish>%F1 Sin riesgo de revuelta.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MAIN_REBELLION_1</Tag>
+		<Tag>TXT_KEY_MAIN_REBELLION</Tag>
 		<English>%F1 Danger of rebellion: %s2%%</English>
 		<French>%F1 Risques de r&#233;b&#233;llion: %s2%%</French>
 		<German>%F1 Rebellionsgefahr: %s2%%</German>
 		<Italian>%F1 Pericolo di ribellione: %s2%%</Italian>
 		<Spanish>%F1 Peligro de rebeli&#243;n: %s2%%</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MAIN_REBELLION_2</Tag>
-		<English>Stability against the enemy: %D1%% (%s2)</English>
-		<French>Loyaut&#233; : %D1%% (%s2)</French>
-		<German>Stabilit&#228;t vor dem Feind: %D1%% (%s2)</German>
-		<Italian>Stabilit&#224; contro i nemici: %D1%% (%s2)</Italian>
-		<Spanish>Estabilidad contra el enemigo: %D1%% (%s2)</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MAIN_REBELLION_3</Tag>
-		<English>%F1 Stability against the enemy: 100%</English>
-		<French>%F1 Loyaut&#233; : 100%</French>
-		<German>%F1 Stabilit&#228;t vor dem Feind: 100%</German>
-		<Italian>%F1 Stabilita contro i nemici: 100%</Italian>
-		<Spanish>%F1 Estabilidad contra el enemigo: 100%</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAIN_REVOLT_ALTE_HEIMAT</Tag>
@@ -4373,11 +4373,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_HERO_MOVE_INTO_CITY_POPUP</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Heroes[COLOR_REVERT] (through combat) and generals with the Art of [COLOR_HIGHLIGHT_TEXT]Rhetoric[COLOR_REVERT] (through promotion) can reduce city riots and civil wars to just one turn.[NEWLINE]If you move normal units into such cities, the timer per unit decreases by one (at least 2 turns of riot remain).</English>
-		<French>Des unit&#233;s avec la promotion [COLOR_HIGHLIGHT_TEXT]H&#233;ros[COLOR_REVERT] et des G&#233;n&#233;raux avec [COLOR_HIGHLIGHT_TEXT]Rh&#233;torique[COLOR_REVERT] peuvent r&#233;duire les &#233;meutes urbaines et les guerres civiles &#224; un seul tour.[NEWLINE]Si vous d&#233;placez des unit&#233;s normales dans de telles villes, la dur&#233;e des &#233;meutes diminue de 1 tour par unit&#233; (minimum incompressible de 2 tours).</French>
-		<German>[COLOR_HIGHLIGHT_TEXT]Helden[COLOR_REVERT] (durch Kampf) und Gener&#228;le mit der Kunst der [COLOR_HIGHLIGHT_TEXT]Rhetorik[COLOR_REVERT] (durch Bef&#246;rderung) k&#246;nnen Unruhen und B&#252;rgerkriege von St&#228;dten auf nur eine Runde reduzieren.[NEWLINE]Bewegt man normale Einheiten in solche St&#228;dte, sinkt der Timer pro Einheit um eins (min 2 Runden Unruhe verbleiben).</German>
-		<Italian>[COLOR_HIGHLIGHT_TEXT]Gli eroi[COLOR_REVERT] (attraverso il combattimento) e generali con l'Arte di [COLOR_HIGHLIGHT_TEXT]Retorica[COLOR_REVERT] (attraverso la promozione) possono ridurre le rivolte cittadine e le guerre civili a un solo turno.[NEWLINE]Se sposti unit&#224; normali in tali citt&#224;, il timer per unit&#224; diminuisce di uno (rimangono almeno 2 turni di rivolta).</Italian>
-		<Spanish>Los [COLOR_HIGHLIGHT_TEXT]H&#233;roes[COLOR_REVERT] (a trav&#233;s del combate) y generales con el Arte de la [COLOR_HIGHLIGHT_TEXT]Ret&#243;rica[COLOR_REVERT] (a trav&#233;s de la promoci&#243;n) pueden reducir los disturbios de la ciudad y las guerras civiles a un solo turno.[NEWLINE]Si mueves unidades normales a tales ciudades, el tiempo por unidad se reduce en uno (quedan al menos 2 turnos de disturbios).</Spanish>
+		<English>[COLOR_HIGHLIGHT_TEXT]Heroes[COLOR_REVERT] (through combat), generals with the Art of [COLOR_HIGHLIGHT_TEXT]Rhetoric[COLOR_REVERT] (through promotion) and [COLOR_HIGHLIGHT_TEXT]Comes[COLOR_REVERT] reduce city riots to just one turn and end civil wars when they move into the city.[NEWLINE]Generals end riots and civil wars at the start of the next turn if they stay in the city.[NEWLINE]If you move normal units into such cities, the timer per unit decreases by one (at least 2 turns of riot remain).</English>
+		<French>Les unit&#233;s avec la promotion [COLOR_HIGHLIGHT_TEXT]H&#233;ros[COLOR_REVERT], les G&#233;n&#233;raux avec [COLOR_HIGHLIGHT_TEXT]Rh&#233;torique[COLOR_REVERT] et les [COLOR_HIGHLIGHT_TEXT]Comes[COLOR_REVERT] r&#233;duisent les &#233;meutes urbaines &#224; un seul tour et mettent fin aux guerres civiles en entrant dans la ville.[NEWLINE]Les G&#233;n&#233;raux mettent fin aux &#233;meutes et aux guerres civiles au d&#233;but du tour suivant s'ils restent dans la ville.[NEWLINE]Si vous d&#233;placez des unit&#233;s normales dans de telles villes, la dur&#233;e des &#233;meutes diminue de 1 tour par unit&#233; (minimum incompressible de 2 tours).</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Helden[COLOR_REVERT] (durch Kampf), Gener&#228;le mit der Kunst der [COLOR_HIGHLIGHT_TEXT]Rhetorik[COLOR_REVERT] (durch Bef&#246;rderung) und [COLOR_HIGHLIGHT_TEXT]Comes[COLOR_REVERT] reduzieren beim Einzug Unruhen von St&#228;dten auf nur eine Runde und beenden B&#252;rgerkriege.[NEWLINE]Gener&#228;le beenden Unruhen und B&#252;rgerkriege zu Beginn der n&#228;chsten Runde, solange sie in der Stadt bleiben.[NEWLINE]Bewegt man normale Einheiten in solche St&#228;dte, sinkt der Timer pro Einheit um eins (min 2 Runden Unruhe verbleiben).</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Gli eroi[COLOR_REVERT] (attraverso il combattimento), i generali con l'Arte di [COLOR_HIGHLIGHT_TEXT]Retorica[COLOR_REVERT] (attraverso la promozione) e i [COLOR_HIGHLIGHT_TEXT]Comes[COLOR_REVERT] riducono le rivolte cittadine a un solo turno e pongono fine alle guerre civili quando entrano in citt&#224;.[NEWLINE]I generali pongono fine a rivolte e guerre civili all'inizio del turno successivo se restano in citt&#224;.[NEWLINE]Se sposti unit&#224; normali in tali citt&#224;, il timer per unit&#224; diminuisce di uno (rimangono almeno 2 turni di rivolta).</Italian>
+		<Spanish>Los [COLOR_HIGHLIGHT_TEXT]H&#233;roes[COLOR_REVERT] (a trav&#233;s del combate), los generales con el Arte de la [COLOR_HIGHLIGHT_TEXT]Ret&#243;rica[COLOR_REVERT] (a trav&#233;s de la promoci&#243;n) y los [COLOR_HIGHLIGHT_TEXT]Comes[COLOR_REVERT] reducen los disturbios de la ciudad a un solo turno y terminan las guerras civiles al entrar en la ciudad.[NEWLINE]Los generales terminan los disturbios y las guerras civiles al comienzo del turno siguiente si permanecen en la ciudad.[NEWLINE]Si mueves unidades normales a tales ciudades, el tiempo por unidad se reduce en uno (quedan al menos 2 turnos de disturbios).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_HUNNEN_1</Tag>
@@ -5029,11 +5029,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_SLAVES_HAUS_12</Tag>
-		<English>After the corpse of a wealthy citizen of %s1 was found in a gutter, it was the very first step to publicly execute his former household slaves.</English>
-		<French>Des domestiques ont &#233;t&#233; ex&#233;cut&#233;s &#224; %s1 suite &#224; la d&#233;couverte du corps sans vie de leur ma&#238;tre.</French>
-		<German>Nachdem die Leiche eines wohlhabenden B&#252;rgers von %s1 in einer Gosse gefunden wurde, lie&#223; man als erstes seine ehemaligen Haussklaven &#246;ffentlich hinrichten.</German>
-		<Italian>Dopo che il corpo di un ricco cittadino di %s1 &#232; stato trovato in una grondaia, la prima cosa che &#232; stata fatta &#232; stata giustiziare pubblicamente i suoi ex schiavi domestici.</Italian>
-		<Spanish>Despu&#233;s de que el cuerpo de un ciudadano rico de %s1fue encontrado en una cuneta, fue el primer paso para ejecutar p&#250;blicamente a sus antiguos esclavos dom&#233;sticos.</Spanish>
+		<English>After the corpse of a wealthy citizen of %s1 was found in a gutter, it was the very first step to publicly execute his household slaves.</English>
+		<French>Apr&#232;s la d&#233;couverte du cadavre d'un riche citoyen de %s1 dans un caniveau, la toute premi&#232;re mesure fut de faire ex&#233;cuter publiquement ses esclaves domestiques.</French>
+		<German>Nachdem die Leiche eines wohlhabenden B&#252;rgers von %s1 in einer Gosse gefunden wurde, lie&#223; man als erstes seine Haussklaven &#246;ffentlich hinrichten.</German>
+		<Italian>Dopo il ritrovamento del cadavere di un ricco cittadino di %s1 in un fosso, il primo provvedimento fu l'esecuzione pubblica dei suoi schiavi domestici.</Italian>
+		<Spanish>Tras el hallazgo del cad&#225;ver de un ciudadano adinerado de %s1 en una cuneta, el primer paso fue ejecutar p&#250;blicamente a los esclavos de su casa.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_SLAVES_HAUS_13</Tag>
@@ -5422,7 +5422,7 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_TECH_UNIT_1</Tag>
 		<English>[ICON_BULLET]A free cultist of this cult.</English>
-		<French>[ICON_BULLET]Une unit&#233; gratuite de ce culte.</French>
+		<French>[ICON_BULLET]Une unit&#233; gratuite de ce culte</French>
 		<German>[ICON_BULLET]Ein freier Anh&#228;nger dieses Kults.</German>
 		<Italian>[ICON_BULLET]Un cultista gratuito di questo culto.</Italian>
 		<Spanish>[ICON_BULLET]Un seguidor gratis de este culto.</Spanish>
@@ -5498,14 +5498,6 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<German>[ICON_TRADE] Ihr konntet einen Spezialauftrag abschlie&#223;en!</German>
 		<Italian>[ICON_TRADE] Potresti completare un ordine speciale!</Italian>
 		<Spanish>[ICON_TRADE] &#161;Se podr&#237;a completar una orden especial!</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_CITY_BAR_TRADE_SPECIAL</Tag>
-		<English>[ICON_BULLET]Special order: the city requires %s1_bonus (%d2_turns [NUM2:turn:turns] left).</English>
-		<French>[ICON_BULLET]Commande sp&#233;ciale : la ville d&#233;sire %s1_bonus (encore %d2_turns [NUM2:tour:tours]).</French>
-		<German>[ICON_BULLET]Spezialauftrag: Die Stadt verlangt nach %s1_bonus (%d2_turns [NUM2:Runde verbleibt:Runden verbleiben]).</German>
-		<Italian>[ICON_BULLET]Ordine speciale: la citt&#224; richiede %s1_bonus (ancora %d2_turns [NUM2:turno:turni]).</Italian>
-		<Spanish>[ICON_BULLET]Orden especial: la ciudad requiere %s1_bonus (quedan %d2_turns [NUM2:turno:turnos]).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_TRADE_SPECIAL_5</Tag>

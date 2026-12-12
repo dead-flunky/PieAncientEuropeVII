@@ -5,7 +5,7 @@
 from CvPythonExtensions import (CyGlobalContext, CyInterface,
 																CyTranslator, DomainTypes, CyMap,
 																ColorTypes, CyPopupInfo,
-																ButtonPopupTypes, plotXY)
+																ButtonPopupTypes, plotXY, InterfaceDirtyBits)
 # import CvEventInterface
 import CvUtil
 
@@ -345,6 +345,8 @@ def doCultivateBonus(pPlot, pUnit, eBonus, replace=False):
 						CvUtil.removeScriptData(pUnit, "x")
 						CvUtil.removeScriptData(pUnit, "y")
 						CvUtil.removeScriptData(pUnit, "originCiv")
+						# PAE 7.23 Kreise neu zeichnen
+						CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
 
 						if pPlayer.isHuman():
 								if pPlot.isCity():
@@ -608,6 +610,8 @@ def doCultivation_AI(pUnit):
 						CvUtil.removeScriptData(pUnit, "x")
 						CvUtil.removeScriptData(pUnit, "y")
 						CvUtil.removeScriptData(pUnit, "originCiv")
+						# PAE 7.23 Kreise neu zeichnen
+						CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
 
 						iPrice = PAE_Trade.getBonusValue(eBonusOnBoard)
 						pPlayer.changeGold(iPrice)
@@ -640,6 +644,8 @@ def doCollectBonus4Cultivation(pUnit):
 		CvUtil.addScriptData(pUnit, "y", pPlot.getY())
 		# Dertuek: Remove potential infos from the previous cargo
 		CvUtil.removeScriptData(pUnit, "originCiv")
+		# PAE 7.23 Kreise neu zeichnen
+		CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
 
 		iPrice = 0
 		# Bonusgut vom Plot entfernen, ausgenommen Handelsposten, um die Waren nicht "stehlen" zu können
@@ -774,6 +780,8 @@ def doBuyBonus4Cultivation(pUnit, eBonus):
 		CvUtil.addScriptData(pUnit, "x", pUnit.getX())
 		CvUtil.addScriptData(pUnit, "y", pUnit.getY())
 		CvUtil.addScriptData(pUnit, "originCiv", pUnit.plot().getOwner())
+		# PAE 7.23 Kreise neu zeichnen
+		CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
 
 		if pBuyer.isHuman():
 				CyInterface().addMessage(iBuyer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_COLLECT_GOODS", (gc.getBonusInfo(eBonus).getDescription(), -iPrice)), "AS2D_COINS", 2, None, ColorTypes(13), pUnit.getX(), pUnit.getY(), False, False)

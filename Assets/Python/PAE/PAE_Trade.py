@@ -129,6 +129,8 @@ def doBuyBonus(pUnit, eBonus, iCityOwner):
 
 				# Dertuek : Refresh the unit info panel
 				CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
+				# PAE 7.23 Kreise neu zeichnen
+				CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
 
 				return
 
@@ -197,6 +199,8 @@ def doSellBonus(pUnit, pCity):
 
 				# Dertuek : Refresh the unit info panel
 				CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
+				# PAE 7.23 Kreise neu zeichnen
+				CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
 
 				pUnit.finishMoves()
 				#PAE_Unit.doGoToNextUnit(pUnit)
@@ -1385,6 +1389,7 @@ def getPossibleTradeCitiesForCiv(pUnit, iCityOwner, iStep):
 
 										elif bWater and loopCity.isCoastal(4):
 												# PAE VII
+												bSameArea = False
 												iTmpX = loopCity.getX()
 												iTmpY = loopCity.getY()
 												for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
@@ -1392,8 +1397,11 @@ def getPossibleTradeCitiesForCiv(pUnit, iCityOwner, iStep):
 														if loopPlot and not loopPlot.isNone():
 																if loopPlot.isWater():
 																		if loopPlot.getArea() == iWaterArea:
-																				lCityList.append(loopCity)
+																				bSameArea = True
 																				break
+												# PAE 7.23: Staedte trennen Wasser-Areas, Schiffe fahren aber durch, deshalb sonst Pfad pruefen
+												if bSameArea or pUnit.atPlot(loopCity.plot()) or pUnit.generatePath(loopCity.plot(), 0, False, None):
+														lCityList.append(loopCity)
 
 				(loopCity, pIter) = pPlayer2.nextCity(pIter, False)
 		return lCityList
@@ -2387,6 +2395,8 @@ def doMerchantRobbery(pUnit, pPlot, pOldPlot):
 								CvUtil.removeScriptData(pUnit, "x")
 								CvUtil.removeScriptData(pUnit, "y")
 								CvUtil.removeScriptData(pUnit, "originCiv")
+								# PAE 7.23 Kreise neu zeichnen
+								CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
 
 						# mit Begleitschutz
 						else:

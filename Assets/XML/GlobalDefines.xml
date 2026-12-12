@@ -1120,13 +1120,14 @@
 		<fDefineFloatVal>1.05</fDefineFloatVal>
 	</Define>
 	<!-- this is the way to tweak city size when METHOD_LINMAP is chosen in the above define -->
+	<!-- PAE 7.23 kleinere Staedte: vorher 8 und 240, Pop 9 sieht jetzt aus wie vorher Pop 4 -->
 	<Define>
 		<DefineName>GAME_CITY_SIZE_LINMAP_AT_0</DefineName>
-		<fDefineFloatVal>8</fDefineFloatVal>
+		<fDefineFloatVal>2</fDefineFloatVal>
 	</Define>
 	<Define>
 		<DefineName>GAME_CITY_SIZE_LINMAP_AT_50</DefineName>
-		<fDefineFloatVal>240</fDefineFloatVal>
+		<fDefineFloatVal>135</fDefineFloatVal>
 	</Define>
 	<!-- Unit health bar positioning, formerly controlled by UNIT_INFO_Z_OFFSET, is now controlled by the UNIT_HEALTH_BILLBOARD_* faders in CIV4DetailManager.xml -->
 	<Define>

@@ -5283,16 +5283,11 @@
 			<UnitClassDefenders/>
 			<UnitCombatDefenders/>
 			<FlankingStrikes/>
-			<UnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-			</UnitAIs>
+			<UnitAIs/><!-- 7.23: kein UNITAI_RESERVE, sonst baut die KI Heiler als bewegliche Verteidiger; Heiler gehen mit dem Angriffsstapel (DLL) -->
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
+					<bUnitAI>1</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach; 7.23 auf 1, mit 0 war es nicht verboten -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
@@ -5399,10 +5394,6 @@
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MEDIC1</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_MEDIC2</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -5477,16 +5468,11 @@
 			<UnitClassDefenders/>
 			<UnitCombatDefenders/>
 			<FlankingStrikes/>
-			<UnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-			</UnitAIs>
+			<UnitAIs/><!-- 7.23: kein UNITAI_RESERVE, sonst baut die KI Heiler als bewegliche Verteidiger; Heiler gehen mit dem Angriffsstapel (DLL) -->
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
+					<bUnitAI>1</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach; 7.23 auf 1, mit 0 war es nicht verboten -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
@@ -5595,10 +5581,6 @@
 					<PromotionType>PROMOTION_MEDIC1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_MEDIC2</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -5671,16 +5653,11 @@
 			<UnitClassDefenders/>
 			<UnitCombatDefenders/>
 			<FlankingStrikes/>
-			<UnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-			</UnitAIs>
+			<UnitAIs/><!-- 7.23: kein UNITAI_RESERVE, sonst baut die KI Heiler als bewegliche Verteidiger; Heiler gehen mit dem Angriffsstapel (DLL) -->
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
+					<bUnitAI>1</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach; 7.23 auf 1, mit 0 war es nicht verboten -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
@@ -5794,10 +5771,6 @@
 					<PromotionType>PROMOTION_MEDIC1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_MEDIC2</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -5857,16 +5830,11 @@
 			<UnitClassDefenders/>
 			<UnitCombatDefenders/>
 			<FlankingStrikes/>
-			<UnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-			</UnitAIs>
+			<UnitAIs/><!-- 7.23: kein UNITAI_RESERVE, sonst baut die KI Heiler als bewegliche Verteidiger; Heiler gehen mit dem Angriffsstapel (DLL) -->
 			<NotUnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>0</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach -->
+					<bUnitAI>1</bUnitAI><!-- 7.19.2: kein Kundschafter mehr, sonst baut die KI frueh fast nur Heiler nach; 7.23 auf 1, mit 0 war es nicht verboten -->
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
@@ -5973,10 +5941,6 @@
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_MEDIC1</PromotionType>
-					<bFreePromotion>1</bFreePromotion>
-				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_MEDIC2</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
@@ -28810,7 +28774,7 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
+			<iAIWeight>20</iAIWeight>
 			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -28849,7 +28813,7 @@
 			<iCollateralDamage>0</iCollateralDamage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<iCollateralDamageMaxUnits>0</iCollateralDamageMaxUnits>
-			<iCityAttack>0</iCityAttack>
+			<iCityAttack>20</iCityAttack>
 			<iCityDefense>0</iCityDefense>
 			<iAnimalCombat>0</iAnimalCombat>
 			<iHillsAttack>0</iHillsAttack>
@@ -29003,8 +28967,8 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
-			<iCost>140</iCost>
+			<iAIWeight>20</iAIWeight>
+			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -29192,8 +29156,8 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
-			<iCost>140</iCost>
+			<iAIWeight>20</iAIWeight>
+			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -29217,7 +29181,7 @@
 			<FeatureImpassables/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>10</iCombat>
+			<iCombat>12</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -31492,7 +31456,8 @@
 			<iXPValueAttack>2</iXPValueAttack>
 			<iXPValueDefense>1</iXPValueDefense>
 			<iFirstStrikes>0</iFirstStrikes>
-			<iChanceFirstStrikes>0</iChanceFirstStrikes>
+			<!-- PAE 7.23 Pilumwurf als zufaelliger Erstschlag -->
+			<iChanceFirstStrikes>1</iChanceFirstStrikes>
 			<iInterceptionProbability>0</iInterceptionProbability>
 			<iEvasionProbability>0</iEvasionProbability>
 			<iWithdrawalProb>0</iWithdrawalProb>
@@ -33720,7 +33685,7 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>10</iAIWeight>
+			<iAIWeight>20</iAIWeight>
 			<iCost>100</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -34682,7 +34647,7 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
+			<iAIWeight>20</iAIWeight>
 			<iCost>100</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -34792,6 +34757,10 @@
 					<PromotionType>PROMOTION_SKIRMISH1</PromotionType>
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_COMBAT1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
 			</FreePromotions>
 			<LeaderPromotion>NONE</LeaderPromotion>
 			<iLeaderExperience>0</iLeaderExperience>
@@ -34894,7 +34863,7 @@
 			</PrereqBonuses>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
+			<iAIWeight>20</iAIWeight>
 			<iCost>80</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -44085,8 +44054,8 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
-			<iCost>100</iCost>
+			<iAIWeight>20</iAIWeight>
+			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -44110,7 +44079,7 @@
 			<FeatureImpassables/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>12</iCombat>
+			<iCombat>14</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>1</iAirCombat>
 			<iAirCombatLimit>50</iAirCombatLimit>
@@ -44334,8 +44303,8 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
-			<iCost>140</iCost>
+			<iAIWeight>20</iAIWeight>
+			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -44359,7 +44328,7 @@
 			<FeatureImpassables/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>14</iCombat>
+			<iCombat>11</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -46068,8 +46037,8 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
-			<iCost>160</iCost>
+			<iAIWeight>20</iAIWeight>
+			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -46093,7 +46062,7 @@
 			<FeatureImpassables/>
 			<TerrainPassableTechs/>
 			<FeaturePassableTechs/>
-			<iCombat>14</iCombat>
+			<iCombat>12</iCombat>
 			<iCombatLimit>100</iCombatLimit>
 			<iAirCombat>0</iAirCombat>
 			<iAirCombatLimit>0</iAirCombatLimit>
@@ -60436,8 +60405,8 @@
 			<PrereqBonuses/>
 			<ProductionTraits/>
 			<Flavors/>
-			<iAIWeight>0</iAIWeight>
-			<iCost>300</iCost>
+			<iAIWeight>20</iAIWeight>
+			<iCost>260</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -70674,8 +70643,8 @@
 			<iWorkRate>0</iWorkRate>
 			<iBaseDiscover>0</iBaseDiscover>
 			<iDiscoverMultiplier>0</iDiscoverMultiplier>
-			<iBaseHurry>0</iBaseHurry>
-			<iHurryMultiplier>0</iHurryMultiplier>
+			<iBaseHurry>20</iBaseHurry>
+			<iHurryMultiplier>1</iHurryMultiplier>
 			<iBaseTrade>4</iBaseTrade>
 			<iTradeMultiplier>4</iTradeMultiplier>
 			<iGreatWorkCulture>0</iGreatWorkCulture>

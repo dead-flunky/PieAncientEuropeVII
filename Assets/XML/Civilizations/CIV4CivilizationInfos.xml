@@ -1908,10 +1908,6 @@
 					<BuildingType>BUILDING_KOENIGSGRAB</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_SCHULE</BuildingClassType>
-					<BuildingType>BUILDING_SCHULE_SUMER</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType>
 					<BuildingType>BUILDING_CARTHAGE_COTHON</BuildingType>
 				</Building>
@@ -3647,13 +3643,13 @@
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<Cities>
-				<City>TXT_KEY_CITY_NAME_GERMANIA_01</City>
+				<City>TXT_KEY_CITY_NAME_GERMANIA_07</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_02</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_03</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_04</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_05</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_06</City>
-				<City>TXT_KEY_CITY_NAME_GERMANIA_07</City>
+				<City>TXT_KEY_CITY_NAME_GERMANIA_01</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_08</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_09</City>
 				<City>TXT_KEY_CITY_NAME_GERMANIA_10</City>
@@ -8451,10 +8447,6 @@
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_STEINGRAB</BuildingClassType>
 					<BuildingType>BUILDING_KOENIGSGRAB</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_SCHULE</BuildingClassType>
-					<BuildingType>BUILDING_SCHULE_SUMER</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_FORT</BuildingClassType>

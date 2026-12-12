@@ -4418,11 +4418,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_ENSLAVE_1</Tag>
-		<English>Plunder and enslave! (+Slaves, +Treasure)</English>
-		<French>Pillez et asservissez ! (+Esclaves, +Tr&#233;sor)</French>
-		<German>Pl&#252;ndert und versklavt! (+Sklaven, +Beutegold)</German>
-		<Italian>Saccheggia e schiavizza! (+Schiavi, +Tesoro)</Italian>
-		<Spanish>&#161;Saquear y esclavizar! (+Esclavos, +Tesoro)</Spanish>
+		<English>Plunder and enslave!</English>
+		<French>Pillez et asservissez !</French>
+		<German>Pl&#252;ndert und versklavt!</German>
+		<Italian>Saccheggia e schiavizza!</Italian>
+		<Spanish>&#161;Saquear y esclavizar!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_KEEP_1</Tag>
@@ -6554,11 +6554,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PROTECTIVE_HELP</Tag>
-		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]Own cities never renegade to the enemy [LINK=CONCEPT_CITIES]due to siege[\LINK][NEWLINE][SPACE][SPACE][ICON_BULLET]Units receiving the City Garrison promotion in combat will be healed completely</English>
-		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]Vos villes ne se rendent jamais &#224; l'ennemi [LINK=CONCEPT_CITIES]au cours d'un si&#232;ge[\LINK][NEWLINE][SPACE][SPACE][ICON_BULLET]Les unit&#233;s sont compl&#232;tement soign&#233;es quand elles gagnent la promotion Garnison au combat</French>
-		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]Eigene St&#228;dte laufen niemals [LINK=CONCEPT_CITIES]durch Belagerung[\LINK] zum Gegner &#252;ber[NEWLINE][SPACE][SPACE][ICON_BULLET]Einheiten, die im Kampf die Garnison-Bef&#246;rderung erhalten, werden vollst&#228;ndig geheilt</German>
-		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]Le proprie citt&#224; non passano mai al nemico [LINK=CONCEPT_CITIES]attraverso l'assedio[\LINK][NEWLINE][SPACE][SPACE][ICON_BULLET]Unit&#224; che distruggono la guarnigione in combattimento Ricevere la promozione sar&#224; completamente guarito</Italian>
-		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]La ciudades propias no se rinden al enemigo[LINK=CONCEPT_CITIES] debido al asedio[\LINK][NEWLINE][SPACE][SPACE][ICON_BULLET]Las unidades que reciben el ascenso guarnici&#243;n de ciudad en combate ser&#225; curada completamente</Spanish>
+		<English>[NEWLINE][SPACE][SPACE][ICON_BULLET]+20% [LINK=CONCEPT_CITIES]loyalty[\LINK] in all cities</English>
+		<French>[NEWLINE][SPACE][SPACE][ICON_BULLET]+20% de [LINK=CONCEPT_CITIES]loyaut&#233;[\LINK] dans toutes les villes</French>
+		<German>[NEWLINE][SPACE][SPACE][ICON_BULLET]+20% [LINK=CONCEPT_CITIES]Loyalit&#228;t[\LINK] in allen St&#228;dten</German>
+		<Italian>[NEWLINE][SPACE][SPACE][ICON_BULLET]+20% di [LINK=CONCEPT_CITIES]lealt&#224;[\LINK] in tutte le citt&#224;</Italian>
+		<Spanish>[NEWLINE][SPACE][SPACE][ICON_BULLET]+20% de [LINK=CONCEPT_CITIES]lealtad[\LINK] en todas las ciudades</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_STRATEGE</Tag>

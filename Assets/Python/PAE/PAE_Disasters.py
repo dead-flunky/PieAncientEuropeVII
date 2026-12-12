@@ -45,19 +45,29 @@ def doGenerateDisaster(iGameTurn):
 				iTurnDisastersModulo //= 2
 				bArmageddon = True
 
-		if gc.getGame().getGameTurnYear() > -600 and iGameTurn % 25 == 0:
-				doNebel()
-
 		# Teiler
 		if gc.getGame().getGameTurnYear() > -400:
 				iTeiler = 2
 		else:
 				iTeiler = 1
 
-		# entweder Erdbeben, Comet, Meteore oder Vulkan
+		# 7.22 Zufallsplan statt fester Rundenabstaende, gleicher Durchschnitt
+		# vorher fielen z.B. in Runde 180 oder 360 mehrere Ereignisse zusammen
+		# hoechstens ein Ereignis je Runde, Vorrang Kata, Sturm, Sandsturm, Nebel
+		iKataInterval = max(4, iTurnDisastersModulo / iTeiler)
+		iKataTurn = CvUtil.getScriptData(gc.getGame(), ["kata"], -1)
+		if iKataTurn < iGameTurn:
+				# naechste Kata zwischen halbem und anderthalbfachem Abstand
+				iKataTurn = iGameTurn + iKataInterval / 2 + CvUtil.myRandom(iKataInterval, "doDisasterSchedule")
+				CvUtil.addScriptData(gc.getGame(), "kata", iKataTurn)
 
-		# Katas erzeugen
-		if iGameTurn % (iTurnDisastersModulo / iTeiler) == 0:
+		bEvent = False
+
+		# entweder Erdbeben, Comet, Meteore oder Vulkan
+		if iGameTurn == iKataTurn:
+				bEvent = True
+				# Vulkan wird 20 Runden nach der Kata wieder zum Berg (auch Vulkan aus Erdbeben)
+				CvUtil.addScriptData(gc.getGame(), "vulk", iGameTurn + 20)
 				iRand = CvUtil.myRandom(8, "doDisaster")
 				# 1:8
 				if iRand == 0:
@@ -73,7 +83,7 @@ def doGenerateDisaster(iGameTurn):
 						doMeteorites()
 
 		# Warnung aussenden
-		elif (iGameTurn + 1) % (iTurnDisastersModulo / iTeiler) == 0:
+		elif iGameTurn + 1 == iKataTurn:
 				iBuilding1 = gc.getInfoTypeForString("BUILDINGCLASS_ORACLE")
 				iBuilding2 = gc.getInfoTypeForString("BUILDINGCLASS_ORACLE2")
 				iRange = gc.getMAX_PLAYERS()
@@ -89,26 +99,36 @@ def doGenerateDisaster(iGameTurn):
 										# Player gets warning message
 										CyInterface().addMessage(i, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_ORACLE_WARNING", ("",)), None, 2, None, ColorTypes(10), 0, 0, False, False)
 
-		if bArmageddon:
-				if iGameTurn % (86 / iTeiler) == 0:
-						doSeesturm()
-				if iGameTurn % (90 / iTeiler) == 0:
-						doGrasshopper()
-				if iGameTurn % (60 / iTeiler) == 0:
-						doTornado()
-		elif iGameTurn % (60 / iTeiler) == 0:
-				iRand = CvUtil.myRandom(4, "Disaster")
-				if iRand == 0:
-						doTornado()
-				elif iRand == 1:
-						doGrasshopper()
-				else:
-						doSeesturm()
+		# Stuerme, Heuschrecken, Tornado
+		if not bEvent:
+				if bArmageddon:
+						if CvUtil.myRandom(86 / iTeiler, "doSeesturmChance") == 0:
+								bEvent = True
+								doSeesturm()
+						elif CvUtil.myRandom(90 / iTeiler, "doGrasshopperChance") == 0:
+								bEvent = True
+								doGrasshopper()
+						elif CvUtil.myRandom(60 / iTeiler, "doTornadoChance") == 0:
+								bEvent = True
+								doTornado()
+				elif CvUtil.myRandom(60 / iTeiler, "doStormChance") == 0:
+						bEvent = True
+						iRand = CvUtil.myRandom(4, "Disaster")
+						if iRand == 0:
+								doTornado()
+						elif iRand == 1:
+								doGrasshopper()
+						else:
+								doSeesturm()
 
-		if iGameTurn % (90 / iTeiler) == 0:
+		if not bEvent and CvUtil.myRandom(90 / iTeiler, "doSandsturmChance") == 0:
+				bEvent = True
 				doSandsturm()
 
-		if iGameTurn % (iTurnDisastersModulo / iTeiler + 20) == 0:
+		if not bEvent and gc.getGame().getGameTurnYear() > -600 and CvUtil.myRandom(25, "doNebelChance") == 0:
+				doNebel()
+
+		if iGameTurn == CvUtil.getScriptData(gc.getGame(), ["vulk"], -1):
 				undoVulkan()
 
 		# PAE 7.12b: Globale Katastrophen (1:3000)

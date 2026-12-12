@@ -1916,7 +1916,7 @@
 		<Tag>TXT_KEY_GAMESPEED_SECONDPUNICWAR_JD_BARCAS</Tag>
 		<English>Gamespeed SecondPunicWar 218BC</English>
 		<French>Vitesse de jeu SecondPunicWar 218BC</French>
-		<German>Spielgeschwindigkeit SecondPunicWar 218BC</German>
+		<German>Gamespeed SecondPunicWar 218BC</German>
 		<Italian>Velocit&#224; di gioco SecondPunicWar 218BC</Italian>
 		<Spanish>Velocidad del juego SecondPunicWar 218BC</Spanish>
 	</TEXT>
@@ -1930,11 +1930,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_WEG_DER_GOTEN</Tag>
-		<English>Gamespeed: PATH OF THE GOTHS</English>
-		<French>Gamespeed: LE CHEMIN DES GOTHS</French>
-		<German>Gamespeed: WEG DER GOTEN</German>
-		<Italian>Gamespeed: SENTIERO DEI GOTI</Italian>
-		<Spanish>Gamespeed: CAMINO DE LOS GODOS</Spanish>
+		<English>Gamespeed PATH OF THE GOTHS</English>
+		<French>Gamespeed LE CHEMIN DES GOTHS</French>
+		<German>Gamespeed WEG DER GOTEN</German>
+		<Italian>Gamespeed SENTIERO DEI GOTI</Italian>
+		<Spanish>Gamespeed CAMINO DE LOS GODOS</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GOTEN_ADJECTIVE</Tag>
@@ -2866,11 +2866,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_15_2</Tag>
-		<English>You sit with the clan chieftains in %s1 to discuss the future. As always, two questions dominate the council: HOW can we defeat the Romans, and WHEN will we be ready to do so?[NEWLINE][NEWLINE]There are also voices suggesting that we should ignore the Romans-that the gods will protect us. But you remember the Elder all too well, who used those very words to justify years of inaction...[NEWLINE][NEWLINE]It is then decided to first assemble a unit that embodies all the strengths of the clans, regardless of weapon type. Spies are also to be sent out to uncover the true strength of the Romans.[NEWLINE][NEWLINE][ICON_BULLET] YOU RECEIVE 1 COHORT</English>
-		<French>You sit with the clan chieftains in %s1 to discuss the future. As always, two questions dominate the council: HOW can we defeat the Romans, and WHEN will we be ready to do so?[NEWLINE][NEWLINE]There are also voices suggesting that we should ignore the Romans-that the gods will protect us. But you remember the Elder all too well, who used those very words to justify years of inaction...[NEWLINE][NEWLINE]It is then decided to first assemble a unit that embodies all the strengths of the clans, regardless of weapon type. Spies are also to be sent out to uncover the true strength of the Romans.[NEWLINE][NEWLINE][ICON_BULLET] YOU RECEIVE 1 COHORT</French>
-		<German>Ihr sitzt mit den Clanf&#252;rsten in %s1 zusammen, um die Zukunft zu besprechen. Es stehen, wie schon immer, diese beiden Fragen im Raum: WIE k&#246;nnen wir die R&#246;mer besiegen und WANN sind wir dazu in der Lage?[NEWLINE]Es gibt auch Stimmen, die sagen, dass wir die R&#246;mer ignorieren sollten: die G&#246;tter w&#252;rden uns schon sch&#252;tzen. Doch da erinnert ihr euch noch gut an den &#196;ltesten, der mit genau diesen Worten seine jahrelange Unt&#228;tigkeit zu rechtfertigen versuchte...[NEWLINE][NEWLINE]Beschlossen wurde dann zun&#228;chst die Zusammenstellung einer Einheit, die alle St&#228;rken der Clans in sich vereint. Unabh&#228;ngig der Waffengattung. Und es sollen Spione geschickt werden, um die wahre St&#228;rke der R&#246;mer zu erkunden.[NEWLINE][NEWLINE][ICON_BULLET] IHR ERHALTET 1 GEFOLGE</German>
-		<Italian>You sit with the clan chieftains in %s1 to discuss the future. As always, two questions dominate the council: HOW can we defeat the Romans, and WHEN will we be ready to do so?[NEWLINE][NEWLINE]There are also voices suggesting that we should ignore the Romans-that the gods will protect us. But you remember the Elder all too well, who used those very words to justify years of inaction...[NEWLINE][NEWLINE]It is then decided to first assemble a unit that embodies all the strengths of the clans, regardless of weapon type. Spies are also to be sent out to uncover the true strength of the Romans.[NEWLINE][NEWLINE][ICON_BULLET] YOU RECEIVE 1 COHORT</Italian>
-		<Spanish>You sit with the clan chieftains in %s1 to discuss the future. As always, two questions dominate the council: HOW can we defeat the Romans, and WHEN will we be ready to do so?[NEWLINE][NEWLINE]There are also voices suggesting that we should ignore the Romans-that the gods will protect us. But you remember the Elder all too well, who used those very words to justify years of inaction...[NEWLINE][NEWLINE]It is then decided to first assemble a unit that embodies all the strengths of the clans, regardless of weapon type. Spies are also to be sent out to uncover the true strength of the Romans.[NEWLINE][NEWLINE][ICON_BULLET] YOU RECEIVE 1 COHORT</Spanish>
+		<English>You sit with the clan chieftains in %s1 to discuss the future. As always, two questions dominate the council: HOW can we defeat the Romans, and WHEN will we be ready to do so?[NEWLINE][NEWLINE]There are also voices suggesting that we should ignore the Romans - that the gods will protect us. But you remember the Elder all too well, who used those very words to justify years of inaction...[NEWLINE][NEWLINE]It is then decided to first assemble units that embody all the strengths of the clans, regardless of weapon type. Spies are also to be sent out to uncover the true strength of the Romans.[NEWLINE][NEWLINE][ICON_BULLET] YOU RECEIVE 2 WAR BANDS</English>
+		<French>Vous si&#233;gez avec les chefs de clan &#224; %s1 pour discuter de l'avenir. Comme toujours, deux questions dominent le conseil : COMMENT pouvons-nous vaincre les Romains, et QUAND serons-nous pr&#234;ts &#224; le faire ?[NEWLINE][NEWLINE]Certaines voix sugg&#232;rent aussi d'ignorer les Romains : les dieux nous prot&#233;geraient. Mais vous vous souvenez trop bien de l'Ancien, qui se servait de ces m&#234;mes mots pour justifier des ann&#233;es d'inaction...[NEWLINE][NEWLINE]Il est alors d&#233;cid&#233; de former d'abord des unit&#233;s r&#233;unissant toutes les forces des clans, quel que soit le type d'armes. Des espions doivent aussi &#234;tre envoy&#233;s pour d&#233;couvrir la v&#233;ritable force des Romains.[NEWLINE][NEWLINE][ICON_BULLET] VOUS RECEVEZ 2 GUERRIERS CLANIQUES</French>
+		<German>Ihr sitzt mit den Clanf&#252;rsten in %s1 zusammen, um die Zukunft zu besprechen. Es stehen, wie schon immer, diese beiden Fragen im Raum: WIE k&#246;nnen wir die R&#246;mer besiegen und WANN sind wir dazu in der Lage?[NEWLINE]Es gibt auch Stimmen, die sagen, dass wir die R&#246;mer ignorieren sollten: die G&#246;tter w&#252;rden uns schon sch&#252;tzen. Doch da erinnert ihr euch noch gut an den &#196;ltesten, der mit genau diesen Worten seine jahrelange Unt&#228;tigkeit zu rechtfertigen versuchte...[NEWLINE][NEWLINE]Beschlossen wurde dann zun&#228;chst die Zusammenstellung von Einheiten, die alle St&#228;rken der Clans in sich vereinen. Unabh&#228;ngig der Waffengattung. Und es sollen Spione geschickt werden, um die wahre St&#228;rke der R&#246;mer zu erkunden.[NEWLINE][NEWLINE][ICON_BULLET] IHR ERHALTET 2 GEFOLGE</German>
+		<Italian>Siedete con i capi dei clan a %s1 per discutere del futuro. Come sempre, due domande dominano il consiglio: COME possiamo sconfiggere i Romani e QUANDO saremo pronti a farlo?[NEWLINE][NEWLINE]Alcune voci suggeriscono anche di ignorare i Romani: gli dei ci proteggeranno. Ma ricordate fin troppo bene l'Anziano, che usava proprio queste parole per giustificare anni di inerzia...[NEWLINE][NEWLINE]Si decide quindi di formare innanzitutto unit&#224; che riuniscano tutti i punti di forza dei clan, a prescindere dal tipo di arma. Inoltre saranno inviate delle spie per scoprire la vera forza dei Romani.[NEWLINE][NEWLINE][ICON_BULLET] RICEVETE 2 BANDE DI GUERRA</Italian>
+		<Spanish>Os reun&#237;s con los jefes de los clanes en %s1 para hablar del futuro. Como siempre, dos preguntas dominan el consejo: &#191;C&#211;MO podemos derrotar a los romanos y CU&#193;NDO estaremos preparados para hacerlo?[NEWLINE][NEWLINE]Tambi&#233;n hay voces que sugieren ignorar a los romanos: los dioses nos proteger&#225;n. Pero record&#225;is demasiado bien al Anciano, que usaba esas mismas palabras para justificar a&#241;os de inacci&#243;n...[NEWLINE][NEWLINE]Se decide entonces formar primero unidades que re&#250;nan todos los puntos fuertes de los clanes, sin importar el tipo de arma. Tambi&#233;n se enviar&#225;n esp&#237;as para descubrir la verdadera fuerza de los romanos.[NEWLINE][NEWLINE][ICON_BULLET] RECIB&#205;S 2 HORDAS DE GUERRA</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_15_2_HEAD</Tag>
@@ -2903,6 +2903,14 @@
 		<German>Diese hinterh&#228;ltige Kriegserkl&#228;rung von %s1 stellt einen unverzeihlichen Vertrauensbruch dar. Wer sich gegen die Goten stellt, besiegelt seinen eigenen Untergang! Lasst die Truppen sammeln!</German>
 		<Italian></Italian>
 		<Spanish></Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_WDG_20_7</Tag>
+		<English>The realm of %s1 is growing steadily. Make sure they do not become too strong!</English>
+		<French>Le royaume de %s1 ne cesse de grandir. Veillez &#224; ce qu'il ne devienne pas trop puissant !</French>
+		<German>Das Reich von %s1 w&#228;chst stetig. Achtet drauf, dass sie nicht zu stark werden!</German>
+		<Italian>Il regno di %s1 cresce costantemente. Fate in modo che non diventino troppo forti!</Italian>
+		<Spanish>El reino de %s1 crece sin cesar. &#161;Procurad que no se vuelvan demasiado fuertes!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_21_2A</Tag>
@@ -2962,11 +2970,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_ALARICH_BODY</Tag>
-		<English>There is little time for mourning, however; life must go on. In your honor, a monument-unlike any seen before-will be erected in %s1. It will be a massive obelisk, bearing an inscription to commemorate Alaric the Goth.[NEWLINE][NEWLINE]But who shall succeed you? The nobles are gathering to reach a decision.[NEWLINE][NEWLINE][ICON_BULLET] ATHAULF ASSUMES LEADERSHIP OF THE GOTHS[NEWLINE][ICON_BULLET] THE STELE OF ALARIC IS ERECTED IN %s1_city</English>
-		<French>Il reste cependant peu de temps pour le deuil ; la vie doit continuer. En votre honneur, un monument in&#233;dit sera &#233;rig&#233; &#224; %s1 : un immense ob&#233;lisque portant une inscription &#224; la m&#233;moire d'Alaric le Goth.[NEWLINE][NEWLINE]Mais qui prendra votre succession ? Les nobles se r&#233;unissent pour prendre une d&#233;cision.[NEWLINE][NEWLINE][ICON_BULLET] ATHAULF PREND LA T&#202;TE DES GOTHS[NEWLINE][ICON_BULLET] LA ST&#200;LE D'ALARIC EST &#201;RIG&#201;E &#192; %s1_city</French>
-		<German>Zeit f&#252;r Trauer bleibt jedoch nicht viel, das Leben muss weitergehen. Zu euren Ehren wird in %s1 ein Monument errichtet, wie es noch keins zuvor gab. Ein riesiger Obelisk, der mit einer Inschrift an Alarich den Goten erinnert.[NEWLINE][NEWLINE]Doch wer soll eure Nachfolge antreten? Die Adligen kommen zusammen, um eine Entscheidung zu treffen.[NEWLINE][NEWLINE][ICON_BULLET] ATHAULF &#220;BERNIMMT DIE F&#220;HRUNG DER GOTEN[NEWLINE][ICON_BULLET] DIE STELE DES ALARICH WIRD IN %s1_city ERRICHTET</German>
-		<Italian>Non c'&#232; per&#242; molto tempo per il lutto; la vita deve andare avanti. In vostro onore, a %s1 verr&#224; eretto un monumento, unico nel suo genere: un imponente obelisco che, tramite un'iscrizione, ricorder&#224; Alarico il Goto.[NEWLINE][NEWLINE]Ma chi prender&#224; il vostro posto? I nobili si riuniscono per giungere a una decisione.[NEWLINE][NEWLINE][ICON_BULLET] ATAULFO ASSUME IL COMANDO DEI GOTI[NEWLINE][ICON_BULLET] LA STELE DI ALARICO VIENE ERETTA A %s1_city</Italian>
-		<Spanish>Sin embargo, no queda mucho tiempo para el duelo; la vida debe continuar. En vuestro honor, se erigir&#225; en %s1 un monumento sin precedentes: un enorme obelisco que, mediante una inscripci&#243;n, recordar&#225; a Alarico el Godo.[NEWLINE][NEWLINE]Pero, &#191;qui&#233;n os suceder&#225;? Los nobles se re&#250;nen para tomar una decisi&#243;n.[NEWLINE][NEWLINE][ICON_BULLET] ATA&#218;LFO ASUME EL LIDERAZGO DE LOS GODOS[NEWLINE][ICON_BULLET] LA ESTELA DE ALARICO SE ERIGE EN %s1_city</Spanish>
+		<English>There is little time for mourning, however; life must go on. In your honor, a monument - unlike any seen before - will be erected in %s1_city. It will be a massive obelisk, bearing an inscription to commemorate Alaric the Goth.[NEWLINE][NEWLINE]But who shall succeed you? The nobles are gathering to reach a decision.[NEWLINE][NEWLINE][ICON_BULLET] ATHAULF ASSUMES LEADERSHIP OF THE GOTHS[NEWLINE][ICON_BULLET] THE STELE OF ALARIC IS ERECTED</English>
+		<French>Il reste cependant peu de temps pour le deuil ; la vie doit continuer. En votre honneur, un monument in&#233;dit sera &#233;rig&#233; &#224; %s1_city : un immense ob&#233;lisque portant une inscription &#224; la m&#233;moire d'Alaric le Goth.[NEWLINE][NEWLINE]Mais qui prendra votre succession ? Les nobles se r&#233;unissent pour prendre une d&#233;cision.[NEWLINE][NEWLINE][ICON_BULLET] ATHAULF PREND LA T&#202;TE DES GOTHS[NEWLINE][ICON_BULLET] LA ST&#200;LE D'ALARIC EST &#201;RIG&#201;E</French>
+		<German>Zeit f&#252;r Trauer bleibt jedoch nicht viel, das Leben muss weitergehen. Zu euren Ehren wird in %s1_city ein Monument errichtet, wie es noch keins zuvor gab. Ein riesiger Obelisk, der mit einer Inschrift an Alarich den Goten erinnert.[NEWLINE][NEWLINE]Doch wer soll eure Nachfolge antreten? Die Adligen kommen zusammen, um eine Entscheidung zu treffen.[NEWLINE][NEWLINE][ICON_BULLET] ATHAULF &#220;BERNIMMT DIE F&#220;HRUNG[NEWLINE][ICON_BULLET] DIE STELE DES ALARICH WIRD ERRICHTET</German>
+		<Italian>Non c'&#232; per&#242; molto tempo per il lutto; la vita deve andare avanti. In vostro onore, a %s1_city verr&#224; eretto un monumento, unico nel suo genere: un imponente obelisco che, tramite un'iscrizione, ricorder&#224; Alarico il Goto.[NEWLINE][NEWLINE]Ma chi prender&#224; il vostro posto? I nobili si riuniscono per giungere a una decisione.[NEWLINE][NEWLINE][ICON_BULLET] ATAULFO ASSUME IL COMANDO DEI GOTI[NEWLINE][ICON_BULLET] LA STELE DI ALARICO VIENE ERETTA</Italian>
+		<Spanish>Sin embargo, no queda mucho tiempo para el duelo; la vida debe continuar. En vuestro honor, se erigir&#225; en %s1_city un monumento sin precedentes: un enorme obelisco que, mediante una inscripci&#243;n, recordar&#225; a Alarico el Godo.[NEWLINE][NEWLINE]Pero, &#191;qui&#233;n os suceder&#225;? Los nobles se re&#250;nen para tomar una decisi&#243;n.[NEWLINE][NEWLINE][ICON_BULLET] ATA&#218;LFO ASUME EL LIDERAZGO DE LOS GODOS[NEWLINE][ICON_BULLET] LA ESTELA DE ALARICO SE ERIGE</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_ALARICH_BODY_2</Tag>
@@ -2996,17 +3004,17 @@
 		<Tag>TXT_KEY_MESSAGE_WDG_ARMINIUS_TOT2</Tag>
 		<English>The Cherusci are shocked by the death of their prince![NEWLINE]In %s1, severe unrest breaks out over the appointment of a successor to Arminius. Many feel betrayed by the leadership of %s2.</English>
 		<French>Les Ch&#233;rusques sont boulevers&#233;s par la mort de leur prince ![NEWLINE]&#192; %s1, de graves troubles &#233;clatent lors de la d&#233;signation d'un successeur &#224; Arminius. Beaucoup se sentent trahis par la direction de %s2.</French>
-		<German>Das Volk der Cherusker ist entsetzt &#252;ber den Tod seines F&#252;rsten![NEWLINE]In %s1 kommt es bei der Bestimmung eines Nachfolgers f&#252;r Arminius zu schweren Aufst&#228;nden. Viele f&#252;hlen sich hintergangen mit der F&#252;hrung durch den %s2.</German>
+		<German>Das Volk der Cherusker ist entsetzt &#252;ber den Tod seines F&#252;rsten![NEWLINE][NEWLINE]In %s1 kommt es bei der Bestimmung eines Nachfolgers f&#252;r Arminius zu schweren Aufst&#228;nden. Viele f&#252;hlen sich hintergangen vom neuen F&#252;hrer %s2.</German>
 		<Italian>The Cherusci are shocked by the death of their prince![NEWLINE]In %s1, severe unrest breaks out over the appointment of a successor to Arminius. Many feel betrayed by the leadership of %s2.</Italian>
 		<Spanish>The Cherusci are shocked by the death of their prince![NEWLINE]In %s1, severe unrest breaks out over the appointment of a successor to Arminius. Many feel betrayed by the leadership of %s2.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_ARMINIUS_TOT3</Tag>
-		<English>Arminius is dead!</English>
-		<French>Arminius est mort !</French>
-		<German>Arminius ist tot!</German>
-		<Italian>Arminio &#232; morto!</Italian>
-		<Spanish>&#161;Arminio ha muerto!</Spanish>
+		<English>Arminius is dead! %s1 takes over the leadership of the Cherusci.</English>
+		<French>Arminius est mort ! %s1 prend la t&#234;te des Ch&#233;rusques.</French>
+		<German>Arminius ist tot! %s1 &#252;bernimmt die F&#252;hrung der Cherusker.</German>
+		<Italian>Arminio &#232; morto! %s1 assume la guida dei Cherusci.</Italian>
+		<Spanish>&#161;Arminio ha muerto! %s1 asume el liderazgo de los queruscos.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_BYZANZ_CONQUER_DAKER</Tag>
@@ -3274,11 +3282,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_CONQUER_WARNEN5</Tag>
-		<English>The Varni have been defeated by %s1. %s2 is history-perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</English>
-		<French>The Varni have been defeated by %s1. %s2 is history-perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</French>
+		<English>The Varni have been defeated by %s1. %s2 is history -- perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</English>
+		<French>The Varni have been defeated by %s1. %s2 is history -- perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</French>
 		<German>Die Warnen wurden von %s1 besiegt. %s2 ist Geschichte, vielleicht speist er bereits mit den Ahnen an der Tafel der G&#246;tter.[NEWLINE]Eine Vereinigung aller Germanenv&#246;lker ist damit leider nicht mehr erreichbar!</German>
-		<Italian>The Varni have been defeated by %s1. %s2 is history-perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</Italian>
-		<Spanish>The Varni have been defeated by %s1. %s2 is history-perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</Spanish>
+		<Italian>The Varni have been defeated by %s1. %s2 is history -- perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</Italian>
+		<Spanish>The Varni have been defeated by %s1. %s2 is history -- perhaps he is already feasting with his ancestors at the table of the gods.[NEWLINE]A unification of all Germanic peoples is therefore no longer possible!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_DAKER_CONQUER_VANDAL_CITY</Tag>
@@ -3553,6 +3561,14 @@
 		<Spanish></Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_WDG_GERMANEN_7</Tag>
+		<English>The realm of %s1 is growing steadily. Make sure they do not become too strong.[NEWLINE]We want to win him over as a vassal!</English>
+		<French>Le royaume de %s1 ne cesse de grandir. Veillez &#224; ce qu'il ne devienne pas trop puissant.[NEWLINE]Nous voulons en faire notre vassal !</French>
+		<German>Das Reich von %s1 w&#228;chst stetig. Achtet drauf, dass sie nicht zu stark werden.[NEWLINE]Wir wollen ihn als Vasall gewinnen!</German>
+		<Italian>Il regno di %s1 cresce costantemente. Fate in modo che non diventino troppo forti.[NEWLINE]Vogliamo farne un nostro vassallo!</Italian>
+		<Spanish>El reino de %s1 crece sin cesar. Procurad que no se vuelvan demasiado fuertes.[NEWLINE]&#161;Queremos ganarlo como vasallo!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_WDG_GERVANDALS_DECLARES_WAR_ON_EACH_OTHER</Tag>
 		<English>%s1 has declared war on %s2! We should exploit this situation for our plans!</English>
 		<French>%s1 a d&#233;clar&#233; la guerre &#224; %s2 ! Nous devrions profiter de cette situation pour nos plans !</French>
@@ -3596,7 +3612,7 @@
 		<Tag>TXT_KEY_MESSAGE_WDG_GOTEN_ERSTERPROVINZPALAST</Tag>
 		<English></English>
 		<French></French>
-		<German>In %s1 wurde ein Provinzpalast fertiggestellt.[NEWLINE]Schon seit den Ahnen gilt: Mit der Entfernung zum Palast nimmt die Motivation des Adels ab! Die Gr&#252;ndung von Provinzen ist der Schl&#252;ssel zu einem gro&#223;en Reich. Jede Provinz wird von einem Gauf&#252;rsten eures Vertrauens verwaltet, der in der Gegend f&#252;r Ruhe sorgt.[NEWLINE][NEWLINE]Einer der ans&#228;ssigen Adligen erkl&#228;rt sich bereit, euch zu begleiten. Er will die Verantwortung in der n&#228;chsten Provinz &#252;bernehmen und euch bis dahin unterst&#252;tzen wo er kann.[NEWLINE][NEWLINE][ICON_BULLET] IHR ERHALTET 1 GAUF&#220;RST</German>
+		<German>In %s1 wurde ein Provinzpalast errichtet.[NEWLINE][NEWLINE]Schon seit den Ahnen gilt: Mit der Entfernung zum Palast nimmt die Motivation des Adels ab! Die Gr&#252;ndung von Provinzen ist der Schl&#252;ssel zu einem gro&#223;en Reich. Jede Provinz wird von einem Gauf&#252;rsten eures Vertrauens verwaltet, der in der Gegend f&#252;r Ruhe sorgt.[NEWLINE][NEWLINE]Einer der ans&#228;ssigen Adligen erkl&#228;rt sich bereit, euch zu begleiten. Er will die Verantwortung in der n&#228;chsten Provinz &#252;bernehmen und euch bis dahin unterst&#252;tzen wo er kann.[NEWLINE][NEWLINE][ICON_BULLET] IHR ERHALTET 1 GAUF&#220;RST</German>
 		<Italian></Italian>
 		<Spanish></Spanish>
 	</TEXT>
@@ -3874,11 +3890,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCENARIO_EURASIA_XXL</Tag>
-		<English>A very huge Eurasia map with 170x100 tiles, random civs and random starting points.[NEWLINE][NEWLINE]by brettschmitt</English>
-		<French>Une tr&#232;s grande carte Eurasie avec 170x100 tuiles, des civilisations al&#233;atoires et des points de d&#233;part al&#233;atoires.[NEWLINE][NEWLINE]par brettschmitt</French>
-		<German>Eine sehr gro&#223;e Eurasia Karte mit 170x100 Feldern, zuf&#228;lligen CIVs und zuf&#228;lligen Startpunkten.[NEWLINE][NEWLINE]by brettschmitt</German>
-		<Italian>Una mappa dell'Eurasia molto grande con tessere 170x100, civilt&#224; casuali e punti di partenza casuali.</Italian>
-		<Spanish>Un mapa enorme de Eurasia con mosaicos de 170x100, civilizaciones aleatorias y puntos de partida aleatorios.[NEWLINE][NEWLINE]por brettschmitt</Spanish>
+		<English>A very huge Eurasia map with 169x91 tiles, random civs and random starting points.[NEWLINE][NEWLINE]by brettschmitt</English>
+		<French>Une tr&#232;s grande carte Eurasie avec 169x91 tuiles, des civilisations al&#233;atoires et des points de d&#233;part al&#233;atoires.[NEWLINE][NEWLINE]par brettschmitt</French>
+		<German>Eine sehr gro&#223;e Eurasia Karte mit 169x91 Feldern, zuf&#228;lligen CIVs und zuf&#228;lligen Startpunkten.[NEWLINE][NEWLINE]by brettschmitt</German>
+		<Italian>Una mappa dell'Eurasia molto grande con tessere 169x91, civilt&#224; casuali e punti di partenza casuali.</Italian>
+		<Spanish>Un mapa enorme de Eurasia con mosaicos de 169x91, civilizaciones aleatorias y puntos de partida aleatorios.[NEWLINE][NEWLINE]por brettschmitt</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCENARIO_EURASIA_XXL_CIVS</Tag>
@@ -5407,14 +5423,6 @@
 		<German>Vercingetorix der Arverner</German>
 		<Italian>Vercingetorige l'Arverniano</Italian>
 		<Spanish>Vercing&#233;torix el arvernio</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_SCEN_LEADER_VIRIDOMARUS</Tag>
-		<English>Viridomarus the Silurian</English>
-		<French>Viridiomaros le Silure</French>
-		<German>Viridomarus der Silurer</German>
-		<Italian>Viridomaro dei Gesati</Italian>
-		<Spanish>Viridomarus el Siluriano</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SCEN_LEADER_VIRIDOMARUS</Tag>

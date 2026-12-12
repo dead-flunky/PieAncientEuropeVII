@@ -574,6 +574,14 @@
 			<WaterLevelGloss><WaterLevelGlossPath>Art/Interface/Screens/WorldPicker/MapBlank.dds</WaterLevelGlossPath></WaterLevelGloss>
 		</WorldPickerInfo>
 		<WorldPickerInfo>
+			<MapName>PAE Europe V L 25 CIVs+Barbs</MapName>
+			<ModelFile>Art/Interface/Screens/WorldPicker/GlobeFLAT.nif</ModelFile>
+			<Sizes><Size>1.0</Size></Sizes>
+			<Climates><ClimatePath>Art/Interface/Screens/WorldPicker/MapBlank.dds</ClimatePath></Climates>
+			<WaterLevelDecals><WaterLevelDecalPath>Art/Interface/Screens/WorldPicker/PAE-Europe-Large.dds</WaterLevelDecalPath></WaterLevelDecals>
+			<WaterLevelGloss><WaterLevelGlossPath>Art/Interface/Screens/WorldPicker/MapBlank.dds</WaterLevelGlossPath></WaterLevelGloss>
+		</WorldPickerInfo>
+		<WorldPickerInfo>
 			<MapName>PAE Europe VI XL 40 Civs+Cities</MapName>
 			<ModelFile>Art/Interface/Screens/WorldPicker/GlobeFLAT.nif</ModelFile>
 			<Sizes><Size>1.0</Size></Sizes>

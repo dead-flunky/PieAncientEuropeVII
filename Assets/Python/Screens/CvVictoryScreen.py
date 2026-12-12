@@ -318,6 +318,10 @@ class CvVictoryScreen:
 														 self.SETTINGS_PANEL_WIDTH - 2*self.MARGIN, self.SETTINGS_PANEL_HEIGHT - 2*self.MARGIN, TableStyles.TABLE_STYLE_EMPTY)
 				screen.enableSelect(szSettingsTable, False)
 
+				# ab PAE 7.23: PAE Version ganz oben
+				screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_MISC_PAE_VERSION", ()), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.appendListBoxStringNoUpdate(szSettingsTable, " ", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
 				screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_LEADER_CIV_DESCRIPTION", (activePlayer.getNameKey(),
 																					 activePlayer.getCivilizationShortDescriptionKey())), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				screen.appendListBoxStringNoUpdate(szSettingsTable, u"     (" + CyGameTextMgr().parseLeaderTraits(activePlayer.getLeaderType(),
@@ -338,6 +342,12 @@ class CvVictoryScreen:
 						gc.getGame().getStartEra()).getTextKey(), )), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				screen.appendListBoxStringNoUpdate(szSettingsTable, localText.getText("TXT_KEY_SETTINGS_GAME_SPEED", (gc.getGameSpeedInfo(
 						gc.getGame().getGameSpeedType()).getTextKey(), )), WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				# ab PAE 7.23: Kampfsystem immer anzeigen
+				if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_PAE_COMBAT):
+						szCombat = localText.getText("TXT_KEY_SETTINGS_COMBAT_BTS", ())
+				else:
+						szCombat = localText.getText("TXT_KEY_SETTINGS_COMBAT_PAE", ())
+				screen.appendListBoxStringNoUpdate(szSettingsTable, szCombat, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				screen.updateListBox(szSettingsTable)
 

@@ -1,7 +1,7 @@
 # Sid Meier's Civilization 4
 # Copyright Firaxis Games 2005
 # Changes by Pie for PAE V
-from CvPythonExtensions import (CyGlobalContext, CyArtFileMgr, CyTranslator,
+from CvPythonExtensions import (CyGlobalContext, CyArtFileMgr, CyTranslator, CyInterface,
 																PopupStates, FontTypes,
 																WidgetTypes, PanelStyles, CyGameTextMgr,
 																CivilopediaPageTypes, TableStyles)
@@ -34,6 +34,24 @@ import CvPediaCorporation
 gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
+
+# PAE 7.23 Buttons der Traits, PAE_Lists LTraits ist in der Hauptmenue-Pedia nicht geladen
+DTraitButtons = {
+		"TRAIT_AGGRESSIVE": "Art/Interface/Buttons/Traits/button_trait_aggro.dds",
+		"TRAIT_CHARISMATIC": "Art/Interface/Buttons/Traits/button_trait_charisma.dds",
+		"TRAIT_PROTECTIVE": "Art/Interface/Buttons/Traits/button_trait_protect.dds",
+		"TRAIT_MARITIME": "Art/Interface/Buttons/Traits/button_trait_maritim.dds",
+		"TRAIT_STRATEGE": "Art/Interface/Buttons/Traits/button_trait_stratege.dds",
+		"TRAIT_EROBERER": "Art/Interface/Buttons/Traits/button_trait_conquer.dds",
+		"TRAIT_INDUSTRIOUS": "Art/Interface/Buttons/Traits/button_trait_industrial.dds",
+		"TRAIT_FINANCIAL": "Art/Interface/Buttons/Traits/button_trait_financial.dds",
+		"TRAIT_ORGANIZED": "Art/Interface/Buttons/Traits/button_trait_organized.dds",
+		"TRAIT_EXPANSIVE": "Art/Interface/Buttons/Traits/button_trait_expansive.dds",
+		"TRAIT_PHILOSOPHICAL": "Art/Interface/Buttons/Traits/button_trait_philo.dds",
+		"TRAIT_SPIRITUAL": "Art/Interface/Buttons/Traits/button_trait_spirit.dds",
+		"TRAIT_CREATIVE": "Art/Interface/Buttons/Traits/button_trait_creative.dds",
+		"TRAIT_IMPERIALIST": "Art/Interface/Buttons/Traits/button_trait_imperial.dds"
+}
 
 
 class CvPediaMain(CvPediaScreen.CvPediaScreen):
@@ -1415,6 +1433,33 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 
 				screen.updateListBox(self.szAreaId)
 
+		# PAE 7.23 Leerzeile vor jeden Trait und Button rechts in die Titelzeile, Titelzeile ist der eingefaerbte Name
+		def addTraitButtons(self, szText, lTraits):
+				# Das Textfeld kennt keine Tabulatoren, daher mit Leerzeichen bis iButtonX auffuellen
+				# determineWidth misst eine andere Schriftgroesse, Philosophisch ist im Textfeld 91 Pixel breit
+				iButtonX = 690
+				iRef = CyInterface().determineWidth(u"Philosophisch")
+				iSpaces100 = CyInterface().determineWidth(u"a" + u" " * 100 + u"a") - CyInterface().determineWidth(u"aa")
+				lLines = szText.split(u"\n")
+				for iTrait in lTraits:
+						if iTrait < 0:
+								continue
+						szButton = DTraitButtons.get(gc.getTraitInfo(iTrait).getType(), "")
+						if szButton == "":
+								continue
+						szName = gc.getTraitInfo(iTrait).getDescription()
+						szTitle = szName + u"</color>"
+						for i in range(len(lLines)):
+								if lLines[i].startswith(u"<color=") and lLines[i].find(szTitle) != -1:
+										szImage = u"<img=%s size=32></img>" % szButton
+										if iRef > 0 and iSpaces100 > 0:
+												iNumSpaces = (iButtonX * iRef / 91 - CyInterface().determineWidth(szName)) * 100 / iSpaces100
+												lLines[i] = u"\n" + lLines[i] + u" " * max(1, iNumSpaces) + szImage
+										else:
+												lLines[i] = u"\n" + szImage + u" " + lLines[i]
+										break
+				return u"\n".join(lLines)
+
 		# Staatsoberhaupt-Merkmale
 
 		def placeTraits(self):
@@ -1442,10 +1487,10 @@ class CvPediaMain(CvPediaScreen.CvPediaScreen):
 						if iT1 not in lTraits and iT2 not in lTraits:
 								lTraits.append(iT1)
 								lTraits.append(iT2)
-								szSpecialText += CyGameTextMgr().parseLeaderTraits(iLeader, -1, False, True)
+								szSpecialText += self.addTraitButtons(CyGameTextMgr().parseLeaderTraits(iLeader, -1, False, True), [iT1, iT2])
 								#szSpecialText += u"\n"
 
-				szSpecialText = szSpecialText[1:]
+				szSpecialText = szSpecialText.lstrip(u"\n")
 				screen.addMultilineText(self.getNextWidgetName(), szSpecialText,
 																self.X_ITEMS_PANE+5, self.Y_ITEMS_PANE+35, self.W_ITEMS_PANE, self.H_ITEMS_PANE-35, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 

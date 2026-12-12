@@ -341,6 +341,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bAirCombat = false;
 	m_bHasUsedDefensiveRangedStrike = false; // PAE defend with ranged strike
 	m_iCombatRounds = 0; // PAE new combat system
+	m_bDefenderFled = false; // 7.23
 
 	m_eOwner = eOwner;
 	m_eCapturingPlayer = NO_PLAYER;
@@ -551,6 +552,12 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		}
 	}
 
+	// 7.23 KI-Log, Tod im Kampf oder durch Python
+	if (!isDelayedDeath())
+	{
+		PAEAILogGreatKilled(this, ePlayer);
+	}
+
 	if (bDelay)
 	{
 		startDelayedDeath();
@@ -639,6 +646,16 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	if (bShipInCity)
 	{
 		eCaptureUnitType = getUnitType();
+	}
+
+	// 7.23 KI-Log: Goldkarren an einen Feind verloren
+	if (eCapturingPlayer != NO_PLAYER && pPlot != NULL && !isBarbarian() && PAE_AI_LOG_ON(1))
+	{
+		static UnitTypes eGoldCart = (UnitTypes)PAE_INFO_TYPE("UNIT_GOLDKARREN");
+		if (getUnitType() == eGoldCart)
+		{
+			PAEAILog("%s GOLDKARREN bei %d,%d verloren an %s", PAEAILogPlayer(getOwnerINLINE()).c_str(), pPlot->getX_INLINE(), pPlot->getY_INLINE(), PAEAILogPlayer(eCapturingPlayer).c_str());
+		}
 	}
 
 	setXY(INVALID_PLOT_COORD, INVALID_PLOT_COORD, true);
@@ -735,9 +752,20 @@ void CvUnit::doTurn()
 		FeatureTypes eFeature = plot()->getFeatureType();
 		if (NO_FEATURE != eFeature)
 		{
-			if (0 != GC.getFeatureInfo(eFeature).getTurnDamage())
+			int iTurnDamage = GC.getFeatureInfo(eFeature).getTurnDamage();
+			// PAE 7.23: Schaden in Prozent der aktuellen Lebenspunkte, mindestens 1 HP bleibt
+			if (iTurnDamage > 0)
 			{
-				changeDamage(GC.getFeatureInfo(eFeature).getTurnDamage(), NO_PLAYER);
+				int iCurrHP = currHitPoints();
+				int iFeatureDamage = std::min(iCurrHP - 1, std::max(1, (iCurrHP * iTurnDamage) / 100));
+				if (iFeatureDamage > 0)
+				{
+					changeDamage(iFeatureDamage, NO_PLAYER);
+				}
+			}
+			else if (iTurnDamage < 0)
+			{
+				changeDamage(iTurnDamage, NO_PLAYER);
 			}
 		}
 	}
@@ -1338,6 +1366,31 @@ int CvUnit::getCombatRounds(CvUnit* pAttacker, CvUnit* pDefender, const CvPlot* 
 
 	return iRounds;
 }
+
+// 7.23 Fluchtchance des Verteidigers in Prozent, Werte in Python PAE_Unit.getFleeChance ueber CvScreensInterface
+int CvUnit::getPAEFleeChance(const CvUnit* pAttacker) const
+{
+	if (pAttacker == NULL)
+	{
+		return 0;
+	}
+	CyUnit* pyDefender = new CyUnit(const_cast<CvUnit*>(this));
+	CyUnit* pyAttacker = new CyUnit(const_cast<CvUnit*>(pAttacker));
+	CyArgsList argsList;
+	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyDefender));
+	argsList.add(gDLL->getPythonIFace()->makePythonObject(pyAttacker));
+	argsList.add(pAttacker->getDamage());
+	long lResult = 0;
+	PAE_PYCALL("CvScreensInterface", "getFleeChance", argsList.makeFunctionArgs(), &lResult);
+	delete pyDefender;
+	delete pyAttacker;
+	return range((int)lResult, 0, 100);
+}
+
+bool CvUnit::isDefenderFled() const
+{
+	return m_bDefenderFled;
+}
 // PAE new battle system -------------------
 
 
@@ -1422,6 +1475,8 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 	}
 
 	collateralCombat(pPlot, pDefender);
+
+	m_bDefenderFled = false; // 7.23
 
 	// Init some vars
 	int iFirstStrikeDamage = 0;
@@ -1545,6 +1600,24 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 					changeExperience(GC.getDefineINT("EXPERIENCE_FROM_WITHDRAWL"), pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
 					pDefender->setDamage(combatLimit(), getOwnerINLINE());
 					break;
+				}
+
+				// 7.23 PAE- und BTS-Kampf: der Treffer wuerde den Verteidiger toeten -> Fluchtwurf,
+				// bei Erfolg endet der Kampf in dieser Runde und der Verteidiger behaelt seine TP
+				if (pDefender->getDamage() + iDefenderDamage >= pDefender->maxHitPoints())
+				{
+					int iFlee = pDefender->getPAEFleeChance(this);
+					if (iFlee > 0 && GC.getGameINLINE().getSorenRandNum(100, "PAE Flee") < iFlee)
+					{
+						m_bDefenderFled = true;
+						m_iCombatRounds = iRounds + 1;
+						// Sieger-XP wie beim Toeten, Python zieht 1 XP ab
+						int iExperience = pDefender->attackXPValue();
+						iExperience = ((iExperience * iDefenderStrength) / iAttackerStrength);
+						iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), GC.getDefineINT("MAX_EXPERIENCE_PER_COMBAT"));
+						changeExperience(iExperience, pDefender->maxXPValue(), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), !pDefender->isBarbarian());
+						break;
+					}
 				}
 
 				pDefender->changeDamage(iDefenderDamage, getOwnerINLINE());
@@ -1754,6 +1827,8 @@ void CvUnit::updateCombat(bool bQuick)
 		FAssertMsg(plot()->isFighting(), "Current unit instance plot is not fighting as expected");
 		FAssertMsg(pPlot->isFighting(), "pPlot is not fighting as expected");
 
+		m_bDefenderFled = false; // 7.23
+
 		if (!pDefender->canDefend())
 		{
 			if (!bVisible)
@@ -1848,6 +1923,39 @@ void CvUnit::updateCombat(bool bQuick)
 		NotifyEntity(MISSION_DAMAGE);
 		pDefender->NotifyEntity(MISSION_DAMAGE);
 
+		// 7.23 Barbar hat den Sturm auf eine Stadt ueberlebt: Stadt merken, Barbaren daneben duerfen es nachmachen
+		if (isBarbarian() && !isAnimal() && !isDead() && getDomainType() == DOMAIN_LAND && pPlot->isCity() && !pPlot->getPlotCity()->isBarbarian())
+		{
+			pPlot->getPlotCity()->setBarbStormTurn(GC.getGameINLINE().getGameTurn());
+			for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+			{
+				CvPlot* pLoopPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), (DirectionTypes)iDir);
+				if (pLoopPlot == NULL || pLoopPlot->isWater())
+				{
+					continue;
+				}
+				CLLNode<IDInfo>* pStormNode = pLoopPlot->headUnitNode();
+				while (pStormNode != NULL)
+				{
+					CvUnit* pStormUnit = ::getUnit(pStormNode->m_data);
+					pStormNode = pLoopPlot->nextUnitNode(pStormNode);
+					if (pStormUnit == NULL || pStormUnit->getOwnerINLINE() != getOwnerINLINE() || !pStormUnit->isGroupHead() || pStormUnit->getGroup() == getGroup())
+					{
+						continue;
+					}
+					if (pStormUnit->isAnimal() || pStormUnit->AI_isCityAIType() || !pStormUnit->canAttack() || pStormUnit->isMadeAttack() || !pStormUnit->canMove() || pStormUnit->isCombat())
+					{
+						continue;
+					}
+					if (pStormUnit->getGroup()->getActivityType() != ACTIVITY_AWAKE)
+					{
+						pStormUnit->getGroup()->clearMissionQueue();
+						pStormUnit->getGroup()->setActivityType(ACTIVITY_AWAKE);
+					}
+				}
+			}
+		}
+
 		if (isDead())
 		{
 			if (isBarbarian())
@@ -1897,7 +2005,10 @@ void CvUnit::updateCombat(bool bQuick)
 			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			// report event to Python, along with some other key state
+			// 7.23 laeuft die Stadt dabei ueber, kann der Verlierer schon geloescht sein, Absturz bei Myndos
+			IDInfo kDefender = pDefender->getIDInfo();
 			CvEventReporter::getInstance().combatResult(this, pDefender);
+			pDefender = ::getUnit(kDefender);
 
 			bool bAdvance = false;
 
@@ -1905,24 +2016,30 @@ void CvUnit::updateCombat(bool bQuick)
 			{
 				kill(true);
 
-				pDefender->kill(false);
-				pDefender = NULL;
+				if (pDefender != NULL)
+				{
+					pDefender->kill(false);
+					pDefender = NULL;
+				}
 			}
 			else
 			{
-				bAdvance = canAdvance(pPlot, ((pDefender->canDefend()) ? 1 : 0));
+				// 7.23 nur zaehlen, wenn der Verlierer noch auf dem Feld steht
+				bAdvance = canAdvance(pPlot, ((pDefender != NULL && pDefender->atPlot(pPlot) && pDefender->canDefend()) ? 1 : 0));
 
-				if (bAdvance)
+				if (pDefender != NULL)
 				{
-					if (!isNoCapture())
+					if (bAdvance)
 					{
-						pDefender->setCapturingPlayer(getOwnerINLINE());
+						if (!isNoCapture())
+						{
+							pDefender->setCapturingPlayer(getOwnerINLINE());
+						}
 					}
+
+					pDefender->kill(false);
+					pDefender = NULL;
 				}
-
-
-				pDefender->kill(false);
-				pDefender = NULL;
 
 				if (!bAdvance)
 				{
@@ -1938,6 +2055,37 @@ void CvUnit::updateCombat(bool bQuick)
 
 			// This is is put before the plot advancement, the unit will always try to walk back
 			// to the square that they came from, before advancing.
+			getGroup()->clearMissionQueue();
+		}
+		else if (m_bDefenderFled)
+		{
+			// 7.23 Verteidiger ist geflohen und lebt, Meldungen, Versetzen und Flucht-Promo macht Python in onCombatResult
+			CvEventReporter::getInstance().combatResult(this, pDefender);
+			m_bDefenderFled = false;
+
+			// 7.23 wie beim Sieg: Brander stirbt, sonst nachruecken, wenn kein Verteidiger mehr am Feld steht
+			bool bAdvance = false;
+
+			if (isSuicide())
+			{
+				kill(true);
+			}
+			else
+			{
+				bAdvance = canAdvance(pPlot, 0);
+
+				if (!bAdvance)
+				{
+					changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+					checkRemoveSelectionAfterAttack();
+				}
+			}
+
+			if (pPlot->getNumVisibleEnemyDefenders(this) == 0)
+			{
+				getGroup()->groupMove(pPlot, true, ((bAdvance) ? this : NULL));
+			}
+
 			getGroup()->clearMissionQueue();
 		}
 		else
@@ -2236,8 +2384,13 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 		return false;
 	}
 
+	// 7.23 bei frueher Entscheidung den gemerkten LFB-Rang verwerfen, sonst gilt der Rang des alten Verteidigers weiter
 	if (canDefend() && !(pDefender->canDefend()))
 	{
+		if (pBestDefenderRank)
+		{
+			(*pBestDefenderRank) = -1;
+		}
 		return true;
 	}
 
@@ -2245,6 +2398,10 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	{
 		if (isTargetOf(*pAttacker) && !pDefender->isTargetOf(*pAttacker))
 		{
+			if (pBestDefenderRank)
+			{
+				(*pBestDefenderRank) = -1;
+			}
 			return true;
 		}
 
@@ -2260,6 +2417,10 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 
 		if (pAttacker->canAttack(*this) && !pAttacker->canAttack(*pDefender))
 		{
+			if (pBestDefenderRank)
+			{
+				(*pBestDefenderRank) = -1;
+			}
 			return true;
 		}
 	}
@@ -2267,6 +2428,21 @@ bool CvUnit::isBetterDefenderThan(const CvUnit* pDefender, const CvUnit* pAttack
 	// 7.22 Lead From Behind
 	if (GC.getLFBEnable())
 	{
+		// 7.23 Einheiten ohne Kampfklasse wie Handelskarren verteidigen immer zuletzt
+		bool bOurCombat = (getUnitCombatType() != NO_UNITCOMBAT);
+		bool bTheirCombat = (pDefender->getUnitCombatType() != NO_UNITCOMBAT);
+		if (bOurCombat && !bTheirCombat)
+		{
+			if (pBestDefenderRank)
+			{
+				(*pBestDefenderRank) = -1;
+			}
+			return true;
+		}
+		if (!bOurCombat && bTheirCombat)
+		{
+			return false;
+		}
 		return LFBisBetterDefenderThan(pDefender, pAttacker, pBestDefenderRank);
 	}
 
@@ -3451,7 +3627,8 @@ bool CvUnit::canMoveInto(const CvPlot* pPlot, bool bAttack, bool bDeclareWar, bo
 			{
 				if (GET_TEAM(getTeam()).AI_isSneakAttackReady(ePlotTeam))
 				{
-					if (!(getGroup()->AI_isDeclareWar(pPlot)))
+					// 7.23 ohne Gruppe kein Krieg durch Bewegung, sonst Absturz bei der Flucht
+					if (getGroup() == NULL || !(getGroup()->AI_isDeclareWar(pPlot)))
 					{
 						return false;
 					}
@@ -5618,7 +5795,9 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 	}
 
 	// PAE: Roman and Persian Roads
-	if (pPlot->isRoute())
+	// 7.23 nur die Strasse selbst ist geschuetzt: eine Verbesserung auf dem Feld darf gepluendert werden
+	// (pillage nimmt zuerst die Verbesserung, die Strasse bleibt)
+	if (pPlot->isRoute() && pPlot->getImprovementType() == NO_IMPROVEMENT)
 	{
 		int typ1 = (RouteTypes)(PAE_INFO_TYPE("ROUTE_PERSIAN_ROAD"));
 		int typ2 = (RouteTypes)(PAE_INFO_TYPE("ROUTE_ROMAN_ROAD"));
@@ -6776,6 +6955,7 @@ bool CvUnit::join(SpecialistTypes eSpecialist)
 
 	if (pCity != NULL)
 	{
+		PAEAILogGreatPerson(this, "angesiedelt als %s, davon schon %d in der Stadt", GC.getSpecialistInfo(eSpecialist).getType(), pCity->getFreeSpecialistCount(eSpecialist));
 		pCity->changeFreeSpecialistCount(eSpecialist, 1);
 	}
 
@@ -6851,6 +7031,7 @@ bool CvUnit::construct(BuildingTypes eBuilding)
 
 	if (pCity != NULL)
 	{
+		PAEAILogGreatPerson(this, "baut %s", GC.getBuildingInfo(eBuilding).getType());
 		pCity->setNumRealBuilding(eBuilding, pCity->getNumRealBuilding(eBuilding) + 1);
 
 		CvEventReporter::getInstance().buildingBuilt(pCity, eBuilding);
@@ -6928,6 +7109,7 @@ bool CvUnit::discover()
 	eDiscoveryTech = getDiscoveryTech();
 	FAssertMsg(eDiscoveryTech != NO_TECH, "DiscoveryTech is not assigned a valid value");
 
+	PAEAILogGreatPerson(this, "Entdeckung %s, %d Forschung von %d noch noetigen", GC.getTechInfo(eDiscoveryTech).getType(), getDiscoverResearch(eDiscoveryTech), GET_TEAM(getTeam()).getResearchLeft(eDiscoveryTech));
 	GET_TEAM(getTeam()).changeResearchProgress(eDiscoveryTech, getDiscoverResearch(eDiscoveryTech), getOwnerINLINE());
 
 	if (plot()->isActiveVisible(false))
@@ -7025,6 +7207,7 @@ bool CvUnit::hurry()
 
 	if (pCity != NULL)
 	{
+		PAEAILogGreatPerson(this, "beschleunigt %s um %d Produktion von %d noch noetigen", (pCity->getProductionBuilding() != NO_BUILDING) ? GC.getBuildingInfo(pCity->getProductionBuilding()).getType() : "Bau", getHurryProduction(plot()), pCity->productionLeft());
 		pCity->changeProduction(getHurryProduction(plot()));
 	}
 
@@ -7105,6 +7288,7 @@ bool CvUnit::trade()
 		return false;
 	}
 
+	PAEAILogGreatPerson(this, "Handelsmission bei %s, %d Gold, Schatz vorher %d", PAEAILogPlayer(plot()->getOwnerINLINE()).c_str(), getTradeGold(plot()), GET_PLAYER(getOwnerINLINE()).getGold());
 	GET_PLAYER(getOwnerINLINE()).changeGold(getTradeGold(plot()));
 
 	if (plot()->isActiveVisible(false))
@@ -7170,6 +7354,7 @@ bool CvUnit::greatWork()
 
 	if (pCity != NULL)
 	{
+		PAEAILogGreatPerson(this, "Grosses Werk, %d Kultur, Stadt hatte %d", getGreatWorkCulture(plot()), pCity->getCulture(getOwnerINLINE()));
 		pCity->setCultureUpdateTimer(0);
 		pCity->setOccupationTimer(0);
 
@@ -7253,6 +7438,7 @@ bool CvUnit::infiltrate()
 	}
 
 	int iPoints = getEspionagePoints(NULL);
+	PAEAILogGreatPerson(this, "Infiltration bei %s, %d Spionagepunkte", PAEAILogPlayer(plot()->getOwnerINLINE()).c_str(), iPoints);
 	GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam(GET_PLAYER(plot()->getOwnerINLINE()).getTeam(), iPoints);
 	GET_TEAM(getTeam()).changeEspionagePointsEver(iPoints);
 
@@ -7567,6 +7753,7 @@ bool CvUnit::goldenAge()
 	}
 
 	GET_PLAYER(getOwnerINLINE()).killGoldenAgeUnits(this);
+	PAEAILogGreatPerson(this, "Goldenes Zeitalter fuer %d Runden, noetig %d Personen", GET_PLAYER(getOwnerINLINE()).getGoldenAgeLength(), GET_PLAYER(getOwnerINLINE()).unitsRequiredForGoldenAge());
 
 	GET_PLAYER(getOwnerINLINE()).changeGoldenAgeTurns(GET_PLAYER(getOwnerINLINE()).getGoldenAgeLength());
 	GET_PLAYER(getOwnerINLINE()).changeNumUnitGoldenAges(1);
@@ -7642,7 +7829,8 @@ bool CvUnit::build(BuildTypes eBuild)
 				if (!isBarbarian() && !GET_PLAYER(getOwnerINLINE()).isMinorCiv() && !GET_PLAYER(ePlotOwner).isBarbarian() && !GET_PLAYER(ePlotOwner).isMinorCiv() && GET_PLAYER(ePlotOwner).isAlive() && !GET_PLAYER(ePlotOwner).isHuman()
 					&& !atWar(getTeam(), GET_PLAYER(ePlotOwner).getTeam())) // 7.21 nicht im Krieg
 				{
-					if (GC.getGameINLINE().getSorenRandNum(2, "AI_changeMemoryCount on building a route") == 1)
+					// 7.23 nur jede 5te Strasse statt jede 2te
+					if (GC.getGameINLINE().getSorenRandNum(5, "AI_changeMemoryCount on building a route") == 0)
 					{
 						GET_PLAYER(ePlotOwner).AI_changeMemoryCount(getOwnerINLINE(), MEMORY_EVENT_GOOD_TO_US, 1);
 						CvWString szBuffer = gDLL->getText("TXT_KEY_MESSAGE_BUILD_ENEMY_ROUTE", GET_PLAYER(ePlotOwner).getNameKey());
@@ -7800,6 +7988,7 @@ bool CvUnit::lead(int iUnitId)
 			return false;
 		}
 
+		PAEAILogGreatPerson(this, "fuehrt %s an, Erfahrung bisher %d", pUnit->getUnitInfo().getType(), pUnit->getExperience());
 		pUnit->joinGroup(NULL, true, true);
 
 		pUnit->promote(eLeaderPromotion, getID());
@@ -8032,7 +8221,13 @@ bool CvUnit::canUpgrade(UnitTypes eUnit, bool bTestVisible) const
 	{
 		return false;
 	}
-	
+
+	// 7.23 Barbaren ruesten nicht auf
+	if (isBarbarian())
+	{
+		return false;
+	}
+
 	if (!bTestVisible)
 	{
 		if (GET_PLAYER(getOwnerINLINE()).getGold() < upgradePrice(eUnit))
@@ -8288,6 +8483,11 @@ void CvUnit::upgrade(UnitTypes eUnit)
 		return;
 	}
 
+	// 7.23 KI-Log: Goldausgabe
+	if (PAE_AI_LOG_ON(1) && !GET_PLAYER(getOwnerINLINE()).isHuman() && upgradePrice(eUnit) > 0)
+	{
+		PAEAILog("%s GOLD %d fuer Aufruestung %s zu %s, Rest %d", PAEAILogPlayer(getOwnerINLINE()).c_str(), upgradePrice(eUnit), GC.getUnitInfo(getUnitType()).getType(), GC.getUnitInfo(eUnit).getType(), GET_PLAYER(getOwnerINLINE()).getGold() - upgradePrice(eUnit));
+	}
 	GET_PLAYER(getOwnerINLINE()).changeGold(-(upgradePrice(eUnit)));
 
 	pUpgradeUnit = GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
@@ -8325,7 +8525,8 @@ const wchar* CvUnit::getVisualCivAdjective(TeamTypes eForTeam) const
 {
 	if (getVisualOwner(eForTeam) == getOwnerINLINE())
 	{
-		return GC.getCivilizationInfo(getCivilizationType()).getAdjectiveKey();
+		// 7.23 Adjektiv des Spielers, Szenario oder setCivName, sonst das der Civ; vorher immer Civ, Argilos meldete athenische Bogenschuetzen
+		return GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey();
 	}
 
 	return L"";

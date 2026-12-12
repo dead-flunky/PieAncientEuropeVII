@@ -347,6 +347,7 @@ public:
 	void setImmobileTimer(int iNewValue);
 
 	bool isMadeAttack();																							 
+	bool isDefenderFled(); // 7.23
 	void setMadeAttack(bool bNewValue);															 
 	bool isMadeInterception();																							 
 	void setMadeInterception(bool bNewValue);															 

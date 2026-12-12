@@ -1,5 +1,6 @@
 // playerAI.cpp
 #include "CvGameCoreDLL.h"
+#include <algorithm> // 7.23 std::sort
 #include "CvPlayerAI.h"
 #include "CvRandom.h"
 #include "CvGlobals.h"
@@ -263,6 +264,32 @@ void CvPlayerAI::AI_reset(bool bConstructor)
 	m_iStrategyHash = 0;
 	m_iStrategyHashCacheTurn = -1;
 
+	// 7.23 Barbarenfeldzug
+	m_iBarbCampaignCity = -1;
+	m_iBarbCampaignStaging = -1;
+	m_iBarbCampaignStack = 0;
+	m_iBarbCampaignStart = 0;
+	m_iRazePlanCity = -1; // 7.23
+	m_iRazePlanChecked = -1;
+	m_iRazePlanArea = -1;
+	m_iRazePlanTurn = -1;
+	m_iRazeSitePlot = -1;
+	m_iRazeSiteTurn = -1;
+	m_iBarbCampaignDefenders = 0;
+	m_bBarbCampaignPriority = false;
+	m_iBarbSiegeTurn = -1;
+	m_iBarbStackExtra = 0;
+	m_iBarbFrontStart = -1;
+	m_bBarbFullHeal = false;
+	m_mapBarbBlacklist.clear();
+	m_mapBarbFails.clear();
+	m_mapBarbNoPath.clear();
+	m_iLastExplorerTurn = -100;
+	m_iLastWorkboatTurn = -100;
+	m_mapWarSiege.clear();
+	m_mapWarSiegeBlock.clear();
+	m_mapRangedSiege.clear();
+
 	// 7.19.2 BBAI Siegstrategie
 	m_iVictoryStrategyHash = 0;
 	m_iStrategyRand = 0;
@@ -326,6 +353,7 @@ void CvPlayerAI::AI_doTurnPre()
 
 	FAssertMsg(getPersonalityType() != NO_LEADER, "getPersonalityType() is not expected to be equal with NO_LEADER");
 	FAssertMsg(getLeaderType() != NO_LEADER, "getLeaderType() is not expected to be equal with NO_LEADER");
+
 	FAssertMsg(getCivilizationType() != NO_CIVILIZATION, "getCivilizationType() is not expected to be equal with NO_CIVILIZATION");
 
 	AI_invalidateCloseBordersAttitudeCache();
@@ -347,6 +375,17 @@ void CvPlayerAI::AI_doTurnPre()
 	AI_doResearch();
 
 	AI_doCommerce();
+
+	// 7.23 KI-Log: Forschungsregler bei Aenderung, Lagebericht alle 10 Runden, beides nach dem Regler
+	if (PAE_AI_LOG_ON(2) && !isBarbarian() && g_aiPAELogResearch[getID()] != getCommercePercent(COMMERCE_RESEARCH))
+	{
+		PAEAILog("%s FORSCHUNG Regler %d%% -> %d%%, Gold %d (%+d je Runde)", PAEAILogPlayer(getID()).c_str(), g_aiPAELogResearch[getID()], getCommercePercent(COMMERCE_RESEARCH), getGold(), calculateGoldRate());
+	}
+	g_aiPAELogResearch[getID()] = getCommercePercent(COMMERCE_RESEARCH);
+	if (PAE_AI_LOG_ON(1) && !isBarbarian() && !isMinorCiv() && getNumCities() > 0 && GC.getGameINLINE().getElapsedGameTurns() % 10 == 0)
+	{
+		PAEAILogStatus(getID(), AI_getStrategyHash());
+	}
 
 	AI_doMilitary();
 
@@ -430,6 +469,9 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 	{
 		return;
 	}
+
+	// 7.23 Barbarenfeldzug
+	AI_updateBarbCampaign();
 
 	// PAE Ranged Combat / Range Attack / Fernangriff
 	/*
@@ -1365,6 +1407,13 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 
 	if (canRaze(pCity))
 	{
+		// 7.23 schlechte Lage und daneben ein deutlich besserer Platz
+		if (AI_isRazeForBetterSite(pCity))
+		{
+			pCity->doTask(TASK_RAZE);
+			return;
+		}
+
 	    iRazeValue = 0;
 		if (GC.getGameINLINE().getElapsedGameTurns() > 20)
 		{
@@ -1453,6 +1502,11 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
                         if (GC.getGameINLINE().getSorenRandNum(100, "AI Raze City") < iRazeValue)
 						{
 							bRaze = true;
+							// 7.23 KI-Log
+							if (PAE_AI_LOG_ON(1) && !isBarbarian())
+							{
+								PAEAILog("%s STADT %s zerstoert, Chance war %d", PAEAILogPlayer(getID()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str(), iRazeValue);
+							}
 							pCity->doTask(TASK_RAZE);
 						}
 					}
@@ -1463,6 +1517,11 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 
 	if (!bRaze)
 	{
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(1) && !isHuman() && !isBarbarian())
+		{
+			PAEAILog("%s STADT %s behalten", PAEAILogPlayer(getID()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str());
+		}
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       06/14/09                       Maniac & jdog5000      */
 /*                                                                                              */
@@ -1793,6 +1852,328 @@ static bool isFoodBonusForCitySite(BonusTypes eBonus)
 	return false;
 }
 
+extern CvCity* g_pPAEFoundIgnoreCity; // 7.23 CvPlayer.cpp
+extern bool PAEisCultureRangeWithout(const CvPlot* pPlot, PlayerTypes ePlayer, const CvCity* pSkip);
+extern bool PAEisFoundIgnoredOwner(const CvPlot* pPlot);
+
+// 7.23 Feld im Radius einer Stadt, ohne die gedachte abgerissene Stadt
+static bool PAEisCityRadius(const CvPlot* pPlot)
+{
+	int iCount = pPlot->getCityRadiusCount();
+	if (iCount > 0 && g_pPAEFoundIgnoreCity != NULL
+		&& plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), g_pPAEFoundIgnoreCity->getX_INLINE(), g_pPAEFoundIgnoreCity->getY_INLINE()) <= CITY_PLOTS_RADIUS)
+	{
+		iCount--;
+	}
+	return (iCount > 0);
+}
+
+// 7.23 Ertrag der Felder rund um einen Stadtplatz, Berge zaehlen nichts, Felder im Radius anderer Staedte halb
+static int PAESiteYieldValue(int iX, int iY, TeamTypes eTeam)
+{
+	int iTotal = 0;
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = plotCity(iX, iY, iI);
+		if (iI == CITY_HOME_PLOT || pLoopPlot == NULL || pLoopPlot->isPeak() || pLoopPlot->isImpassable())
+		{
+			continue;
+		}
+		int iValue = pLoopPlot->calculateBestNatureYield(YIELD_FOOD, eTeam) * 40;
+		iValue += pLoopPlot->calculateBestNatureYield(YIELD_PRODUCTION, eTeam) * 30;
+		iValue += pLoopPlot->calculateBestNatureYield(YIELD_COMMERCE, eTeam) * 20;
+		if (pLoopPlot->getBonusType(eTeam) != NO_BONUS)
+		{
+			iValue += 60;
+		}
+		iTotal += PAEisCityRadius(pLoopPlot) ? iValue / 2 : iValue;
+	}
+	return std::max(1, iTotal);
+}
+
+// 7.23 Siedlungsplatz hoechstens 2 Felder neben einer schlecht gelegenen Stadt, fuer den es sich lohnt, sie niederzubrennen
+// Lage mindestens 130 Prozent, gewinnt der Platz Kueste oder Frischwasser, reichen 100 Prozent
+// Kueste wird nie aufgegeben, Frischwasser nur fuer Kueste
+// bPlan: Barbarenstadt, gegen die ein Barbarenzug laeuft, Entscheidung ueber den Reserve-Siedler
+// canRaze prueft der Aufrufer bei Eroberung, nach Kapitulation hat die Stadt schon eigene Kultur
+CvPlot* CvPlayerAI::AI_getRazeSite(CvCity* pCity, bool bPlan, bool bLog) const
+{
+	if (pCity == NULL || isHuman() || isBarbarian() || GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING))
+	{
+		return NULL;
+	}
+	if (!bPlan && pCity->getOwnerINLINE() != getID())
+	{
+		return NULL;
+	}
+	// bei der Eroberung verliert die Stadt einen Einwohner
+	if (pCity->getPopulation() > (bPlan ? 4 : 3) || pCity->isCapital() || pCity->isHolyCity() || pCity->hasActiveWorldWonder() || pCity->getOriginalOwner() == getID())
+	{
+		return NULL;
+	}
+
+	const int iMinWater = GC.getMIN_WATER_SIZE_FOR_OCEAN();
+	const int iMinFound = AI_getMinFoundValue();
+	const int iCityX = pCity->getX_INLINE();
+	const int iCityY = pCity->getY_INLINE();
+	const bool bCityCoast = pCity->plot()->isCoastalLand(iMinWater);
+	const bool bCityFresh = pCity->plot()->isFreshWater();
+
+	// Siedler steht bereit: der Platz ist nur kurz frei, Nachbarn duerfen naeher sein
+	const bool bSettlerReady = (bPlan || pCity->area()->getNumAIUnits(getID(), UNITAI_SETTLE) > 0);
+	const int iRivalDist = bSettlerReady ? 3 : 5;
+
+	CvPlot* pBestPlot = NULL;
+	const char* szBestKeep = "kein Siedlungsplatz daneben";
+	int iBestFound = 0;
+	int iBestYield = 0;
+
+	// die Stadt fuer die Bewertung wegdenken
+	g_pPAEFoundIgnoreCity = pCity;
+	const int iCityYield = PAESiteYieldValue(iCityX, iCityY, getTeam());
+	const int iCityFound = AI_foundValue(iCityX, iCityY);
+	for (int iDX = -2; iDX <= 2; iDX++)
+	{
+		for (int iDY = -2; iDY <= 2; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(iCityX, iCityY, iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot == pCity->plot() || pLoopPlot->area() != pCity->area() || !pLoopPlot->isRevealed(getTeam(), false))
+			{
+				continue;
+			}
+			int iFound = AI_foundValue(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+			if (iFound <= 0)
+			{
+				continue;
+			}
+
+			const bool bCoast = pLoopPlot->isCoastalLand(iMinWater);
+			const bool bFresh = pLoopPlot->isFreshWater();
+			const int iYield = PAESiteYieldValue(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), getTeam());
+			const bool bLosesFresh = (bCityFresh && !bFresh);
+			const bool bGain = ((bCoast && !bCityCoast) || (bFresh && !bCityFresh)) && !bLosesFresh;
+
+			const char* szKeep = NULL;
+			if (bCityCoast && !bCoast)
+			{
+				szKeep = "Platz daneben ohne Kueste";
+			}
+			else if (bLosesFresh && (bCityCoast || !bCoast))
+			{
+				szKeep = "Platz daneben ohne Frischwasser";
+			}
+			else if (iYield * 100 < iCityYield * (bGain ? 100 : 130))
+			{
+				szKeep = "Platz daneben kaum besser";
+			}
+			else if (iFound <= iMinFound)
+			{
+				szKeep = "Siedlungswert zu klein";
+			}
+			else if (iFound <= iCityFound)
+			{
+				szKeep = "Stadtfeld hat den besseren Siedlungswert";
+			}
+
+			// Nachbarn, die den Platz wegschnappen oder mit ihrer Kultur uebernehmen
+			for (int iI = 0; iI < MAX_PLAYERS && szKeep == NULL; iI++)
+			{
+				CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+				if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() == getTeam())
+				{
+					continue;
+				}
+				if (pLoopPlot->getCulture((PlayerTypes)iI) > 0 && PAEisCultureRangeWithout(pLoopPlot, (PlayerTypes)iI, pCity))
+				{
+					szKeep = "fremde Kultur am neuen Platz";
+					break;
+				}
+				if (kLoopPlayer.isBarbarian())
+				{
+					continue;
+				}
+				int iLoop;
+				for (CvCity* pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
+				{
+					if (pLoopCity->area() == pCity->area() && plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= iRivalDist)
+					{
+						szKeep = "anderes Volk zu nahe am neuen Platz";
+						break;
+					}
+				}
+			}
+
+			// geeigneter Platz schlaegt ungeeigneten, sonst zaehlt der Siedlungswert
+			if (pBestPlot == NULL || (szKeep == NULL && szBestKeep != NULL) || ((szKeep == NULL) == (szBestKeep == NULL) && iFound > iBestFound))
+			{
+				pBestPlot = pLoopPlot;
+				szBestKeep = szKeep;
+				iBestFound = iFound;
+				iBestYield = iYield;
+			}
+		}
+	}
+	g_pPAEFoundIgnoreCity = NULL;
+
+	const bool bGoodSite = (szBestKeep == NULL);
+	if (bGoodSite)
+	{
+		int iBestSiteValue = 0;
+		if (getNumCities() < (bPlan ? 2 : 3))
+		{
+			szBestKeep = "weniger als 2 andere Staedte";
+		}
+		else if (AI_isFinancialTrouble())
+		{
+			szBestKeep = "Finanznot";
+		}
+		else if (AI_isPAEOverstretched())
+		{
+			szBestKeep = "ueberlastet";
+		}
+		else if (!bSettlerReady && AI_getNumAreaCitySites(pCity->area()->getID(), iBestSiteValue) > 1)
+		{
+			szBestKeep = "schon genug andere Siedlungsplaetze";
+		}
+		else if ((bPlan || !bSettlerReady) && pCity->area()->getNumAIUnits(getID(), UNITAI_SETTLE) == 0 && !AI_canTrainSettler())
+		{
+			szBestKeep = "kein Siedler moeglich";
+		}
+	}
+
+	if (bLog && PAE_AI_LOG_ON((szBestKeep == NULL || bGoodSite) ? 1 : 2))
+	{
+		const char* szWhat = bPlan ? ((szBestKeep == NULL) ? "soll nach der Eroberung niedergebrannt werden" : "soll nach der Eroberung stehen bleiben") : ((szBestKeep == NULL) ? "wird niedergebrannt" : "bleibt stehen");
+		PAEAILog("%s STADT %s bei %d,%d %s, Lage %d, Kueste %d, Frischwasser %d, bester Platz %d,%d Lage %d, Kueste %d, Frischwasser %d, Siedlungswert %d gegen %d, mindestens %d, Siedler bereit %d, Grund: %s", PAEAILogPlayer(getID()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str(),
+			iCityX, iCityY, szWhat, iCityYield, bCityCoast ? 1 : 0, bCityFresh ? 1 : 0, (pBestPlot != NULL) ? pBestPlot->getX_INLINE() : -1, (pBestPlot != NULL) ? pBestPlot->getY_INLINE() : -1,
+			iBestYield, (pBestPlot != NULL && pBestPlot->isCoastalLand(iMinWater)) ? 1 : 0, (pBestPlot != NULL && pBestPlot->isFreshWater()) ? 1 : 0, iBestFound, iCityFound, iMinFound,
+			pCity->area()->getNumAIUnits(getID(), UNITAI_SETTLE), (szBestKeep == NULL) ? "besserer Platz daneben" : szBestKeep);
+	}
+	return (szBestKeep == NULL) ? pBestPlot : NULL;
+}
+
+// 7.23 Hauptstadt kann einen Siedler bauen oder baut ihn schon, Limit und Technologien prueft canTrain
+bool CvPlayerAI::AI_canTrainSettler() const
+{
+	CvCity* pCapital = getCapitalCity();
+	UnitClassTypes eClass = (UnitClassTypes)PAE_INFO_TYPE("UNITCLASS_SETTLER");
+	if (pCapital == NULL || eClass == NO_UNITCLASS)
+	{
+		return false;
+	}
+	UnitTypes eSettler = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eClass);
+	return (eSettler != NO_UNIT && (AI_totalUnitAIs(UNITAI_SETTLE) > 0 || pCapital->canTrain(eSettler)));
+}
+
+// 7.23 uebernommene Stadt niederbrennen, der neue Platz wird fuer den Siedler gemerkt
+bool CvPlayerAI::AI_isRazeForBetterSite(CvCity* pCity)
+{
+	CvPlot* pSite = AI_getRazeSite(pCity, false, true);
+	if (pSite == NULL)
+	{
+		return false;
+	}
+	m_iRazeSitePlot = GC.getMapINLINE().plotNumINLINE(pSite->getX_INLINE(), pSite->getY_INLINE());
+	m_iRazeSiteTurn = GC.getGameINLINE().getGameTurn();
+	return true;
+}
+
+// 7.23 neuer Platz einer niedergebrannten Stadt, 25 Runden lang
+CvPlot* CvPlayerAI::AI_getRazeSitePlot() const
+{
+	if (m_iRazeSitePlot == -1 || GC.getGameINLINE().getGameTurn() > m_iRazeSiteTurn + 25)
+	{
+		return NULL;
+	}
+	CvPlot* pPlot = GC.getMapINLINE().plotByIndexINLINE(m_iRazeSitePlot);
+	return (pPlot != NULL && canFound(pPlot->getX_INLINE(), pPlot->getY_INLINE())) ? pPlot : NULL;
+}
+
+// 7.23 Barbarenzug gegen eine Stadt, die danach niedergebrannt werden soll
+void CvPlayerAI::AI_updateRazePlan(CvCity* pTarget)
+{
+	const int iOldChecked = m_iRazePlanChecked;
+	const int iOldCity = m_iRazePlanCity;
+	m_iRazePlanCity = -1;
+	m_iRazePlanChecked = -1;
+	if (pTarget == NULL || getCapitalCity() == NULL || getCapitalCity()->area() != pTarget->area())
+	{
+		return;
+	}
+	m_iRazePlanChecked = pTarget->getID();
+	if (AI_getRazeSite(pTarget, true, false) != NULL)
+	{
+		m_iRazePlanCity = pTarget->getID();
+		m_iRazePlanArea = pTarget->area()->getID();
+		m_iRazePlanTurn = GC.getGameINLINE().getGameTurn();
+	}
+	// nur bei neuem Ziel oder geaenderter Entscheidung ins Log
+	if (iOldChecked != m_iRazePlanChecked || iOldCity != m_iRazePlanCity)
+	{
+		AI_getRazeSite(pTarget, true, true);
+	}
+}
+
+// 7.23 Siedler in Reserve: Stapel steht, Hauptstadt ab 5 Einwohnern und verteidigt, noch kein Siedler
+bool CvPlayerAI::AI_isReserveSettlerNeeded(const CvCity* pCity) const
+{
+	CvCity* pTarget = AI_getBarbCampaignTarget();
+	return (pTarget != NULL && pTarget->getID() == m_iRazePlanCity && pCity->isCapital() && pCity->getPopulation() >= 5
+		&& AI_totalUnitAIs(UNITAI_SETTLE) == 0
+		&& pCity->plot()->plotCount(PUF_isUnitAIType, UNITAI_CITY_DEFENSE, -1, getID()) >= 2
+		&& AI_countAreaCityAttackers(pTarget->area(), NULL) >= AI_getBarbDepartStack());
+}
+
+// 7.23 Siedler soll warten, 2 Runden Nachlauf fuer die Entscheidung nach einer Kapitulation
+bool CvPlayerAI::AI_isReserveSettlerWait(int iArea) const
+{
+	return (m_iRazePlanTurn != -1 && iArea == m_iRazePlanArea && GC.getGameINLINE().getGameTurn() <= m_iRazePlanTurn + 2);
+}
+
+// 7.23 Stadt nicht verschenken, wenn der Empfaenger danach deutlich staerker ist als wir
+// Athen gab Megara 4 Runden nach der Eroberung an Korinth, das schon den Krieg gegen Athen plante
+bool CvPlayerAI::AI_isCityGiftTooStrong(const CvCity* pCity, PlayerTypes ePlayer) const
+{
+	const CvPlayer& kOther = GET_PLAYER(ePlayer);
+	if (kOther.getTeam() == getTeam() || GET_TEAM(getTeam()).isVassal(kOther.getTeam()) || GET_TEAM(kOther.getTeam()).isVassal(getTeam()))
+	{
+		return false;
+	}
+
+	int iOurCities = getNumCities() - 1;
+	int iTheirCities = kOther.getNumCities() + 1;
+	int iOurPop = getTotalPopulation() - pCity->getPopulation();
+	int iTheirPop = kOther.getTotalPopulation() + pCity->getPopulation();
+	int iOurPower = getPower();
+	int iTheirPower = kOther.getPower();
+
+	const char* szReason = NULL;
+	if (GET_TEAM(getTeam()).AI_getWarPlan(kOther.getTeam()) != NO_WARPLAN)
+	{
+		szReason = "Krieg geplant";
+	}
+	else if (iTheirCities > iOurCities)
+	{
+		szReason = "haette mehr Staedte als wir";
+	}
+	else if (iTheirPop * 100 > iOurPop * 120)
+	{
+		szReason = "haette deutlich mehr Bevoelkerung";
+	}
+	else if (iTheirPower * 100 > iOurPower * 120)
+	{
+		szReason = "ist militaerisch deutlich staerker";
+	}
+
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILog("%s STADT %s %s %s, Grund: %s, danach Staedte %d zu %d, Bevoelkerung %d zu %d, Macht %d zu %d", PAEAILogPlayer(getID()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str(),
+			(szReason != NULL) ? "nicht verschenkt an" : "wird verschenkt an", PAEAILogPlayer(ePlayer).c_str(), (szReason != NULL) ? szReason : "Umland gehoert ihm, macht ihn nicht zu stark",
+			iOurCities, iTheirCities, iOurPop, iTheirPop, iOurPower, iTheirPower);
+	}
+	return (szReason != NULL);
+}
+
 // Improved as per Blake - thanks!
 short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStartingLoc) const
 {
@@ -1946,7 +2327,7 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 		}
 		else if (pLoopPlot->isOwned())
         {
-            if (pLoopPlot->getTeam() != getTeam())
+            if (pLoopPlot->getTeam() != getTeam() && !PAEisFoundIgnoredOwner(pLoopPlot)) // 7.23
             {
                 iOwnedTiles++;
             }
@@ -1985,7 +2366,7 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 			{
 					if (pLoopPlot->getTeam() == getTeam())
 					{
-							if (pLoopPlot->isCityRadius() || abCitySiteRadius[iI])
+							if (PAEisCityRadius(pLoopPlot) || abCitySiteRadius[iI])
 							{
 									iBadTile += bAdvancedStart ? 2 : 1;
 							}
@@ -2084,7 +2465,7 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 		{
 			iTakenTiles++;
 		}
-		else if (pLoopPlot->isCityRadius() || abCitySiteRadius[iI])
+		else if (PAEisCityRadius(pLoopPlot) || abCitySiteRadius[iI])
 		{
 			iTakenTiles++;
 
@@ -2102,7 +2483,7 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 			eBonusImprovement = NO_IMPROVEMENT;
 
 			int iCultureMultiplier;
-            if (!pLoopPlot->isOwned() || (pLoopPlot->getOwnerINLINE() == getID()))
+            if (!pLoopPlot->isOwned() || (pLoopPlot->getOwnerINLINE() == getID()) || PAEisFoundIgnoredOwner(pLoopPlot)) // 7.23
             {	
                 iCultureMultiplier = 100;
             }
@@ -2570,7 +2951,7 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 		}
 	}
 
-	pNearestCity = GC.getMapINLINE().findCity(iX, iY, ((isBarbarian()) ? NO_PLAYER : getID()));
+	pNearestCity = GC.getMapINLINE().findCity(iX, iY, ((isBarbarian()) ? NO_PLAYER : getID()), NO_TEAM, true, false, NO_TEAM, NO_DIRECTION, g_pPAEFoundIgnoreCity);
 
 	if (pNearestCity != NULL)
 	{
@@ -2967,10 +3348,16 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 	if (pCity->isEverOwned(getID()))
 	{
 		iValue += 3;
+		// 7.23 eben erst verloren: zurueckholen, solange der Gegner sich noch nicht eingerichtet hat
+		if (pCity->getPreviousOwner() == getID() && GC.getGameINLINE().getGameTurn() - pCity->getGameTurnAcquired() <= 10)
+		{
+			iValue += 8;
+		}
 	}
 	if (!bIgnoreAttackers)
 	{
-	iValue += AI_adjacentPotentialAttackers(pCity->plot());
+		// 7.23 hoechstens 6, sonst haelt ein grosser Stapel sein Ziel fest
+		iValue += std::min(6, AI_adjacentPotentialAttackers(pCity->plot()));
 	}
 
 	for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
@@ -3014,7 +3401,234 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 		iValue += GC.getGameINLINE().getSorenRandNum(((pCity->getPopulation() / 2) + 1), "AI Target City Value");
 	}
 
+	// 7.23 Stadt kommt in hoechstens 50 Runden durch Kultur, dann lieber andere Ziele
+	if (AI_cultureFlipTurns(pCity, 50) != -1)
+	{
+		iValue = std::max(1, iValue / 2);
+	}
+
 	return iValue;
+}
+
+// 7.23 Kriegsziel: schwach verteidigte Staedte zuerst, Wert mal 6 durch (Verteidiger + 3)
+// Rom belagerte 67 Runden die Hauptstadt Clevsin mit 8 bis 12 Verteidigern, Mediolanum hatte 5
+// Verteidiger nur, wenn das Feld sichtbar ist, sonst 3 angenommen
+int CvPlayerAI::AI_targetCityDefenseScale(const CvCity* pCity, int iValue) const
+{
+	int iDefenders = 3;
+	if (pCity->plot()->isVisible(getTeam(), false))
+	{
+		iDefenders = pCity->plot()->plotCount(PUF_canDefend, -1, -1, pCity->getOwnerINLINE());
+	}
+	return std::max(1, iValue * 6 / (iDefenders + 3));
+}
+
+// 7.23 geschaetzte Runden, bis eine fremde Stadt durch Kultur an uns faellt, -1 wenn nicht in iMaxTurns
+// Rechnet die Kultur auf dem Stadtfeld wie doPlotCulture weiter und danach die Aufstaende wie in CvPlot doCulture
+int CvPlayerAI::AI_cultureFlipTurns(const CvCity* pCity, int iMaxTurns) const
+{
+	if (isBarbarian() || pCity->getTeam() == getTeam())
+	{
+		return -1;
+	}
+
+	const CvGame& kGame = GC.getGameINLINE();
+	if (!pCity->isBarbarian())
+	{
+		if (kGame.isOption(GAMEOPTION_NO_CITY_FLIPPING))
+		{
+			return -1;
+		}
+		if (!kGame.isOption(GAMEOPTION_FLIPPING_AFTER_CONQUEST) && pCity->isEverOwned(getID()))
+		{
+			return -1;
+		}
+	}
+
+	const int iTestProb = pCity->getRevoltTestProbability();
+	if (iTestProb <= 0)
+	{
+		return -1;
+	}
+
+	const int iX = pCity->getX_INLINE();
+	const int iY = pCity->getY_INLINE();
+	const int iMaxLevel = GC.getNumCultureLevelInfos() - 1;
+	const int iRange = std::min(6, iMaxLevel);
+
+	// ohne eigene Stadt in der Naehe keine Uebernahme
+	bool bNear = false;
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL && !bNear; pLoopCity = nextCity(&iLoop))
+	{
+		bNear = (plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), iX, iY) <= iRange);
+	}
+	if (!bNear)
+	{
+		return -1;
+	}
+
+	// alle Staedte, die auf das Stadtfeld wirken koennen
+	CvPlot* pCityPlot = pCity->plot();
+	std::vector<int> aiOwner;
+	std::vector<int> aiDist;
+	std::vector<int> aiLevel;
+	std::vector<int> aiCulture100;
+	std::vector<int> aiRate100;
+	std::vector<int> aiPlotCulture(MAX_PLAYERS, 0);
+	std::vector<int> abInRange(MAX_PLAYERS, 0);
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(iX, iY, iDX, iDY);
+			CvCity* pLoopCity = (pLoopPlot != NULL) ? pLoopPlot->getPlotCity() : NULL;
+			if (pLoopCity == NULL)
+			{
+				continue;
+			}
+			int iDist = pLoopCity->cultureDistance(iDX, iDY);
+			if (iDist > iRange || !pCityPlot->isPotentialCityWorkForArea(pLoopCity->area()))
+			{
+				continue;
+			}
+			PlayerTypes eOwner = pLoopCity->getOwnerINLINE();
+			aiOwner.push_back(eOwner);
+			aiDist.push_back(iDist);
+			aiLevel.push_back(std::max(0, (int)pLoopCity->getCultureLevel()));
+			aiCulture100.push_back(pLoopCity->getCultureTimes100(eOwner));
+			aiRate100.push_back(pLoopCity->getCommerceRateTimes100(COMMERCE_CULTURE));
+			aiPlotCulture[eOwner] = pCityPlot->getCulture(eOwner);
+		}
+	}
+
+	const int iFreeRate = GC.getDefineINT("CITY_FREE_CULTURE_GROWTH_FACTOR");
+	const int iNumCities = (int)aiOwner.size();
+	int iLeadTurn = -1;
+	for (int iTurn = 0; iTurn <= iMaxTurns && iLeadTurn == -1; iTurn++)
+	{
+		for (int iI = 0; iI < iNumCities; iI++)
+		{
+			if (iTurn > 0)
+			{
+				aiCulture100[iI] += aiRate100[iI];
+				while (aiLevel[iI] < iMaxLevel && aiCulture100[iI] >= 100 * kGame.getCultureThreshold((CultureLevelTypes)(aiLevel[iI] + 1)))
+				{
+					aiLevel[iI]++;
+				}
+				if (aiCulture100[iI] > 0 && aiDist[iI] <= aiLevel[iI])
+				{
+					aiPlotCulture[aiOwner[iI]] += (aiLevel[iI] - aiDist[iI]) * iFreeRate + aiRate100[iI] / 100 + 1;
+				}
+			}
+			if (aiDist[iI] <= aiLevel[iI])
+			{
+				abInRange[aiOwner[iI]] = 1;
+			}
+		}
+
+		if (abInRange[getID()] != 0 && aiPlotCulture[getID()] > 0)
+		{
+			bool bLead = true;
+			for (int iI = 0; iI < iNumCities && bLead; iI++)
+			{
+				int iOther = aiOwner[iI];
+				if (iOther != getID() && abInRange[iOther] != 0 && aiPlotCulture[iOther] >= aiPlotCulture[getID()])
+				{
+					bLead = false;
+				}
+			}
+			if (bLead)
+			{
+				iLeadTurn = iTurn;
+			}
+		}
+	}
+	if (iLeadTurn == -1)
+	{
+		return -1;
+	}
+
+	// mittlere Wartezeit auf die Aufstaende, Barbarenstadt faellt beim ersten
+	int iTurns = iLeadTurn;
+	if (pCity->isBarbarian())
+	{
+		iTurns += (100 + iTestProb - 1) / iTestProb;
+	}
+	else
+	{
+		int iStrength = (iLeadTurn == 0) ? pCity->cultureStrength(getID()) : 1 + 2 * pCity->getHighestPopulation();
+		int iSuccess = iStrength - 1 - pCity->cultureGarrison(getID());
+		if (iSuccess <= 0)
+		{
+			return -1;
+		}
+		int iRevolts = std::max(0, GC.getDefineINT("NUM_WARNING_REVOLTS") - pCity->getNumRevolts(getID())) + 1;
+		iTurns += iRevolts * ((100 * iStrength) / (iTestProb * iSuccess) + 1);
+		iTurns += (iRevolts - 1) * GC.getDefineINT("BASE_REVOLT_OCCUPATION_TURNS");
+	}
+
+	return (iTurns <= iMaxTurns) ? iTurns : -1;
+}
+
+// 7.23 bekannte fremde Staedte, die auf dem Landweg naeher an der Zielstadt liegen als an unserer naechsten Stadt
+// Keine heisst, nach der Eroberung grenzt dort niemand mehr an, zaehlt nur bis 2, mehr aendert den Wert nicht
+int CvPlayerAI::AI_countHinterlandCities(CvCity* pCity) const
+{
+	const int iRange = 6;
+	CvMap& kMap = GC.getMapINLINE();
+	CvCity* pOurCity = kMap.findCity(pCity->getX_INLINE(), pCity->getY_INLINE(), getID());
+
+	int iCount = 0;
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+			CvCity* pLoopCity = (pLoopPlot != NULL) ? pLoopPlot->getPlotCity() : NULL;
+			if (pLoopCity == NULL || pLoopCity == pCity || pLoopCity->getTeam() == getTeam() || pLoopCity->area() != pCity->area())
+			{
+				continue;
+			}
+			if (!pLoopCity->isRevealed(getTeam(), false))
+			{
+				continue;
+			}
+			int iDistTarget = kMap.calculatePathDistance(pCity->plot(), pLoopPlot);
+			if (iDistTarget < 0 || iDistTarget > iRange + 2)
+			{
+				continue;
+			}
+			int iDistOurs = (pOurCity != NULL) ? kMap.calculatePathDistance(pOurCity->plot(), pLoopPlot) : -1;
+			if (iDistOurs < 0 || iDistTarget < iDistOurs)
+			{
+				iCount++;
+				if (iCount >= 2)
+				{
+					return iCount;
+				}
+			}
+		}
+	}
+	return iCount;
+}
+
+// 7.23 strategische Ressource im Stadtgebiet, die uns fehlt
+bool CvPlayerAI::AI_isMissingStrategicBonusCity(const CvCity* pCity) const
+{
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = plotCity(pCity->getX_INLINE(), pCity->getY_INLINE(), iI);
+		if (pLoopPlot != NULL)
+		{
+			BonusTypes eBonus = pLoopPlot->getBonusType(getTeam());
+			if (eBonus != NO_BONUS && GC.getBonusInfo(eBonus).getAIObjective() > 0 && getNumAvailableBonuses(eBonus) == 0)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 
@@ -3041,6 +3655,13 @@ CvCity* CvPlayerAI::AI_findTargetCity(CvArea* pArea) const
 					if (pLoopCity->area() == pArea)
 					{
 						iValue = AI_targetCityValue(pLoopCity, true);
+						iValue = AI_targetCityDefenseScale(pLoopCity, iValue * 10) / 10; // 7.23
+
+						// 7.23 Stadt ohne fremdes Hinterland bevorzugen, fehlende strategische Ressource zaehlt mit 5 mehr
+						if (iValue + 4 > iBestValue)
+						{
+							iValue += std::max(0, 4 - 2 * AI_countHinterlandCities(pLoopCity));
+						}
 
 						if (iValue > iBestValue)
 						{
@@ -3520,10 +4141,872 @@ bool CvPlayerAI::AI_isFinancialTrouble() const
 }
 
 
+// 7.23 einzelner Stadtangreifer, der in einer eigenen Stadt als Wache steht, fehlt dem Feldzug
+static bool PAEIsSingleCityGuard(const CvUnit* pUnit)
+{
+	CvSelectionGroup* pGroup = pUnit->getGroup();
+	return (pGroup != NULL && pGroup->getNumUnits() == 1 && pGroup->AI_getMissionAIType() == MISSIONAI_GUARD_CITY
+		&& pUnit->plot()->isCity() && pUnit->plot()->getOwnerINLINE() == pUnit->getOwnerINLINE());
+}
+
+// 7.23 Barbarenfeldzug
+// Ziel: aufgedeckte Barbarenstadt im selben Gebiet hoechstens 6 Felder von einer eigenen Stadt, ohne Landkrieg dort
+// Nur wenn die KI sich eine weitere Stadt leisten kann (keine Finanznot, nicht ueberlastet)
+// Vorrang ohne freien Siedlungsplatz im Gebiet, sonst zusaetzlich mit kleinerem Gewicht
+void CvPlayerAI::AI_updateBarbCampaign()
+{
+	PROFILE_FUNC();
+
+	int iOldCity = m_iBarbCampaignCity;
+	int iTurn = GC.getGameINLINE().getGameTurn();
+
+	// 7.23 m_iBarbCampaignCity erst nach der Auswahl loeschen, AI_barbCampaignAreaBlocked prueft damit, ob der Zug schon vor dem Ziel steht
+	m_iBarbCampaignStaging = -1;
+	m_iBarbCampaignStack = 0;
+	m_bBarbCampaignPriority = false;
+
+	if (isHuman() || isBarbarian() || getNumCities() == 0 || !isAlive())
+	{
+		m_iBarbCampaignCity = -1;
+		return;
+	}
+
+	// abgelaufene Sperren entfernen
+	for (std::map<int, int>::iterator it = m_mapBarbBlacklist.begin(); it != m_mapBarbBlacklist.end(); )
+	{
+		if (it->second <= iTurn)
+		{
+			m_mapBarbBlacklist.erase(it++);
+		}
+		else
+		{
+			++it;
+		}
+	}
+
+	const char* szReason = NULL;
+	if (AI_isFinancialTrouble())
+	{
+		szReason = "Finanznot";
+	}
+	else if (AI_isPAEOverstretched())
+	{
+		szReason = "ueberlastet";
+	}
+	// 7.23 erst wachsen: ab 2 Staedten oder 3 Einwohnern in der Hauptstadt, laufende Belagerung bleibt
+	// Rom T49 bis T150 mit 1 Stadt und 1 bis 2 Einwohnern im Barbarenzug, 25 Einheiten, kein Wachstum
+	else if (getNumCities() < 2 && (getCapitalCity() == NULL || getCapitalCity()->getPopulation() < 3) && m_iBarbSiegeTurn == -1)
+	{
+		szReason = "erst wachsen, 1 Stadt unter 3 Einwohnern";
+	}
+
+	CvCity* pBestTarget = NULL;
+	CvCity* pBestStaging = NULL;
+	int iBestValue = 0;
+	int iBestDefenders = 0;
+	int iBestDist = 0;
+	bool bBestPriority = false;
+	int iBestSites = 0;
+	int iBestHinterland = 0;
+	bool bBestMissingBonus = false;
+	int iBestCapitalDist = -1;
+	int iSecondValue = 0; // 7.23 fuer das Log
+	CvCity* pSecondTarget = NULL;
+	bool bOldFlips = false;
+
+	// 7.23 Ziel festhalten, solange eine Belagerung laeuft oder eigene Stadtangreifer schon nahe am Ziel stehen
+	// (vorher wechselte die KI mitten in der Belagerung zu einem anderen Ziel und liess den Stapel zurueck)
+	bool bLockOld = false;
+	if (szReason == NULL && iOldCity != -1)
+	{
+		CvCity* pOld = GET_PLAYER(BARBARIAN_PLAYER).getCity(iOldCity);
+		if (pOld != NULL && AI_barbCampaignReject(pOld, NULL, NULL) == NULL)
+		{
+			if (m_iBarbSiegeTurn != -1)
+			{
+				bLockOld = true;
+			}
+			else
+			{
+				for (int iDX = -2; iDX <= 2 && !bLockOld; iDX++)
+				{
+					for (int iDY = -2; iDY <= 2 && !bLockOld; iDY++)
+					{
+						CvPlot* pLoopPlot = plotXY(pOld->getX_INLINE(), pOld->getY_INLINE(), iDX, iDY);
+						if (pLoopPlot != NULL && pLoopPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK_CITY, -1, getID()) > 0)
+						{
+							bLockOld = true;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if (szReason == NULL)
+	{
+		CvPlayer& kBarb = GET_PLAYER(BARBARIAN_PLAYER);
+		int iLoop;
+		for (CvCity* pBarbCity = kBarb.firstCity(&iLoop); pBarbCity != NULL; pBarbCity = kBarb.nextCity(&iLoop))
+		{
+			if (bLockOld && pBarbCity->getID() != iOldCity)
+			{
+				continue;
+			}
+			CvCity* pStaging = NULL;
+			int iDist = 0;
+			if (AI_barbCampaignReject(pBarbCity, &pStaging, &iDist) != NULL)
+			{
+				continue;
+			}
+			CvArea* pArea = pBarbCity->area();
+
+			// 7.23 Stadt kommt bald durch Kultur: kein Feldzug, ausser der Stapel steht schon davor
+			// Altes Ziel erst ab 25 Runden aufgeben, sonst springt die KI hin und her
+			if (!bLockOld)
+			{
+				bool bOld = (pBarbCity->getID() == iOldCity);
+				int iFlipTurns = AI_cultureFlipTurns(pBarbCity, bOld ? 25 : 50);
+				if (iFlipTurns != -1)
+				{
+					if (bOld)
+					{
+						bOldFlips = true;
+					}
+					if (PAE_AI_LOG_ON(1) && (bOld || iTurn % 10 == 0))
+					{
+						PAEAILog("%s BARBARENZUG verschont %s bei %d,%d, Grund: faellt in etwa %d Runden durch Kultur", PAEAILogPlayer(getID()).c_str(),
+							PAEAILogName(pBarbCity->getName().GetCString()).c_str(), pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE(), iFlipTurns);
+					}
+					continue;
+				}
+			}
+
+			// Verteidiger nur wenn sichtbar, sonst PAE-Minimum 3
+			int iDefenders = 3;
+			if (pBarbCity->plot()->isVisible(getTeam(), false))
+			{
+				iDefenders = std::max(1, pBarbCity->plot()->getNumDefenders(BARBARIAN_PLAYER));
+			}
+
+			int iBestSiteValue = 0;
+			int iSites = AI_getNumAreaCitySites(pArea->getID(), iBestSiteValue);
+			bool bPriority = (iSites == 0);
+
+			int iValue = std::max(1, AI_targetCityValue(pBarbCity, false));
+			iValue *= 10000;
+			iValue /= (iDist + 1);
+			iValue /= (iDefenders + 1);
+			// 7.23 Naehe zur Hauptstadt zaehlt mit, im Umkreis 5 die Haelfte mehr
+			// Makedonien nahm Pydna, 7 Felder weit, vor fuenf Staedten 4 Felder um Pella
+			int iCapitalDist = -1;
+			CvCity* pCapital = getCapitalCity();
+			if (pCapital != NULL)
+			{
+				iCapitalDist = plotDistance(pCapital->getX_INLINE(), pCapital->getY_INLINE(), pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE());
+				iValue /= (iCapitalDist + 1);
+				if (iCapitalDist <= 5 && pCapital->area() == pArea)
+				{
+					iValue += iValue / 2;
+				}
+			}
+			// 7.23 ohne fremdes Hinterland bis 40 Prozent mehr, fehlende strategische Ressource 60 Prozent mehr
+			int iHinterland = AI_countHinterlandCities(pBarbCity);
+			bool bMissingBonus = AI_isMissingStrategicBonusCity(pBarbCity);
+			iValue *= 100 + std::max(0, 40 - 20 * iHinterland) + (bMissingBonus ? 60 : 0);
+			iValue /= 100;
+			if (!bPriority)
+			{
+				iValue /= 2;
+			}
+			// beim alten Ziel bleiben
+			// 7.23 doppelt statt anderthalbfach, sonst wechselt das Ziel wegen Ressource oder Hinterland, waehrend der Stapel marschiert
+			if (pBarbCity->getID() == iOldCity)
+			{
+				iValue *= 2;
+			}
+			// 7.23 je erfolglosem Anlauf ein Viertel weniger
+			std::map<int, std::pair<int, int> >::const_iterator itFail = m_mapBarbFails.find(pBarbCity->getID());
+			if (itFail != m_mapBarbFails.end())
+			{
+				for (int iF = 0; iF < std::min(8, itFail->second.first); iF++)
+				{
+					iValue = iValue / 4 * 3;
+				}
+				iValue = std::max(1, iValue);
+			}
+
+			if (iValue > iBestValue)
+			{
+				iSecondValue = iBestValue;
+				pSecondTarget = pBestTarget;
+				iBestCapitalDist = iCapitalDist;
+				iBestValue = iValue;
+				pBestTarget = pBarbCity;
+				pBestStaging = pStaging;
+				iBestDefenders = iDefenders;
+				iBestDist = iDist;
+				bBestPriority = bPriority;
+				iBestSites = iSites;
+				iBestHinterland = iHinterland;
+				bBestMissingBonus = bMissingBonus;
+			}
+			else if (iValue > iSecondValue)
+			{
+				iSecondValue = iValue;
+				pSecondTarget = pBarbCity;
+			}
+		}
+	}
+
+	// Grund, warum das alte Ziel nicht mehr gilt
+	CvString szOldReason;
+	if (iOldCity != -1 && (pBestTarget == NULL || pBestTarget->getID() != iOldCity))
+	{
+		CvCity* pOld = GET_PLAYER(BARBARIAN_PLAYER).getCity(iOldCity);
+		if (szReason != NULL)
+		{
+			szOldReason = szReason;
+		}
+		else if (pOld == NULL)
+		{
+			szOldReason = "Zielstadt nicht mehr barbarisch";
+		}
+		else
+		{
+			const char* szReject = AI_barbCampaignReject(pOld, NULL, NULL);
+			szOldReason = (szReject != NULL) ? szReject : (bOldFlips ? "faellt bald durch Kultur" : "anderes Ziel besser");
+		}
+	}
+
+	m_iBarbCampaignCity = -1;
+	if (pBestTarget != NULL)
+	{
+		if (pBestTarget->getID() != iOldCity)
+		{
+			// neues Ziel: Belagerung und Zuschlag zuruecksetzen
+			m_iBarbSiegeTurn = -1;
+			m_iBarbStackExtra = 0;
+			m_iBarbFrontStart = -1;
+			m_bBarbFullHeal = false;
+			m_iBarbCampaignStart = iTurn;
+		}
+		m_iBarbCampaignDefenders = iBestDefenders;
+		m_iBarbCampaignCity = pBestTarget->getID();
+		m_iBarbCampaignStaging = pBestStaging->getID();
+		// 7.23 mit PAE-Kampfrunden stirbt ein Verteidiger kaum in einem Kampf: etwa doppelt so viele Angreifer wie Verteidiger
+		m_iBarbCampaignStack = (PAEisRoundCombat() ? std::max(5, 2 * iBestDefenders + 1) : std::max(5, iBestDefenders + 2)) + m_iBarbStackExtra;
+		m_bBarbCampaignPriority = bBestPriority;
+
+		if (iOldCity != m_iBarbCampaignCity && PAE_AI_LOG_ON(1))
+		{
+			PAEAILog("%s BARBARENZUG Ziel %s bei %d,%d, Wert %d, naechstbestes %s Wert %d, Abstand %d, zur Hauptstadt %d, Verteidiger %d, Stapel %d, Sammelstadt %s, Siedlungsplaetze %d, Staedte im Hinterland %d%s%s%s%s", PAEAILogPlayer(getID()).c_str(),
+				PAEAILogName(pBestTarget->getName().GetCString()).c_str(), pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE(), iBestValue,
+				(pSecondTarget != NULL) ? PAEAILogName(pSecondTarget->getName().GetCString()).c_str() : "keines", iSecondValue, iBestDist, iBestCapitalDist, iBestDefenders, m_iBarbCampaignStack,
+				PAEAILogName(pBestStaging->getName().GetCString()).c_str(), iBestSites, iBestHinterland, bBestMissingBonus ? ", fehlende strategische Ressource" : "", bBestPriority ? ", Vorrang" : "",
+				szOldReason.empty() ? "" : ", altes Ziel weg: ", szOldReason.c_str());
+		}
+		// 7.23 alle 5 Runden Stand des Sammelns, damit man sieht, woran es haengt
+		else if (m_iBarbSiegeTurn == -1 && iTurn > m_iBarbCampaignStart && (iTurn - m_iBarbCampaignStart) % 5 == 0 && PAE_AI_LOG_ON(1))
+		{
+			int iAll = 0, iGuards = 0, iHurt = 0, iBiggest = 0, iBiggestX = -1, iBiggestY = -1;
+			int iBiggestActivity = -1, iBiggestMissions = 0, iBiggestMissionAI = -1;
+			int iUnitLoop;
+			for (CvUnit* pLoopUnit = firstUnit(&iUnitLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iUnitLoop))
+			{
+				if (pLoopUnit->area() != pBestTarget->area() || pLoopUnit->AI_getUnitAIType() != UNITAI_ATTACK_CITY || !pLoopUnit->canAttack())
+				{
+					continue;
+				}
+				iAll++;
+				if (PAEIsSingleCityGuard(pLoopUnit))
+				{
+					iGuards++;
+				}
+				else if (pLoopUnit->getDamage() * 100 > pLoopUnit->maxHitPoints() * 30)
+				{
+					iHurt++;
+				}
+				if (pLoopUnit->isGroupHead() && pLoopUnit->getGroup()->getNumUnits() > iBiggest)
+				{
+					iBiggest = pLoopUnit->getGroup()->getNumUnits();
+					iBiggestX = pLoopUnit->getX_INLINE();
+					iBiggestY = pLoopUnit->getY_INLINE();
+					iBiggestActivity = pLoopUnit->getGroup()->getActivityType();
+					iBiggestMissions = pLoopUnit->getGroup()->getLengthMissionQueue();
+					iBiggestMissionAI = pLoopUnit->getGroup()->AI_getMissionAIType();
+				}
+			}
+			PAEAILog("%s BARBARENZUG sammelt seit %d Runden gegen %s in %s: groesste Gruppe %d bei %d,%d, noetig %d von %d, Stadtangreifer im Gebiet %d, davon Wache %d, verletzt %d, groesste Gruppe Aktivitaet %d, Auftraege %d, KI-Auftrag %d", PAEAILogPlayer(getID()).c_str(),
+				iTurn - m_iBarbCampaignStart, PAEAILogName(pBestTarget->getName().GetCString()).c_str(), PAEAILogName(pBestStaging->getName().GetCString()).c_str(),
+				iBiggest, iBiggestX, iBiggestY, AI_getBarbDepartStack(), m_iBarbCampaignStack, iAll, iGuards, iHurt, iBiggestActivity, iBiggestMissions, iBiggestMissionAI);
+		}
+
+		// 7.23 nach 20 Runden Sammeln kein einziger Stadtangreifer da: Ziel 30 Runden sperren
+		// Karthago sammelte auf Sizilien 50 Runden ohne Angreifer gegen Syrakus
+		if (m_iBarbSiegeTurn == -1 && iTurn - m_iBarbCampaignStart >= 20)
+		{
+			int iAttackers = 0;
+			int iGuards = 0;
+			int iUnitLoop;
+			for (CvUnit* pLoopUnit = firstUnit(&iUnitLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iUnitLoop))
+			{
+				if (pLoopUnit->area() == pBestTarget->area() && pLoopUnit->AI_getUnitAIType() == UNITAI_ATTACK_CITY && pLoopUnit->canAttack())
+				{
+					if (PAEIsSingleCityGuard(pLoopUnit))
+					{
+						iGuards++;
+					}
+					else
+					{
+						iAttackers++;
+					}
+				}
+			}
+			if (iAttackers == 0)
+			{
+				if (PAE_AI_LOG_ON(1))
+				{
+					PAEAILog("%s BARBARENZUG gibt auf: %s bei %d,%d, Ziel 30 Runden gesperrt, Grund: nach %d Runden Sammeln in %s kein Stadtangreifer, als Wache gebunden %d, eigene Staedte im Gebiet %d, Einheiten im Gebiet %d", PAEAILogPlayer(getID()).c_str(),
+						PAEAILogName(pBestTarget->getName().GetCString()).c_str(), pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE(), iTurn - m_iBarbCampaignStart,
+						PAEAILogName(pBestStaging->getName().GetCString()).c_str(), iGuards, pBestTarget->area()->getCitiesPerPlayer(getID()), pBestTarget->area()->getUnitsPerPlayer(getID()));
+				}
+				AI_blacklistBarbCity(pBestTarget->getID(), 30);
+				pBestTarget = NULL;
+			}
+		}
+
+		// 7.23 nach 40 Runden Sammeln ohne Belagerung der Zielstadt: Ziel 20 Runden sperren
+		// Germanen sammelten 155 Runden gegen Daenen, Angeln stand im Weg
+		if (pBestTarget != NULL && m_iBarbSiegeTurn == -1 && iTurn - m_iBarbCampaignStart >= 40)
+		{
+			if (PAE_AI_LOG_ON(1))
+			{
+				PAEAILog("%s BARBARENZUG gibt auf: %s bei %d,%d, Ziel 20 Runden gesperrt, Grund: nach %d Runden Sammeln in %s keine Belagerung", PAEAILogPlayer(getID()).c_str(),
+					PAEAILogName(pBestTarget->getName().GetCString()).c_str(), pBestTarget->getX_INLINE(), pBestTarget->getY_INLINE(), iTurn - m_iBarbCampaignStart,
+					PAEAILogName(pBestStaging->getName().GetCString()).c_str());
+			}
+			AI_blacklistBarbCity(pBestTarget->getID(), 20);
+			pBestTarget = NULL;
+		}
+	}
+	else
+	{
+		m_iBarbSiegeTurn = -1;
+		m_iBarbStackExtra = 0;
+		m_iBarbFrontStart = -1;
+		m_bBarbFullHeal = false;
+		if (iOldCity != -1 && PAE_AI_LOG_ON(1))
+		{
+			PAEAILog("%s BARBARENZUG beendet: %s", PAEAILogPlayer(getID()).c_str(), szOldReason.empty() ? "kein Ziel mehr" : szOldReason.c_str());
+		}
+	}
+	AI_updateRazePlan(pBestTarget); // 7.23 Reserve-Siedler
+}
+
+// 7.23 Grund, warum eine Barbarenstadt kein Feldzugziel sein kann, NULL wenn sie geht
+const char* CvPlayerAI::AI_barbCampaignReject(CvCity* pBarbCity, CvCity** ppStaging, int* piDist) const
+{
+	const int iMaxDist = 6;
+
+	if (!pBarbCity->isRevealed(getTeam(), false))
+	{
+		return "Zielstadt nicht aufgedeckt";
+	}
+	std::map<int, int>::const_iterator it = m_mapBarbBlacklist.find(pBarbCity->getID());
+	if (it != m_mapBarbBlacklist.end() && it->second > GC.getGameINLINE().getGameTurn())
+	{
+		return "Zielstadt gesperrt, Belagerung erfolglos, kein Weg oder kein Angreifer";
+	}
+	CvArea* pArea = pBarbCity->area();
+	if (pArea->getCitiesPerPlayer(getID()) == 0)
+	{
+		return "keine eigene Stadt im Gebiet";
+	}
+	const char* szBlocked = AI_barbCampaignAreaBlocked(pArea);
+	if (szBlocked != NULL)
+	{
+		return szBlocked;
+	}
+
+	// naechste eigene Stadt im selben Gebiet als Sammelstadt
+	CvCity* pStaging = NULL;
+	int iDist = MAX_INT;
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->area() == pArea)
+		{
+			int iLoopDist = plotDistance(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), pBarbCity->getX_INLINE(), pBarbCity->getY_INLINE());
+			if (iLoopDist < iDist)
+			{
+				iDist = iLoopDist;
+				pStaging = pLoopCity;
+			}
+		}
+	}
+	if (pStaging == NULL || iDist > iMaxDist)
+	{
+		return "Zielstadt nicht mehr in Reichweite";
+	}
+	if (ppStaging != NULL)
+	{
+		*ppStaging = pStaging;
+	}
+	if (piDist != NULL)
+	{
+		*piDist = iDist;
+	}
+	return NULL;
+}
+
+// 7.23 Feldzug im Gebiet nicht moeglich: Angriff oder Sammeln fuer einen Krieg, oder Verteidigung gegen ein Volk
+// Ist das Gebiet nur wegen Barbaren defensiv, geht der Feldzug weiter
+// 7.23 bei Angriff oder Sammeln weiter, wenn der Zug vor dem Ziel steht oder das Kriegsziel weit weg ist
+const char* CvPlayerAI::AI_barbCampaignAreaBlocked(CvArea* pArea) const
+{
+	AreaAITypes eAreaAI = pArea->getAreaAIType(getTeam());
+	if (eAreaAI == AREAAI_OFFENSIVE || eAreaAI == AREAAI_MASSING)
+	{
+		// 7.23 Zug schon vor dem Ziel: erst fertig machen
+		CvCity* pOldTarget = (m_iBarbCampaignCity != -1) ? GET_PLAYER(BARBARIAN_PLAYER).getCity(m_iBarbCampaignCity) : NULL;
+		if (pOldTarget != NULL && pOldTarget->area() == pArea)
+		{
+			if (m_iBarbSiegeTurn != -1)
+			{
+				return NULL;
+			}
+			for (int iDX = -2; iDX <= 2; iDX++)
+			{
+				for (int iDY = -2; iDY <= 2; iDY++)
+				{
+					CvPlot* pLoopPlot = plotXY(pOldTarget->getX_INLINE(), pOldTarget->getY_INLINE(), iDX, iDY);
+					if (pLoopPlot != NULL && pLoopPlot->plotCount(PUF_isUnitAIType, UNITAI_ATTACK_CITY, -1, getID()) > 0)
+					{
+						return NULL;
+					}
+				}
+			}
+		}
+
+		// 7.23 Kriegsziel weit weg: Feldzug geht weiter, nah heisst Feindstadt hoechstens 10 Felder von eigener Stadt im Gebiet
+		// 7.23 nur geplanter Krieg haelt den Feldzug nie auf, Barbarenstaedte zuerst; die Kriegserklaerung wartet,
+		// bis der Zug fertig ist (Rom brach T292 den Zug gegen Bruttier mit 1 Verteidiger ab und zog gegen die Kelten)
+		CvTeamAI& kOurTeam = GET_TEAM(getTeam());
+		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+		{
+			CvPlayer& kEnemy = GET_PLAYER((PlayerTypes)iPlayer);
+			if (!kEnemy.isAlive() || kEnemy.getTeam() == getTeam())
+			{
+				continue;
+			}
+			bool bAtWar = kOurTeam.isAtWar(kEnemy.getTeam());
+			if (!bAtWar)
+			{
+				continue;
+			}
+			int iLoop;
+			for (CvCity* pEnemyCity = kEnemy.firstCity(&iLoop); pEnemyCity != NULL; pEnemyCity = kEnemy.nextCity(&iLoop))
+			{
+				if (pEnemyCity->area() != pArea)
+				{
+					continue;
+				}
+				int iOwnLoop;
+				for (CvCity* pOwnCity = firstCity(&iOwnLoop); pOwnCity != NULL; pOwnCity = nextCity(&iOwnLoop))
+				{
+					if (pOwnCity->area() == pArea && plotDistance(pOwnCity->getX_INLINE(), pOwnCity->getY_INLINE(), pEnemyCity->getX_INLINE(), pEnemyCity->getY_INLINE()) <= 10)
+					{
+						return "Krieg gegen nahes Volk";
+					}
+				}
+			}
+		}
+		return NULL;
+	}
+	if (eAreaAI == AREAAI_DEFENSIVE)
+	{
+		for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+		{
+			CvTeam& kTeam = GET_TEAM((TeamTypes)iI);
+			if (kTeam.isAlive() && iI != getTeam() && GET_TEAM(getTeam()).isAtWar((TeamTypes)iI))
+			{
+				if (kTeam.countNumCitiesByArea(pArea) > 0 || kTeam.countNumUnitsByArea(pArea) > 0)
+				{
+					return "Landkrieg im Gebiet";
+				}
+			}
+		}
+	}
+	return NULL;
+}
+
+int CvPlayerAI::AI_getBarbSiegeTurn() const
+{
+	return m_iBarbSiegeTurn;
+}
+
+void CvPlayerAI::AI_setBarbSiegeTurn(int iTurn)
+{
+	m_iBarbSiegeTurn = iTurn;
+	if (iTurn == -1)
+	{
+		m_iBarbCampaignStart = GC.getGameINLINE().getGameTurn(); // 7.23 Sammeln beginnt von vorn
+	}
+}
+
+int CvPlayerAI::AI_getBarbStackExtra() const
+{
+	return m_iBarbStackExtra;
+}
+
+int CvPlayerAI::AI_getBarbFrontStart() const
+{
+	return m_iBarbFrontStart;
+}
+
+void CvPlayerAI::AI_setBarbFrontStart(int iTurn)
+{
+	m_iBarbFrontStart = iTurn;
+}
+
+bool CvPlayerAI::AI_isBarbFullHeal() const
+{
+	return m_bBarbFullHeal;
+}
+
+void CvPlayerAI::AI_setBarbFullHeal(bool bNewValue)
+{
+	m_bBarbFullHeal = bNewValue;
+}
+
+// 7.23 erfolgloser Anlauf (Abzug zum Heilen oder Rundenlimit), hoechstens einmal je Runde.
+// Jeder senkt den Zielwert um ein Viertel, Rom kam sonst immer wieder nach Insubrer
+void CvPlayerAI::AI_noteBarbFail(const CvCity* pBarbCity)
+{
+	if (pBarbCity == NULL)
+	{
+		return;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	std::map<int, std::pair<int, int> >::iterator it = m_mapBarbFails.find(pBarbCity->getID());
+	if (it == m_mapBarbFails.end())
+	{
+		m_mapBarbFails[pBarbCity->getID()] = std::make_pair(1, iTurn);
+	}
+	else if (it->second.second != iTurn)
+	{
+		it->second.first++;
+		it->second.second = iTurn;
+	}
+	else
+	{
+		return;
+	}
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILog("%s BARBARENZUG Fehlschlag %d gegen %s, Zielwert sinkt um ein Viertel", PAEAILogPlayer(getID()).c_str(), m_mapBarbFails[pBarbCity->getID()].first,
+			PAEAILogName(pBarbCity->getName().GetCString()).c_str());
+	}
+}
+
+void CvPlayerAI::AI_raiseBarbStack(int iChange)
+{
+	m_iBarbStackExtra += iChange;
+	m_iBarbCampaignStack += iChange;
+}
+
+void CvPlayerAI::AI_blacklistBarbCity(int iCityID, int iTurns)
+{
+	m_mapBarbBlacklist[iCityID] = GC.getGameINLINE().getGameTurn() + iTurns;
+	m_mapBarbNoPath.erase(iCityID);
+	m_iBarbSiegeTurn = -1;
+	m_iBarbStackExtra = 0;
+	m_iBarbFrontStart = -1;
+	m_bBarbFullHeal = false;
+	if (m_iBarbCampaignCity == iCityID)
+	{
+		m_iBarbCampaignCity = -1;
+		m_iBarbCampaignStaging = -1;
+		m_iBarbCampaignStack = 0;
+		m_bBarbCampaignPriority = false;
+	}
+}
+
+// 7.23 Stapel des Barbarenzugs steht vor einer anderen Barbarenstadt auf dem Weg zum Ziel: sie wird das neue Ziel,
+// damit Rundenlimit, Fehlschlaege, Heilen und Einnahme berechnet auch dort gelten
+// Germanen belagerten Angeln 170 Runden nebenbei auf dem Weg nach Daenen
+bool CvPlayerAI::AI_switchBarbCampaignTarget(CvCity* pNewTarget, const CvUnit* pUnit, bool bPath)
+{
+	if (pNewTarget == NULL || pNewTarget->getOwnerINLINE() != BARBARIAN_PLAYER || pNewTarget->getID() == m_iBarbCampaignCity || m_iBarbSiegeTurn != -1)
+	{
+		return false;
+	}
+	CvCity* pOldTarget = AI_getBarbCampaignTarget();
+	CvCity* pStaging = NULL;
+	int iDist = 0;
+	if (pOldTarget == NULL || AI_barbCampaignReject(pNewTarget, &pStaging, &iDist) != NULL || pStaging == NULL)
+	{
+		return false;
+	}
+
+	int iDefenders = 3;
+	if (pNewTarget->plot()->isVisible(getTeam(), false))
+	{
+		iDefenders = std::max(1, pNewTarget->plot()->getNumDefenders(BARBARIAN_PLAYER));
+	}
+
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILog("%s BARBARENZUG Ziel wechselt auf %s bei %d,%d, Grund: liegt im Weg nach %s bei %d,%d, %s, Stapel bei %d,%d, Verteidiger %d, Sammelstadt %s",
+			PAEAILogPlayer(getID()).c_str(), PAEAILogName(pNewTarget->getName().GetCString()).c_str(), pNewTarget->getX_INLINE(), pNewTarget->getY_INLINE(),
+			PAEAILogName(pOldTarget->getName().GetCString()).c_str(), pOldTarget->getX_INLINE(), pOldTarget->getY_INLINE(),
+			bPath ? "Weg fuehrt an der Stadt vorbei" : "kein freier Weg", pUnit != NULL ? pUnit->getX_INLINE() : -1, pUnit != NULL ? pUnit->getY_INLINE() : -1,
+			iDefenders, PAEAILogName(pStaging->getName().GetCString()).c_str());
+	}
+
+	m_iBarbSiegeTurn = -1;
+	m_iBarbStackExtra = 0;
+	m_iBarbFrontStart = -1;
+	m_bBarbFullHeal = false;
+	m_iBarbCampaignStart = GC.getGameINLINE().getGameTurn();
+	m_iBarbCampaignDefenders = iDefenders;
+	m_iBarbCampaignCity = pNewTarget->getID();
+	m_iBarbCampaignStaging = pStaging->getID();
+	m_iBarbCampaignStack = (PAEisRoundCombat() ? std::max(5, 2 * iDefenders + 1) : std::max(5, iDefenders + 2));
+	m_bBarbCampaignPriority = false;
+	m_mapBarbNoPath.erase(pOldTarget->getID());
+	return true;
+}
+
+// 7.23 liefert die Runden seit der ersten vergeblichen Wegsuche zur Barbarenstadt
+// Ein gefundener Weg loescht den Eintrag, nach mehr als 3 Runden ohne Suche beginnt die Zaehlung neu
+int CvPlayerAI::AI_noteBarbNoPath(int iCityID, bool bPath)
+{
+	if (bPath)
+	{
+		m_mapBarbNoPath.erase(iCityID);
+		return 0;
+	}
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	std::map<int, std::pair<int, int> >::iterator it = m_mapBarbNoPath.find(iCityID);
+	if (it == m_mapBarbNoPath.end() || it->second.second < iTurn - 3)
+	{
+		m_mapBarbNoPath[iCityID] = std::make_pair(iTurn, iTurn);
+		return 0;
+	}
+	it->second.second = iTurn;
+	return iTurn - it->second.first;
+}
+
+int CvPlayerAI::AI_getLastExplorerTurn() const
+{
+	return m_iLastExplorerTurn;
+}
+
+void CvPlayerAI::AI_setLastExplorerTurn(int iTurn)
+{
+	m_iLastExplorerTurn = iTurn;
+}
+
+// 7.23 Belagerung einer Stadt eines Volkes: liefert die Runden seit Beginn, neu ab Luecke von mehr als einer Runde
+// 7.23 Runden mit Fernangriff auf eine Stadt, ohne die laufende Runde. Luecken bis 3 Runden zaehlen nicht als Ende
+// (Phoenizien vor Tyrener: Belagerung brach alle 2 Runden zusammen, der Zaehler kam nie auf 3)
+int CvPlayerAI::AI_getRangedSiegeRounds(const CvPlot* pCityPlot) const
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iIndex = GC.getMapINLINE().plotNumINLINE(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+	std::map<int, std::pair<int, int> >::const_iterator it = m_mapRangedSiege.find(iIndex);
+	if (it == m_mapRangedSiege.end() || it->second.second < iTurn - 3)
+	{
+		return 0;
+	}
+	return std::max(0, it->second.first - ((it->second.second == iTurn) ? 1 : 0));
+}
+
+void CvPlayerAI::AI_noteRangedSiege(const CvPlot* pCityPlot)
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iIndex = GC.getMapINLINE().plotNumINLINE(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+	std::map<int, std::pair<int, int> >::iterator it = m_mapRangedSiege.find(iIndex);
+	if (it == m_mapRangedSiege.end() || it->second.second < iTurn - 3)
+	{
+		m_mapRangedSiege[iIndex] = std::make_pair(1, iTurn);
+	}
+	else if (it->second.second != iTurn)
+	{
+		it->second.first++;
+		it->second.second = iTurn;
+	}
+}
+
+void CvPlayerAI::AI_clearRangedSiege(const CvPlot* pCityPlot)
+{
+	m_mapRangedSiege.erase(GC.getMapINLINE().plotNumINLINE(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE()));
+}
+
+int CvPlayerAI::AI_noteWarSiege(const CvPlot* pCityPlot)
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	int iIndex = GC.getMapINLINE().plotNumINLINE(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+	std::map<int, std::pair<int, int> >::iterator it = m_mapWarSiege.find(iIndex);
+	if (it == m_mapWarSiege.end() || it->second.second < iTurn - 1)
+	{
+		m_mapWarSiege[iIndex] = std::make_pair(iTurn, iTurn);
+		return 0;
+	}
+	it->second.second = iTurn;
+	return iTurn - it->second.first;
+}
+
+bool CvPlayerAI::AI_isWarSiegeBlocked(const CvPlot* pCityPlot) const
+{
+	int iIndex = GC.getMapINLINE().plotNumINLINE(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+	std::map<int, int>::const_iterator it = m_mapWarSiegeBlock.find(iIndex);
+	return (it != m_mapWarSiegeBlock.end() && it->second > GC.getGameINLINE().getGameTurn());
+}
+
+void CvPlayerAI::AI_blockWarSiege(const CvPlot* pCityPlot, int iTurns)
+{
+	int iIndex = GC.getMapINLINE().plotNumINLINE(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE());
+	m_mapWarSiegeBlock[iIndex] = GC.getGameINLINE().getGameTurn() + iTurns;
+	m_mapWarSiege.erase(iIndex);
+}
+
+// laufende Belagerung im Gebiet (in dieser oder der letzten Runde gesehen), die juengste
+CvCity* CvPlayerAI::AI_getWarSiegeCity(const CvArea* pArea) const
+{
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	CvCity* pBest = NULL;
+	int iBestStart = -1;
+	for (std::map<int, std::pair<int, int> >::const_iterator it = m_mapWarSiege.begin(); it != m_mapWarSiege.end(); ++it)
+	{
+		if (it->second.second < iTurn - 1)
+		{
+			continue;
+		}
+		CvPlot* pPlot = GC.getMapINLINE().plotByIndexINLINE(it->first);
+		CvCity* pCity = (pPlot != NULL) ? pPlot->getPlotCity() : NULL;
+		if (pCity == NULL || pCity->area() != pArea || !GET_TEAM(getTeam()).isAtWar(pCity->getTeam()))
+		{
+			continue;
+		}
+		if (it->second.first > iBestStart)
+		{
+			iBestStart = it->second.first;
+			pBest = pCity;
+		}
+	}
+	return pBest;
+}
+
+// 7.23 Stadtangreifer (UNITAI_ATTACK_CITY) im Gebiet, auch im Bau: nur Einheiten, die angreifen koennen, zaehlen;
+// Belagerungswaffen (UNITCOMBAT_SIEGE, z. B. Rammbock ohne Angriff) werden getrennt gezaehlt
+int CvPlayerAI::AI_countAreaCityAttackers(const CvArea* pArea, int* piSiege) const
+{
+	static UnitCombatTypes eSiege = (UnitCombatTypes)PAE_INFO_TYPE("UNITCOMBAT_SIEGE");
+	int iAttackers = 0;
+	int iSiege = 0;
+	int iLoop;
+	for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		if (pLoopUnit->area() != pArea || pLoopUnit->AI_getUnitAIType() != UNITAI_ATTACK_CITY)
+		{
+			continue;
+		}
+		if (pLoopUnit->getUnitCombatType() == eSiege)
+		{
+			iSiege++;
+		}
+		if (pLoopUnit->canAttack() && !PAEIsSingleCityGuard(pLoopUnit)) // 7.23 Stadtwachen kommen nicht mit
+		{
+			iAttackers++;
+		}
+	}
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		if (pLoopCity->area() != pArea || pLoopCity->getProductionUnitAI() != UNITAI_ATTACK_CITY)
+		{
+			continue;
+		}
+		UnitTypes eUnit = pLoopCity->getProductionUnit();
+		if (eUnit == NO_UNIT)
+		{
+			continue;
+		}
+		CvUnitInfo& kInfo = GC.getUnitInfo(eUnit);
+		if (kInfo.getUnitCombatType() == eSiege)
+		{
+			iSiege++;
+		}
+		if (!kInfo.isOnlyDefensive() && kInfo.getCombat() > 0)
+		{
+			iAttackers++;
+		}
+	}
+	if (piSiege != NULL)
+	{
+		*piSiege = iSiege;
+	}
+	return iAttackers;
+}
+
+int CvPlayerAI::AI_getLastWorkboatTurn() const
+{
+	return m_iLastWorkboatTurn;
+}
+
+void CvPlayerAI::AI_setLastWorkboatTurn(int iTurn)
+{
+	m_iLastWorkboatTurn = iTurn;
+}
+
+CvCity* CvPlayerAI::AI_getBarbCampaignTarget() const
+{
+	if (m_iBarbCampaignCity == -1)
+	{
+		return NULL;
+	}
+	return GET_PLAYER(BARBARIAN_PLAYER).getCity(m_iBarbCampaignCity);
+}
+
+CvCity* CvPlayerAI::AI_getBarbCampaignStaging() const
+{
+	if (m_iBarbCampaignStaging == -1)
+	{
+		return NULL;
+	}
+	return getCity(m_iBarbCampaignStaging);
+}
+
+int CvPlayerAI::AI_getBarbCampaignStack() const
+{
+	return m_iBarbCampaignStack;
+}
+
+// 7.23 Nach 8 Runden Sammeln reicht je 2 Runden einer weniger, mindestens Verteidiger plus 2
+// Pella sammelte 31 Runden gegen Thermes, weil der Bedarf mit den Verteidigern bis 11 stieg
+int CvPlayerAI::AI_getBarbDepartStack() const
+{
+	int iWait = GC.getGameINLINE().getGameTurn() - m_iBarbCampaignStart;
+	if (iWait <= 8)
+	{
+		return m_iBarbCampaignStack;
+	}
+	int iMin = std::min(m_iBarbCampaignStack, std::max(5, m_iBarbCampaignDefenders + 2 + m_iBarbStackExtra));
+	return std::max(iMin, m_iBarbCampaignStack - (iWait - 7) / 2);
+}
+
+bool CvPlayerAI::AI_isBarbCampaignPriority() const
+{
+	return m_bBarbCampaignPriority;
+}
+
+
 // 7.22 PAE-Last, die gegen einen neuen Krieg spricht
 // Je ein Punkt: Hunger in einem Drittel der Staedte, Unruhe in einem Drittel,
 // Versorgung in einem Viertel ueberlastet (wie PAE_City.doUnitSupply), kein Metall ab Aera 1
-// Buergerkrieg zaehlt zwei Punkte, ab zwei Punkten ueberlastet
+// Buergerkrieg zaehlt je Stadt einen Punkt, 7.23 vorher zwei, ab zwei Punkten ueberlastet
 bool CvPlayerAI::AI_isPAEOverstretched() const
 {
 	PAE_PROFILE_SCOPE("Spieler AI_isPAEOverstretched");
@@ -3539,6 +5022,8 @@ bool CvPlayerAI::AI_isPAEOverstretched() const
 	int iUnrest = 0;
 	int iOverSupplied = 0;
 	int iScore = 0;
+	int iCivilWar = 0; // 7.23 KI-Log
+	bool bNoMetal = false; // 7.23 KI-Log
 	int iLoop;
 
 	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
@@ -3547,13 +5032,15 @@ bool CvPlayerAI::AI_isPAEOverstretched() const
 		{
 			iHungry++;
 		}
-		if (pLoopCity->angryPopulation() > 0 || pLoopCity->isDisorder())
+		// 7.23 frisch eroberte Stadt im Widerstand zaehlt nicht, die Unruhe vergeht von selbst
+		if ((pLoopCity->angryPopulation() > 0 || pLoopCity->isDisorder()) && !pLoopCity->isOccupation())
 		{
 			iUnrest++;
 		}
 		if (eCivilWar != NO_BUILDING && pLoopCity->getNumBuilding(eCivilWar) > 0)
 		{
-			iScore += 2;
+			iScore++; // 7.23 vorher 2
+			iCivilWar++;
 		}
 
 		int iCityUnits = 0;
@@ -3577,11 +5064,14 @@ bool CvPlayerAI::AI_isPAEOverstretched() const
 	{
 		iScore++;
 	}
-	if (iUnrest * 3 >= iNumCities)
+	// 7.23 unter 4 Staedten zaehlen Unruhe und Versorgung erst ab 2 betroffenen Staedten,
+	// sonst war ein kleines Reich nach der ersten Eroberung schon ueberlastet
+	int iMinAffected = (iNumCities < 4) ? 2 : 1;
+	if (iUnrest >= iMinAffected && iUnrest * 3 >= iNumCities)
 	{
 		iScore++;
 	}
-	if (iOverSupplied * 4 >= iNumCities)
+	if (iOverSupplied >= iMinAffected && iOverSupplied * 4 >= iNumCities)
 	{
 		iScore++;
 	}
@@ -3606,9 +5096,21 @@ bool CvPlayerAI::AI_isPAEOverstretched() const
 		if (!bMetal)
 		{
 			iScore++;
+			bNoMetal = true;
 		}
 	}
 
+	// 7.23 KI-Log nur bei Wechsel, gespeichert als Punkte plus 1, 0 heisst unbekannt
+	if (PAE_AI_LOG_ON(1) && !isHuman())
+	{
+		bool bNow = (iScore >= 2);
+		int iPrev = g_aiPAELogOverstretch[getID()];
+		if ((iPrev == 0 && bNow) || (iPrev != 0 && ((iPrev - 1) >= 2) != bNow))
+		{
+			PAEAILog("%s UEBERLASTUNG %s: %d Punkte, Hunger %d, Unruhe %d, Versorgung %d von %d Staedten, Buergerkrieg %d, kein Metall %d", PAEAILogPlayer(getID()).c_str(), bNow ? "an" : "aus", iScore, iHungry, iUnrest, iOverSupplied, iNumCities, iCivilWar, bNoMetal ? 1 : 0);
+		}
+		g_aiPAELogOverstretch[getID()] = iScore + 1;
+	}
 	return (iScore >= 2);
 }
 
@@ -5284,6 +6786,11 @@ void CvPlayerAI::AI_chooseResearch()
 
 		if (eBestTech != NO_TECH)
 		{
+			// 7.23 KI-Log
+			if (PAE_AI_LOG_ON(2) && !isHuman() && !isBarbarian())
+			{
+				PAEAILog("%s FORSCHUNG waehlt %s", PAEAILogPlayer(getID()).c_str(), GC.getTechInfo(eBestTech).getType());
+			}
 			pushResearch(eBestTech);
 		}
 	}
@@ -8165,6 +9672,13 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		return 0;
 	}
 
+	// 7.23 Stadtwache nur mit Einheiten, die im Buergerkrieg zaehlen (Python isMilitaryHappiness)
+	// l36: Babylon baute Ballisten als Mindestverteidigung und fiel mit 0 Einheiten an die Barbaren
+	if (eUnitAI == UNITAI_CITY_DEFENSE && !isBarbarian() && !GC.getUnitInfo(eUnit).isMilitaryHappiness())
+	{
+		return 0;
+	}
+
 	bValid = GC.getUnitInfo(eUnit).getUnitAIType(eUnitAI);
 
 	if (!bValid)
@@ -8191,7 +9705,8 @@ int CvPlayerAI::AI_unitValue(UnitTypes eUnit, UnitAITypes eUnitAI, CvArea* pArea
 		case UNITAI_WORKER:
 			for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
 			{
-				if (GC.getUnitInfo(eUnit).getBuilds(iI))
+				// 7.23 nur echte Bautrupps mit Strassenbau, Spaeher und Jaeger bauen nur Turm oder Lager
+				if (GC.getUnitInfo(eUnit).getBuilds(iI) && GC.getBuildInfo((BuildTypes)iI).getRoute() != NO_ROUTE)
 				{
 					bValid = true;
 					break;
@@ -11435,9 +12950,18 @@ void CvPlayerAI::AI_doMilitary()
 {
 	if (GET_TEAM(getTeam()).getAnyWarPlanCount(true) == 0)
 	{
-		while (AI_isFinancialTrouble() && (calculateUnitCost() > 0))
+		// 7.23 nicht aufloesen, solange die Kasse das Minus 20 Runden lang deckt
+		// Skythen loesten mit 402 Gold Einheiten auf, Python-Einnahmen fehlen in der Goldrate
+		int iPAEReserve = std::max(100, 20 * std::max(1, -calculateGoldRate()));
+		while (AI_isFinancialTrouble() && (calculateUnitCost() > 0) && getGold() < iPAEReserve)
 		{
+			int iPAEGoldRate = calculateGoldRate(); // 7.23
 			if (!AI_disbandUnit(1, false))
+			{
+				break;
+			}
+			// 7.23 nicht weiter aufloesen, wenn es kein Gold spart, z. B. kostenlose Einheiten
+			if (calculateGoldRate() <= iPAEGoldRate)
 			{
 				break;
 			}
@@ -11610,6 +13134,45 @@ void CvPlayerAI::AI_doCommerce()
 			if ((getCommercePercent(COMMERCE_RESEARCH) == 0) && (calculateGoldRate() > 0))
 			{
 				setCommercePercent(COMMERCE_RESEARCH, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
+			}
+
+			// 7.23 Steuergrenze wie PAE_City.getTaxesLimit: je 10 Prozent Gold ueber der Grenze eine Zufriedenheit mehr, die Mehrheit der Staedte soll das tragen
+			if (getNumCities() > 0 && !isBarbarian())
+			{
+				int iTaxLimit = (isCivic((CivicTypes)PAE_INFO_TYPE("CIVIC_DEMOCRACY")) || isCivic((CivicTypes)PAE_INFO_TYPE("CIVIC_ARISTOKRATIE")) || isCivic((CivicTypes)PAE_INFO_TYPE("CIVIC_IMPERATOR"))) ? 50 : 75;
+				std::vector<int> aiMaxGold;
+				for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+				{
+					// unzufriedene Stadt: jede Steuer ueber der Grenze ist gefaehrlich
+					int iSurplus = pLoopCity->happyLevel() - pLoopCity->unhappyLevel(0);
+					aiMaxGold.push_back((iSurplus < 0) ? iTaxLimit : (iTaxLimit + 10 * iSurplus + 9));
+				}
+				std::sort(aiMaxGold.begin(), aiMaxGold.end());
+				int iMaxGold = aiMaxGold[(aiMaxGold.size() - 1) / 2];
+				int iRaise = getCommercePercent(COMMERCE_GOLD) - iMaxGold;
+				if (iRaise > 0)
+				{
+					int iOldResearch = getCommercePercent(COMMERCE_RESEARCH);
+					int iOldGold = getCommercePercent(COMMERCE_GOLD);
+					// die Kasse darf in den naechsten Runden nicht leer laufen
+					while (iRaise > 0)
+					{
+						setCommercePercent(COMMERCE_RESEARCH, std::min(100, iOldResearch + iRaise));
+						if (getGold() + iTargetTurns * calculateGoldRate() >= 0)
+						{
+							break;
+						}
+						iRaise -= 5;
+					}
+					if (iRaise <= 0)
+					{
+						setCommercePercent(COMMERCE_RESEARCH, iOldResearch);
+					}
+					else if (PAE_AI_LOG_ON(2))
+					{
+						PAEAILog("%s FORSCHUNG Steuergrenze %d%%: Gold %d%% -> %d%%, Mehrheit der Staedte vertraegt %d%%", PAEAILogPlayer(getID()).c_str(), iTaxLimit, iOldGold, getCommercePercent(COMMERCE_GOLD), iMaxGold);
+					}
+				}
 			}
 		}
 	}
@@ -11915,6 +13478,11 @@ void CvPlayerAI::AI_doDiplo()
 											{
 												bCancelDeal = true;
 											}
+											// 7.23 KI-Log
+											if (PAE_AI_LOG_ON(bCancelDeal ? 1 : 2))
+											{
+												PAEAILog("%s ABFALLWUNSCH gegenueber %s: %d Punkte, Wurf 1:4 -> %s", PAEAILogPlayer(getID()).c_str(), PAEAILogTeam(GET_PLAYER((PlayerTypes)iI).getTeam()).c_str(), GET_TEAM(getTeam()).AI_getVassalFreedomScore(GET_PLAYER((PlayerTypes)iI).getTeam()), bCancelDeal ? "kuendigt" : "wartet");
+											}
 										}
 
 										if (bCancelDeal)
@@ -11999,6 +13567,11 @@ void CvPlayerAI::AI_doDiplo()
 									{
 										GET_TEAM(getTeam()).makePeace(eRevoltTeam);
 									}
+								}
+								// 7.23 KI-Log
+								if (PAE_AI_LOG_ON(1))
+								{
+									PAEAILog("%s VASALLENAUFSTAND gegen %s: Hegemon verliert Krieg, Macht %d zu %d", PAEAILogPlayer(getID()).c_str(), PAEAILogTeam(eRevoltMaster).c_str(), GET_TEAM(getTeam()).getPower(true), GET_TEAM(eRevoltMaster).getPower(false));
 								}
 								GET_TEAM(getTeam()).declareWar(eRevoltMaster, true, WARPLAN_DOGPILE);
 							}
@@ -12173,6 +13746,11 @@ void CvPlayerAI::AI_doDiplo()
 										}
 										else
 										{
+											// 7.23 KI-Log
+											if (PAE_AI_LOG_ON(1))
+											{
+												PAEAILog("%s TRIBUT von Vasall %s: %s", PAEAILogPlayer(getID()).c_str(), PAEAILogPlayer((PlayerTypes)iI).c_str(), GC.getBonusInfo(eBestGiveBonus).getType());
+											}
 											GC.getGameINLINE().implementDeal(getID(), ((PlayerTypes)iI), &ourList, &theirList);
 										}
 									}
@@ -12210,7 +13788,7 @@ void CvPlayerAI::AI_doDiplo()
 													{
 														setTradeItem(&item, TRADE_CITIES, pLoopCity->getID());
 
-														if (canTradeItem(((PlayerTypes)iI), item, true))
+														if (canTradeItem(((PlayerTypes)iI), item, true) && !AI_isCityGiftTooStrong(pLoopCity, (PlayerTypes)iI)) // 7.23
 														{
 															ourList.clear();
 
@@ -13271,6 +14849,15 @@ void CvPlayerAI::AI_doDiplo()
 														{
 															setTradeItem(&item, TRADE_WAR, iJ);
 
+															// 7.23 KI-Log: Absage des gefragten Volks
+															if (PAE_AI_LOG_ON(2) && !GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true))
+															{
+																DenialTypes ePAEDenial = GET_PLAYER((PlayerTypes)iI).getTradeDenial(getID(), item);
+																if (PAEAILogAllianceChanged(getID(), (PlayerTypes)iI, (TeamTypes)iJ, ePAEDenial))
+																{
+																	PAEAILog("%s KRIEGSBUENDNIS gegen %s: %s lehnt ab, %s", PAEAILogPlayer(getID()).c_str(), PAEAILogTeam((TeamTypes)iJ).c_str(), PAEAILogPlayer((PlayerTypes)iI).c_str(), PAEAILogDenial(ePAEDenial));
+																}
+															}
 															if (GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true))
 															{
 																iValue = (1 + GC.getGameINLINE().getSorenRandNum(1000, "AI Declare War Trading"));
@@ -13294,14 +14881,27 @@ void CvPlayerAI::AI_doDiplo()
 												iBestValue = 0;
 												eBestGiveTech = NO_TECH;
 
+												iOurValue = GET_TEAM(getTeam()).AI_declareWarTradeVal(eBestTeam, GET_PLAYER((PlayerTypes)iI).getTeam());
+
+												// 7.23 billigste Tech, die den Preis deckt, sonst die wertvollste
+												// BTS nahm die teuerste Tech, Angebot war oft 5 bis 20 mal der Preis
+												int iCheapestCover = MAX_INT;
+												TechTypes eCheapestCoverTech = NO_TECH;
 												for (iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
 												{
 													setTradeItem(&item, TRADE_TECHNOLOGIES, iJ);
 
 													if (canTradeItem(((PlayerTypes)iI), item, true))
 													{
+														int iTechVal = GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).AI_techTradeVal((TechTypes)iJ, getTeam());
+														if (iTechVal >= iOurValue && iTechVal < iCheapestCover)
+														{
+															iCheapestCover = iTechVal;
+															eCheapestCoverTech = ((TechTypes)iJ);
+														}
+
 														iValue = (1 + GC.getGameINLINE().getSorenRandNum(100, "AI Tech Trading #2"));
-														
+
 														iValue *= GET_TEAM(eBestTeam).getResearchLeft((TechTypes)iJ);
 
 														if (iValue > iBestValue)
@@ -13311,8 +14911,10 @@ void CvPlayerAI::AI_doDiplo()
 														}
 													}
 												}
-
-												iOurValue = GET_TEAM(getTeam()).AI_declareWarTradeVal(eBestTeam, GET_PLAYER((PlayerTypes)iI).getTeam());
+												if (eCheapestCoverTech != NO_TECH)
+												{
+													eBestGiveTech = eCheapestCoverTech;
+												}
 												if (eBestGiveTech != NO_TECH)
 												{
 													iTheirValue = GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).AI_techTradeVal(eBestGiveTech, getTeam());
@@ -13388,6 +14990,11 @@ void CvPlayerAI::AI_doDiplo()
 													}
 												}
 
+												// 7.23 KI-Log: Preis fuer den Kriegsbeitritt gegen unser Angebot
+												if (PAE_AI_LOG_ON((iTheirValue > (iOurValue * 3 / 4)) ? 1 : 2))
+												{
+													PAEAILog("%s KRIEGSBUENDNIS gegen %s%s: Anfrage an %s, Preis %d, Angebot %d -> %s", PAEAILogPlayer(getID()).c_str(), PAEAILogTeam(eBestTeam).c_str(), GET_TEAM(getTeam()).AI_isHegemonThreat(eBestTeam) ? " (Hegemon)" : "", PAEAILogPlayer((PlayerTypes)iI).c_str(), iOurValue, iTheirValue, (iTheirValue > (iOurValue * 3 / 4)) ? "Abschluss" : "zu teuer");
+												}
 												if (iTheirValue > (iOurValue * 3 / 4))
 												{
 													ourList.clear();
@@ -14472,6 +16079,11 @@ bool CvPlayerAI::AI_disbandUnit(int iExpThreshold, bool bObsolete)
 
 	if (pBestUnit != NULL)
 	{
+		// 7.23 KI-Log
+		if (PAE_AI_LOG_ON(1))
+		{
+			PAEAILog("%s EINHEIT %s aufgeloest, %s, Gold %d (%+d je Runde), Forschung %d%%", PAEAILogPlayer(getID()).c_str(), PAEAILogName(pBestUnit->getName().GetCString()).c_str(), bObsolete ? "veraltet" : "Finanznot", getGold(), calculateGoldRate(), getCommercePercent(COMMERCE_RESEARCH));
+		}
 		pBestUnit->kill(false);
 		return true;
 	}
@@ -16148,6 +17760,8 @@ int CvPlayerAI::AI_getStrategyHash() const
 		m_iStrategyHash &= ~AI_STRATEGY_FINAL_WAR;
 	}
 
+	// 7.23 KI-Log: Strategiewechsel
+	PAEAILogStrategy(getID(), m_iStrategyHash);
 	return m_iStrategyHash;
 }
 

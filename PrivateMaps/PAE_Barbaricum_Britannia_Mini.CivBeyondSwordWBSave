@@ -1,0 +1,9112 @@
+Platy Builder
+Version=11
+BeginGame
+	Era=ERA_ANCIENT
+	Speed=GAMESPEED_NORMAL
+	Calendar=CALENDAR_YEARS
+	Option=GAMEOPTION_NO_CITY_RAZING
+	Option=GAMEOPTION_NO_CITY_FLIPPING
+	Option=GAMEOPTION_NO_TECH_BROKERING
+	Option=GAMEOPTION_PERMANENT_ALLIANCES
+	Option=GAMEOPTION_NEW_RANDOM_SEED
+	Option=GAMEOPTION_NO_VASSAL_STATES
+	Victory=VICTORY_CONQUEST
+	Victory=VICTORY_DOMINATION
+	GameTurn=0
+	MaxTurns=0
+	MaxCityElimination=0
+	NumAdvancedStartPoints=0
+	TargetScore=0
+	StartYear=-210
+	Description=TXT_KEY_SCENARIO_BARBARICUM_BRITANNIA_MINI
+	ModPath=
+EndGame
+BeginTeam
+	TeamID=0
+	Tech=TECH_MYSTICISM
+	Tech=TECH_HUNTING
+	Tech=TECH_BRUNNEN
+	Tech=TECH_SCHAMANISMUS
+	Tech=TECH_FISHING
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_BOOTSBAU
+	Tech=TECH_FENCES
+	Tech=TECH_PFLUG
+	Tech=TECH_WEINBAU
+	Tech=TECH_ARCHERY
+	Tech=TECH_POTTERY
+	Tech=TECH_GAERUNG
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_STEINABBAU
+	Tech=TECH_LEADERSHIP
+	Tech=TECH_METAL_SMELTING
+	Tech=TECH_ASTRONOMIE
+	Tech=TECH_CEREMONIAL
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_SPEERSPITZEN
+	Tech=TECH_GEOMETRIE
+	Tech=TECH_CALENDAR
+	Tech=TECH_STAATENBILDUNG
+	Tech=TECH_BEWAFFNUNG
+	Tech=TECH_FRUCHTBARKEIT
+	Tech=TECH_TAUBENZUCHT
+	Tech=TECH_COLONIZATION
+	Tech=TECH_MINING
+	Tech=TECH_KULTIVIERUNG
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_WARENHANDEL
+	Tech=TECH_MASONRY
+	Tech=TECH_HOLZWEHRANLAGEN
+	Tech=TECH_THE_WHEEL2
+	Tech=TECH_KONSERVIERUNG
+	Tech=TECH_ENSLAVEMENT
+	Tech=TECH_SKLAVENMARKT
+	Tech=TECH_WEGZOLL
+	Tech=TECH_TEMPELBAU
+	Tech=TECH_BRIDGE_BUILDING
+	Tech=TECH_KAMELZUCHT
+	Tech=TECH_TEMPELWIRTSCHAFT
+	Tech=TECH_SCHMIEDEKUNST
+	Tech=TECH_PFERDEZUCHT
+	Tech=TECH_MEDICINE2
+	Tech=TECH_CODEX
+	Tech=TECH_MASONRY2
+	Tech=TECH_MESSING
+	Tech=TECH_THE_WHEEL3
+	Tech=TECH_ASTROLOGIE
+	Tech=TECH_SOELDNERTUM
+	Tech=TECH_AGRICULTURE2
+	Tech=TECH_ARCHERY2
+	Tech=TECH_MANTIK
+	Tech=TECH_BUCHSTABEN
+	Tech=TECH_DEFENCES
+	Tech=TECH_IRRIGATION
+	Tech=TECH_BEWAFFNUNG2
+	Tech=TECH_HEILIGER_ORT
+	Tech=TECH_RELIGION_CELTIC
+	Tech=TECH_KRYPTOGRAPHIE
+	Tech=TECH_BRANDSCHATZEN
+	Tech=TECH_SCHIFFSBAU
+	Tech=TECH_CLOSED_FORM
+	Tech=TECH_THEOKRATIE
+	Tech=TECH_TAUBENPOST
+	Tech=TECH_BEWAFFNUNG3
+	Tech=TECH_MOND
+	Tech=TECH_BLASEBALG
+	Tech=TECH_RENNOFEN
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_BELAGERUNG
+	Tech=TECH_GUSS
+	Tech=TECH_SENSE
+	Tech=TECH_COLONIZATION2
+	Tech=TECH_ALPHABET
+	Tech=TECH_BUENDNISSE
+	Tech=TECH_SALINEN
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_GRAMMATIK
+	Tech=TECH_VASALLENTUM
+	Tech=TECH_PIRACY
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ARMOR
+	Tech=TECH_BUERGERSOLDATEN
+	Tech=TECH_BEWAFFNUNG4
+	Tech=TECH_GLADIATOR
+	Tech=TECH_TYRANNIS
+	Tech=TECH_KLANGMUSIK
+	ContactWithTeam=1
+	ContactWithTeam=2
+	AtWar=1
+	AtWar=2
+	RevealMap=0
+	MapTrading=1
+	TechTrading=1
+	GoldTrading=1
+	OpenBordersTrading=1
+	DefensivePactTrading=1
+	BridgeBuilding=1
+	Irrigation=1
+	WaterWork=1
+EndTeam
+BeginTeam
+	TeamID=1
+	Tech=TECH_MYSTICISM
+	Tech=TECH_HUNTING
+	Tech=TECH_BRUNNEN
+	Tech=TECH_SCHAMANISMUS
+	Tech=TECH_FISHING
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_BOOTSBAU
+	Tech=TECH_FENCES
+	Tech=TECH_PFLUG
+	Tech=TECH_WEINBAU
+	Tech=TECH_ARCHERY
+	Tech=TECH_POTTERY
+	Tech=TECH_GAERUNG
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_STEINABBAU
+	Tech=TECH_LEADERSHIP
+	Tech=TECH_METAL_SMELTING
+	Tech=TECH_ASTRONOMIE
+	Tech=TECH_CEREMONIAL
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_SPEERSPITZEN
+	Tech=TECH_GEOMETRIE
+	Tech=TECH_CALENDAR
+	Tech=TECH_STAATENBILDUNG
+	Tech=TECH_BEWAFFNUNG
+	Tech=TECH_FRUCHTBARKEIT
+	Tech=TECH_TAUBENZUCHT
+	Tech=TECH_COLONIZATION
+	Tech=TECH_MINING
+	Tech=TECH_KULTIVIERUNG
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_WARENHANDEL
+	Tech=TECH_MASONRY
+	Tech=TECH_HOLZWEHRANLAGEN
+	Tech=TECH_THE_WHEEL2
+	Tech=TECH_KONSERVIERUNG
+	Tech=TECH_ENSLAVEMENT
+	Tech=TECH_SKLAVENMARKT
+	Tech=TECH_WEGZOLL
+	Tech=TECH_TEMPELBAU
+	Tech=TECH_BRIDGE_BUILDING
+	Tech=TECH_KAMELZUCHT
+	Tech=TECH_TEMPELWIRTSCHAFT
+	Tech=TECH_SCHMIEDEKUNST
+	Tech=TECH_PFERDEZUCHT
+	Tech=TECH_MEDICINE2
+	Tech=TECH_CODEX
+	Tech=TECH_MASONRY2
+	Tech=TECH_MESSING
+	Tech=TECH_THE_WHEEL3
+	Tech=TECH_ASTROLOGIE
+	Tech=TECH_SOELDNERTUM
+	Tech=TECH_AGRICULTURE2
+	Tech=TECH_ARCHERY2
+	Tech=TECH_MANTIK
+	Tech=TECH_BUCHSTABEN
+	Tech=TECH_DEFENCES
+	Tech=TECH_IRRIGATION
+	Tech=TECH_BEWAFFNUNG2
+	Tech=TECH_HEILIGER_ORT
+	Tech=TECH_RELIGION_CELTIC
+	Tech=TECH_KRYPTOGRAPHIE
+	Tech=TECH_BRANDSCHATZEN
+	Tech=TECH_SCHIFFSBAU
+	Tech=TECH_CLOSED_FORM
+	Tech=TECH_THEOKRATIE
+	Tech=TECH_TAUBENPOST
+	Tech=TECH_BEWAFFNUNG3
+	Tech=TECH_MOND
+	Tech=TECH_BLASEBALG
+	Tech=TECH_RENNOFEN
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_BELAGERUNG
+	Tech=TECH_GUSS
+	Tech=TECH_SENSE
+	Tech=TECH_COLONIZATION2
+	Tech=TECH_ALPHABET
+	Tech=TECH_BUENDNISSE
+	Tech=TECH_SALINEN
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_GRAMMATIK
+	Tech=TECH_VASALLENTUM
+	Tech=TECH_PIRACY
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ARMOR
+	Tech=TECH_BUERGERSOLDATEN
+	Tech=TECH_BEWAFFNUNG4
+	Tech=TECH_GLADIATOR
+	Tech=TECH_TYRANNIS
+	Tech=TECH_KLANGMUSIK
+	ContactWithTeam=0
+	ContactWithTeam=2
+	AtWar=0
+	AtWar=2
+	RevealMap=0
+	MapTrading=1
+	TechTrading=1
+	GoldTrading=1
+	OpenBordersTrading=1
+	DefensivePactTrading=1
+	BridgeBuilding=1
+	Irrigation=1
+	WaterWork=1
+EndTeam
+BeginTeam
+	TeamID=2
+	Tech=TECH_MYSTICISM
+	Tech=TECH_HUNTING
+	Tech=TECH_BRUNNEN
+	Tech=TECH_SCHAMANISMUS
+	Tech=TECH_FISHING
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_BOOTSBAU
+	Tech=TECH_FENCES
+	Tech=TECH_PFLUG
+	Tech=TECH_WEINBAU
+	Tech=TECH_ARCHERY
+	Tech=TECH_POTTERY
+	Tech=TECH_GAERUNG
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_STEINABBAU
+	Tech=TECH_LEADERSHIP
+	Tech=TECH_METAL_SMELTING
+	Tech=TECH_ASTRONOMIE
+	Tech=TECH_CEREMONIAL
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_SPEERSPITZEN
+	Tech=TECH_GEOMETRIE
+	Tech=TECH_CALENDAR
+	Tech=TECH_STAATENBILDUNG
+	Tech=TECH_BEWAFFNUNG
+	Tech=TECH_FRUCHTBARKEIT
+	Tech=TECH_TAUBENZUCHT
+	Tech=TECH_COLONIZATION
+	Tech=TECH_MINING
+	Tech=TECH_KULTIVIERUNG
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_WARENHANDEL
+	Tech=TECH_MASONRY
+	Tech=TECH_HOLZWEHRANLAGEN
+	Tech=TECH_THE_WHEEL2
+	Tech=TECH_KONSERVIERUNG
+	Tech=TECH_ENSLAVEMENT
+	Tech=TECH_SKLAVENMARKT
+	Tech=TECH_WEGZOLL
+	Tech=TECH_TEMPELBAU
+	Tech=TECH_BRIDGE_BUILDING
+	Tech=TECH_KAMELZUCHT
+	Tech=TECH_TEMPELWIRTSCHAFT
+	Tech=TECH_SCHMIEDEKUNST
+	Tech=TECH_PFERDEZUCHT
+	Tech=TECH_MEDICINE2
+	Tech=TECH_CODEX
+	Tech=TECH_MASONRY2
+	Tech=TECH_MESSING
+	Tech=TECH_THE_WHEEL3
+	Tech=TECH_ASTROLOGIE
+	Tech=TECH_SOELDNERTUM
+	Tech=TECH_AGRICULTURE2
+	Tech=TECH_ARCHERY2
+	Tech=TECH_MANTIK
+	Tech=TECH_BUCHSTABEN
+	Tech=TECH_DEFENCES
+	Tech=TECH_IRRIGATION
+	Tech=TECH_BEWAFFNUNG2
+	Tech=TECH_HEILIGER_ORT
+	Tech=TECH_RELIGION_CELTIC
+	Tech=TECH_KRYPTOGRAPHIE
+	Tech=TECH_BRANDSCHATZEN
+	Tech=TECH_SCHIFFSBAU
+	Tech=TECH_CLOSED_FORM
+	Tech=TECH_THEOKRATIE
+	Tech=TECH_TAUBENPOST
+	Tech=TECH_BEWAFFNUNG3
+	Tech=TECH_MOND
+	Tech=TECH_BLASEBALG
+	Tech=TECH_RENNOFEN
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_BELAGERUNG
+	Tech=TECH_GUSS
+	Tech=TECH_SENSE
+	Tech=TECH_COLONIZATION2
+	Tech=TECH_ALPHABET
+	Tech=TECH_BUENDNISSE
+	Tech=TECH_SALINEN
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_GRAMMATIK
+	Tech=TECH_VASALLENTUM
+	Tech=TECH_PIRACY
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ARMOR
+	Tech=TECH_BUERGERSOLDATEN
+	Tech=TECH_BEWAFFNUNG4
+	Tech=TECH_GLADIATOR
+	Tech=TECH_TYRANNIS
+	Tech=TECH_KLANGMUSIK
+	ContactWithTeam=0
+	ContactWithTeam=1
+	AtWar=0
+	AtWar=1
+	RevealMap=0
+	MapTrading=1
+	TechTrading=1
+	GoldTrading=1
+	OpenBordersTrading=1
+	DefensivePactTrading=1
+	BridgeBuilding=1
+	Irrigation=1
+	WaterWork=1
+EndTeam
+BeginTeam
+	TeamID=3
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=4
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=5
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=6
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=7
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=8
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=9
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=10
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=11
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=12
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=13
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=14
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=15
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=16
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=17
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=18
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=19
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=20
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=21
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=22
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=23
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=24
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=25
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=26
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=27
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=28
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=29
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=30
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=31
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=32
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=33
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=34
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=35
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=36
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=37
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=38
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=39
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=40
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=41
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=42
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=43
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=44
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=45
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=46
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=47
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=48
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=49
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=50
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=51
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=52
+	Tech=TECH_MYSTICISM
+	Tech=TECH_HUNTING
+	Tech=TECH_BRUNNEN
+	Tech=TECH_FISHING
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_BOOTSBAU
+	Tech=TECH_FENCES
+	Tech=TECH_PFLUG
+	Tech=TECH_ARCHERY
+	Tech=TECH_POTTERY
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_STEINABBAU
+	Tech=TECH_LEADERSHIP
+	Tech=TECH_METAL_SMELTING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_SPEERSPITZEN
+	Tech=TECH_CALENDAR
+	Tech=TECH_STAATENBILDUNG
+	Tech=TECH_TAUBENZUCHT
+	Tech=TECH_MINING
+	Tech=TECH_MASONRY
+	Tech=TECH_MASONRY2
+	Tech=TECH_MESSING
+	Tech=TECH_TAUBENPOST
+	Tech=TECH_GUSS
+	Tech=TECH_PIRACY
+	Tech=TECH_KLANGMUSIK
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=4
+	ContactWithTeam=5
+	ContactWithTeam=6
+	ContactWithTeam=7
+	ContactWithTeam=8
+	ContactWithTeam=9
+	ContactWithTeam=10
+	ContactWithTeam=11
+	ContactWithTeam=12
+	ContactWithTeam=13
+	ContactWithTeam=14
+	ContactWithTeam=15
+	ContactWithTeam=16
+	ContactWithTeam=17
+	ContactWithTeam=18
+	ContactWithTeam=19
+	ContactWithTeam=20
+	ContactWithTeam=21
+	ContactWithTeam=22
+	ContactWithTeam=23
+	ContactWithTeam=24
+	ContactWithTeam=25
+	ContactWithTeam=26
+	ContactWithTeam=27
+	ContactWithTeam=28
+	ContactWithTeam=29
+	ContactWithTeam=30
+	ContactWithTeam=31
+	ContactWithTeam=32
+	ContactWithTeam=33
+	ContactWithTeam=34
+	ContactWithTeam=35
+	ContactWithTeam=36
+	ContactWithTeam=37
+	ContactWithTeam=38
+	ContactWithTeam=39
+	ContactWithTeam=40
+	ContactWithTeam=41
+	ContactWithTeam=42
+	ContactWithTeam=43
+	ContactWithTeam=44
+	ContactWithTeam=45
+	ContactWithTeam=46
+	ContactWithTeam=47
+	ContactWithTeam=48
+	ContactWithTeam=49
+	ContactWithTeam=50
+	ContactWithTeam=51
+	AtWar=0
+	AtWar=1
+	AtWar=2
+	AtWar=3
+	AtWar=4
+	AtWar=5
+	AtWar=6
+	AtWar=7
+	AtWar=8
+	AtWar=9
+	AtWar=10
+	AtWar=11
+	AtWar=12
+	AtWar=13
+	AtWar=14
+	AtWar=15
+	AtWar=16
+	AtWar=17
+	AtWar=18
+	AtWar=19
+	AtWar=20
+	AtWar=21
+	AtWar=22
+	AtWar=23
+	AtWar=24
+	AtWar=25
+	AtWar=26
+	AtWar=27
+	AtWar=28
+	AtWar=29
+	AtWar=30
+	AtWar=31
+	AtWar=32
+	AtWar=33
+	AtWar=34
+	AtWar=35
+	AtWar=36
+	AtWar=37
+	AtWar=38
+	AtWar=39
+	AtWar=40
+	AtWar=41
+	AtWar=42
+	AtWar=43
+	AtWar=44
+	AtWar=45
+	AtWar=46
+	AtWar=47
+	AtWar=48
+	AtWar=49
+	AtWar=50
+	AtWar=51
+	ProjectType=PROJECT_SILKROAD
+	RevealMap=0
+	MapTrading=1
+	TechTrading=1
+	GoldTrading=1
+	OpenBordersTrading=1
+	DefensivePactTrading=1
+	BridgeBuilding=1
+	Irrigation=1
+	WaterWork=1
+EndTeam
+BeginPlayer
+	Team=0
+	LeaderType=LEADER_CARATACUS
+	LeaderName=TXT_KEY_SCEN_LEADER_CARATACUS
+	CivDesc=TXT_KEY_CITY_NAME_BRITEN9
+	CivShortDesc=TXT_KEY_CITY_NAME_B98
+	CivAdjective=TXT_KEY_CITY_NAME_B98
+	FlagDecal=Art/Interface/TeamColor/vBUpdate/FlagDECAL_Briton_XSymbol.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_BRITEN
+	Color=PLAYERCOLOR_BROWN
+	ArtStyle=ARTSTYLE_NORSE
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=300
+	StateReligion=RELIGION_CELTIC
+	StartingEra=ERA_CLASSICAL
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_TYRANNIS
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_STAMMESRAT
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_CODEX
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_ZENTRALISIERUNG
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_TOTENKULT
+	CivicOption=CIVICOPTION_MILITARY, Civic=CIVIC_SOELDNERTUM
+	AttitudePlayer=1, AttitudeExtra=-99
+	AttitudePlayer=2, AttitudeExtra=-99
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=1
+	LeaderType=LEADER_BOUDICA
+	LeaderName=TXT_KEY_SCEN_LEADER_BOUDICCA
+	CivDesc=TXT_KEY_CITY_NAME_LONDON
+	CivShortDesc=TXT_KEY_CITY_NAME_B97
+	CivAdjective=TXT_KEY_CITY_NAME_B97
+	FlagDecal=Art/Interface/TeamColor/vBUpdate/FlagDECAL_Briton_XSymbol.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_BRITEN
+	Color=PLAYERCOLOR_WHITE_AND_BLUE
+	ArtStyle=ARTSTYLE_NORSE
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=300
+	StateReligion=RELIGION_CELTIC
+	StartingEra=ERA_CLASSICAL
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_TYRANNIS
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_STAMMESRAT
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_CODEX
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_ZENTRALISIERUNG
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_TOTENKULT
+	CivicOption=CIVICOPTION_MILITARY, Civic=CIVIC_SOELDNERTUM
+	AttitudePlayer=0, AttitudeExtra=-99
+	AttitudePlayer=2, AttitudeExtra=-99
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=2
+	LeaderType=LEADER_CARTIMANDUA
+	LeaderName=TXT_KEY_SCEN_LEADER_CARTIMANDUA
+	CivDesc=TXT_KEY_CITY_NAME_BRITEN3
+	CivShortDesc=TXT_KEY_CITY_NAME_B100
+	CivAdjective=TXT_KEY_CITY_NAME_B100
+	FlagDecal=Art/Interface/TeamColor/vBUpdate/FlagDECAL_Briton_XSymbol.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_BRITEN
+	Color=PLAYERCOLOR_CAPUA_DARKER1
+	ArtStyle=ARTSTYLE_NORSE
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=300
+	StateReligion=RELIGION_CELTIC
+	StartingEra=ERA_CLASSICAL
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_TYRANNIS
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_STAMMESRAT
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_CODEX
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_ZENTRALISIERUNG
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_TOTENKULT
+	CivicOption=CIVICOPTION_MILITARY, Civic=CIVIC_SOELDNERTUM
+	AttitudePlayer=0, AttitudeExtra=-99
+	AttitudePlayer=1, AttitudeExtra=-99
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=3
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=4
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=5
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=6
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=7
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=8
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=9
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=10
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=11
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=12
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=13
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=14
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=15
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=16
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=17
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=18
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=19
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=20
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=21
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=22
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=23
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=24
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=25
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=26
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=27
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=28
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=29
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=30
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=31
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=32
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=33
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=34
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=35
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=36
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=37
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=38
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=39
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=40
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=41
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=42
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=43
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=44
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=45
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=46
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=47
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=48
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=49
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=50
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=51
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=52
+	LeaderType=LEADER_BARBARIAN
+	LeaderName=TXT_KEY_LEADER_BARBARIAN
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Skull.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_BARBARIAN
+	Color=PLAYERCOLOR_BLACK
+	ArtStyle=ARTSTYLE_BARBARIAN
+	PlayableCiv=0
+	MinorNationStatus=0
+	StartingGold=0
+	StartingEra=ERA_CLASSICAL
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_DESPOTISM
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BARBARISM
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_BLUTRECHT
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_AUTARKIE
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_ANIMISM
+	CivicOption=CIVICOPTION_MILITARY, Civic=CIVIC_STAMMESKRIEGER
+	Handicap=HANDICAP_SETTLER
+EndPlayer
+BeginMap
+	grid width=29
+	grid height=31
+	top latitude=90
+	bottom latitude=80
+	wrap X=0
+	wrap Y=0
+	world size=WORLDSIZE_SMALL
+	climate=CLIMATE_TEMPERATE
+	sealevel=SEALEVEL_MEDIUM
+	num plots written=899
+	num signs written=0
+	Randomize Resources=false
+EndMap
+
+### Plot Info ###
+BeginPlot
+	x=0,y=0
+	ScriptData=BarbaricumBritanniaMini
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=Alertus
+		CityPopulation=1
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_DAMM_MARIB
+		BuildingType=BUILDING_LABYRINTH
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=0,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=0,y=2
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=52,
+EndPlot
+BeginPlot
+	x=0,y=3
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=0,y=4
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=5
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=6
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=7
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=8
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=9
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=10
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=11
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=12
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=13
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=14
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=15
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=16
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=17
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=18
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=19
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=20
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=21
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=22
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=23
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=24
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=25
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=26
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=27
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=28
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=29
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=0,y=30
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=1,y=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=1,y=2
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=52,
+EndPlot
+BeginPlot
+	x=1,y=3
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=1,y=4
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=5
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=6
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=7
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=8
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=9
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=10
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=11
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=12
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=13
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=14
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=15
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=16
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=17
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=18
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=19
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=20
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=21
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=22
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=23
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=24
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=25
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=26
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=27
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=28
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=29
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=1,y=30
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=0
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=52,
+EndPlot
+BeginPlot
+	x=2,y=1
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=52,
+EndPlot
+BeginPlot
+	x=2,y=2
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=52,
+EndPlot
+BeginPlot
+	x=2,y=3
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=2,y=4
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=5
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=6
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=7
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=8
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=9
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=10
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=11
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=12
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=13
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=14
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=15
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=16
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=17
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=18
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=19
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=20
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=21
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=22
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=23
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=24
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=25
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=26
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=27
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=28
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=29
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=2,y=30
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=5
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=6
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=7
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=8
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=9
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=10
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=11
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=12
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=13
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=3,y=14
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=15
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=16
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=17
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=18
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=19
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=20
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=21
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=22
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=23
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=24
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=25
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=26
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=27
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=28
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=29
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=3,y=30
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=4,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=4,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=4,y=10
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=4,y=11
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=4,y=12
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=4,y=13
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=4,y=14
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=15
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=16
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=17
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=18
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=19
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=20
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=21
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=22
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=23
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=24
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=25
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=26
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=27
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=28
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=29
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=4,y=30
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=9
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=5,y=10
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_PIG
+	ImprovementType=IMPROVEMENT_PASTURE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=5,y=11
+	isNOfRiver
+	RiverWEDirection=1
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=5,y=12
+	RiverNSDirection=2
+	isNOfRiver
+	RiverWEDirection=3
+	isWOfRiver
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=13
+	RiverNSDirection=2
+	isWOfRiver
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=14
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=15
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=16
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=5,y=17
+	RiverNSDirection=0
+	isWOfRiver
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=18
+	RiverNSDirection=0
+	isWOfRiver
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=19
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=20
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=21
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=22
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=23
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=24
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=25
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=26
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=27
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=28
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=29
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=5,y=30
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=6,y=4
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=6,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=6,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=9
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=6,y=10
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_CELTIC_GALLIC_WARRIOR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GUERILLA1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN30
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=6,y=11
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=6,y=12
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=13
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=14
+	RiverNSDirection=2
+	isNOfRiver
+	RiverWEDirection=3
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_BARBARENFORT
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=15
+	RiverNSDirection=2
+	isWOfRiver
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=16
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=17
+	isNOfRiver
+	RiverWEDirection=3
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=18
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=19
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=20
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=6,y=21
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=22
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=23
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=24
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=25
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=26
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=27
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=28
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=29
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=6,y=30
+	FeatureType=FEATURE_DARK_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=4
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN4
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_ANCIENT_OBSERVATORY
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_PUBLIC_EXECUTION
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=9
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=10
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=11
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=12
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=13
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_COW
+	ImprovementType=IMPROVEMENT_PASTURE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=14
+	BonusType=BONUS_GEMS
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=7,y=15
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=16
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=17
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=18
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=7,y=21
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=22
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=23
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=27
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=7,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=8,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=8,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=3
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=4
+	isNOfRiver
+	RiverWEDirection=3
+	BonusType=BONUS_ZINK
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=11
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=12
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=13
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_CELTIC_GALLIC_WARRIOR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GUERILLA1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN23
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=14
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=15
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=16
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=18
+	BonusType=BONUS_SHEEP
+	ImprovementType=IMPROVEMENT_PASTURE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=8,y=19
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=8,y=21
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=8,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=8,y=23
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=8,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=8,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=8,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=4
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=5
+	BonusType=BONUS_STONE
+	ImprovementType=IMPROVEMENT_QUARRY
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=13
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=15
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=16
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=17
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_CELTIC_GALLIC_WARRIOR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GUERILLA1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN29
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=18
+	BonusType=BONUS_SILVER
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=19
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=21
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=23
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=24
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=9,y=25
+	BonusType=BONUS_WALRUS
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=28
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=9,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=9,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=10,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=3
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=4
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=5
+	BonusType=BONUS_WALRUS
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=10,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=10,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=17
+	BonusType=BONUS_CRAB
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=21
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=10,y=22
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=23
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=25
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=27
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=Hebrides
+		CityPopulation=2
+		BuildingType=BUILDING_PALISADE
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=10,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=10,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=11,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=11,y=3
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_C99
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_ANCIENT_OBSERVATORY
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_PUBLIC_EXECUTION
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=11,y=4
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=11,y=5
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_ZINN
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=11,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=11,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=14
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=21
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=23
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=26
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=11,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=11,y=28
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=11,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=11,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=12,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=3
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=4
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=5
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=6
+	ImprovementType=IMPROVEMENT_CAVE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=12,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=12,y=9
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=12,y=10
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_BOAR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=14
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_FUR
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_DICHTERWALD, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=17
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=18
+	BonusType=BONUS_WALRUS
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=21
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=23
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=24
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=12,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=27
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=12,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=13,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=4
+	BonusType=BONUS_FUR
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=5
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_DEER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=6
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=13,y=7
+	BonusType=BONUS_CRAB
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=13,y=8
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=13,y=9
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=13,y=10
+	BonusType=BONUS_SPICES
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=13,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=12
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=14
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DRUIDE, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_MEDIC2
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DRUIDE, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_MEDIC2
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DRUIDE, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_MEDIC2
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN32
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_TAVERN
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		ReligionType=RELIGION_CELTIC
+		HolyCityReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=16
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=17
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN17
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=18
+	isNOfRiver
+	RiverWEDirection=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=19
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=20
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=21
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=23
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_CELTIC_GALLIC_WARRIOR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GUERILLA1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_LIMES_CITY136
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=24
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=13,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=27
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=13,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=14,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=14,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=14,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=14,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=5
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=6
+	ImprovementType=IMPROVEMENT_HAMLET_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=14,y=7
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=0
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_SETTLER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=0
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_SETTLER_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=0
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_SETTLER_SEA
+	EndUnit
+	TeamReveal=0,1,2,52,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=14,y=8
+	RiverNSDirection=2
+	isWOfRiver
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_STAMMESFUERST, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_LOYALITAT
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_HERO
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CELTIC_GALLIC_WARRIOR, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_FUROR
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SPEARMAN, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARCHER, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARCHER, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_5, UnitOwner=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
+	BeginCity
+		CityOwner=0
+		CityName=TXT_KEY_CITY_NAME_BRITEN9
+		CityPopulation=5
+		BuildingType=BUILDING_FENCES2
+		BuildingType=BUILDING_PALISADE
+		BuildingType=BUILDING_OPPIDUM
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_PALACE
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_TRADEPOST
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_RIVERDOCK
+		BuildingType=BUILDING_GERBEREI
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_TAILOR
+		BuildingType=BUILDING_GUSS_COPPER
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_STEINKREIS
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_TAUBENPOST
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_BOGEN
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_ORACLE2
+		BuildingType=BUILDING_MALI_MINT
+		BuildingType=BUILDING_SKLAVENMARKT
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+		Player0Culture=20
+		Player23Culture=20
+	EndCity
+	TeamReveal=0,1,2,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=14,y=9
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=14,y=10
+	RiverNSDirection=2
+	isNOfRiver
+	RiverWEDirection=3
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=11
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=12
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=16
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=17
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=18
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=19
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=20
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN27
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=21
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=22
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=23
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=24
+	isNOfRiver
+	RiverWEDirection=3
+	BonusType=BONUS_ZINK
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=14,y=25
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=14,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=14,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=14,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=14,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=14,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=15,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=15,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=15,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=3
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=4
+	RiverNSDirection=2
+	isWOfRiver
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN7
+		CityPopulation=3
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=5
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=6
+	BonusType=BONUS_HUNDE
+	ImprovementType=IMPROVEMENT_CAMP
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=15,y=7
+	isNOfRiver
+	RiverWEDirection=3
+	BonusType=BONUS_ROGGEN
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_STAMMESFUERST, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_LOYALITAT
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_HERO
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_AXEMAN, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_AXEMAN, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DRUIDE, UnitOwner=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_MEDIC2
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	TeamReveal=0,1,2,52,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=15,y=8
+	BonusType=BONUS_SHEEP
+	ImprovementType=IMPROVEMENT_PASTURE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=15,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player0Culture=53
+	Player23Culture=51
+EndPlot
+BeginPlot
+	x=15,y=10
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=11
+	isNOfRiver
+	RiverWEDirection=3
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN25
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_ANCIENT_OBSERVATORY
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_TAVERN
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=12
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=14
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=15
+	RiverNSDirection=2
+	isNOfRiver
+	RiverWEDirection=3
+	isWOfRiver
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_WOLF, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=16
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=18
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=19
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=20
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=21
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=15,y=22
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=23
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=24
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=25
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_WOLF, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=26
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=15,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=15,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=16,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=4
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=5
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=6
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=7
+	RiverNSDirection=2
+	isNOfRiver
+	RiverWEDirection=3
+	isWOfRiver
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=16,y=8
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=16,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player0Culture=1
+	Player23Culture=1
+EndPlot
+BeginPlot
+	x=16,y=10
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=11
+	isNOfRiver
+	RiverWEDirection=3
+	BonusType=BONUS_SILVER
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=12
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=13
+	BonusType=BONUS_CRAB
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=2
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=2
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=2
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=16,y=14
+	BonusType=BONUS_HUNDE
+	ImprovementType=IMPROVEMENT_CAMP
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=16,y=15
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=16,y=16
+	isNOfRiver
+	RiverWEDirection=3
+	BonusType=BONUS_STONE
+	ImprovementType=IMPROVEMENT_QUARRY
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=18
+	BonusType=BONUS_ZINK
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=19
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=20
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=21
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=22
+	ImprovementType=IMPROVEMENT_BARBARENFORT
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_BEAR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WOLF, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_BOAR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DEER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=23
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=24
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=25
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=26
+	BonusType=BONUS_FUR
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=16,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=16,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=16,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=17,y=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=5
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=6
+	RiverNSDirection=2
+	isNOfRiver
+	RiverWEDirection=3
+	isWOfRiver
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_BEAR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=7
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=8
+	isNOfRiver
+	RiverWEDirection=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=9
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=10
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=11
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=12
+	RiverNSDirection=0
+	isWOfRiver
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_DEER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=17,y=13
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=17,y=14
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=17,y=15
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=17,y=16
+	isNOfRiver
+	RiverWEDirection=3
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=17,y=17
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=18
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN24
+		CityPopulation=3
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=20
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=21
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=22
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=23
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=25
+	RiverNSDirection=2
+	isWOfRiver
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_B102
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=26
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=17,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=17,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=2
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=3
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_WALRUS
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=5
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=6
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_DEER
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=7
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=9
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	BonusType=BONUS_ZINK
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=10
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=11
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=12
+	RiverNSDirection=0
+	isWOfRiver
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=18,y=13
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=18,y=14
+	RiverNSDirection=0
+	isWOfRiver
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_STAMMESFUERST, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_LOYALITAT
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_HERO
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CELTIC_GALLIC_WARRIOR, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_FUROR
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SPEARMAN, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARCHER, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARCHER, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_5, UnitOwner=2
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
+	BeginCity
+		CityOwner=2
+		CityName=TXT_KEY_CITY_NAME_BRITEN3
+		CityPopulation=5
+		BuildingType=BUILDING_FENCES2
+		BuildingType=BUILDING_PALISADE
+		BuildingType=BUILDING_OPPIDUM
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_PALACE
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_TRADEPOST
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_RIVERDOCK
+		BuildingType=BUILDING_GERBEREI
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_TAILOR
+		BuildingType=BUILDING_GUSS_COPPER
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_STEINKREIS
+		BuildingType=BUILDING_ARCHIVE
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_TAUBENPOST
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_PUBLIC_EXECUTION
+		BuildingType=BUILDING_BOGEN
+		BuildingType=BUILDING_CELTIC_SHRINE
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_ORACLE2
+		BuildingType=BUILDING_MALI_MINT
+		BuildingType=BUILDING_STONEHENGE
+		BuildingType=BUILDING_SKLAVENMARKT
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+		Player2Culture=20
+		Player21Culture=50
+	EndCity
+	TeamReveal=0,1,2,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=18,y=15
+	RiverNSDirection=0
+	isWOfRiver
+	BonusType=BONUS_ROGGEN
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_STAMMESFUERST, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_LOYALITAT
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_HERO
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_AXEMAN, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_AXEMAN, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DRUIDE, UnitOwner=2
+		Level=1, Experience=1
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_MEDIC2
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	TeamReveal=0,1,2,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=18,y=16
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=18,y=17
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=18
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=20
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=21
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN13
+		CityPopulation=2
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=22
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_MAGNETIT
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=23
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=25
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=26
+	BonusType=BONUS_CRAB
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=18,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=18,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=3
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN31
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_STONEHENGE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=5
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=6
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN1
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_STONEHENGE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=7
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_ZINN
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=8
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=9
+	BonusType=BONUS_HORSE
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=10
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=11
+	ImprovementType=IMPROVEMENT_COTTAGE_HILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=12
+	ImprovementType=IMPROVEMENT_CAVE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=19,y=13
+	isNOfRiver
+	RiverWEDirection=1
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=19,y=14
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=19,y=15
+	BonusType=BONUS_PIG
+	ImprovementType=IMPROVEMENT_PASTURE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=53
+	Player21Culture=51
+EndPlot
+BeginPlot
+	x=19,y=16
+	BonusType=BONUS_SPICES
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=19,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=20
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=21
+	BonusType=BONUS_HAFER
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=22
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=23
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=19,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=28
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=19,y=30
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=3
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=5
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=6
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=7
+	isNOfRiver
+	RiverWEDirection=1
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=8
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=9
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=10
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_BRITEN2
+		CityPopulation=3
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=11
+	BonusType=BONUS_DEER
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=12
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=13
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=20,y=14
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_DEER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=20,y=15
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player2Culture=1
+	Player21Culture=1
+EndPlot
+BeginPlot
+	x=20,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=21
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=23
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=20,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=28
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=Orkney Islands
+		CityPopulation=2
+		BuildingType=BUILDING_PALISADE
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SIEDLUNG
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=29
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=20,y=30
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=21,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=4
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=5
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=6
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=7
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=8
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_WOLF, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=9
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=10
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=11
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=12
+	BonusType=BONUS_FUR
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_BOAR, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=13
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=14
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=15
+	BonusType=BONUS_ZINN
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=21,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=21
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=23
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=24
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=25
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=21,y=27
+	BonusType=BONUS_WALRUS
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=29
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=21,y=30
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=4
+	ImprovementType=IMPROVEMENT_CAVE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_DEER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=5
+	BonusType=BONUS_FUR
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=6
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_CRAB
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=22,y=7
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=22,y=8
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=22,y=9
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=22,y=10
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_HUNDE
+	ImprovementType=IMPROVEMENT_CAMP
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=22,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=22,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=13
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=22,y=14
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_LIMES_CITY134
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=22,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=22,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=22,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=22,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=22,y=21
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=22,y=22
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=22,y=23
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=22,y=24
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=22,y=25
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=22,y=30
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=4
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=5
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=6
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=23,y=7
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_LIGHT_ARCHER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=BARBARIAN
+		CityName=TXT_KEY_CITY_NAME_C97
+		CityPopulation=3
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+	EndCity
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=23,y=8
+	BonusType=BONUS_SPICES
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=23,y=9
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_COW
+	ImprovementType=IMPROVEMENT_PASTURE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=23,y=10
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_ROGGEN
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_STAMMESFUERST, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_LOYALITAT
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_HERO
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SCHILDTRAEGER, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_AXEMAN, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_AXEMAN, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_PELTIST, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_DRUIDE, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_MEDIC1
+		PromotionType=PROMOTION_MEDIC2
+		FacingDirection=0
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	TeamReveal=0,1,2,52,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=23,y=11
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=23,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=23,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=23,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=23,y=15
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=23,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=23,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=23,y=20
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=23,y=21
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=23,y=22
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=23,y=23
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=23,y=24
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=23,y=25
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=26
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=28
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=29
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=23,y=30
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=0
+	BonusType=BONUS_GRAPES
+	ImprovementType=IMPROVEMENT_WINERY
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_DEER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=5
+	BonusType=BONUS_STONE
+	ImprovementType=IMPROVEMENT_QUARRY
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=6
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=24,y=7
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_COTTAGE
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=24,y=8
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+	Player52Culture=2
+EndPlot
+BeginPlot
+	x=24,y=9
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=24,y=10
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_STAMMESFUERST, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_LOYALITAT
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_HERO
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_CELTIC_GALLIC_WARRIOR, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_GUERILLA1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_FUROR
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SPEARMAN, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		PromotionType=PROMOTION_TRAIT_AGGRESSIVE
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARCHER, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_ARCHER, UnitOwner=1
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_EXECUTIVE_5, UnitOwner=1
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_MISSIONARY
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_LONDON
+		CityPopulation=5
+		BuildingType=BUILDING_FENCES2
+		BuildingType=BUILDING_PALISADE
+		BuildingType=BUILDING_OPPIDUM
+		BuildingType=BUILDING_SOELDNERPOSTEN
+		BuildingType=BUILDING_PALACE
+		BuildingType=BUILDING_ARENA
+		BuildingType=BUILDING_TRADEPOST
+		BuildingType=BUILDING_POTTERY
+		BuildingType=BUILDING_CURINGHUT
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_TAUBENSCHLAG
+		BuildingType=BUILDING_URNENFELDER
+		BuildingType=BUILDING_CAIRN
+		BuildingType=BUILDING_BRUNNEN
+		BuildingType=BUILDING_ZISTERNE
+		BuildingType=BUILDING_SALINE
+		BuildingType=BUILDING_RIVERDOCK
+		BuildingType=BUILDING_GERBEREI
+		BuildingType=BUILDING_WERKSTATT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FORGE_WEAPONS
+		BuildingType=BUILDING_TAILOR
+		BuildingType=BUILDING_GUSS_COPPER
+		BuildingType=BUILDING_SCHMIEDE_BRONZE
+		BuildingType=BUILDING_MONOLITH
+		BuildingType=BUILDING_STEINKREIS
+		BuildingType=BUILDING_ARCHIVE
+		BuildingType=BUILDING_BRAUSTAETTE
+		BuildingType=BUILDING_TAUBENPOST
+		BuildingType=BUILDING_THING
+		BuildingType=BUILDING_PUBLIC_EXECUTION
+		BuildingType=BUILDING_BOGEN
+		BuildingType=BUILDING_CELTIC_SHRINE
+		BuildingType=BUILDING_CELTIC_TEMPLE
+		BuildingType=BUILDING_ORACLE2
+		BuildingType=BUILDING_MALI_MINT
+		BuildingType=BUILDING_SKLAVENMARKT
+		BuildingType=BUILDING_SIEDLUNG
+		BuildingType=BUILDING_KOLONIE
+		ReligionType=RELIGION_CELTIC
+		Player1Culture=20
+		Player9Culture=50
+	EndCity
+	TeamReveal=0,1,2,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=24,y=11
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,52,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=24,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=24,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=24,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=20
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=21
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=22
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=23
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=24
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=25
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=26
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=27
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=24,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=0
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=25,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=25,y=2
+	BonusType=BONUS_FISH
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=25,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=25,y=6
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=25,y=7
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_DEER, UnitOwner=BARBARIAN
+		Level=1, Experience=1
+		PromotionType=PROMOTION_WILDLIFE
+		FacingDirection=0
+		UnitAIType=UNITAI_ANIMAL
+	EndUnit
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=25,y=8
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=25,y=9
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=25,y=10
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=25,y=11
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=1
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=1
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_KONTERE, UnitOwner=1
+		Level=1, Experience=1
+		FacingDirection=0
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	TeamReveal=0,1,2,
+	Player1Culture=53
+	Player9Culture=51
+EndPlot
+BeginPlot
+	x=25,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=25,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=20
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=21
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=22
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=23
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=24
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=25
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=26
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=27
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=25,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=0
+	RiverNSDirection=0
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=1
+	RiverNSDirection=0
+	isWOfRiver
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=26,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=26,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=26,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=26,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=26,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=26,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=26,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=26,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+	Player1Culture=1
+	Player9Culture=1
+EndPlot
+BeginPlot
+	x=26,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=20
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=21
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=22
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=23
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=24
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=25
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=26
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=27
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=26,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=0
+	BonusType=BONUS_WHEAT
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=1
+	ImprovementType=IMPROVEMENT_HAMLET
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=27,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=27,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=27,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=27,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,52,
+EndPlot
+BeginPlot
+	x=27,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=20
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=21
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=22
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=23
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=24
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=25
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=26
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=27
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=27,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=0
+	RiverNSDirection=0
+	isWOfRiver
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=1
+	RiverNSDirection=0
+	isWOfRiver
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_PATH
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=20
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=21
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=22
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=23
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=24
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=25
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=26
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=27
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=28
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=29
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+BeginPlot
+	x=28,y=30
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=0,1,2,
+EndPlot
+
+### Sign Info ###

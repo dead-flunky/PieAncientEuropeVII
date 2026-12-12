@@ -1811,6 +1811,27 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	//std::vector<CapturedShipInfo> vCapturedShips;
 	// ------------------------------------------
 
+	// 7.23 KI-Log
+	if (PAE_AI_LOG_ON(1) && !isBarbarian())
+	{
+		PAEAILog("%s STADT %s von %s %s", PAEAILogPlayer(getID()).c_str(), PAEAILogName(pOldCity->getName().GetCString()).c_str(), PAEAILogPlayer(pOldCity->getOwnerINLINE()).c_str(), bConquest ? "erobert" : (bTrade ? "durch Handel" : "uebergelaufen"));
+	}
+	// 7.23 Verlust an die Barbaren stand bisher nicht im Log, Athen fiel unbemerkt
+	else if (isBarbarian() && PAE_AI_LOG_ON(1))
+	{
+		int iAttackers = 0;
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
+		{
+			CvPlot* pAdjacent = plotDirection(pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), (DirectionTypes)iDir);
+			if (pAdjacent != NULL)
+			{
+				iAttackers += pAdjacent->plotCount(PUF_canDefend, -1, -1, getID());
+			}
+		}
+		// ohne Verteidigerzahl: bei Kapitulation hat Python sie schon versetzt, bei Eroberung sind sie tot
+		PAEAILog("%s STADT %s%s verloren an die Barbaren, %s, Bevoelkerung %d, Barbaren im Umkreis 1: %d", PAEAILogPlayer(pOldCity->getOwnerINLINE()).c_str(), PAEAILogName(pOldCity->getName().GetCString()).c_str(), pOldCity->isCapital() ? " (Hauptstadt)" : "",
+			bConquest ? "erobert" : "uebergelaufen", pOldCity->getPopulation(), iAttackers);
+	}
 	pCityPlot = pOldCity->plot();
 
 	pUnitNode = pCityPlot->headUnitNode();
@@ -4967,7 +4988,37 @@ DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 		break;
 
 	case TRADE_SURRENDER:
-		return GET_TEAM(getTeam()).AI_surrenderTrade(GET_PLAYER(eWhoTo).getTeam(), 140);
+		{
+			DenialTypes eSurrenderDenial = GET_TEAM(getTeam()).AI_surrenderTrade(GET_PLAYER(eWhoTo).getTeam(), 140);
+			// 7.23 Log KAPITULATION mit Grund und Werten aus AI_surrenderTrade, je Paar einmal pro Runde, Anfrage von Menschen Stufe 1, sonst 2 und nur jede 10. Runde
+			// 7.23 ohne "wir zu stark": die starke Seite prueft auch die Kapitulation an die schwache, nur Rauschen
+			if (!isHuman() && eSurrenderDenial != DENIAL_POWER_US && (GET_PLAYER(eWhoTo).isHuman() || GC.getGameINLINE().getGameTurn() % 10 == 0) && PAE_AI_LOG_ON(GET_PLAYER(eWhoTo).isHuman() ? 1 : 2) && getCapitalCity() != NULL && PAEAILogOncePerTurn(eWhoTo, getCapitalCity()->plot(), 3))
+			{
+				const CvTeamAI& kUs = GET_TEAM(getTeam());
+				TeamTypes eMasterTeam = GET_PLAYER(eWhoTo).getTeam();
+				int iVassalPower = kUs.getPower(true) * (140 + GC.getLeaderHeadInfo(getPersonalityType()).getVassalPowerModifier()) / 100;
+				int iAveragePower = GC.getGameINLINE().countTotalCivPower() / std::max(1, GC.getGameINLINE().countCivTeamsAlive());
+				int iMasterPower = GET_TEAM(eMasterTeam).getPower(false);
+				int iTheirSuccess = GET_TEAM(eMasterTeam).AI_getWarSuccess(getTeam());
+				int iOurSuccess = kUs.AI_getWarSuccess(eMasterTeam);
+				int iEffMasterPower = iMasterPower;
+				if (kUs.isAtWar(eMasterTeam))
+				{
+					int iT = std::max(10, iTheirSuccess);
+					int iO = std::max(10, iOurSuccess);
+					iEffMasterPower = (2 * iMasterPower * iT) / (iT + iO);
+					if (kUs.AI_getWorstEnemy() == eMasterTeam)
+					{
+						iEffMasterPower = iEffMasterPower * 3 / 4;
+					}
+				}
+				PAEAILog("%s KAPITULATION an %s: %s | Staedte %d, Macht x1,4 %d, Schnitt %d, Hegemon %d effektiv %d, Kriegserfolg wir %d sie %d, Krieg %d, schlimmster Feind %d",
+					PAEAILogPlayer(getID()).c_str(), PAEAILogPlayer(eWhoTo).c_str(), PAEAILogDenial(eSurrenderDenial), getNumCities(),
+					iVassalPower, iAveragePower, iMasterPower, iEffMasterPower, iOurSuccess, iTheirSuccess,
+					kUs.isAtWar(eMasterTeam) ? 1 : 0, (kUs.AI_getWorstEnemy() == eMasterTeam) ? 1 : 0);
+			}
+			return eSurrenderDenial;
+		}
 		break;
 
 	case TRADE_VASSAL:
@@ -5793,6 +5844,30 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 }
 
 
+// 7.23 diese Stadt gilt beim Bewerten von Siedlungsplaetzen als nicht vorhanden, nur kurz gesetzt in AI_getRazeSite
+CvCity* g_pPAEFoundIgnoreCity = NULL;
+
+// 7.23 Feld in der Kulturreichweite einer Stadt des Spielers, eine Stadt weggedacht
+bool PAEisCultureRangeWithout(const CvPlot* pPlot, PlayerTypes ePlayer, const CvCity* pSkip)
+{
+	int iLoop;
+	for (CvCity* pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
+	{
+		if (pLoopCity != pSkip && plotDistance(pPlot->getX_INLINE(), pPlot->getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) <= pLoopCity->getCultureLevel())
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// 7.23 Feld gehoert nur wegen der weggedachten Stadt einem anderen und wird danach frei
+bool PAEisFoundIgnoredOwner(const CvPlot* pPlot)
+{
+	return (g_pPAEFoundIgnoreCity != NULL && pPlot->getOwnerINLINE() == g_pPAEFoundIgnoreCity->getOwnerINLINE()
+		&& !PAEisCultureRangeWithout(pPlot, pPlot->getOwnerINLINE(), g_pPAEFoundIgnoreCity));
+}
+
 bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 {
 	CvPlot* pPlot;
@@ -5842,7 +5917,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 		}
 	}
 
-	if (pPlot->isOwned() && (pPlot->getOwnerINLINE() != getID()))
+	if (pPlot->isOwned() && (pPlot->getOwnerINLINE() != getID()) && !PAEisFoundIgnoredOwner(pPlot)) // 7.23
 	{
 		return false;
 	}
@@ -5924,7 +5999,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 
 				if (pLoopPlot != NULL)
 				{
-					if (pLoopPlot->isCity())
+					if (pLoopPlot->isCity() && pLoopPlot->getPlotCity() != g_pPAEFoundIgnoreCity)
 					{
 						if (pLoopPlot->area() == pPlot->area())
 						{
@@ -5953,6 +6028,11 @@ void CvPlayer::found(int iX, int iY)
 	}
 
 	pCity = initCity(iX, iY, true, true);
+	// 7.23 KI-Log
+	if (PAE_AI_LOG_ON(2) && pCity != NULL && !isHuman() && !isBarbarian())
+	{
+		PAEAILog("%s STADT %s gegruendet bei %d,%d", PAEAILogPlayer(getID()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str(), iX, iY);
+	}
 	FAssertMsg(pCity != NULL, "City is not assigned a valid value");
 
 	if (isBarbarian())
@@ -7838,6 +7918,19 @@ void CvPlayer::revolution(CivicTypes* paeNewCivics, bool bForce)
 		return;
 	}
 
+	// 7.23 KI-Log: geaenderte Staatsformen
+	if (PAE_AI_LOG_ON(1) && !isHuman() && !isBarbarian())
+	{
+		CvString szPAECivics;
+		for (iI = 0; iI < GC.getNumCivicOptionInfos(); iI++)
+		{
+			if (paeNewCivics[iI] != NO_CIVIC && paeNewCivics[iI] != getCivics((CivicOptionTypes)iI))
+			{
+				szPAECivics += CvString::format("%s ", GC.getCivicInfo(paeNewCivics[iI]).getType());
+			}
+		}
+		PAEAILog("%s STAATSFORM wechselt zu %s", PAEAILogPlayer(getID()).c_str(), szPAECivics.c_str());
+	}
 	iAnarchyLength = getCivicAnarchyLength(paeNewCivics);
 
 	if (iAnarchyLength > 0)
@@ -7985,6 +8078,11 @@ void CvPlayer::convert(ReligionTypes eReligion)
 		return;
 	}
 
+	// 7.23 KI-Log
+	if (PAE_AI_LOG_ON(1) && !isHuman() && !isBarbarian())
+	{
+		PAEAILog("%s RELIGION wechselt zu %s", PAEAILogPlayer(getID()).c_str(), GC.getReligionInfo(eReligion).getType());
+	}
 	iAnarchyLength = getReligionAnarchyLength();
 
 	changeAnarchyTurns(iAnarchyLength);
@@ -8430,6 +8528,7 @@ void CvPlayer::killGoldenAgeUnits(CvUnit* pUnitAlive)
 		{
 			pabUnitUsed[pBestUnit->getUnitType()] = true;
 
+			PAEAILogGreatPerson(pBestUnit, "mitverbraucht fuer Goldenes Zeitalter");
 			pBestUnit->kill(true);
 
 			//play animations
@@ -22411,6 +22510,28 @@ void CvPlayer::getTradeLayerColors(std::vector<NiColorA>& aColors, std::vector<C
 	};
 	const int iNumPalette = sizeof(aafPalette) / sizeof(aafPalette[0]);
 
+	// 7.23: Hauptstadtgruppe in Spielerfarbe, weitere Gruppen aus der Palette ohne aehnliche Farben
+	float aafColors[iNumPalette + 1][3];
+	int iNumColors = 0;
+	const NiColorA& kPlayerColor = GC.getColorInfo((ColorTypes) GC.getPlayerColorInfo(getPlayerColor()).getColorTypePrimary()).getColor();
+	aafColors[0][0] = kPlayerColor.r;
+	aafColors[0][1] = kPlayerColor.g;
+	aafColors[0][2] = kPlayerColor.b;
+	iNumColors = 1;
+	for (int iP = 0; iP < iNumPalette; ++iP)
+	{
+		float fDR = aafPalette[iP][0] - kPlayerColor.r;
+		float fDG = aafPalette[iP][1] - kPlayerColor.g;
+		float fDB = aafPalette[iP][2] - kPlayerColor.b;
+		if (fDR * fDR + fDG * fDG + fDB * fDB > 0.15f)
+		{
+			aafColors[iNumColors][0] = aafPalette[iP][0];
+			aafColors[iNumColors][1] = aafPalette[iP][1];
+			aafColors[iNumColors][2] = aafPalette[iP][2];
+			++iNumColors;
+		}
+	}
+
 	std::vector<int> aiGroupOrder;
 	CvCity* pCapital = getCapitalCity();
 	int iCapitalGroup = -1;
@@ -22432,31 +22553,63 @@ void CvPlayer::getTradeLayerColors(std::vector<NiColorA>& aColors, std::vector<C
 
 	for (size_t iGroup = 0; iGroup < aiGroupOrder.size(); ++iGroup)
 	{
-		const float* pfColor = aafPalette[iGroup % iNumPalette];
+		const float* pfColor = aafColors[iGroup % iNumColors];
 		std::vector<int>& aPlots = mapPlotGroups[aiGroupOrder[iGroup]];
 		for (size_t i = 0; i < aPlots.size(); ++i)
 		{
 			CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(aPlots[i]);
-			float fAlpha;
-			if (pLoopPlot->isCity())
-			{
-				fAlpha = 1.0f;
-			}
-			else
+			float fAlpha = 0.22f;
+			// 7.23: auch Staedte zeigen das Symbol ihres Feldes, Stadt bekommt nur noch Strasse automatisch
+			bool bCity = pLoopPlot->isCity();
 			{
 				RouteTypes eRoute = pLoopPlot->getRevealedRouteType(getTeam(), false);
 				if (eRoute != NO_ROUTE)
 				{
 					// Pfad 1 bis Roemerstrasse 5
-					fAlpha = std::min(0.95f, 0.35f + 0.12f * GC.getRouteInfo(eRoute).getValue());
+					fAlpha = bCity ? 1.0f : std::min(0.95f, 0.35f + 0.12f * GC.getRouteInfo(eRoute).getValue());
+
+					// 7.23: Symbol je Wegart, Pfad ohne Symbol, Ring in Gruppenfarbe
+					const char* szIcon = NULL;
+					switch (GC.getRouteInfo(eRoute).getValue())
+					{
+					case 1:
+						break;
+					case 2:
+						szIcon = "Art/Interface/Buttons/Trade/Route_Road.dds";
+						break;
+					case 3:
+						szIcon = "Art/Interface/Buttons/Trade/Route_Persian.dds";
+						break;
+					case 4:
+						szIcon = "Art/Interface/Buttons/Trade/Route_Trade.dds";
+						break;
+					default:
+						szIcon = "Art/Interface/Buttons/Trade/Route_Roman.dds";
+						break;
+					}
+					// 7.23: Symbole nur in der Globusansicht, sonst bleiben sie nach Spielstart auf der Karte
+					if (szIcon != NULL && gDLL->getEngineIFace()->isGlobeviewUp())
+					{
+						CvPlotIndicatorData kData;
+						// Label = Name der Ebene, sonst bleiben die Symbole nach dem Hineinzoomen stehen
+						kData.m_strLabel = "TRADE";
+						kData.m_eVisibility = PLOT_INDICATOR_VISIBLE_ONSCREEN_ONLY;
+						kData.m_strIcon = szIcon;
+						kData.m_Target = NiPoint2(GC.getMapINLINE().plotXToPointX(pLoopPlot->getX()), GC.getMapINLINE().plotYToPointY(pLoopPlot->getY()));
+						kData.m_kColor.r = pfColor[0];
+						kData.m_kColor.g = pfColor[1];
+						kData.m_kColor.b = pfColor[2];
+						kData.m_strHelpText = GC.getRouteInfo(eRoute).getDescription();
+						aIndicators.push_back(kData);
+					}
+				}
+				else if (bCity)
+				{
+					fAlpha = 1.0f;
 				}
 				else if (pLoopPlot->isWater())
 				{
 					fAlpha = 0.12f;
-				}
-				else
-				{
-					fAlpha = 0.22f;
 				}
 			}
 			aColors[aPlots[i]] = NiColorA(pfColor[0], pfColor[1], pfColor[2], fAlpha);

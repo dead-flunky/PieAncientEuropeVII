@@ -405,7 +405,7 @@ def doReligionsKonflikt(pCity):
 
 			# Stufe 4b: 1:4 Bürgerkrieg
 			else:
-				PAE_City.doStartCivilWar(pCity, 20)
+				PAE_City.doStartCivilWar(pCity, 20, "Religionskonflikt")
 
 			return True
 
@@ -517,7 +517,8 @@ def removePagans(pCity):
 						if iStateReligion == iReligion:
 							iChance = 3
 
-					if iRand > iChance:
+					# PAE 7.23: iRand 0 bis 9, Chance wie im Pedia-Text
+					if iRand >= iChance:
 						continue
 
 					# Kult
@@ -540,6 +541,9 @@ def removePagans(pCity):
 					if lCorp and lReli:
 						if CvUtil.myRandom(2, "undoCorp") == 1:
 							bUndoCorp = True
+					# PAE 7.23: Kult auch ohne weitere Religion vertreiben
+					elif lCorp:
+						bUndoCorp = True
 
 					# Kult
 					if lCorp and bUndoCorp:
@@ -816,6 +820,11 @@ def doRemovePaganBuilding(iPlayer,pCity,iReligion):
 		for iBuilding in LBuildings:
 			if gc.getBuildingInfo(iBuilding) is not None:
 				if pCity.isHasBuilding(iBuilding):
+
+					# PAE 7.23: Kultzentrum bleibt, solange sein Kult in der Stadt ist
+					iCorp = gc.getBuildingInfo(iBuilding).getFoundsCorporation()
+					if iCorp > -1 and pCity.isHasCorporation(iCorp):
+						continue
 
 					#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Pagan Building",iBuilding)), None, 2, None, ColorTypes(10), 0, 0, False, False)
 					CvUtil.pyPrint ("Pagan building removed: " + gc.getBuildingInfo(iBuilding).getDescription() + " (ID:" + str(iBuilding) +  ") " + pCity.getName() + " X"+str(pCity.getX())+" Y"+str(pCity.getY()))

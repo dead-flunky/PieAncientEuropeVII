@@ -121,6 +121,11 @@ g_bDynamicAngryCitizensSpacing = True
 # PAE 7.22: HUD-Stil je Aera testen, z. B. "_Bronze" erzwingt den Bronze-Stil in jeder Aera, "" = normal
 g_szHudEraTest = ""
 
+# PAE 7.23 Button fuer den 3. dynamischen Trait bei der Flagge, bleibt aus bis es das Feature gibt
+g_bShowDynamicTrait = False
+# PAE 7.23 die 2 Haupttraits bei der Flagge erst mit dem 3. Trait zeigen, ab 7.24
+g_bShowMainTraits = False
+
 # Do not edit g_SuperSpecialistCount or g_iAngryCitizensCount, otherwise really bad
 # things could happen.
 g_iSuperSpecialistCount = 0
@@ -140,6 +145,14 @@ g_iNumTradeRouteWidgets = MAX_DISPLAYABLE_TRADE_ROUTES
 iEndOfTurnButtonSize = 32
 iEndOfTurnPosX = 296  # distance from right
 iEndOfTurnPosY = 147  # distance from bottom
+# PAE 7.23: Abstand der Knoepfe Klingelton, naechstes Lied, Musik an/aus, Bilder haben 3 Pixel leeren Rand
+iSoundButtonStep = 30
+# PAE 7.23: Stufen des Klingelton-Schalters, Bild und Ton
+lEndTurnSounds = [
+		("Art/Interface/Buttons/Actions/EndTurnHorn_Off.dds", ""),
+		("Art/Interface/Buttons/Actions/EndTurnHorn_On1.dds", "AS2D_ALARM2"),
+		("Art/Interface/Buttons/Actions/EndTurnHorn_On2.dds", "AS2D_ALARM"),
+]
 
 # MINIMAP BUTTON POSITIONS
 ######################
@@ -234,7 +247,8 @@ class CvMainInterface:
 				self.iBuildingSort = -1
 
 				# 7.19.2 Klingelton zu Rundenbeginn, nur fuer diese Sitzung
-				self.bEndTurnSound = False
+				# PAE 7.23: 0 = aus, 1 = langer Ton, 2 = kurzer Ton
+				self.iEndTurnSound = 0
 				self.bEndTurnWaiting = False
 				# 7.19.2 Hintergrundmusik mit Strg-M ausgeschaltet
 				self.bMusicOff = False
@@ -543,31 +557,6 @@ class CvMainInterface:
 				screen.addMultiListControlGFC("BottomButtonContainer", u"", iMultiListXL, yResolution - 113, xResolution - (iMultiListXL+iMultiListXR), 100, 4, 48, 48, TableStyles.TABLE_STYLE_STANDARD)
 				screen.hide("BottomButtonContainer")
 
-				# PAE TRAIT buttons
-				"""
-				pPlayer = gc.getActivePlayer()
-				iLeader = pPlayer.getLeaderType()
-				bFirstTrait = True
-				LCurrentTraits = []
-				for Trait in L.LTraits:
-					if gc.getLeaderHeadInfo(iLeader).hasTrait(Trait[1]):
-						if bFirstTrait:
-							screen.setImageButton("TraitButton1", Trait[2], xResolution - 292, yResolution - 35, 32, 32, WidgetTypes.WIDGET_FLAG, gc.getGame().getActivePlayer(), -1)
-							screen.hide("TraitButton1")
-							bFirstTrait = False
-						else:
-							screen.setImageButton("TraitButton2", Trait[2], xResolution - 246, yResolution - 35, 32, 32, WidgetTypes.WIDGET_FLAG, gc.getGame().getActivePlayer(), -1)
-							screen.hide("TraitButton2")
-						LCurrentTraits.append(Trait[1])
-
-				# Dynamic Trait
-				for Trait in L.LTraits:
-					if Trait[1] not in LCurrentTraits:
-						if pPlayer.hasTrait(Trait[1]):
-							screen.setImageButton("TraitButton3", Trait[2], xResolution - 268, yResolution - 30, 28, 28, WidgetTypes.WIDGET_FLAG, gc.getGame().getActivePlayer(), -1)
-							screen.hide("TraitButton3")
-				"""
-
 				# *********************************************************************************
 				# PLOT LIST BUTTONS
 				# *********************************************************************************
@@ -629,9 +618,14 @@ class CvMainInterface:
 				screen.hide("EndTurnSoundButton")
 
 				# 7.19.2 Knopf naechstes Zufallslied, unter dem Klingelton-Schalter
-				screen.setImageButton("NextMusicButton", self.getNextMusicButton(), xResolution - (iEndOfTurnButtonSize/2) - iEndOfTurnPosX, yResolution - (iEndOfTurnButtonSize/2) -
-						iEndOfTurnPosY + 2 * (iEndOfTurnButtonSize + 2), iEndOfTurnButtonSize, iEndOfTurnButtonSize, WidgetTypes.WIDGET_GENERAL, 10000, 4)
+				screen.setImageButton("NextMusicButton", "Art/Interface/Buttons/Actions/Sound_Next.dds", xResolution - (iEndOfTurnButtonSize/2) - iEndOfTurnPosX, yResolution - (iEndOfTurnButtonSize/2) -
+						iEndOfTurnPosY + iEndOfTurnButtonSize + 2 + iSoundButtonStep, iEndOfTurnButtonSize, iEndOfTurnButtonSize, WidgetTypes.WIDGET_GENERAL, 10000, 4)
 				screen.hide("NextMusicButton")
+
+				# PAE 7.23: Schalter Musik an/aus, unter dem Knopf naechstes Zufallslied
+				screen.setImageButton("MusicToggleButton", self.getMusicToggleButton(), xResolution - (iEndOfTurnButtonSize/2) - iEndOfTurnPosX, yResolution - (iEndOfTurnButtonSize/2) -
+						iEndOfTurnPosY + iEndOfTurnButtonSize + 2 + 2 * iSoundButtonStep, iEndOfTurnButtonSize, iEndOfTurnButtonSize, WidgetTypes.WIDGET_GENERAL, 10000, 5)
+				screen.hide("MusicToggleButton")
 
 				# *********************************************************************************
 				# RESEARCH BUTTONS
@@ -881,7 +875,7 @@ class CvMainInterface:
 				screen.hide("PAE_SupplyBar")
 				screen.addStackedBarGFC("PAE_SlavesBar", 16, yResolution - 260, 220, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				screen.hide("PAE_SlavesBar")
-				screen.addStackedBarGFC("PAE_Rebellion2Bar", 16, yResolution - 236, 220, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.addStackedBarGFC("PAE_Rebellion2Bar", 16, yResolution - 236, 220, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_PYTHON, 7882, -1)  # PAE 7.23 Loyalitaet mit Mouseover
 				screen.hide("PAE_Rebellion2Bar")
 
 				screen.addStackedBarGFC("NationalityBar", 16, yResolution - 210, 220, iStackBarHeight, InfoBarTypes.NUM_INFOBAR_TYPES, WidgetTypes.WIDGET_HELP_NATIONALITY, -1, -1)
@@ -1239,12 +1233,10 @@ class CvMainInterface:
 
 		# 7.19.2 Bild des Klingelton-Schalters
 		def getEndTurnSoundButton(self):
-				if self.bEndTurnSound:
-						return "Art/Interface/Buttons/Actions/EndTurnHorn_On.dds"
-				return "Art/Interface/Buttons/Actions/EndTurnHorn_Off.dds"
+				return lEndTurnSounds[self.iEndTurnSound][0]
 
-		# 7.19.2 Bild des Musik-Knopfs
-		def getNextMusicButton(self):
+		# 7.19.2 Bild des Musik-Schalters
+		def getMusicToggleButton(self):
 				if self.bMusicOff:
 						return "Art/Interface/Buttons/Actions/Sound_Off.dds"
 				return "Art/Interface/Buttons/Actions/Sound_On.dds"
@@ -1253,7 +1245,7 @@ class CvMainInterface:
 		def toggleMusicOff(self):
 				self.bMusicOff = not self.bMusicOff
 				screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
-				screen.changeImageButton("NextMusicButton", self.getNextMusicButton())
+				screen.changeImageButton("MusicToggleButton", self.getMusicToggleButton())
 
 		# Will update the end Turn Button
 		def updateEndTurnButton(self):
@@ -1267,15 +1259,17 @@ class CvMainInterface:
 								self.bEndTurnWaiting = True
 						elif self.bEndTurnWaiting:
 								self.bEndTurnWaiting = False
-								if self.bEndTurnSound:
-										CyAudioGame().Play2DSound(gc.getDefineSTRING("PAE_END_TURN_SOUND"))
+								if self.iEndTurnSound > 0:
+										CyAudioGame().Play2DSound(lEndTurnSounds[self.iEndTurnSound][1])
 				# 7.19.2 Klingelton-Schalter auch waehrend der KI-Runden zeigen
 				if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp():
 						screen.show("EndTurnSoundButton")
 						screen.show("NextMusicButton")
+						screen.show("MusicToggleButton")
 				else:
 						screen.hide("EndTurnSoundButton")
 						screen.hide("NextMusicButton")
+						screen.hide("MusicToggleButton")
 				if CyInterface().shouldDisplayEndTurnButton() and CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW:
 						eState = CyInterface().getEndTurnState()
 						bShow = False
@@ -1344,19 +1338,11 @@ class CvMainInterface:
 						screen.show("CivilizationFlag")
 						screen.show("InterfaceHelpButton")
 						screen.show("MainMenuButton")
-						#screen.show("TraitButton1")
-						#screen.show("TraitButton2")
-						#screen.show("TraitButton3")
-						#screen.moveToFront("TraitButton1")
-						#screen.moveToFront("TraitButton2")
-						#screen.moveToFront("TraitButton3")
 				else:
 						screen.hide("CivilizationFlag")
 						screen.hide("InterfaceHelpButton")
 						screen.hide("MainMenuButton")
-						#screen.hide("TraitButton1")
-						#screen.hide("TraitButton2")
-						#screen.hide("TraitButton3")
+				self.updateTraitButtons(screen)
 
 				if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE_ALL or CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_MINIMAP_ONLY:
 						screen.hide("InterfaceLeftBackgroundWidget")
@@ -1776,6 +1762,54 @@ class CvMainInterface:
 
 				return 0
 
+		# PAE 7.23 Haupttraits des Herrschers links und rechts unten bei der Flagge, Mouseover wie Flagge
+		def updateTraitButtons(self, screen):
+				for i in range(3):
+						screen.hide("TraitButton" + str(i + 1))
+						screen.hide("TraitDim" + str(i + 1))
+				if not g_bShowMainTraits:
+						return
+				if not CyInterface().shouldDisplayFlag() or CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_SHOW:
+						return
+				iPlayer = gc.getGame().getActivePlayer()
+				if iPlayer < 0:
+						return
+				pPlayer = gc.getPlayer(iPlayer)
+				if pPlayer.getLeaderType() < 0:
+						return
+				pLeader = gc.getLeaderHeadInfo(pPlayer.getLeaderType())
+				xResolution = screen.getXResolution()
+				yResolution = screen.getYResolution()
+
+				lMain = []
+				lDynamic = []
+				for _, iTrait, szButton in L.LTraits:
+						if pLeader.hasTrait(iTrait):
+								lMain.append(szButton)
+						elif pPlayer.hasTrait(iTrait):
+								lDynamic.append(szButton)
+
+				# Name, Bild, x, y, Groesse, abgedunkelt
+				lButtons = []
+				if len(lMain) > 0:
+						lButtons.append(("TraitButton1", lMain[0], 292, 30, 26, True))
+				if len(lMain) > 1:
+						lButtons.append(("TraitButton2", lMain[1], 242, 30, 26, True))
+				# dynamischer 3. Trait mittig und etwas hoeher, erst mit dem Feature einschalten
+				if g_bShowDynamicTrait and len(lDynamic) > 0:
+						lButtons.append(("TraitButton3", lDynamic[0], 267, 42, 26, False))
+
+				for szName, szButton, iX, iY, iSize, bDim in lButtons:
+						screen.setImageButton(szName, szButton, xResolution - iX, yResolution - iY, iSize, iSize, WidgetTypes.WIDGET_FLAG, iPlayer, -1)
+						screen.show(szName)
+						screen.moveToFront(szName)
+						# PAE 7.23 Haupttraits mit leicht schwarzem Overlay, damit sie nicht herausstechen
+						if bDim:
+								szDim = szName.replace("TraitButton", "TraitDim")
+								screen.addDDSGFC(szDim, "Art/Interface/Buttons/Traits/button_trait_dim.dds", xResolution - iX, yResolution - iY, iSize, iSize, WidgetTypes.WIDGET_FLAG, iPlayer, -1)
+								screen.show(szDim)
+								screen.moveToFront(szDim)
+
 		# This will update the flag widget for SP hotseat and dbeugging
 		def updateFlag(self):
 
@@ -1786,9 +1820,8 @@ class CvMainInterface:
 						# BTS:																			yResolution: 138
 						screen.addFlagWidgetGFC("CivilizationFlag", xResolution - 288, yResolution - 148, 68, 250, gc.getGame().getActivePlayer(), WidgetTypes.WIDGET_FLAG, gc.getGame().getActivePlayer(), -1)
 
-						# PAE Traits
-						#screen.show("TraitButton1")
-						#screen.show("TraitButton2")
+						# PAE Traits: nach der Flagge, sonst liegt sie darueber
+						self.updateTraitButtons(screen)
 
 		# Will hide and show the selection buttons and their associated buttons
 		def updateSelectionButtons(self):
@@ -4430,7 +4463,13 @@ class CvMainInterface:
 								elif gc.getPlayer(ePlayer).getCurrentResearch() != -1:
 
 										# PAE x - 30
-										szText = CyGameTextMgr().getResearchStr(ePlayer)
+										# PAE 7.23 Forschungssymbol statt Forschung Doppelpunkt, sonst wie getResearchStr
+										iTech = gc.getPlayer(ePlayer).getCurrentResearch()
+										szText = u"%c %s" % (gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar(), gc.getTechInfo(iTech).getDescription())
+										iTechCount = gc.getTeam(gc.getPlayer(ePlayer).getTeam()).getTechCount(iTech)
+										if iTechCount > 0:
+												szText += u" %d" % (iTechCount + 1)
+										szText += u" (%d)" % gc.getPlayer(ePlayer).getResearchTurnsLeft(iTech, True)
 										screen.setText("ResearchText", "Background", szText, CvUtil.FONT_CENTER_JUSTIFY, screen.centerX(512)-30, 3, -0.4, FontTypes.GAME_FONT, WidgetTypes.WIDGET_RESEARCH, -1, -1)
 										screen.show("ResearchText")
 
@@ -5722,7 +5761,7 @@ class CvMainInterface:
 				#         fPercent = 0.0
 				#
 				#
-				#        szBuffer = localText.getText("TXT_KEY_MAIN_REBELLION_1", (CyGame().getSymbolID(FontSymbols.OCCUPATION_CHAR), str(round(fPercent,1)) ))
+				#        szBuffer = localText.getText("TXT_KEY_MAIN_REBELLION", (CyGame().getSymbolID(FontSymbols.OCCUPATION_CHAR), str(round(fPercent,1)) ))
 				#        screen.setLabel( "PAE_RebellionText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, 125, yResolution - 287, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 				#        screen.setHitTest( "PAE_RebellionText", HitTestTypes.HITTEST_NOHIT )
 				#        screen.show( "PAE_RebellionText" )
@@ -5736,106 +5775,19 @@ class CvMainInterface:
 				#
 				#        screen.show( "PAE_RebellionBar" )
 
-								# Stability against the enemy / renegade city )
-								# ------ ab PAE V: soll nur mehr Stadt betreffen
-								iBuilding = gc.getInfoTypeForString("BUILDING_STADT")
-								# Berechnung
-								if not pCity.isCapital() and pCity.isHasBuilding(iBuilding):
-										# Anz Einheiten im Umkreis von 1 Feld, mit denen man im Krieg ist (military units)
-										iUnitAnzahl = 0
-										for i in range(3):
-												for j in range(3):
-														loopPlot = gc.getMap().plot(pPlot.getX() + i - 1, pPlot.getY() + j - 1)
-														for iUnit in range(loopPlot.getNumUnits()):
-																if loopPlot.getUnit(iUnit).canFight():
-																		if pPlot.getOwner() != -1:  # kann ja garnicht sein, ist schliesslich der Stadtplot. Aber sicher ist sicher.
-																				if gc.getTeam(pPlot.getOwner()).isAtWar(gc.getPlayer(loopPlot.getUnit(iUnit).getOwner()).getTeam()):
-																						iUnitAnzahl += 1
-
-										# Anz Einheiten in der Stadt (military units)
-										iUnitCity = i = iChanceUnits = 0
-										for i in range(pPlot.getNumUnits()):
-												if pPlot.getUnit(i).canFight():
-														iUnitCity += 1
-														# loyal units ?
-														if pPlot.getUnit(i).isHasPromotion(0):
-																iChanceUnits += 3
-														else:
-																iChanceUnits += 1
-
-										# Verhaeltnis 1:4
-										# gemeinsamen Nenner herausfinden
-										if iUnitAnzahl == iUnitCity:
-												iV1 = iV2 = 1
-										elif iUnitAnzahl < iUnitCity:
-												if iUnitAnzahl < 1:
-														iV1 = 1
-														iV2 = 0
-												else:
-														iV1 = int(iUnitCity / iUnitAnzahl)
-														iV2 = 1
-										else:
-												if iUnitCity < 1:
-														iV1 = 0
-														iV2 = 1
-												else:
-														iV1 = 1
-														iV2 = int(iUnitAnzahl / iUnitCity)
-
-										# Per defense point +1%
-										iChanceDefense = pCity.getNaturalDefense() + pCity.getTotalDefense(0) - pCity.getDefenseDamage()
-
-										# Per happy smile +5%
-										iChanceHappiness = (pCity.happyLevel() - pCity.unhappyLevel(0)) * 2
-
-										# Wonders: 1st +20%, 2nd +16%, 3rd +12%, 8, 4, 0
-										iNumNWs = pCity.getNumNationalWonders()
-										if iNumNWs < 6:
-												iChanceNWs = iNumNWs * (11 - iNumNWs) * 2
-										else:
-												iChanceNWs = 60
-										iNumWWs = pCity.getNumWorldWonders()
-										if iNumWWs < 6:
-												iChanceWWs = iNumWWs * (11 - iNumWWs) * 2
-										else:
-												iChanceWWs = 60
-
-										# City population +5% each pop
-										iChancePop = pCity.getPopulation() * 2
-
-										# City connected with capital?
-										if not pCity.isConnectedToCapital(pCity.getOwner()):
-												iChancePop -= 10
-										else:
-												iChancePop += 10
-
-										# bei negativ Nahrung - !
-										iChancePop += pCity.foodDifference(1) * 5
-
-										# Total
-										iChanceTotal = iChanceUnits + iChanceDefense + iChanceHappiness + iChanceNWs + iChanceWWs + iChancePop - iUnitAnzahl
-
-										if iUnitAnzahl < iUnitCity * 5 or pCity.getPopulation() < 2:
-												fPercent = 1.0
-										else:
-												if iChanceTotal < 100:
-														fPercent = iChanceTotal / 100.0
-						#           else:
-														# there is always a chance of 1%
-						#               iChanceTotal = 99
-						#               fPercent = 1.0
-
-										szBuffer = localText.getText("TXT_KEY_MAIN_REBELLION_2", (iChanceTotal, str(iV1)+":"+str(iV2)))
-
+								# PAE 7.23 Loyalitaet der Stadt (ersetzt Stabilitaet vor dem Feind), Berechnung in PAE_City.getLoyalty, Mouseover 7882
+								iLoyalty = PAE_City.getLoyalty(pCity)[0]
+								fPercent = min(1.0, iLoyalty / 100.0)
+								# unter 50 Prozent mit Chance auf Kapitulation, nicht bei der letzten Stadt
+								if iLoyalty < 50 and not PAE_City.isLastCity(pCity):
+										szBuffer = localText.getText("TXT_KEY_MAIN_LOYALTY_CHANCE", (iLoyalty, PAE_City.getLoyaltyRenegadeChance(iLoyalty)))
 								else:
-										fPercent = 1.0
-										szBuffer = localText.getText("TXT_KEY_MAIN_REBELLION_3", (CyGame().getSymbolID(FontSymbols.DEFENSIVE_PACT_CHAR), ()))
-
+										szBuffer = localText.getText("TXT_KEY_MAIN_LOYALTY", (iLoyalty,))
 								screen.setLabel("PAE_Rebellion2Text", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, 125, yResolution - 231, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 								screen.setHitTest("PAE_Rebellion2Text", HitTestTypes.HITTEST_NOHIT)
 								screen.show("PAE_Rebellion2Text")
 
-								if fPercent < 0.5:
+								if iLoyalty < 50:
 										screen.setStackedBarColorsRGB("PAE_Rebellion2Bar", 0, 255, 255, 0, 100)  # yellow
 								else:
 										screen.setStackedBarColorsRGB("PAE_Rebellion2Bar", 0, 0, 255, 0, 100)  # green
@@ -7326,9 +7278,9 @@ class CvMainInterface:
 								self.updatePercentButtons()
 								return 1
 
-						# 7.19.2 Klingelton zu Rundenbeginn an/aus
+						# 7.19.2 Klingelton zu Rundenbeginn, PAE 7.23: aus, langer Ton, kurzer Ton
 						if inputClass.getFunctionName() == "EndTurnSoundButton":
-								self.bEndTurnSound = not self.bEndTurnSound
+								self.iEndTurnSound = (self.iEndTurnSound + 1) % len(lEndTurnSounds)
 								screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
 								screen.changeImageButton("EndTurnSoundButton", self.getEndTurnSoundButton())
 								return 1
@@ -7336,13 +7288,17 @@ class CvMainInterface:
 						# 7.19.2 Naechstes Zufallslied wie zweimal Strg-M, ist die Musik aus, nur einschalten
 						if inputClass.getFunctionName() == "NextMusicButton":
 								if self.bMusicOff:
-										self.bMusicOff = False
+										self.toggleMusicOff()
 										CyInterface().toggleMusicOn()
 								else:
 										CyInterface().toggleMusicOn()
 										CyInterface().toggleMusicOn()
-								screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
-								screen.changeImageButton("NextMusicButton", self.getNextMusicButton())
+								return 1
+
+						# PAE 7.23: Musik an/aus wie Strg-M
+						if inputClass.getFunctionName() == "MusicToggleButton":
+								self.toggleMusicOff()
+								CyInterface().toggleMusicOn()
 								return 1
 
 				# Field of View

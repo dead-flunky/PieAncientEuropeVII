@@ -25,6 +25,7 @@ import PAE_City
 import PAE_Unit
 import PAE_Sklaven
 import PAE_Disasters
+import PAE_Barbaren
 import PAE_Lists as L
 
 # TODO remove
@@ -439,7 +440,8 @@ class CvGameUtils:
 										if eBonus != -1:  # and not gc.getActivePlayer().isOption(PlayerOptionTypes.PLAYEROPTION_NO_UNIT_RECOMMENDATIONS):
 											if eBonus in L.LBonusStratCultivatable:
 												self.colorPlots4strategicBonus(pHeadSelectedUnit, eBonus)
-											else:
+											# PAE 7.23 Handelsware ohne Kreise, nur kultivierbare Gueter
+											elif eBonus in L.LBonusCultivatable or eBonus in L.LBonusCultivatableCoast:
 												(loopCity, pIter) = pPlayer.firstCity(False)
 												while loopCity:
 													#loopCity = pHeadSelectedUnit.plot().getWorkingCity()
@@ -921,7 +923,8 @@ class CvGameUtils:
 								iAnz = 0
 								for iHealer in L.LUnitHealer:
 										iAnz += pPlayer.getUnitClassCountPlusMaking(gc.getUnitInfo(iHealer).getUnitClassType())
-								if iAnz >= len(PAE_City.getBorderCities(pCity.getOwner())):
+								# 7.23: einer mehr als Grenzstaedte, damit eine Stadt nachbauen kann, wenn ein Stapel ihren Heiler mitnimmt
+								if iAnz >= len(PAE_City.getBorderCities(pCity.getOwner())) + 1:
 										return True
 
 				# PAE Emigrants
@@ -1057,6 +1060,15 @@ class CvGameUtils:
 				elif eBuilding == L.BUILDING_GREAT_WALL_GORGAN:
 						pPlayer = gc.getPlayer(pCity.getOwner())
 						if gc.getTeam(pPlayer.getTeam()).getAtWarCount(True) < 2:
+								return True
+
+				# 7.23: Windofen ab Blasebalg, Geblaeseofen ab Rennofen nicht mehr baubar
+				# vorhandene bleiben aktiv, bis der Nachfolger in der Stadt steht
+				elif eBuilding == L.BUILDING_WINDOFEN:
+						if gc.getTeam(pCity.getTeam()).isHasTech(L.TECH_BLASEBALG):
+								return True
+				elif eBuilding == L.BUILDING_BLASEBALG:
+						if gc.getTeam(pCity.getTeam()).isHasTech(L.TECH_RENNOFEN):
 								return True
 
 				# Buildings, die pro Ressource baubar sind
@@ -1604,7 +1616,8 @@ class CvGameUtils:
 												if CvUtil.myRandom(2, "ai_build_merchant") == 1 and not PAE_Trade.hasIdleMerchant_AI(pPlayer):
 														iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_TRADE_MERCHANTMAN"))
 														if iUnit != -1 and pCity.canTrain(iUnit, 0, 0):
-																if PAE_Trade.findTradeRoute_AI(iOwner, pCity.plot(), True, iUnit) is not None:
+																# 7.23 keine Schiffe, solange Barbarenstaedte in der Naehe zu erobern sind
+																if not pCity.AI_isBarbConquestNear() and PAE_Trade.findTradeRoute_AI(iOwner, pCity.plot(), True, iUnit) is not None:
 																		pCity.pushOrder(OrderTypes.ORDER_TRAIN, iUnit, -1, False, False, True, False)
 																		return True
 														iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_TRADE_MERCHANT"))
@@ -1644,6 +1657,10 @@ class CvGameUtils:
 										if pCity.getPopulation() > 5:
 												lUnit.append(eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_HORSE")))
 										lUnit.append(eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SUPPLY_FOOD")))
+
+								# 7.23 keine Schiffe, solange Barbarenstaedte in der Naehe zu erobern sind
+								if pCity.AI_isBarbConquestNear():
+										lUnit = [iUnit for iUnit in lUnit if iUnit != -1 and gc.getUnitInfo(iUnit).getDomainType() != DomainTypes.DOMAIN_SEA]
 
 								# Unit already exists
 								for iUnit in lUnit:
@@ -1969,8 +1986,10 @@ class CvGameUtils:
 								elif pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_FREED_SLAVE"):
 										pUnit.kill(True, -1)
 										return True
-								# Barbarische Haendler sind unnoetig
+								# Barbarische Haendler sind unnoetig, ausser Handelskarren mit Auftrag (PAE 7.23)
 								elif pUnit.getUnitType() in L.LTradeUnits:
+										if PAE_Barbaren.doBarbTradeMove(pUnit):
+												return True
 										pUnit.kill(True, -1)
 										return True
 								# Barbarische Tiere sollen keine Stadt betreten / Barbarian animals will be disbanded when moving into a city
@@ -2128,7 +2147,8 @@ class CvGameUtils:
 										return True
 
 								# Handelsschiffe tauchen in Inlandsstädten auf
-								if not pPlot.isCoastalLand() and pUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
+								# PAE 7.23: nur in einer Stadt, isCoastalLand ist auf jedem Meerfeld falsch, 26 Schiffe auf See in 6 Runden aufgeloest
+								if pPlot.isCity() and not pPlot.isCoastalLand() and pUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
 										pOwner.changeGold(25)
 										pUnit.kill(True, -1)
 										return True
@@ -2300,30 +2320,8 @@ class CvGameUtils:
 
 						# Gebildete Sklaven
 						if iUnitType == gc.getInfoTypeForString("UNIT_SLAVE_EDUCATED"):
-								if pPlot.isCity() and pPlot.getOwner() == iOwner:
-										pCity = pPlot.getPlotCity()
-										if not pCity.isNone() and pCity.getID() not in self.PAE_AI_Cities_Slaves:
-												# assign to school
-												iBuilding1 = gc.getInfoTypeForString('BUILDING_SCHULE')
-												if pCity.isHasBuilding(iBuilding1):
-														iCulture = pCity.getBuildingCommerceByBuilding(CommerceTypes.COMMERCE_RESEARCH, iBuilding1)
-														if iCulture < 10:
-																iNewCulture = iCulture + 2
-																pCity.setBuildingCommerceChange(gc.getBuildingInfo(iBuilding1).getBuildingClassType(), CommerceTypes.COMMERCE_RESEARCH, iNewCulture)
-																# pUnit.doCommand(CommandTypes.COMMAND_DELETE, -1, -1)
-																pUnit.kill(True, -1)  # RAMK_CTD
-																return True
-
-												# assign to library
-												iBuilding1 = gc.getInfoTypeForString('BUILDING_LIBRARY')
-												if pCity.isHasBuilding(iBuilding1):
-														iCulture = pCity.getBuildingCommerceByBuilding(CommerceTypes.COMMERCE_RESEARCH, iBuilding1)
-														if iCulture < 10:
-																iNewCulture = iCulture + 2
-																pCity.setBuildingCommerceChange(gc.getBuildingInfo(iBuilding1).getBuildingClassType(), CommerceTypes.COMMERCE_RESEARCH, iNewCulture)
-																# pUnit.doCommand(CommandTypes.COMMAND_DELETE, -1, -1)
-																pUnit.kill(True, -1)  # RAMK_CTD
-																return True
+								if self._doEducatedSlave_AI(pUnit):
+										return True
 
 						# Slaves settle into city
 						elif iUnitType == gc.getInfoTypeForString("UNIT_SLAVE"):
@@ -2596,11 +2594,8 @@ class CvGameUtils:
 						# Beutegold / Treasure / Goldkarren -> zur Hauptstadt oder zur naechst gelegenen Stadt (Insel)
 						elif iUnitType == gc.getInfoTypeForString("UNIT_GOLDKARREN"):
 
-								if pUnit.getGroup().getLengthMissionQueue() == 0:
-
-										if pOwner.getNumCities() > 0:
-
-												if pPlot.isCity():
+								# 7.23 hier nur die Gutschrift, den Weg macht die DLL in CvUnitAI AI_treasureMove, bei Gefahr wartet der Karren in der Stadt
+								if pPlot.isCity() and pPlot.getOwner() == iOwner:
 														pCity = pPlot.getPlotCity()
 														if pCity.isCapital() or pCity.isGovernmentCenter():
 																iGold = 50 + CvUtil.myRandom(50, "ai_beutegold")  # KI Bonus (HI: 10 + x)
@@ -2609,10 +2604,8 @@ class CvGameUtils:
 																pUnit.kill(True, -1)  # RAMK_CTD
 																return True
 														else:
-																bAccess = PAE_Unit.move2GovCenter(pUnit)
-																# bAccess = true: wenn eine Stadt angepeilt wurde
-																# bAccess = false: wenn die Einheit in einer Stadt steht aber der Weg abgeschnitten ist bzw nicht möglich ist
-																if not bAccess:
+																# kein Landweg zu Hauptstadt oder Provinzhauptstadt
+																if not PAE_Unit.getGovCenter(pUnit):
 																		# 1:20, dass das Gold auch ohne Hauptstadt/Provinzhauptstadt in die Kassa kommt
 																		if CvUtil.myRandom(20, "do_ai_beutegold") == 1:
 																				iGold = 50 + CvUtil.myRandom(30, "ai_beutegold")  # KI Bonus dafür weniger als oben
@@ -2620,11 +2613,6 @@ class CvGameUtils:
 																				# pUnit.doCommand(CommandTypes.COMMAND_DELETE, -1, -1)
 																				pUnit.kill(True, -1)  # RAMK_CTD
 																				return True
-												else:
-														PAE_Unit.move2GovCenter(pUnit)
-														#pCity = PAE_Unit.getNearestCity(pUnit)
-														# if pCity != None:
-														#    pUnit.getGroup().pushMoveToMission(pCity.getX(), pCity.getY())
 
 								return False
 
@@ -2934,6 +2922,7 @@ class CvGameUtils:
 										if pCity.getOccupationTimer() > 0:
 												pCity.setOccupationTimer(0)
 										elif pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")):
+												PAE_City.logCivilWar(pCity, 1, "beendet, Grund: General oder Rhetoriker in der Stadt")
 												pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR"), 0)
 
 						# in einer Stadt
@@ -3461,6 +3450,12 @@ class CvGameUtils:
 						## Commerce Text##
 						elif iData1 == 7881:
 								return gc.getCommerceInfo(iData2).getDescription()
+						## PAE 7.23 Loyalitaet der Stadt, Balken im Stadtbildschirm ##
+						elif iData1 == 7882:
+								pCity = CyInterface().getHeadSelectedCity()
+								if pCity is not None and not pCity.isNone():
+										return PAE_City.getLoyaltyHelp(pCity)
+								return u""
 						## Corporation Screen ##
 						elif iData1 == 8201:
 								return CyGameTextMgr().parseCorporationInfo(iData2, False)
@@ -3538,10 +3533,13 @@ class CvGameUtils:
 										return CyTranslator().getText("TXT_KEY_PAE_END_TURN_SOUND", ())
 								# 7.19.2 Naechstes Zufallslied
 								if iData2 == 4:
+										return CyTranslator().getText("TXT_KEY_PAE_NEXT_MUSIC", ())
+								# PAE 7.23: Musik an/aus
+								if iData2 == 5:
 										import CvScreensInterface
 										if CvScreensInterface.mainInterface.bMusicOff:
 												return CyTranslator().getText("TXT_KEY_PAE_MUSIC_OFF", ())
-										return CyTranslator().getText("TXT_KEY_PAE_NEXT_MUSIC", ())
+										return CyTranslator().getText("TXT_KEY_PAE_MUSIC_ON", ())
 
 						# Inquisitor
 						elif iData1 == 665:
@@ -4386,6 +4384,106 @@ class CvGameUtils:
 								pUnit.kill(True, -1)  # RAMK_CTD
 								return True
 
+		# 7.23 Gebildete Sklaven der KI: Schule oder Bibliothek, Privatschule errichten, ansiedeln, sonst verkaufen
+		# Die DLL behandelt sie als Wissenschaftler und laesst sie ab der Klassik nur herumstehen
+		def _doEducatedSlave_AI(self, pUnit):
+				if pUnit.isCargo():
+						return False
+
+				iOwner = pUnit.getOwner()
+				pOwner = gc.getPlayer(iOwner)
+				pPlot = pUnit.plot()
+				iX = pUnit.getX()
+				iY = pUnit.getY()
+				iMaxDist = 12  # Schulen nur in der Umgebung suchen, ansiedeln auf der ganzen Landmasse
+
+				iSchool = gc.getInfoTypeForString("BUILDING_SCHULE")
+				iLibrary = gc.getInfoTypeForString("BUILDING_LIBRARY")
+				iSchoolClass = gc.getBuildingInfo(iSchool).getBuildingClassType()
+				iLibraryClass = gc.getBuildingInfo(iLibrary).getBuildingClassType()
+				iSpecialist = gc.getInfoTypeForString("SPECIALIST_SLAVE_EDUCATED")
+				lSlaves = [
+						iSpecialist,
+						gc.getInfoTypeForString("SPECIALIST_GLADIATOR"),
+						gc.getInfoTypeForString("SPECIALIST_SLAVE"),
+						gc.getInfoTypeForString("SPECIALIST_SLAVE_FOOD"),
+						gc.getInfoTypeForString("SPECIALIST_SLAVE_PROD")
+				]
+
+				# Aufgaben: 0 Schule oder Bibliothek, 1 Privatschule errichten, 2 ansiedeln, 3 ansiedeln ohne Nahrungsueberschuss
+				lTargets = []
+				for loopCity in CvUtil.getCities(pOwner):
+						loopPlot = loopCity.plot()
+						if loopPlot.getArea() != pPlot.getArea():
+								continue
+						iDist = plotDistance(iX, iY, loopCity.getX(), loopCity.getY())
+						iJob = -1
+						if iDist <= iMaxDist:
+								if loopCity.isHasBuilding(iSchool) and loopCity.getBuildingCommerceChange(iSchoolClass, CommerceTypes.COMMERCE_RESEARCH) < PAE_Sklaven.iMaxSchoolResearch:
+										iJob = 0
+								elif loopCity.isHasBuilding(iLibrary) and loopCity.getBuildingCommerceChange(iLibraryClass, CommerceTypes.COMMERCE_RESEARCH) < PAE_Sklaven.iMaxLibraryResearch:
+										iJob = 0
+								elif pUnit.canConstruct(loopPlot, iSchool):
+										iJob = 1
+						# nicht foodDifference, das ist bei Unruhe und Siedlerbau hoechstens 0
+						iFood = loopCity.getYieldRate(YieldTypes.YIELD_FOOD) - loopCity.foodConsumption(False, 0)
+						if iJob == -1 and iFood >= 0:
+								iSlaves = 0
+								for iSpec in lSlaves:
+										iSlaves += loopCity.getFreeSpecialistCount(iSpec)
+								if iSlaves < loopCity.getPopulation():
+										iJob = 2
+										if iFood == 0:
+												iJob = 3
+						if iJob != -1:
+								lTargets.append((iJob, iDist, loopCity.getID()))
+				lTargets.sort()
+
+				szLog = "%s/P%d SKLAVE gebildet" % (gc.getCivilizationInfo(pOwner.getCivilizationType()).getType().replace("CIVILIZATION_", ""), iOwner)
+
+				for (iJob, iDist, iCity) in lTargets:
+						pCity = pOwner.getCity(iCity)
+						szCity = pCity.getName().encode("latin-1", "replace")
+
+						# unterwegs
+						if iDist > 0:
+								if not pUnit.generatePath(pCity.plot(), 0, False, None):
+										continue
+								szReason = ("Platz in Schule oder Bibliothek", "Privatschule moeglich", "Platz zum Ansiedeln", "Platz zum Ansiedeln")[iJob]
+								gc.getGame().logAIDecision(1, "%s bei %d,%d geht nach %s, Grund: %s" % (szLog, iX, iY, szCity, szReason))
+								pUnit.getGroup().pushMoveToMission(pCity.getX(), pCity.getY())
+								# ohne Bewegung Zuege verbrauchen, sonst ruft die DLL die Einheit erneut auf
+								if not pUnit.isDead() and pUnit.getX() == iX and pUnit.getY() == iY:
+										pUnit.finishMoves()
+								return True
+
+						# am Ziel
+						if iJob == 0:
+								if PAE_Sklaven.doSlave2Schule(pCity, pUnit):
+										gc.getGame().logAIDecision(1, "%s in %s: Schule, Grund: noch Platz" % (szLog, szCity))
+										return True
+								if PAE_Sklaven.doSlave2Library(pCity, pUnit):
+										gc.getGame().logAIDecision(1, "%s in %s: Bibliothek, Grund: noch Platz" % (szLog, szCity))
+										return True
+						elif iJob == 1:
+								pCity.setNumRealBuilding(iSchool, 1)
+								gc.getGame().logAIDecision(1, "%s in %s: Privatschule errichtet, Grund: Stadt ohne Schule" % (szLog, szCity))
+								pUnit.kill(True, -1)
+								return True
+						else:
+								gc.getGame().logAIDecision(1, "%s in %s: angesiedelt, Grund: keine Schule frei, Nahrungsueberschuss %d" % (szLog, szCity, pCity.getYieldRate(YieldTypes.YIELD_FOOD) - pCity.foodConsumption(False, 0)))
+								pCity.changeFreeSpecialistCount(iSpecialist, 1)
+								pUnit.kill(True, -1)
+								return True
+
+				# nirgends Platz: verkaufen, Betrag wie beim Menschen
+				iGold = CvUtil.myRandom(31, "sell_slave") + 10
+				pOwner.changeGold(iGold)
+				gc.getPlayer(gc.getBARBARIAN_PLAYER()).changeGold(iGold)
+				gc.getGame().logAIDecision(1, "%s bei %d,%d fuer %d Gold verkauft, Grund: keine Stadt mit Platz erreichbar" % (szLog, iX, iY, iGold))
+				pUnit.kill(True, -1)
+				return True
+
 		# Promotion Trainer Building (Forest 1, Hills 1, ...) -------------------
 		def _AI_SettleTrainer(self, pUnit):
 				iPlayer = pUnit.getOwner()
@@ -4551,7 +4649,12 @@ class CvGameUtils:
 		# sonst einen Heiler, wenn danach noch einer in der Stadt bleibt
 		def doAttackStackTakeHealer_AI(self, pUnit, pPlot):
 				pGroup = pUnit.getGroup()
-				if pGroup.getNumUnits() < 4:
+				# 7.23: Stapel von Stadtangreifern (Barbarenzug, Belagerung) schon ab 3 Einheiten und auch mit dem einzigen Heiler der Stadt
+				bCityAttack = pUnit.getUnitAIType() == UnitAITypes.UNITAI_ATTACK_CITY
+				iMinUnits = 4
+				if bCityAttack:
+						iMinUnits = 3
+				if pGroup.getNumUnits() < iMinUnits:
 						return
 				if pUnit.getUnitAIType() not in (UnitAITypes.UNITAI_ATTACK_CITY, UnitAITypes.UNITAI_ATTACK, UnitAITypes.UNITAI_COLLATERAL):
 						return
@@ -4569,7 +4672,7 @@ class CvGameUtils:
 								break
 				if pTake is None:
 						lHealers = self.getFreeHealers(pPlot, iOwner)
-						if len(lHealers) > 1:
+						if len(lHealers) > 1 or (bCityAttack and lHealers):
 								pTake = lHealers[-1]
 				if pTake is not None:
 						pTake.joinGroup(pGroup, False, True)

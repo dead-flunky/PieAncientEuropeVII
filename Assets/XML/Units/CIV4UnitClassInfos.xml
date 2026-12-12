@@ -1210,8 +1210,8 @@
 			<Description>TXT_KEY_UNIT_ARCHER_KRETA</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>50</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_ARCHER_KRETA</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1219,8 +1219,8 @@
 			<Description>TXT_KEY_UNIT_BALEAREN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>50</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_BALEAREN</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1228,8 +1228,8 @@
 			<Description>TXT_KEY_UNIT_TEUTONEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>100</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_TEUTONEN</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1237,8 +1237,8 @@
 			<Description>TXT_KEY_UNIT_MARS</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>100</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_MARS</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1246,8 +1246,8 @@
 			<Description>TXT_KEY_UNIT_BAKTRIEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>50</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_BAKTRIEN</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1255,8 +1255,8 @@
 			<Description>TXT_KEY_UNIT_HORSE_ARCHER_BAKTRIEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>75</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_HORSE_ARCHER_BAKTRIEN</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1264,8 +1264,8 @@
 			<Description>TXT_KEY_UNIT_THRAKIEN_PELTAST</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>50</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_THRAKIEN_PELTAST</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1273,8 +1273,8 @@
 			<Description>TXT_KEY_UNIT_THRAKIEN_WARRIOR</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>50</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_THRAKIEN_WARRIOR</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1282,8 +1282,8 @@
 			<Description>TXT_KEY_UNIT_WAR_HORSE_THRAKER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>75</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_THRAKIEN_WAR_HORSE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
@@ -1408,8 +1408,8 @@
 			<Description>TXT_KEY_UNIT_KILIKIEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
-			<iInstanceCostModifier>50</iInstanceCostModifier>
+			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_KILIKIEN</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>

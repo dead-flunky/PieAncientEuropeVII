@@ -332,6 +332,11 @@ public:
 	bool isFlatlands() const;																										// Exposed to Python
 	DllExport bool isHills() const;																								// Exposed to Python
 	DllExport bool isPeak() const;																								// Exposed to Python
+	bool isPAEPass() const; // 7.23 mind. 2 Berge und 2 offene Landfelder daneben
+	bool isPAEInterior(PlayerTypes ePlayer, int iRange) const; // 7.23 alle Landfelder im Umkreis gehoeren ePlayer
+	bool isPAENextToCity(PlayerTypes ePlayer) const; // 7.23 grenzt an Stadt von ePlayer
+	bool isPAETowerToReplace(PlayerTypes ePlayer) const; // 7.23 Turm Fort Kastell neben Stadt, Turm auch im Landesinneren ohne Pass
+	static bool isPAESiegeImprovement(ImprovementTypes eImp); // 7.23 Turm, Fort oder Kastell
 	void setPlotType(PlotTypes eNewValue, bool bRecalculate = true, bool bRebuildGraphics = true);			// Exposed to Python
 
 	DllExport TerrainTypes getTerrainType() const;																			// Exposed to Python

@@ -395,7 +395,7 @@
 			<bNukeImmune>0</bNukeImmune>
 			<bPrereqReligion>0</bPrereqReligion>
 			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>0</iAIWeight>
+			<iAIWeight>100</iAIWeight>
 			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
@@ -454,7 +454,7 @@
 			<iEspionageDefense>10</iEspionageDefense>
 			<iAsset>0</iAsset>
 			<iPower>0</iPower>
-			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<fVisibilityPriority>2.0</fVisibilityPriority>
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<GlobalSeaPlotYieldChanges/>
@@ -2689,7 +2689,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -8554,7 +8554,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -11378,7 +11378,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>1</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -11558,7 +11558,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>2</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -11738,7 +11738,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>1</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -11925,7 +11925,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>1</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -12774,7 +12774,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>20</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -12940,7 +12940,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>20</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -13087,7 +13087,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -13264,7 +13264,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -13592,7 +13592,7 @@
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>
 			<bWater>1</bWater>
-			<bRiver>0</bRiver>
+			<bRiver>1</bRiver>
 			<bPower>0</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
@@ -13768,7 +13768,7 @@
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>
 			<bWater>1</bWater>
-			<bRiver>0</bRiver>
+			<bRiver>1</bRiver>
 			<bPower>0</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
@@ -13967,7 +13967,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -14344,7 +14344,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -14529,7 +14529,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -15293,6 +15293,7 @@
 			<Description>TXT_KEY_BUILDING_WINDOFEN</Description>
 			<Civilopedia>TXT_KEY_BUILDING_WINDOFEN_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_WINDOFEN_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_WINDOFEN</ArtDefineTag>
 			<MovieDefineTag/>
@@ -15308,7 +15309,7 @@
 			<VictoryPrereq/>
 			<FreeStartEra/>
 			<MaxStartEra>ERA_BRONZE</MaxStartEra>
-			<ObsoleteTech>TECH_BLASEBALG</ObsoleteTech>
+			<ObsoleteTech>TECH_RENNOFEN</ObsoleteTech>
 			<PrereqTech>TECH_METAL_SMELTING</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
@@ -15696,6 +15697,7 @@
 			<Description>TXT_KEY_BUILDING_BLASEBALG</Description>
 			<Civilopedia>TXT_KEY_TECH_BLASEBALG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_BLASEBALG_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_BLASEBALG</ArtDefineTag>
 			<MovieDefineTag/>
@@ -15711,7 +15713,7 @@
 			<VictoryPrereq/>
 			<FreeStartEra/>
 			<MaxStartEra>ERA_IRON</MaxStartEra>
-			<ObsoleteTech>TECH_RENNOFEN</ObsoleteTech>
+			<ObsoleteTech/>
 			<PrereqTech>TECH_BLASEBALG</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
@@ -15896,6 +15898,7 @@
 			<Description>TXT_KEY_BUILDING_FORGE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_FORGE_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_FORGE_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_FORGE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -19922,7 +19925,7 @@
 			<bBorderObstacle>0</bBorderObstacle>
 			<bTeamShare>0</bTeamShare>
 			<bWater>1</bWater>
-			<bRiver>0</bRiver>
+			<bRiver>1</bRiver>
 			<bPower>0</bPower>
 			<bDirtyPower>0</bDirtyPower>
 			<bAreaCleanPower>0</bAreaCleanPower>
@@ -20758,6 +20761,7 @@
 			<Description>TXT_KEY_BUILDING_SIEGESSTATUE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MONUMENT2_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MONUMENT2_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SIEGESSTATUE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -20928,6 +20932,7 @@
 			<Description>TXT_KEY_BUILDING_SIEGESSAEULE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MONUMENT2_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MONUMENT2_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SAEULE2</ArtDefineTag>
 			<MovieDefineTag/>
@@ -21632,6 +21637,7 @@
 			<Description>TXT_KEY_BUILDING_TRIUMPH</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TRIUMPH_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_TRIUMPH</ArtDefineTag>
 			<MovieDefineTag/>
@@ -27517,6 +27523,7 @@
 			<Description>TXT_KEY_BUILDING_GREEK_ODEON</Description>
 			<Civilopedia>TXT_KEY_BUILDING_GREEK_ODEON_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_GREEK_ODEON</ArtDefineTag>
 			<MovieDefineTag/>
@@ -30189,6 +30196,7 @@
 			<Description>TXT_KEY_BUILDING_ROMAN_FORUM</Description>
 			<Civilopedia>TXT_KEY_BUILDING_ROMAN_FORUM_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_AGORA</ArtDefineTag>
 			<MovieDefineTag/>
@@ -30390,6 +30398,7 @@
 			<Description>TXT_KEY_BUILDING_AGORA</Description>
 			<Civilopedia>TXT_KEY_BUILDING_AGORA_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_AGORA</ArtDefineTag>
 			<MovieDefineTag/>
@@ -30690,7 +30699,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>1</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -31143,6 +31152,7 @@
 			<Description>TXT_KEY_BUILDING_VERSAMMLUNG</Description>
 			<Civilopedia>TXT_KEY_BUILDING_VERSAMMLUNG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_VERSAMMLUNG</ArtDefineTag>
 			<MovieDefineTag/>
@@ -31319,6 +31329,7 @@
 			<Description>TXT_KEY_BUILDING_BULE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_VERSAMMLUNG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_VERSAMMLUNG_GREEK</ArtDefineTag>
 			<MovieDefineTag/>
@@ -31495,6 +31506,7 @@
 			<Description>TXT_KEY_BUILDING_SKIAS</Description>
 			<Civilopedia>TXT_KEY_BUILDING_VERSAMMLUNG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_VERSAMMLUNG_GREEK</ArtDefineTag>
 			<MovieDefineTag/>
@@ -31671,6 +31683,7 @@
 			<Description>TXT_KEY_BUILDING_VERSAMMLUNGSHALLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_VERSAMMLUNG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_VERSAMMLUNG_MESO</ArtDefineTag>
 			<MovieDefineTag/>
@@ -31847,6 +31860,7 @@
 			<Description>TXT_KEY_BUILDING_CURIA</Description>
 			<Civilopedia>TXT_KEY_BUILDING_VERSAMMLUNG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_VERSAMMLUNG_ROME</ArtDefineTag>
 			<MovieDefineTag/>
@@ -32023,6 +32037,7 @@
 			<Description>TXT_KEY_BUILDING_THING</Description>
 			<Civilopedia>TXT_KEY_BUILDING_VERSAMMLUNG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_THING</ArtDefineTag>
 			<MovieDefineTag/>
@@ -32208,6 +32223,7 @@
 			<Description>TXT_KEY_BUILDING_VERSAMMLUNG_ARABIA</Description>
 			<Civilopedia>TXT_KEY_BUILDING_VERSAMMLUNG_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_VERSAMMLUNG_ARABIA</ArtDefineTag>
 			<MovieDefineTag/>
@@ -32384,6 +32400,7 @@
 			<Description>TXT_KEY_BUILDING_COURTHOUSE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_COURTHOUSE_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -32560,6 +32577,7 @@
 			<Description>TXT_KEY_BUILDING_COURTHOUSE_GREEK</Description>
 			<Civilopedia>TXT_KEY_BUILDING_COURTHOUSE_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -32736,6 +32754,7 @@
 			<Description>TXT_KEY_BUILDING_MONGOL_GER</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MONGOL_GER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_MONGOL_GER_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MONGOL_GER</ArtDefineTag>
 			<MovieDefineTag/>
@@ -32823,7 +32842,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -32903,6 +32922,7 @@
 			<Description>TXT_KEY_BUILDING_COURTHOUSE_CHRISTEN</Description>
 			<Civilopedia>TXT_KEY_BUILDING_COURTHOUSE_CHRISTEN_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE_CHRISTEN</ArtDefineTag>
 			<MovieDefineTag/>
@@ -33074,6 +33094,7 @@
 			<Description>TXT_KEY_BUILDING_COURTHOUSE_JUDEN</Description>
 			<Civilopedia>TXT_KEY_BUILDING_COURTHOUSE_JUDEN_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE_JUDEN</ArtDefineTag>
 			<MovieDefineTag/>
@@ -33245,6 +33266,7 @@
 			<Description>TXT_KEY_BUILDING_COURTHOUSE_ISLAM</Description>
 			<Civilopedia>TXT_KEY_BUILDING_COURTHOUSE_ISLAM_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_COURTHOUSE_ISLAM</ArtDefineTag>
 			<MovieDefineTag/>
@@ -34514,6 +34536,7 @@
 			<Description>TXT_KEY_BUILDING_PUBLIC_EXECUTION</Description>
 			<Civilopedia>TXT_KEY_BUILDING_PUBLIC_EXECUTION_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_PUBLIC_EXECUTION</ArtDefineTag>
 			<MovieDefineTag/>
@@ -36845,7 +36868,7 @@
 			<iWarWearinessModifier>20</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -37585,7 +37608,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -37777,7 +37800,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -37971,7 +37994,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -38165,7 +38188,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -38928,7 +38951,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -39101,7 +39124,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -39516,7 +39539,7 @@
 			<iWarWearinessModifier>-10</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -39716,7 +39739,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -40486,7 +40509,7 @@
 			<iWarWearinessModifier>-10</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -40863,7 +40886,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -41058,7 +41081,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -41251,7 +41274,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -41615,7 +41638,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -41808,7 +41831,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -42001,7 +42024,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -42194,7 +42217,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -42690,7 +42713,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>90</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -49090,7 +49113,7 @@
 												<iHurryCostModifier>100</iHurryCostModifier>
 												<iAdvancedStartCost>-1</iAdvancedStartCost>
 												<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-												<iMinAreaSize>-1</iMinAreaSize>
+												<iMinAreaSize>10</iMinAreaSize>
 												<iConquestProb>0</iConquestProb>
 												<iCitiesPrereq>0</iCitiesPrereq>
 												<iTeamsPrereq>0</iTeamsPrereq>
@@ -49856,7 +49879,7 @@
 			<iEspionageDefense>0</iEspionageDefense>
 			<iAsset>10</iAsset>
 			<iPower>0</iPower>
-			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<fVisibilityPriority>3.0</fVisibilityPriority>
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<GlobalSeaPlotYieldChanges/>
@@ -51647,7 +51670,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>66</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -51676,7 +51699,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>10</iHealRateChange>
+			<iHealRateChange>2</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -53868,7 +53891,7 @@
 			<iEspionageDefense>0</iEspionageDefense>
 			<iAsset>1</iAsset>
 			<iPower>2</iPower>
-			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<fVisibilityPriority>3.0</fVisibilityPriority>
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<GlobalSeaPlotYieldChanges/>
@@ -54560,7 +54583,7 @@
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -54756,7 +54779,7 @@
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -55142,7 +55165,7 @@
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -59721,7 +59744,7 @@
 			<Description>TXT_KEY_BUILDING_CITY_RUINS</Description>
 			<Civilopedia>TXT_KEY_BUILDING_CITY_RUINS_PEDIA</Civilopedia>
 			<Strategy/>
-			<Help/>
+			<Help>TXT_KEY_BUILDING_CITY_RUINS_HELP</Help>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CITY_RUINS</ArtDefineTag>
 			<MovieDefineTag/>
@@ -62075,7 +62098,7 @@
 												<ReligionType/>
 												<StateReligion/>
 												<bStateReligion>0</bStateReligion>
-												<PrereqReligion/>
+												<PrereqReligion>RELIGION_ZORO</PrereqReligion>
 												<PrereqCorporation/>
 												<FoundsCorporation>CORPORATION_4</FoundsCorporation>
 												<GlobalReligionCommerce/>
@@ -62597,7 +62620,7 @@
 												<ReligionType/>
 												<StateReligion/>
 												<bStateReligion>0</bStateReligion>
-												<PrereqReligion/>
+												<PrereqReligion>RELIGION_GREEK</PrereqReligion>
 												<PrereqCorporation/>
 												<FoundsCorporation>CORPORATION_7</FoundsCorporation>
 												<GlobalReligionCommerce/>
@@ -62775,7 +62798,7 @@
 												<ReligionType/>
 												<StateReligion/>
 												<bStateReligion>0</bStateReligion>
-												<PrereqReligion/>
+												<PrereqReligion>RELIGION_GREEK</PrereqReligion>
 												<PrereqCorporation/>
 												<FoundsCorporation>CORPORATION_8</FoundsCorporation>
 												<GlobalReligionCommerce/>
@@ -62784,7 +62807,7 @@
 												<FreeStartEra/>
 												<MaxStartEra/>
 												<ObsoleteTech/>
-												<PrereqTech>TECH_KUNST</PrereqTech>
+												<PrereqTech>TECH_DIONYSOS</PrereqTech>
 												<TechTypes/>
 												<Bonus/>
 												<PrereqBonuses/>
@@ -63207,7 +63230,7 @@
 			<iWarWearinessModifier>0</iWarWearinessModifier>
 			<iGlobalWarWearinessModifier>0</iGlobalWarWearinessModifier>
 			<iEnemyWarWearinessModifier>0</iEnemyWarWearinessModifier>
-			<iHealRateChange>5</iHealRateChange>
+			<iHealRateChange>1</iHealRateChange>
 			<iHealth>0</iHealth>
 			<iAreaHealth>0</iAreaHealth>
 			<iGlobalHealth>0</iGlobalHealth>
@@ -64068,6 +64091,7 @@
 			<Description>TXT_KEY_BUILDING_CORP8</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORP8</ArtDefineTag>
 			<MovieDefineTag/>
@@ -65757,7 +65781,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>50</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>

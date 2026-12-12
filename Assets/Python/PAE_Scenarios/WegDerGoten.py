@@ -991,7 +991,8 @@ def onCombatResult(pWinner, pLoser):
 						PAE_City.doCityRevolt(pCity, 5 + iRand)
 
 					else:
-						szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_ARMINIUS_TOT3", ("", ))
+						# PAE 7.23 mit Nachfolger
+						szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_ARMINIUS_TOT3", (szLeader, ))
 
 					popupInfo = CyPopupInfo()
 					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
@@ -1009,7 +1010,6 @@ def onCityBuilt(pCity):
 
 #[EVENT-12.1] - onCityBuilt; Wenn der Spieler eine (erste) Stadt mit einem Siedler gründet -> DANN
 	#Plot (0,1): pPlot.setScriptData() für EVENT-12.1
-	#ZOOM AUF DIE SIEDLUNG
 	#Die Siedler bedanken sich.
 	#Sie wollen ihre neue Heimat schnell zu einem Dorf erweitern, auf dass es bald zum Glanze des Gotenreiches beitragen möge.
 	#Wir könnten Fuhrwerke schicken, die hier Ressourcen verbreiten...
@@ -1021,9 +1021,7 @@ def onCityBuilt(pCity):
 			popupInfo.setText(CyTranslator().getText("TXT_KEY_MESSAGE_WDG_FIRST_OWN_CITY", ("", )))
 			popupInfo.addPopup(iPlayer)
 			CvUtil.addScriptData(gc.getMap().plot(0, 1), "12_1", "x")
-			#ZOOM AUF DIE SIEDLUNG
-			CyCamera().JustLookAtPlot(pCity.plot())
-			CyCamera().ZoomIn(0.5)
+			# PAE 7.23 kein Zoom mehr laut brettschmitt
 
 
 
@@ -1352,7 +1350,17 @@ def onChangeWar(argsList):
 				#Erstellen einer aktuellen Punktliste der GerVandanen.
 				#[ABFRAGE] Ist der Warne in der oberen Hälfte (oder in der Mitte)? -> DANN (A)
 				#[ABFRAGE] Ist der Warne in der unteren Hälfte? -> DANN (B)
-			if iTeam == 2 or iTeam == 4 or iTeam == 1:
+			# PAE 7.23 Event 22.2 nicht bei Verteidigungsbuendnis
+			# DLL meldet changeWar vor cancelDefensivePacts, der Pakt ist hier noch sichtbar
+			bPactWar = False
+			if iTeam == 4:
+				pTeam = gc.getTeam(iTeam)
+				for iLoopTeam in range(gc.getMAX_CIV_TEAMS()):
+					if iLoopTeam != iTeam and iLoopTeam != iRivalTeam and gc.getTeam(iLoopTeam).isAlive():
+						if pTeam.isDefensivePact(iLoopTeam) and gc.getTeam(iLoopTeam).isAtWar(iRivalTeam):
+							bPactWar = True
+							break
+			if (iTeam == 2 or iTeam == 4 or iTeam == 1) and not bPactWar:
 				if   iTeam == 2: lGerVandalen = [0,1,3,4,9]
 				elif iTeam == 4: lGerVandalen = [0,1,2,3,9]
 				elif iTeam == 1: lGerVandalen = [0,2,3,4,9]
@@ -1576,6 +1584,25 @@ def onCityGrowth(pCity,iPlayer):
 								popupInfo.addPopup(iPlayer)
 						CvUtil.addScriptData(gc.getMap().plot(0, 1), "12_2", "x")
 						break
+
+	# PAE 7.23 Events 20.7 bis 24.7
+	# Wenn ein GerVandane drei Staedte mit Stadtstatus hat und niemandes Vasall ist
+	# 9 Vandale 20.7, 2 Warne 21.7, 4 Hermundure 22.7, 1 Cherusker 23.7, 3 Markomanne 24.7
+	dGrowthEvents = {9: "20_7", 2: "21_7", 4: "22_7", 1: "23_7", 3: "24_7"}
+	if iPlayer in dGrowthEvents and pPlayer.countNumBuildings(iBuilding) > 2:
+		sKey = dGrowthEvents[iPlayer]
+		pPlot01 = gc.getMap().plot(0, 1)
+		if CvUtil.getScriptData(pPlot01, [sKey], "") == "" and not gc.getTeam(pPlayer.getTeam()).isAVassal():
+			CvUtil.addScriptData(pPlot01, sKey, "x")
+			if gc.getPlayer(0).isHuman():
+				if iPlayer == 9:
+					szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_20_7", (pPlayer.getName(), ))
+				else:
+					szText = CyTranslator().getText("TXT_KEY_MESSAGE_WDG_GERMANEN_7", (pPlayer.getName(), ))
+				popupInfo = CyPopupInfo()
+				popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
+				popupInfo.setText(szText)
+				popupInfo.addPopup(0)
 
 
 

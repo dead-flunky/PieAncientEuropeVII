@@ -268,6 +268,7 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 		.def("AI_isEmphasize", &CyCity::AI_isEmphasize, "bool (int iEmphasizeType)")
 		.def("AI_countBestBuilds", &CyCity::AI_countBestBuilds, "int (CyArea* pArea)")
 		.def("AI_cityValue", &CyCity::AI_cityValue, "int ()")
+		.def("AI_isBarbConquestNear", &CyCity::AI_isBarbConquestNear, "bool ()") // 7.23
 
 		.def("getScriptData", &CyCity::getScriptData, "string () - Get stored custom data (via pickle)")
 		.def("setScriptData", &CyCity::setScriptData, "void (string szNewValue) - Set stored custom data (via pickle)")

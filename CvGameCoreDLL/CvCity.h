@@ -32,6 +32,7 @@ public:
 
 	bool isCitySelected();
 	DllExport bool canBeSelected() const;
+	bool canOpenCityScreen() const; // PAE 7.23 ohne Sonderauftrag
 	DllExport void updateSelectedCity(bool bTestProduction);
 
 	void updateYield();
@@ -50,6 +51,12 @@ public:
 	bool canWork(CvPlot* pPlot) const;																			// Exposed to Python
 	void verifyWorkingPlot(int iIndex);
 	void verifyWorkingPlots();
+	// 7.23 verlorene Felder merken und spaeter wieder besetzen
+	void noteDisplacedCitizen(int iIndex);
+	void clearDisplacedCitizens();
+	// 7.23 Runde, in der ein Barbar den Sturm auf die Stadt ueberlebt hat, nicht gespeichert
+	int getBarbStormTurn() const { return m_iBarbStormTurn; }
+	void setBarbStormTurn(int iTurn) { m_iBarbStormTurn = iTurn; }
 	void clearWorkingOverride(int iIndex);														// Exposed to Python
 	int countNumImprovedPlots(ImprovementTypes eImprovement = NO_IMPROVEMENT, bool bPotential = false) const;																			// Exposed to Python
 	int countNumWaterPlots() const;																					// Exposed to Python
@@ -652,6 +659,7 @@ public:
 	int getAdditionalDefenseByBuilding(BuildingTypes eBuilding) const;
 	int getAdditionalYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;
 	int getAdditionalBaseYieldRateByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;
+	int getAdditionalTradeYieldByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;
 	int getAdditionalYieldRateModifierByBuilding(YieldTypes eIndex, BuildingTypes eBuilding) const;
 	int getAdditionalYieldBySpecialist(YieldTypes eIndex, SpecialistTypes eSpecialist, int iChange = 1) const;
 	int getAdditionalBaseYieldRateBySpecialist(YieldTypes eIndex, SpecialistTypes eSpecialist, int iChange = 1) const;
@@ -1151,6 +1159,9 @@ protected:
 	int* m_paiSpecialistCount;
 	int* m_paiMaxSpecialistCount;
 	int* m_paiForceSpecialistCount;
+	int* m_paiDisplacedSpecialist; // 7.23 Spezialisten wegen verlorener Felder
+	int m_iDisplacedPlots; // 7.23 verlorene Felder als Bitmaske
+	int m_iBarbStormTurn; // 7.23
 	int* m_paiFreeSpecialistCount;
 	int* m_paiImprovementFreeSpecialists;
 	int* m_paiReligionInfluence;

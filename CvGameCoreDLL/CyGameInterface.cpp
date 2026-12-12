@@ -239,6 +239,7 @@ void CyGamePythonInterface()
 		.def("getMapRandNum", &CyGame::getMapRandNum, "int (int iNum, TCHAR* pszLog)")
 		.def("getSorenRand", &CyGame::getSorenRand, python::return_value_policy<python::reference_existing_object>(), "CvRandom ()")
 		.def("getSorenRandNum", &CyGame::getSorenRandNum, "int (int iNum, TCHAR* pszLog)")
+		.def("logAIDecision", &CyGame::logAIDecision, "void (int iLevel, TCHAR* szText) - 7.23 PAE_AI_Decisions.log")
 		.def("calculateSyncChecksum", &CyGame::calculateSyncChecksum, "int ()")
 		.def("calculateOptionsChecksum", &CyGame::calculateOptionsChecksum, "int ()")
 

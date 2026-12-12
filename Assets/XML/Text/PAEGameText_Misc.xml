@@ -234,19 +234,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MONUMENT_STELE_HELP</Tag>
-		<English>[ICON_BULLET]This building is created automatically when conquering cities starting from Tech Letters (obsolete with Siege Engineering)</English>
-		<French>[ICON_BULLET]Ce b&#226;timent est cr&#233;&#233; automatiquement lors de la conqu&#234;te de villes &#224; partir de Tech Letters (obsol&#232;te avec la technologie de 	[NEWLINE]Poliorc&#233;tique offensive)</French>
-		<German>[ICON_BULLET]Dieses Geb&#228;ude wird ab der Tech Buchstaben bei Stadteroberungen automatisch erstellt (veraltet mit Belagerungstechnik)</German>
-		<Italian>[ICON_BULLET]Questo edificio viene creato automaticamente quando si conquistano le citt&#224; a partire dalle Lettere tecnologiche (obsolete con la tecnologia Ingegneria d'Assedio)</Italian>
-		<Spanish>[ICON_BULLET]Este edificio se crea autom&#225;ticamente al conquistar ciudades a partir de Tech Letters (obsoleto con tecnolog&#237;a Ingiener&#237;a de Asedio)</Spanish>
+		<English>[ICON_BULLET]This building is created automatically when conquering cities starting from Tech Letters (obsolete with Siege Engineering)[NEWLINE][ICON_BULLET]+3% loyalty</English>
+		<French>[ICON_BULLET]Ce b&#226;timent est cr&#233;&#233; automatiquement lors de la conqu&#234;te de villes &#224; partir de Tech Letters (obsol&#232;te avec la technologie de 	[NEWLINE]Poliorc&#233;tique offensive)[NEWLINE][ICON_BULLET]+3% de loyaut&#233;</French>
+		<German>[ICON_BULLET]Dieses Geb&#228;ude wird ab der Tech Buchstaben bei Stadteroberungen automatisch erstellt (veraltet mit Belagerungstechnik)[NEWLINE][ICON_BULLET]+3% Loyalit&#228;t</German>
+		<Italian>[ICON_BULLET]Questo edificio viene creato automaticamente quando si conquistano le citt&#224; a partire dalle Lettere tecnologiche (obsolete con la tecnologia Ingegneria d'Assedio)[NEWLINE][ICON_BULLET]+3% di lealt&#224;</Italian>
+		<Spanish>[ICON_BULLET]Este edificio se crea autom&#225;ticamente al conquistar ciudades a partir de Tech Letters (obsoleto con tecnolog&#237;a Ingiener&#237;a de Asedio)[NEWLINE][ICON_BULLET]+3% de lealtad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_MONUMENT_TEMPEL_HELP</Tag>
-		<English>[ICON_BULLET]This building is created automatically when conquering cities starting from tech Siege Engineering (obsolete with Ethos of Warriors)</English>
-		<French>[ICON_BULLET]Ce b&#226;timent est cr&#233;&#233; automatiquement lors de la conqu&#234;te de villes &#224; partir de la technologie Poliorc&#233;tique offensive (obsol&#232;te avec l'Ethos du Guerrier).</French>
-		<German>[ICON_BULLET]Dieses Geb&#228;ude wird ab der Tech Belagerungstechnik bei Stadteroberungen automatisch erstellt (veraltet mit Kriegerethos)</German>
-		<Italian>[ICON_BULLET]Questo edificio viene creato automaticamente quando si conquistano le citt&#224; a partire dalla tecnologia Ingegneria d'Assedio (obsoleta con Ethos del guerriero)</Italian>
-		<Spanish>[ICON_BULLET]Este edificio se crea autom&#225;ticamente al conquistar ciudades a partir de la tecnolog&#237;a de la Ingiener&#237;a de Asedio (obsoleta con Ethos del guerrero)</Spanish>
+		<English>[ICON_BULLET]This building is created automatically when conquering cities starting from tech Siege Engineering (obsolete with Ethos of Warriors)[NEWLINE][ICON_BULLET]+3% loyalty</English>
+		<French>[ICON_BULLET]Ce b&#226;timent est cr&#233;&#233; automatiquement lors de la conqu&#234;te de villes &#224; partir de la technologie Poliorc&#233;tique offensive (obsol&#232;te avec l'Ethos du Guerrier).[NEWLINE][ICON_BULLET]+3% de loyaut&#233;</French>
+		<German>[ICON_BULLET]Dieses Geb&#228;ude wird ab der Tech Belagerungstechnik bei Stadteroberungen automatisch erstellt (veraltet mit Kriegerethos)[NEWLINE][ICON_BULLET]+3% Loyalit&#228;t</German>
+		<Italian>[ICON_BULLET]Questo edificio viene creato automaticamente quando si conquistano le citt&#224; a partire dalla tecnologia Ingegneria d'Assedio (obsoleta con Ethos del guerriero)[NEWLINE][ICON_BULLET]+3% di lealt&#224;</Italian>
+		<Spanish>[ICON_BULLET]Este edificio se crea autom&#225;ticamente al conquistar ciudades a partir de la tecnolog&#237;a de la Ingiener&#237;a de Asedio (obsoleta con Ethos del guerrero)[NEWLINE][ICON_BULLET]+3% de lealtad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RIVER_HELP</Tag>
@@ -1577,14 +1577,6 @@
 		<Spanish>Felicidades, hab&#233;is entrenado en %s2City_Name a vuestra primera unidad de asedio, [NUM1:un:una:unos:unas] [COLOR_UNIT_TEXT]%s1Unit_Name[COLOR_REVERT]. Estas unidades pueden causar da&#241;os colaterales en las casillas que ataquen y alcanzar as&#237; a varios enemigos a la vez.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_FREE</Tag>
-		<English>Watchman</English>
-		<French>Gardien</French>
-		<German>W&#228;chter</German>
-		<Italian>Guardiano</Italian>
-		<Spanish>Sereno</Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_MULTIPLE_PRODUCTION</Tag>
 		<English>No multiple production (Standard BTS)</English>
 		<French>Pas de production multiple (Norme BTS)</French>
@@ -1599,6 +1591,14 @@
 		<German>Am Ende eines Bauprojekts flie&#223;t die &#252;bersch&#252;ssige Produktion in das n&#228;chste Bauprojekt ein. Wenn die Produktion einer Stadt ausreicht, um mehr als einen Auftrag fertigzustellen, k&#246;nnen mehrere Auftr&#228;ge pro Runde erstellt werden. Gibt es nach einem Projekt keinen neuen Auftrag, wird der &#220;berschuss in Gold umgewandelt sobald man mit Geld handeln kann.</German>
 		<Italian>Al termine di un progetto di costruzione, la produzione in eccesso confluisce nel progetto di costruzione successivo. Se la produzione di una citt&#224; &#232; sufficiente per completare pi&#249; di un ordine, &#232; possibile creare pi&#249; ordini per turno. Se dopo un progetto non ci sono nuovi ordini, il surplus verr&#224; convertito in oro non appena potrai commerciare con denaro.</Italian>
 		<Spanish>Al final de un proyecto de construcci&#243;n, el exceso de producci&#243;n fluye hacia el siguiente proyecto de construcci&#243;n. Si la producci&#243;n de una ciudad es suficiente para completar m&#225;s de un pedido, se pueden crear varios pedidos por turno. Si no hay nuevos pedidos despu&#233;s de un proyecto, el excedente se convertir&#225; en oro tan pronto como puedas comerciar con dinero.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_LIMESGERMANICUS</Tag>
+		<English>Gamespeed Limes Germanicus</English>
+		<French>Vitesse de jeu Limes Germanicus</French>
+		<German>Gamespeed Limes Germanicus</German>
+		<Italian>Velocit&#224; di gioco Limes Germanicus</Italian>
+		<Spanish>Velocidad del juego Limes Germanicus</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAME_OPTION_NATURKATASTROPHEN</Tag>
@@ -2442,11 +2442,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PAE_VERSION</Tag>
-		<English>Pie's Ancient Europe VII (7.22)</English>
-		<French>Pie's Ancient Europe VII (7.22)</French>
-		<German>Pie's Ancient Europe VII (7.22)</German>
-		<Italian>Pie's Ancient Europe VII (7.22)</Italian>
-		<Spanish>Pie's Ancient Europe VII (7.22)</Spanish>
+		<English>Pie's Ancient Europe VII (7.23)</English>
+		<French>Pie's Ancient Europe VII (7.23)</French>
+		<German>Pie's Ancient Europe VII (7.23)</German>
+		<Italian>Pie's Ancient Europe VII (7.23)</Italian>
+		<Spanish>Pie's Ancient Europe VII (7.23)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PROGRESS_TOWARDS_TECH</Tag>
@@ -4628,21 +4628,15 @@
 		<Tag>TXT_KEY_UNIT_CAVALRY</Tag>
 		<English>Cavalry</English>
 		<French>Cavalier lourd</French>
-		<German>
-<Text>Kavallerie</Text>
+		<German><Text>Kavallerie</Text>
 <Gender>Male</Gender>
-<Plural>0</Plural>
-		</German>
-		<Italian>
-<Text>Cavalleria</Text>
+<Plural>0</Plural></German>
+		<Italian><Text>Cavalleria</Text>
 <Gender>Female</Gender>
-<Plural>0:1</Plural>
-		</Italian>
-		<Spanish>
-<Text>Caballer&#237;a:Caballer&#237;as</Text>
+<Plural>0:1</Plural></Italian>
+		<Spanish><Text>Caballer&#237;a:Caballer&#237;as</Text>
 <Gender>Female</Gender>
-<Plural>0:1</Plural>
-		</Spanish>
+<Plural>0:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CITY_STRENGTH_MOD</Tag>
