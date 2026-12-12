@@ -89,7 +89,7 @@ with GFC_Control_ToolTip
       .ExtraMargin            =  GRectMargin(10,4,10,4);
       .BorderMargin            =  GRectMargin(0,0,0,0);
       .ExtentMargin            =  GRectMargin(0,0,0,0);
-      .MaxWidth              =  400;
+      .MaxWidth              =  500;
       .MaxHeight              =  0;
     } // BTS .Width = 300; // PAE
 
