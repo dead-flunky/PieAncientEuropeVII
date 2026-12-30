@@ -8,7 +8,11 @@
 		PAE_Popup.PopUpDDS("Art/PAE/xy.dds",szTextHead,szTextBody,"CENTER")
 """
 
-from CvPythonExtensions import (CyGInterfaceScreen, EventContextTypes)
+from CvPythonExtensions import EventContextTypes
+import CvUtil
+# PAE 7.24: gibt es in der Pitboss-EXE nicht
+if not CvUtil.isPitbossHost():
+	from CvPythonExtensions import CyGInterfaceScreen
 
 import CvScreenEnums
 import Popup as PyPopup
@@ -17,6 +21,9 @@ import Popup as PyPopup
 # am besten ein Bild mit width: 320px (wegen Abstand zum Scrollbalken), height ist egal
 # alignment: CENTER, LEFT, RIGHT (default)
 def PopUpDDS(ddsPIC, txtHEADER, txtBODY, alignment):
+	# PAE 7.24: kein Fenster auf dem Pitboss-Host
+	if CvUtil.isPitbossHost():
+		return
 	screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
 	if alignment == "CENTER":
 		iX = screen.getXResolution() / 2 - 200

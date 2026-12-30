@@ -202,6 +202,16 @@ void CvSelectionGroup::doTurn()
 			{
 				setForceUpdate(true);
 			}
+			// 7.24 Legion bricht den Kastellbau ab, wenn ein Feind naht
+			else if (!isHuman() && AI_getMissionAIType() == MISSIONAI_BUILD && canFight())
+			{
+				static BuildTypes eKastell = (BuildTypes)PAE_INFO_TYPE("BUILD_KASTELL");
+				CvUnit* pHeadUnit = getHeadUnit();
+				if (eKastell != NO_BUILD && pHeadUnit != NULL && pHeadUnit->getUnitInfo().getBuilds(eKastell) && GET_PLAYER(getOwnerINLINE()).AI_getAnyPlotDanger(plot(), 2))
+				{
+					setForceUpdate(true);
+				}
+			}
 		}
 		else
 		{
@@ -987,6 +997,12 @@ void CvSelectionGroup::startMission()
 	FAssert(!isBusy());
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 	FAssert(headMissionQueueNode() != NULL);
+
+	// PAE 7.24 Einheitendurchlauf geht auf dem Feld weiter, auf dem der Befehl beginnt
+	if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayerInternal() && IsSelected())
+	{
+		GC.getGameINLINE().setCycleReferenceUnit(getHeadUnit());
+	}
 
 	if (!GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS))
 	{

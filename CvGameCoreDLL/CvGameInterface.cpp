@@ -387,15 +387,17 @@ void CvGame::updateSelectionList()
 
 	pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 
+	// PAE 7.24 Feld der bereiten Gruppe merken, dort setzt der Durchlauf fort
+	if (pHeadSelectedUnit != NULL && pHeadSelectedUnit->getOwnerINLINE() == getActivePlayer() && pHeadSelectedUnit->getGroup()->readyToSelect(true))
+	{
+		m_iCycleLastX = pHeadSelectedUnit->getX_INLINE();
+		m_iCycleLastY = pHeadSelectedUnit->getY_INLINE();
+	}
+
 	if ((pHeadSelectedUnit == NULL) || !(pHeadSelectedUnit->getGroup()->readyToSelect(true)))
 	{
-		if ((gDLL->getInterfaceIFace()->getOriginalPlot() == NULL) || !(cyclePlotUnits(gDLL->getInterfaceIFace()->getOriginalPlot(), true, true, gDLL->getInterfaceIFace()->getOriginalPlotCount())))
-		{
-			if ((gDLL->getInterfaceIFace()->getSelectionPlot() == NULL) || !(cyclePlotUnits(gDLL->getInterfaceIFace()->getSelectionPlot(), true, true)))
-			{
-				cycleSelectionGroups(true);
-			}
-		}
+		// PAE 7.24 gleiches Feld macht jetzt findNextCycleGroup, cyclePlotUnits kannte die mit W zurueckgestellten Gruppen nicht
+		cycleSelectionGroups(true);
 
 		pHeadSelectedUnit = gDLL->getInterfaceIFace()->getHeadSelectedUnit();
 
@@ -683,10 +685,23 @@ void CvGame::cycleSelectionGroups(bool bClear, bool bForward, bool bWorkers) con
 		pNextSelectionGroup = GC.getMapINLINE().findSelectionGroup(((pPlot != NULL) ? pPlot->getX() : 0), ((pPlot != NULL) ? pPlot->getY() : 0), getActivePlayer(), true, bWorkers);
 	}
 
+	// PAE 7.24 vorwaerts nicht quer ueber die Karte springen, erst dieses Feld, dann die naechstgelegene Gruppe
+	if (bForward)
+	{
+		CvSelectionGroup* pNearGroup = findNextCycleGroup(pCycleUnit, bWorkers);
+		if (pNearGroup != NULL)
+		{
+			pNextSelectionGroup = pNearGroup;
+		}
+	}
+
 	if (pNextSelectionGroup != NULL)
 	{
 		FAssert(pNextSelectionGroup->getOwnerINLINE() == getActivePlayer());
 		gDLL->getInterfaceIFace()->selectUnit(pNextSelectionGroup->getHeadUnit(), bClear);
+		// PAE 7.24 Feld merken
+		m_iCycleLastX = pNextSelectionGroup->getX();
+		m_iCycleLastY = pNextSelectionGroup->getY();
 	}
 
 	if ((pCycleUnit != gDLL->getInterfaceIFace()->getHeadSelectedUnit()) || ((pCycleUnit != NULL) && pCycleUnit->getGroup()->readyToSelect()))
@@ -695,6 +710,143 @@ void CvGame::cycleSelectionGroups(bool bClear, bool bForward, bool bWorkers) con
 	}
 }
 
+
+// PAE 7.24 Feld der Einheit merken, dort setzt der Durchlauf fort
+// beim Anklicken und beim Start eines Befehls, sonst galt noch das Feld des vorigen Stapels
+void CvGame::setCycleReferenceUnit(CvUnit* pUnit) const
+{
+	if (pUnit != NULL && pUnit->getOwnerINLINE() == getActivePlayer() && pUnit->plot() != NULL)
+	{
+		m_iCycleLastX = pUnit->getX_INLINE();
+		m_iCycleLastY = pUnit->getY_INLINE();
+	}
+}
+
+
+// PAE 7.24 naechste Gruppe fuer den Einheitendurchlauf
+// zuerst gleiches Feld in der Reihenfolge der Einheitenleiste, dann nach Entfernung
+// mit W zurueckgestellte Gruppen erst danach, in der Reihenfolge des Wartens
+// nur Oberflaeche des aktiven Spielers, die Gruppenliste der KI bleibt unveraendert
+CvSelectionGroup* CvGame::findNextCycleGroup(CvUnit* pCycleUnit, bool bWorkers) const
+{
+	PlayerTypes eActive = getActivePlayer();
+	if (eActive == NO_PLAYER)
+	{
+		return NULL;
+	}
+
+	// Warteliste gilt nur fuer diese Runde und diesen Spieler
+	if (m_iCycleWaitTurn != GC.getGameINLINE().getGameTurn() || m_iCycleWaitPlayer != eActive)
+	{
+		// anderer Spieler am Zug, gemerktes Feld gehoert ihm nicht
+		if (m_iCycleWaitPlayer != eActive)
+		{
+			m_iCycleLastX = -1;
+			m_iCycleLastY = -1;
+		}
+		m_aiCycleWaitGroups.clear();
+		m_iCycleWaitTurn = GC.getGameINLINE().getGameTurn();
+		m_iCycleWaitPlayer = eActive;
+	}
+
+	CvSelectionGroup* pCycleGroup = NULL;
+	CvPlot* pRefPlot = NULL;
+
+	if (pCycleUnit != NULL && pCycleUnit->getOwnerINLINE() == eActive)
+	{
+		pCycleGroup = pCycleUnit->getGroup();
+
+		// noch bereit heisst zurueckgestellt, ans Ende der Warteliste
+		if (pCycleGroup != NULL && pCycleGroup->readyToSelect())
+		{
+			std::vector<int>::iterator itOld = std::find(m_aiCycleWaitGroups.begin(), m_aiCycleWaitGroups.end(), pCycleGroup->getID());
+			if (itOld != m_aiCycleWaitGroups.end())
+			{
+				m_aiCycleWaitGroups.erase(itOld);
+			}
+			m_aiCycleWaitGroups.push_back(pCycleGroup->getID());
+		}
+	}
+
+	if (m_iCycleLastX != -1)
+	{
+		pRefPlot = GC.getMapINLINE().plotINLINE(m_iCycleLastX, m_iCycleLastY);
+	}
+	if (pRefPlot == NULL && pCycleUnit != NULL)
+	{
+		pRefPlot = pCycleUnit->plot();
+	}
+	if (pRefPlot == NULL)
+	{
+		pRefPlot = gDLL->getInterfaceIFace()->getLookAtPlot();
+	}
+	if (pRefPlot == NULL)
+	{
+		return NULL;
+	}
+
+	std::vector<CvUnit*> aPlotUnits;
+	getPlotUnits(pRefPlot, aPlotUnits);
+
+	CvSelectionGroup* pBestGroup = NULL;
+	int iBestDist = MAX_INT;
+	int iBestRank = MAX_INT;
+	CvSelectionGroup* pBestWaitGroup = NULL;
+	int iBestWait = MAX_INT;
+
+	int iLoop;
+	for (CvSelectionGroup* pLoopGroup = GET_PLAYER(eActive).firstSelectionGroup(&iLoop); pLoopGroup != NULL; pLoopGroup = GET_PLAYER(eActive).nextSelectionGroup(&iLoop))
+	{
+		if (pLoopGroup == pCycleGroup || !pLoopGroup->readyToSelect())
+		{
+			continue;
+		}
+		if (bWorkers && !pLoopGroup->hasWorker())
+		{
+			continue;
+		}
+		if (pLoopGroup->getHeadUnit() == NULL)
+		{
+			continue;
+		}
+
+		std::vector<int>::iterator itWait = std::find(m_aiCycleWaitGroups.begin(), m_aiCycleWaitGroups.end(), pLoopGroup->getID());
+		if (itWait != m_aiCycleWaitGroups.end())
+		{
+			int iWait = (int)(itWait - m_aiCycleWaitGroups.begin());
+			if (iWait < iBestWait)
+			{
+				iBestWait = iWait;
+				pBestWaitGroup = pLoopGroup;
+			}
+			continue;
+		}
+
+		int iDist = plotDistance(pRefPlot->getX_INLINE(), pRefPlot->getY_INLINE(), pLoopGroup->getX(), pLoopGroup->getY());
+		// gleicher Abstand: Feld fuer Feld, auf dem Bezugsfeld wie in der Einheitenleiste
+		int iRank = GC.getMapINLINE().plotNumINLINE(pLoopGroup->getX(), pLoopGroup->getY());
+		if (iDist == 0)
+		{
+			for (int iI = 0; iI < (int)aPlotUnits.size(); iI++)
+			{
+				if (aPlotUnits[iI]->getGroup() == pLoopGroup)
+				{
+					iRank = iI;
+					break;
+				}
+			}
+		}
+
+		if (iDist < iBestDist || (iDist == iBestDist && iRank < iBestRank))
+		{
+			iBestDist = iDist;
+			iBestRank = iRank;
+			pBestGroup = pLoopGroup;
+		}
+	}
+
+	return (pBestGroup != NULL) ? pBestGroup : pBestWaitGroup;
+}
 
 // Returns true if unit was cycled...
 bool CvGame::cyclePlotUnits(CvPlot* pPlot, bool bForward, bool bAuto, int iCount) const
@@ -1899,7 +2051,8 @@ void CvGame::getGlobeLayers(std::vector<CvGlobeLayerData>& aLayers) const
 	kReligion.m_strName = "RELIGION";
 	kReligion.m_strButtonHelpTag = "TXT_KEY_GLOBELAYER_RELIGION";
 	kReligion.m_strButtonStyle = "Button_HUDGlobeReligion_Style";
-	kReligion.m_iNumOptions = GC.getNumReligionInfos();
+	// PAE 7.24: Kulte als weitere Optionen nach den Religionen
+	kReligion.m_iNumOptions = GC.getNumReligionInfos() + GC.getNumCorporationInfos();
 	kReligion.m_bShouldCitiesZoom = true;
 	aLayers.push_back(kReligion);
 }

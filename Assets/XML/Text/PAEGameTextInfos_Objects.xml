@@ -1970,11 +1970,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_POLYARCHIE_HELP</Tag>
-		<English>[ICON_BULLET]No civil war due to the loss of a general</English>
-		<French>[ICON_BULLET]La perte d'un g&#233;n&#233;ral ne provoque pas de guerre civile</French>
-		<German>[ICON_BULLET]Kein B&#252;rgerkrieg durch Verlust eines Generals</German>
-		<Italian>[ICON_BULLET]Nessuna guerra civile per la perdita di un generale</Italian>
-		<Spanish>[ICON_BULLET]Sin guerra civil por la p&#233;rdida de un general</Spanish>
+		<English>[ICON_BULLET]No usurpers due to the loss of a general</English>
+		<French>[ICON_BULLET]La perte d'un g&#233;n&#233;ral ne provoque pas d'usurpateurs</French>
+		<German>[ICON_BULLET]Keine Usurpatoren durch Verlust eines Generals</German>
+		<Italian>[ICON_BULLET]Nessun usurpatore per la perdita di un generale</Italian>
+		<Spanish>[ICON_BULLET]Sin usurpadores por la p&#233;rdida de un general</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_PRIVATWIRTSCHAFT</Tag>
@@ -3255,6 +3255,14 @@
 		<German>Dionysostheater</German>
 		<Italian>Teatro di Dioniso</Italian>
 		<Spanish>Teatro de Dioniso</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_CORPORATION_8_HELP</Tag>
+		<English>[ICON_BULLET]Without Wine, Songs come only from the Greek Odeon (Athenians, Greeks, Thebans), also by trade. The Theater provides Songs only once the cult is already in the city.</English>
+		<French>[ICON_BULLET]Sans vin, les lieds ne proviennent que de l'Od&#233;on grec (Ath&#233;niens, Grecs, Th&#233;bains), aussi par le commerce. Le th&#233;&#226;tre ne fournit des lieds que lorsque le culte est d&#233;j&#224; pr&#233;sent dans la ville.</French>
+		<German>[ICON_BULLET]Ohne Wein gibt es Kunstlieder nur aus dem griechischen Odeon (Athener, Griechen, Thebaner), auch per Handel. Das Theater liefert Kunstlieder erst, wenn der Kult schon in der Stadt ist.</German>
+		<Italian>[ICON_BULLET]Senza vino, le canzoni provengono solo dall'Odeon greco (Ateniesi, Greci, Tebani), anche tramite commercio. Il teatro fornisce canzoni solo quando il culto &#232; gi&#224; presente nella citt&#224;.</Italian>
+		<Spanish>[ICON_BULLET]Sin vino, el canto solo proviene del Ode&#243;n griego (atenienses, griegos, tebanos), tambi&#233;n por comercio. El teatro solo proporciona canto cuando el culto ya est&#225; en la ciudad.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ERA_ANCIENT</Tag>
@@ -5714,11 +5722,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DEFENCES_2</Tag>
-		<English>Fortresses</English>
-		<French>Places fortes</French>
-		<German>Festungen</German>
-		<Italian>Fortezze</Italian>
-		<Spanish><Text>Fortalezas</Text><Gender>Female</Gender><Plural>1</Plural></Spanish>
+		<English>Military Installations</English>
+		<French>Installations militaires</French>
+		<German>Milit&#228;ranlagen</German>
+		<Italian>Installazioni militari</Italian>
+		<Spanish><Text>Instalaciones militares</Text><Gender>Female</Gender><Plural>1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_DEICHBAU</Tag>

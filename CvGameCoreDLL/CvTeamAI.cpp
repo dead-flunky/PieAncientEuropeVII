@@ -1235,6 +1235,13 @@ int CvTeamAI::AI_endWarVal(TeamTypes eTeam) const
 		iValue /= 2;
 	}
 
+	// 7.24 Kriegslast: Rueckstand, lange erfolglose Kriege und Kriegsmuedigkeit machen Frieden wertvoller
+	if (!isHuman())
+	{
+		iValue *= 100 + AI_getWarBurdenPercent(eTeam, NULL);
+		iValue /= 100;
+	}
+
 	iValue -= (iValue % GC.getDefineINT("DIPLOMACY_VALUE_REMAINDER"));
 
 	if (isHuman())
@@ -1311,6 +1318,57 @@ bool CvTeamAI::AI_isAnyMemberOverstretched() const
 		}
 	}
 	return false;
+}
+
+// 7.24 Kriegslast der KI gegen eTeam in Prozent, Aufschlag auf den Friedenswunsch AI_endWarVal
+// Rueckstand bei den Kriegserfolgen bis +100, lange Kriege ohne klaren Vorsprung ab Runde 20 je Runde +2 bis +60,
+// Kriegsmuedigkeit 10 Prozent Unmut = +20 bis +100
+int CvTeamAI::AI_getWarBurdenPercent(TeamTypes eTeam, CvString* pszReason) const
+{
+	if (isHuman() || eTeam == NO_TEAM || eTeam == getID() || !isAtWar(eTeam))
+	{
+		return 0;
+	}
+
+	int iOurSuccess = AI_getWarSuccess(eTeam);
+	int iTheirSuccess = GET_TEAM(eTeam).AI_getWarSuccess(getID());
+	int iWarTurns = AI_getAtWarCounter(eTeam);
+
+	int iBehind = 0;
+	if (iTheirSuccess > iOurSuccess)
+	{
+		iBehind = (100 * (iTheirSuccess - iOurSuccess)) / std::max(1, iTheirSuccess + iOurSuccess);
+	}
+
+	int iLong = 0;
+	if (iWarTurns > 20 && iOurSuccess < 2 * std::max(1, iTheirSuccess))
+	{
+		iLong = std::min(60, 2 * (iWarTurns - 20));
+	}
+
+	int iWeary = 0;
+	int iCount = 0;
+	for (int iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+	{
+		const CvPlayerAI& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == getID())
+		{
+			iWeary += kPlayer.getWarWearinessPercentAnger();
+			iCount++;
+		}
+	}
+	if (iCount > 0)
+	{
+		iWeary /= iCount;
+	}
+	iWeary = std::min(100, (iWeary * 200) / std::max(1, GC.getPERCENT_ANGER_DIVISOR()));
+
+	if (pszReason != NULL)
+	{
+		pszReason->Format("Rueckstand +%d, Dauer +%d, Kriegsmuedigkeit +%d", iBehind, iLong, iWeary);
+	}
+
+	return iBehind + iLong + iWeary;
 }
 
 
@@ -2360,7 +2418,26 @@ int CvTeamAI::AI_declareWarTradeVal(TeamTypes eWarTeam, TeamTypes eTeam) const
 }
 
 
-DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bool bConsiderPower) const
+// 7.24 andere Kriege und Kriegsplaene ausser gegen eWarTeam, Hegemon samt Vasallen zaehlt als einer
+int CvTeamAI::AI_getOtherWarCount(TeamTypes eWarTeam) const
+{
+	int iCount = 0;
+	for (int iI = 0; iI < MAX_CIV_TEAMS; iI++)
+	{
+		const CvTeamAI& kLoopTeam = GET_TEAM((TeamTypes)iI);
+		if (iI != eWarTeam && kLoopTeam.isAlive() && !kLoopTeam.isMinorCiv() && !kLoopTeam.isAVassal())
+		{
+			if (AI_getWarPlan((TeamTypes)iI) != NO_WARPLAN)
+			{
+				iCount++;
+			}
+		}
+	}
+	return iCount;
+}
+
+
+DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bool bConsiderPower, bool bIgnoreWarCount) const
 {
 	PROFILE_FUNC();
 
@@ -2389,7 +2466,19 @@ DenialTypes CvTeamAI::AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bo
 		return DENIAL_VASSAL;
 	}
 
-	if (getAnyWarPlanCount(true) > 0)
+	// 7.24 fragt ein Mensch, sagt die KI auch neben einem anderen Krieg oder Kriegsplan zu
+	// bIgnoreWarCount: KI fragt KI, dort entscheidet der Wurf in AI_doDiplo
+	if (bIgnoreWarCount)
+	{
+	}
+	else if (GET_TEAM(eTeam).isHuman())
+	{
+		if (AI_getOtherWarCount(eWarTeam) > 1)
+		{
+			return DENIAL_TOO_MANY_WARS;
+		}
+	}
+	else if (getAnyWarPlanCount(true) > 0)
 	{
 		return DENIAL_TOO_MANY_WARS;
 	}

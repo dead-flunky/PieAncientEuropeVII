@@ -3267,7 +3267,8 @@ def afterGeneration():#This comes before starting plot assignment
 		#count = spf.collectAllWatchtowers()
 		# PAE: create Towers
 		count = CyMap().getLandPlots() / 15
-		if count > 0:#Might not be FFH, so dont try to place towers if not
+		# PAE 7.24: keine Tuerme bei Option Keine Stammesdoerfer
+		if count > 0 and not CyGame().isOption(GameOptionTypes.GAMEOPTION_NO_GOODY_HUTS):
 				spf.replaceWatchtowers(count)
 				#spf.replaceUniqueImprovements()  # PAE: deactivated or hill resources won't be placed!
 

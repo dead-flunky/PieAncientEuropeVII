@@ -320,6 +320,7 @@ public:
 	int getLargestCityHappiness();
 	int getWarWearinessPercentAnger();
 	int getWarWearinessModifier();
+	int getWarWearinessAgainst(int /*TeamTypes*/ eTeam);
 	int getFreeSpecialist();
 	bool isNoForeignTrade();
 	bool isNoCorporations();
@@ -499,6 +500,7 @@ public:
 	bool AI_isFinancialTrouble();
 	bool AI_demandRebukedWar(int /*PlayerTypes*/ ePlayer);
 	AttitudeTypes AI_getAttitude(int /*PlayerTypes*/ ePlayer);
+	bool AI_isWillingToTalk(int /*PlayerTypes*/ ePlayer); // PAE 7.24 Seite Krieg im Aussenberater
 	int AI_unitValue(int /*UnitTypes*/ eUnit, int /*UnitAITypes*/ eUnitAI, CyArea* pArea);
 	int AI_civicValue(int /*CivicTypes*/ eCivic);
 	int AI_totalUnitAIs(int /*UnitAITypes*/ eUnitAI);

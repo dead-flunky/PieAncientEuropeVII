@@ -193,6 +193,7 @@ void CvTeam::reset(TeamTypes eID, bool bConstructorCall)
 
 	m_bMapCentering = false;
 	m_bCapitulated = false;
+	m_iVassalTechLoans = 0; // PAE 7.24
 
 	m_eID = eID;
 
@@ -664,8 +665,10 @@ void CvTeam::shareItems(TeamTypes eTeam)
 
 	for (iI = 0; iI < GC.getNumTechInfos(); iI++)
 	{
-		if (GET_TEAM(eTeam).isHasTech((TechTypes)iI))
+		// PAE 7.24 Geliehene Techs nicht uebernehmen
+		if (GET_TEAM(eTeam).isHasTech((TechTypes)iI) && !GET_TEAM(eTeam).isVassalTechLoan((TechTypes)iI))
 		{
+			m_iVassalTechLoans &= ~getVassalTechBit((TechTypes)iI);
 			setHasTech(((TechTypes)iI), true, NO_PLAYER, true, false);
 		}
 	}
@@ -973,6 +976,8 @@ void CvTeam::doTurn()
 	doWarWeariness();
 
 	testCircumnavigated();
+
+	updateVassalTechs(); // PAE 7.24 fuer Szenarien und alte Spielstaende
 
 	AI_doTurnPost();
 }
@@ -2506,8 +2511,12 @@ int CvTeam::getResearchCost(TechTypes eTech) const
 	iCost *= std::max(0, ((GC.getDefineINT("TECH_COST_EXTRA_TEAM_MEMBER_MODIFIER") * (getNumMembers() - 1)) + 100));
 	iCost /= 100;
 
-	// PAE
-	if (!isHuman()) iCost -= iCost / 100 * GC.getDefineINT("PAE_AI_TECH_BONUS");
+	// 7.24 Techkosten der KI nach Schwierigkeitsgrad des Spiels, iAIResearchPercent in CIV4HandicapInfo
+	if (!isHuman())
+	{
+		iCost *= GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIResearchPercent();
+		iCost /= 100;
+	}
 
 	return std::max(1, iCost);
 }
@@ -4038,6 +4047,152 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 		if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 		{
 			CvEventReporter::getInstance().vassalState(eIndex, getID(), bNewValue);
+		}
+
+		// PAE 7.24 Geliehene Techs abgleichen
+		updateVassalTechs();
+		GET_TEAM(eIndex).updateVassalTechs();
+	}
+}
+
+// PAE 7.24 Bit der gesperrten Tech, 0 bei allen anderen Techs
+int CvTeam::getVassalTechBit(TechTypes eTech)
+{
+	if (eTech == NO_TECH)
+	{
+		return 0;
+	}
+	if (eTech == (TechTypes)PAE_INFO_TYPE("TECH_ROMAN"))
+	{
+		return 1;
+	}
+	if (eTech == (TechTypes)PAE_INFO_TYPE("TECH_GREEK"))
+	{
+		return 2;
+	}
+	return 0;
+}
+
+bool CvTeam::isVassalTechLoan(TechTypes eTech) const
+{
+	return (m_iVassalTechLoans & getVassalTechBit(eTech)) != 0;
+}
+
+// PAE 7.24 TECH_ROMAN und TECH_GREEK gelten fuer Hegemon und Vasall, solange die Verbindung besteht
+// Geliehene Techs werden nicht weitergegeben
+void CvTeam::updateVassalTechs()
+{
+	if (!isAlive() || isBarbarian() || !GC.getGameINLINE().isFinalInitialized() || gDLL->GetWorldBuilderMode())
+	{
+		return;
+	}
+
+	TechTypes aeTechs[2];
+	aeTechs[0] = (TechTypes)PAE_INFO_TYPE("TECH_ROMAN");
+	aeTechs[1] = (TechTypes)PAE_INFO_TYPE("TECH_GREEK");
+
+	for (int iI = 0; iI < 2; iI++)
+	{
+		const TechTypes eTech = aeTechs[iI];
+		if (eTech == NO_TECH)
+		{
+			continue;
+		}
+
+		const int iBit = getVassalTechBit(eTech);
+
+		// Eigene Tech bleibt immer
+		if (isHasTech(eTech) && !isVassalTechLoan(eTech))
+		{
+			continue;
+		}
+
+		TeamTypes eSource = NO_TEAM;
+		for (int iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
+		{
+			const CvTeam& kLoopTeam = GET_TEAM((TeamTypes)iJ);
+			if (iJ != getID() && kLoopTeam.isAlive() && (isVassal((TeamTypes)iJ) || kLoopTeam.isVassal(getID())))
+			{
+				if (kLoopTeam.isHasTech(eTech) && !kLoopTeam.isVassalTechLoan(eTech))
+				{
+					eSource = (TeamTypes)iJ;
+					break;
+				}
+			}
+		}
+
+		const bool bGain = (eSource != NO_TEAM);
+		if (bGain == isHasTech(eTech))
+		{
+			if (!bGain)
+			{
+				m_iVassalTechLoans &= ~iBit;
+			}
+			continue;
+		}
+
+		if (bGain)
+		{
+			m_iVassalTechLoans |= iBit;
+		}
+		else
+		{
+			m_iVassalTechLoans &= ~iBit;
+		}
+
+		setHasTech(eTech, bGain, NO_PLAYER, false, false);
+
+		if (PAE_AI_LOG_ON(1))
+		{
+			if (bGain)
+			{
+				PAEAILog("%s LEIHTECH %s erhalten durch %s", PAEAILogTeam(getID()).c_str(), GC.getTechInfo(eTech).getType(), PAEAILogTeam(eSource).c_str());
+			}
+			else
+			{
+				PAEAILog("%s LEIHTECH %s verloren, Verbindung beendet", PAEAILogTeam(getID()).c_str(), GC.getTechInfo(eTech).getType());
+			}
+		}
+
+		for (int iJ = 0; iJ < MAX_PLAYERS; iJ++)
+		{
+			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iJ);
+			if (!kPlayer.isAlive() || kPlayer.getTeam() != getID())
+			{
+				continue;
+			}
+
+			CvWString szBuffer = gDLL->getText(bGain ? "TXT_KEY_MISC_VASSAL_TECH_GAINED" : "TXT_KEY_MISC_VASSAL_TECH_LOST", GC.getTechInfo(eTech).getTextKeyWide());
+			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iJ, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MAJOR_EVENT, GC.getTechInfo(eTech).getButton(), (ColorTypes)(bGain ? PAE_INFO_TYPE("COLOR_TECH_TEXT") : PAE_INFO_TYPE("COLOR_WARNING_TEXT")));
+
+			if (bGain)
+			{
+				continue;
+			}
+
+			// Forschungsliste leeren, wenn eine Folgetech nicht mehr erforschbar ist
+			bool bInvalid = false;
+			for (CLLNode<TechTypes>* pNode = kPlayer.headResearchQueueNode(); pNode != NULL && !bInvalid; pNode = kPlayer.nextResearchQueueNode(pNode))
+			{
+				for (int iK = 0; iK < GC.getNUM_AND_TECH_PREREQS(); iK++)
+				{
+					if (GC.getTechInfo(pNode->m_data).getPrereqAndTechs(iK) == eTech)
+					{
+						bInvalid = true;
+						break;
+					}
+				}
+			}
+
+			if (bInvalid)
+			{
+				kPlayer.clearResearchQueue();
+				if (kPlayer.isHuman() && kPlayer.isResearch())
+				{
+					szBuffer = gDLL->getText("TXT_KEY_MISC_WHAT_TO_RESEARCH_NEXT");
+					kPlayer.chooseTech(0, szBuffer);
+				}
+			}
 		}
 	}
 }
@@ -6165,6 +6320,12 @@ void CvTeam::read(FDataStreamBase* pStream)
 		pStream->Read((int*)&eBonus);
 		m_aeRevealedBonuses.push_back(eBonus);
 	}
+
+	// PAE 7.24
+	if (uiFlag >= 1)
+	{
+		pStream->Read(&m_iVassalTechLoans);
+	}
 }
 
 
@@ -6172,7 +6333,7 @@ void CvTeam::write(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 0;
+	uint uiFlag = 1; // PAE 7.24 geliehene Techs
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iNumMembers);
@@ -6257,6 +6418,8 @@ void CvTeam::write(FDataStreamBase* pStream)
 	{
 		pStream->Write(*it);
 	}
+
+	pStream->Write(m_iVassalTechLoans); // PAE 7.24
 }
 
 // CACHE: cache frequently used values

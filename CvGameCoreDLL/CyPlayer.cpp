@@ -1289,6 +1289,11 @@ int CyPlayer::getWarWearinessPercentAnger()
 	return m_pPlayer ? m_pPlayer->getWarWearinessPercentAnger() : -1;
 }
 
+int CyPlayer::getWarWearinessAgainst(int /*TeamTypes*/ eTeam)
+{
+	return m_pPlayer ? m_pPlayer->getWarWearinessAgainst((TeamTypes)eTeam) : 0;
+}
+
 int CyPlayer::getWarWearinessModifier()
 {
 	return m_pPlayer ? m_pPlayer->getWarWearinessModifier() : -1;
@@ -2133,6 +2138,12 @@ bool CyPlayer::AI_isFinancialTrouble()
 bool CyPlayer::AI_demandRebukedWar(int /*PlayerTypes*/ ePlayer)
 {
 	return m_pPlayer ? m_pPlayer->AI_demandRebukedWar((PlayerTypes)ePlayer) : false;
+}
+
+// PAE 7.24 Seite Krieg im Aussenberater
+bool CyPlayer::AI_isWillingToTalk(int /*PlayerTypes*/ ePlayer)
+{
+	return m_pPlayer ? m_pPlayer->AI_isWillingToTalk((PlayerTypes)ePlayer) : false;
 }
 
 AttitudeTypes CyPlayer::AI_getAttitude(int /*PlayerTypes*/ ePlayer)

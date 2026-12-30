@@ -7322,7 +7322,7 @@
 			<Type>TECH_KARTOGRAPHIE</Type>
 			<Description>TXT_KEY_TECH_KARTOGRAPHIE</Description>
 			<Civilopedia>TXT_KEY_TECH_KARTOGRAPHIE_PEDIA</Civilopedia>
-			<Help/>
+			<Help>TXT_KEY_TECH_KARTOGRAPHIE_STRATEGY</Help>
 			<Strategy>TXT_KEY_TECH_KARTOGRAPHIE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<iAIWeight>0</iAIWeight>

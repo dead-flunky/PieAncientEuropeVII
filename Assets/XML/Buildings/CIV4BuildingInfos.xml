@@ -2938,7 +2938,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_THEATRE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -3501,6 +3501,7 @@
 			<Description>TXT_KEY_BUILDING_PALACE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_PALACE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PALACE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_PALACE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -3644,7 +3645,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_WELOVEKING</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -3836,7 +3837,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_WELOVEKING</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -4379,7 +4380,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_CHRISTIAN</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -4449,7 +4450,7 @@
 			<FreeBonus/>
 			<iNumFreeBonuses>0</iNumFreeBonuses>
 			<FreeBuilding/>
-			<FreePromotion/>
+			<FreePromotion>PROMOTION_AMPHIBIOUS</FreePromotion>
 			<CivicOption/>
 			<GreatPeopleUnitClass/>
 			<iGreatPeopleRateChange>0</iGreatPeopleRateChange>
@@ -4476,7 +4477,7 @@
 			<bPrereqReligion>0</bPrereqReligion>
 			<bCenterInCity>0</bCenterInCity>
 			<iAIWeight>0</iAIWeight>
-			<iCost>100</iCost>
+			<iCost>140</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
@@ -8300,6 +8301,7 @@
 			<Description>TXT_KEY_BUILDING_BROTMANUFAKTUR</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MANUFAKTUR_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_SLAVES_MAX3_HELP</Help>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_BROTMANUFAKTUR</ArtDefineTag>
 			<MovieDefineTag/>
@@ -12190,7 +12192,7 @@
 			<GlobalReligionCommerce/>
 			<GlobalCorporationCommerce/>
 			<VictoryPrereq/>
-			<FreeStartEra>ERA_IRON</FreeStartEra>
+			<FreeStartEra>ERA_BRONZE</FreeStartEra>
 			<MaxStartEra/>
 			<ObsoleteTech/>
 			<PrereqTech>TECH_BRUNNEN</PrereqTech>
@@ -12353,7 +12355,7 @@
 			<GlobalReligionCommerce/>
 			<GlobalCorporationCommerce/>
 			<VictoryPrereq/>
-			<FreeStartEra>ERA_CLASSICAL</FreeStartEra>
+			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
 			<PrereqTech>TECH_AGRICULTURE2</PrereqTech>
@@ -13219,7 +13221,7 @@
 			<GlobalReligionCommerce/>
 			<GlobalCorporationCommerce/>
 			<VictoryPrereq/>
-			<FreeStartEra>ERA_CLASSICAL</FreeStartEra>
+			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
 			<PrereqTech>TECH_SALINEN</PrereqTech>
@@ -13394,7 +13396,7 @@
 			<GlobalReligionCommerce/>
 			<GlobalCorporationCommerce/>
 			<VictoryPrereq/>
-			<FreeStartEra/>
+			<FreeStartEra>ERA_CLASSICAL</FreeStartEra>
 			<MaxStartEra/>
 			<ObsoleteTech/>
 			<PrereqTech>TECH_BOOTSBAU</PrereqTech>
@@ -13615,7 +13617,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>4</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -13791,7 +13793,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>4</iMinAreaSize>
 			<iConquestProb>80</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -14160,7 +14162,7 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iMinAreaSize>-1</iMinAreaSize>
+			<iMinAreaSize>4</iMinAreaSize>
 			<iConquestProb>75</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
 			<iTeamsPrereq>0</iTeamsPrereq>
@@ -15506,7 +15508,7 @@
 			<VictoryPrereq/>
 			<FreeStartEra/>
 			<MaxStartEra>ERA_BRONZE</MaxStartEra>
-			<ObsoleteTech>TECH_SCHMIEDEKUNST</ObsoleteTech>
+			<ObsoleteTech>TECH_RENNOFEN</ObsoleteTech>
 			<PrereqTech>TECH_METAL_SMELTING</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
@@ -15912,7 +15914,7 @@
 			<GlobalReligionCommerce/>
 			<GlobalCorporationCommerce/>
 			<VictoryPrereq/>
-			<FreeStartEra>ERA_LATE_ANTIQUITY</FreeStartEra>
+			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
 			<PrereqTech>TECH_RENNOFEN</PrereqTech>
@@ -23948,6 +23950,7 @@
 			<Description>TXT_KEY_BUILDING_LIBRARY3</Description>
 			<Civilopedia>TXT_KEY_BUILDING_LIBRARY_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_SLAVES_EDUCATED_MAX5_HELP</Help>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_LIBRARY3</ArtDefineTag>
 			<MovieDefineTag/>
@@ -24150,6 +24153,7 @@
 			<Description>TXT_KEY_BUILDING_LIBRARY</Description>
 			<Civilopedia>TXT_KEY_BUILDING_LIBRARY_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FOR_SLAVES_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_EDUCATED_MAX5_HELP</Help>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_LIBRARY</ArtDefineTag>
 			<MovieDefineTag/>
@@ -25484,6 +25488,7 @@
 			<Description>TXT_KEY_BUILDING_SCHULE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_SCHULE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_FOR_SLAVES_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_EDUCATED_MAX5_HELP</Help>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SCHULE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -34148,7 +34153,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_MARKETPLACE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -34319,7 +34324,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_COINS</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -34364,6 +34369,7 @@
 			<Description>TXT_KEY_BUILDING_BORDELL</Description>
 			<Civilopedia>TXT_KEY_BUILDING_BORDELL_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BORDELL_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_MAX5_HELP</Help>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_FREUDENHAUS</ArtDefineTag>
 			<MovieDefineTag/>
@@ -34494,7 +34500,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_MARKETPLACE</ConstructSound>
 			<BonusHealthChanges>
 				<BonusHealthChange>
 					<BonusType>BONUS_SILPHIUM</BonusType>
@@ -34672,7 +34678,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_REVOLTSTART</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -34727,7 +34733,7 @@
 			<GlobalReligionCommerce/>
 			<GlobalCorporationCommerce/>
 			<VictoryPrereq/>
-			<FreeStartEra/>
+			<FreeStartEra>ERA_LATE_ANTIQUITY</FreeStartEra>
 			<MaxStartEra/>
 			<ObsoleteTech>TECH_KONZIL6</ObsoleteTech>
 			<PrereqTech>TECH_IRRIGATION</PrereqTech>
@@ -34904,7 +34910,7 @@
 			<GlobalReligionCommerce/>
 			<GlobalCorporationCommerce/>
 			<VictoryPrereq/>
-			<FreeStartEra/>
+			<FreeStartEra>ERA_LATE_ANTIQUITY</FreeStartEra>
 			<MaxStartEra/>
 			<ObsoleteTech>TECH_KONZIL6</ObsoleteTech>
 			<PrereqTech>TECH_IRRIGATION</PrereqTech>
@@ -40417,6 +40423,7 @@
 			<Description>TXT_KEY_BUILDING_ZORO_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_ZORO_TEMPLE_PEDIA</Civilopedia>
 			<Strategy/>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_ZORO_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -40794,6 +40801,7 @@
 			<Description>TXT_KEY_BUILDING_PHOEN_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JEWISH_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_PHOEN_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -40989,6 +40997,7 @@
 			<Description>TXT_KEY_BUILDING_SUMER_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JEWISH_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_SUMER_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -41182,6 +41191,7 @@
 			<Description>TXT_KEY_BUILDING_ROME_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JEWISH_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_ROME_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -41546,6 +41556,7 @@
 			<Description>TXT_KEY_BUILDING_GREEK_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JEWISH_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_GREEK_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -41739,6 +41750,7 @@
 			<Description>TXT_KEY_BUILDING_CELTIC_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JEWISH_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CELTIC_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -41932,6 +41944,7 @@
 			<Description>TXT_KEY_BUILDING_EGYPT_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JEWISH_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_EGYPT_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -42125,6 +42138,7 @@
 			<Description>TXT_KEY_BUILDING_NORDIC_TEMPLE</Description>
 			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_JEWISH_TEMPLE_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_NORDIC_TEMPLE</ArtDefineTag>
 			<MovieDefineTag/>
@@ -44210,7 +44224,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -44389,7 +44403,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -44568,7 +44582,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -44747,7 +44761,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -44926,7 +44940,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -45105,7 +45119,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -45284,7 +45298,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -45463,7 +45477,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -45642,7 +45656,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -45821,7 +45835,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -46000,7 +46014,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -46179,7 +46193,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -46358,7 +46372,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -46537,7 +46551,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -46716,7 +46730,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -47537,7 +47551,7 @@
 			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
-			<PrereqTech>TECH_ISLAM_EXPANSION</PrereqTech>
+			<PrereqTech>TECH_FOEDERATI</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
 			<PrereqBonuses/>
@@ -47851,7 +47865,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_THEATRE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -47916,7 +47930,7 @@
 			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
-			<PrereqTech>TECH_LITERATURE</PrereqTech>
+			<PrereqTech>TECH_PRINCIPAT</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
 			<PrereqBonuses/>
@@ -48043,7 +48057,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_THEATRE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -48108,7 +48122,7 @@
 			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
-			<PrereqTech>TECH_LITERATURE</PrereqTech>
+			<PrereqTech>TECH_PAPER2</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
 			<PrereqBonuses/>
@@ -48235,7 +48249,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_THEATRE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -48427,7 +48441,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_THEATRE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -48619,7 +48633,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_THEATRE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -48684,7 +48698,7 @@
 			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
-			<PrereqTech>TECH_LITERATURE</PrereqTech>
+			<PrereqTech>TECH_LIBRARY</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
 			<PrereqBonuses/>
@@ -48876,7 +48890,7 @@
 			<FreeStartEra/>
 			<MaxStartEra/>
 			<ObsoleteTech/>
-			<PrereqTech>TECH_ISLAM_LAW</PrereqTech>
+			<PrereqTech>TECH_CODEX2</PrereqTech>
 			<TechTypes/>
 			<Bonus/>
 			<PrereqBonuses/>
@@ -49003,7 +49017,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_THEATRE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -52108,7 +52122,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_PYRAMID</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -52280,7 +52294,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_PYRAMID</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -53161,7 +53175,7 @@
 			<iEspionageDefense>0</iEspionageDefense>
 			<iAsset>4</iAsset>
 			<iPower>0</iPower>
-			<fVisibilityPriority>1.0</fVisibilityPriority>
+			<fVisibilityPriority>20000.0</fVisibilityPriority>
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<GlobalSeaPlotYieldChanges/>
@@ -56004,7 +56018,7 @@
 				<bCommerceChangeOriginalOwner>0</bCommerceChangeOriginalOwner>
 				<bCommerceChangeOriginalOwner>1</bCommerceChangeOriginalOwner>
 			</CommerceChangeOriginalOwners>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_PARTHENON</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -56174,7 +56188,7 @@
 				<bCommerceChangeOriginalOwner>0</bCommerceChangeOriginalOwner>
 				<bCommerceChangeOriginalOwner>1</bCommerceChangeOriginalOwner>
 			</CommerceChangeOriginalOwners>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_BARRACKS</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -56353,7 +56367,7 @@
 				<bCommerceChangeOriginalOwner>0</bCommerceChangeOriginalOwner>
 				<bCommerceChangeOriginalOwner>1</bCommerceChangeOriginalOwner>
 			</CommerceChangeOriginalOwners>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_BARRACKS</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -56533,7 +56547,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -56725,7 +56739,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_COURTHOUSE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -56908,7 +56922,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_CASTLE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers>
@@ -57648,7 +57662,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_PARTHENON</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers>
@@ -58389,7 +58403,7 @@
 				<bCommerceChangeOriginalOwner>0</bCommerceChangeOriginalOwner>
 				<bCommerceChangeOriginalOwner>1</bCommerceChangeOriginalOwner>
 			</CommerceChangeOriginalOwners>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_CHRISTIAN</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers>
@@ -60213,7 +60227,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_COINS</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -60381,7 +60395,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_COINS</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -60539,7 +60553,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_BUILD_MARKETPLACE</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -60711,7 +60725,7 @@
 			<FreeSpecialistCounts/>
 			<CommerceFlexibles/>
 			<CommerceChangeOriginalOwners/>
-			<ConstructSound/>
+			<ConstructSound>AS2D_PAE_WHIP</ConstructSound>
 			<BonusHealthChanges/>
 			<BonusHappinessChanges/>
 			<BonusProductionModifiers/>
@@ -61178,7 +61192,7 @@
 			<iDefense>0</iDefense>
 			<iBombardDefense>0</iBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
-			<iEspionageDefense>-25</iEspionageDefense>
+			<iEspionageDefense>-10</iEspionageDefense>
 			<iAsset>10</iAsset>
 			<iPower>1</iPower>
 			<fVisibilityPriority>0.0</fVisibilityPriority>
@@ -61346,7 +61360,7 @@
 			<iDefense>0</iDefense>
 			<iBombardDefense>0</iBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
-			<iEspionageDefense>-50</iEspionageDefense>
+			<iEspionageDefense>-15</iEspionageDefense>
 			<iAsset>10</iAsset>
 			<iPower>2</iPower>
 			<fVisibilityPriority>0.0</fVisibilityPriority>
@@ -61520,7 +61534,7 @@
 			<iDefense>0</iDefense>
 			<iBombardDefense>0</iBombardDefense>
 			<iAllCityDefense>0</iAllCityDefense>
-			<iEspionageDefense>-75</iEspionageDefense>
+			<iEspionageDefense>-20</iEspionageDefense>
 			<iAsset>20</iAsset>
 			<iPower>0</iPower>
 			<fVisibilityPriority>0.0</fVisibilityPriority>
@@ -62791,6 +62805,7 @@
 												<Description>TXT_KEY_CORPORATION_8_DIONYSOS</Description>
 												<Civilopedia>TXT_KEY_TECH_DIONYSOS_PEDIA</Civilopedia>
 												<Strategy/>
+												<Help>TXT_KEY_BUILDING_CORPORATION_8_HELP</Help>
 												<Advisor>ADVISOR_ECONOMY</Advisor>
 												<ArtDefineTag>ART_DEF_BUILDING_THEATER_OF_DIONYSOS</ArtDefineTag>
 												<MovieDefineTag>ART_DEF_MOVIE_THEATER_OF_DIONYSOS</MovieDefineTag>
@@ -63331,6 +63346,7 @@
 			<Description>TXT_KEY_BUILDING_CORP3</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MANUFAKTUR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_CORP3_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_SLAVES_MAX5_HELP</Help>
 			<Advisor>ADVISOR_RELIGION</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORP3</ArtDefineTag>
 			<MovieDefineTag/>
@@ -64091,7 +64107,7 @@
 			<Description>TXT_KEY_BUILDING_CORP8</Description>
 			<Civilopedia>TXT_KEY_BUILDING_THEATRE_PEDIA</Civilopedia>
 			<Strategy/>
-			<Help>TXT_KEY_BUILDING_LOYALTY_HELP</Help>
+			<Help>TXT_KEY_BUILDING_THEATER_HELP</Help>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_CORP8</ArtDefineTag>
 			<MovieDefineTag/>

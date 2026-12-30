@@ -369,43 +369,40 @@ def doReligionsKonflikt(pCity):
 					pPlayer.trigger(iEvent)
 					pPlayer.resetEventOccured(iEvent)
 
-			# Stufe 4a: 3:4 Stadt verliert Pop und ggf Religion
-			if CvUtil.myRandom(4, "ReligionsKonflikt6") < 3:
-				# Pop abziehen
-				# PAE 7.19.2: nie unter Pop 1
-				iPop = pCity.getPopulation() // 5
-				iPop = max(1,iPop)
-				iPop = min(iPop, pCity.getPopulation() - 1)
-				if iPop > 0:
-					pCity.changePopulation(-iPop)
+			# Stufe 4: Stadt verliert Pop und ggf Religion
+			# PAE 7.24 immer, vorher 1:4 Buergerkrieg statt Pop-Verlust
+			# Pop abziehen
+			# PAE 7.19.2: nie unter Pop 1
+			iPop = pCity.getPopulation() // 5
+			iPop = max(1,iPop)
+			iPop = min(iPop, pCity.getPopulation() - 1)
+			if iPop > 0:
+				pCity.changePopulation(-iPop)
 
-					# Kultur verringern
-					iCulture = pCity.getCulture(iPlayer)
-					pCity.changeCulture(iPlayer, -(iCulture/10*iPop), 1)
+				# Kultur verringern
+				iCulture = pCity.getCulture(iPlayer)
+				pCity.changeCulture(iPlayer, -(iCulture/10*iPop), 1)
 
-					# Auswanderer erstellen
-					pNewUnit = pPlayer.initUnit(gc.getInfoTypeForString("UNIT_EMIGRANT"), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-					PAE_Unit.setUnitCulture(pNewUnit)
-					CvUtil.addScriptData(pNewUnit, "rel", iReligion)
-					pNewUnit.finishMoves()
+				# Auswanderer erstellen
+				pNewUnit = pPlayer.initUnit(gc.getInfoTypeForString("UNIT_EMIGRANT"), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+				PAE_Unit.setUnitCulture(pNewUnit)
+				CvUtil.addScriptData(pNewUnit, "rel", iReligion)
+				pNewUnit.finishMoves()
 
-					if pPlayer.isHuman():
-						CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_RELIGIONSKONFLIKT_3", (pCity.getName(),-iPop)),
-						None, 2, "", ColorTypes(7), -1, -1, False, False)
+				if pPlayer.isHuman():
+					CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_RELIGIONSKONFLIKT_3", (pCity.getName(),-iPop)),
+					None, 2, "", ColorTypes(7), -1, -1, False, False)
 
-				# 1:4 die andere Religion fliegt raus
-				if bTempel and CvUtil.myRandom(4, "ReligionsKonflikt7") == 1:
-					pCity.setHasReligion(iReligion, 0, 0, 0)
-					if pPlayer.isHuman():
-						CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_RELIGIONSKONFLIKT_4", (pCity.getName(),gc.getReligionInfo(iReligion).getText())),
-						None, 2, gc.getReligionInfo(iReligion).getButton(), ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
+			# 1:4 die andere Religion fliegt raus
+			if bTempel and CvUtil.myRandom(4, "ReligionsKonflikt7") == 1:
+				pCity.setHasReligion(iReligion, 0, 0, 0)
+				if pPlayer.isHuman():
+					CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_RELIGIONSKONFLIKT_4", (pCity.getName(),gc.getReligionInfo(iReligion).getText())),
+					None, 2, gc.getReligionInfo(iReligion).getButton(), ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
 
-					# PAE 7.12a: Gläubiger wandern aus
-					doDiaspora(pCity, iReligion)
+				# PAE 7.12a: Gläubiger wandern aus
+				doDiaspora(pCity, iReligion)
 
-			# Stufe 4b: 1:4 Bürgerkrieg
-			else:
-				PAE_City.doStartCivilWar(pCity, 20, "Religionskonflikt")
 
 			return True
 
@@ -944,3 +941,15 @@ def doCheckFiscusHall(pCity):
 
 	# Remove Building
 	pCity.setNumRealBuilding(iBuilding, 0)
+
+
+# PAE 7.24 Christenstadt ohne christliche Staatsreligion: Katastrophe oder Pest loest Buergerkrieg aus
+# Aufruf fuer jede direkt betroffene Stadt, PAE_Disasters und PAE_City Pest
+def doDisasterCivilWar(pCity, szReason):
+	if pCity is None or pCity.isNone(): return
+	iReligion = gc.getInfoTypeForString("RELIGION_CHRISTIANITY")
+	if not pCity.isHasReligion(iReligion): return
+	if gc.getPlayer(pCity.getOwner()).getStateReligion() == iReligion: return
+	# laufender Buergerkrieg wird nicht neu entfacht
+	if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CIVIL_WAR")): return
+	PAE_City.doStartCivilWar(pCity, 100, "Christen, %s" % szReason)

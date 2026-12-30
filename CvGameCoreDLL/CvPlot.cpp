@@ -30,7 +30,7 @@
 // 7.23 Via Romana: die DLL legt die Arme je Feld fest, die EXE fragt beim Aufbau nur die 8 Nachbarn ab.
 // Kantenmitten und Ecken werden fuer alle beteiligten Felder gleich entschieden, daher keine Sackgassen.
 // 2x2-Ring bleibt stehen, volle Flaechen wie BTS, an Strassen anderer Art die BTS-Tabelle.
-// CIV4RouteModelInfos: Via Romana zeichnet genau die gemeldeten Nachbarn, alle 8 = Huegelring.
+// CIV4RouteModelInfos: Via Romana zeichnet genau die gemeldeten Nachbarn.
 static bool s_bRAInit = false;
 static const CvPlot* s_pRAInitPlot = NULL;
 static int s_iRAArms = 0;
@@ -260,22 +260,6 @@ static int raPlotArms(const CvPlot* pPlot)
 {
 	int iX = pPlot->getX_INLINE();
 	int iY = pPlot->getY_INLINE();
-	// Huegelring: Huegel oder Gipfel, rundherum Via Romana, kein Fluss
-	if (pPlot->isHills() || pPlot->isPeak())
-	{
-		bool bRing = true;
-		for (int iD = 0; iD < NUM_DIRECTION_TYPES && bRing; ++iD)
-		{
-			if (raRoute(iX + GC.getPlotDirectionX()[iD], iY + GC.getPlotDirectionY()[iD]) != raRoman() || pPlot->isRiverCrossing((DirectionTypes)iD))
-			{
-				bRing = false;
-			}
-		}
-		if (bRing)
-		{
-			return 255;
-		}
-	}
 	int iMask = 0;
 	for (int iD = 0; iD < NUM_DIRECTION_TYPES; iD += 2)
 	{
@@ -1140,22 +1124,19 @@ void CvPlot::verifyUnitValidPlot()
 {
 	PROFILE_FUNC();
 	
-	std::vector<CvUnit*> aUnits;
+	// PAE 7.24 IDInfo statt Zeiger: stirbt ein Transporter ohne gueltiges Feld, stirbt die Ladung mit und die Zeiger waeren ungueltig
+	std::vector<IDInfo> aUnits;
 	CLLNode<IDInfo>* pUnitNode = headUnitNode();
 	while (pUnitNode != NULL)
 	{
-		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		aUnits.push_back(pUnitNode->m_data);
 		pUnitNode = nextUnitNode(pUnitNode);
-		if (NULL != pLoopUnit)
-		{
-			aUnits.push_back(pLoopUnit);
-		}
 	}
 
-	std::vector<CvUnit*>::iterator it = aUnits.begin();
+	std::vector<IDInfo>::iterator it = aUnits.begin();
 	while (it != aUnits.end())
 	{
-		CvUnit* pLoopUnit = *it;
+		CvUnit* pLoopUnit = ::getUnit(*it);
 		bool bErased = false;
 
 		if (pLoopUnit != NULL)
@@ -1193,7 +1174,7 @@ void CvPlot::verifyUnitValidPlot()
 		it = aUnits.begin();
 		while (it != aUnits.end())
 		{
-			CvUnit* pLoopUnit = *it;
+			CvUnit* pLoopUnit = ::getUnit(*it);
 			bool bErased = false;
 
 			if (pLoopUnit != NULL)
@@ -2757,6 +2738,35 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 }
 
 
+// 7.24 Kastell nur einmal je Stadtradius, geprueft werden alle eigenen Staedte in Reichweite
+bool CvPlot::isPAEKastellLimit(ImprovementTypes eImp, PlayerTypes ePlayer) const
+{
+	if (eImp == NO_IMPROVEMENT || ePlayer == NO_PLAYER || eImp != (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_KASTELL"))
+	{
+		return false;
+	}
+
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pCityPlot = plotCity(getX_INLINE(), getY_INLINE(), iI);
+		if (pCityPlot == NULL || !pCityPlot->isCity() || pCityPlot->getOwnerINLINE() != ePlayer)
+		{
+			continue;
+		}
+
+		for (int iJ = 0; iJ < NUM_CITY_PLOTS; iJ++)
+		{
+			CvPlot* pLoopPlot = plotCity(pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iJ);
+			if (pLoopPlot != NULL && pLoopPlot != this && pLoopPlot->getImprovementType() == eImp)
+			{
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
 bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible) const
 {
 	PAE_PROFILE_SCOPE("Feld CvPlot canBuild"); // 7.19.2 Zeitmessung
@@ -2825,6 +2835,12 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 
 		if (!bTestVisible)
 		{
+			// 7.24 nur ein Kastell je Stadt
+			if (isPAEKastellLimit(eImprovement, ePlayer))
+			{
+				return false;
+			}
+
 			if (GET_PLAYER(ePlayer).getTeam() != getTeam())
 			{
 				//outside borders can't be built in other's culture
@@ -3246,7 +3262,7 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHel
 }
 
 
-int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
+int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot, bool bCombat) const
 {
 	PAE_PROFILE_SCOPE("Feld movementCost"); // 7.19.2 Zeitmessung
 	int iRegularCost;
@@ -3356,6 +3372,12 @@ int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const
 	}
 
 	FAssert(pUnit->getDomainType() != DOMAIN_IMMOBILE);
+
+	// 7.24 an einer feindlich besetzten Festung entlang: danach keine Bewegung mehr, wie bei der Flussueberquerung
+	if (!bCombat && isPAEZoneStep(pUnit, pFromPlot))
+	{
+		return pUnit->maxMoves();
+	}
 
 	if (pUnit->ignoreTerrainCost())
 	{
@@ -5797,12 +5819,81 @@ bool CvPlot::isPAENextToCity(PlayerTypes ePlayer) const
 	return false;
 }
 
+// 7.24 Festungen, die Feinde beim Vorbeiziehen bremsen
+bool CvPlot::isPAEZoneImprovement(ImprovementTypes eImp)
+{
+	return (eImp != NO_IMPROVEMENT && (eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_TURM2")
+		|| eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_FORT") || eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_FORT2")
+		|| eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_KASTELL") || eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LIMES9")
+		|| eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_LIMES2_9") || eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_BARBARENFORT")));
+}
+
+// 7.24 Festung mit sichtbarer Besatzung, die mit eTeam im Krieg ist. Es zaehlt die Besatzung, nicht der Feldbesitzer
+bool CvPlot::isPAEZoneGarrison(TeamTypes eTeam) const
+{
+	if (!isPAEZoneImprovement(getImprovementType()) || !isVisible(eTeam, false))
+	{
+		return false;
+	}
+	for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && !pLoopUnit->isAnimal() && !pLoopUnit->isCargo()
+			&& pLoopUnit->canDefend() && !pLoopUnit->isInvisible(eTeam, false) && pLoopUnit->isEnemy(eTeam, this))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// 7.24 Schritt von einem Nachbarfeld zum naechsten Nachbarfeld derselben feindlichen Festung
+// Ankommen, Angriff auf die Festung und Rueckzug sind frei
+bool CvPlot::isPAEZoneStep(const CvUnit* pUnit, const CvPlot* pFromPlot) const
+{
+	if (pUnit->getDomainType() != DOMAIN_LAND || pUnit->isAnimal() || pUnit->isSpy() || pUnit->alwaysInvisible())
+	{
+		return false;
+	}
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+	{
+		CvPlot* pFort = plotDirection(getX_INLINE(), getY_INLINE(), (DirectionTypes)iI);
+		if (pFort != NULL && pFort != pFromPlot && pFort->getImprovementType() != NO_IMPROVEMENT
+			&& plotDistance(pFort->getX_INLINE(), pFort->getY_INLINE(), pFromPlot->getX_INLINE(), pFromPlot->getY_INLINE()) == 1
+			&& pFort->isPAEZoneGarrison(pUnit->getTeam()))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 // 7.23 Turm, Fort oder Kastell
 bool CvPlot::isPAESiegeImprovement(ImprovementTypes eImp)
 {
 	return (eImp != NO_IMPROVEMENT && (eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_TURM") || eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_TURM2")
 		|| eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_FORT") || eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_FORT2")
 		|| eImp == (ImprovementTypes)PAE_INFO_TYPE("IMPROVEMENT_KASTELL")));
+}
+
+// 7.24 Gibt es einen Bauauftrag ohne Verbrauch der Einheit, dessen Modernisierung die Ressource anschliesst
+// Dann baut die KI auf dem Feld nichts anderes, z. B. keinen Bauernhof auf Schwein vor den Zaeunen
+bool CvPlot::isPAEBonusConnectable(BonusTypes eBonus)
+{
+	if (eBonus == NO_BONUS)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	{
+		CvBuildInfo& kBuild = GC.getBuildInfo((BuildTypes)iI);
+		ImprovementTypes eImp = (ImprovementTypes)kBuild.getImprovement();
+		if (eImp != NO_IMPROVEMENT && !kBuild.isKill() && GC.getImprovementInfo(eImp).isImprovementBonusTrade(eBonus))
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 // 7.23 Wehranlage soll weg: Turm, Fort, Kastell direkt neben eigener Stadt, Turm auch im Landesinneren ohne Pass
@@ -9311,6 +9402,12 @@ void CvPlot::addUnit(CvUnit* pUnit, bool bUpdate)
 
 		setFlagDirty(true);
 	}
+
+	// PAE 7.24 Symbol fuer Spionageabwehr im Stadtbanner
+	if (pUnit->isCounterSpy() && getPlotCity() != NULL)
+	{
+		getPlotCity()->setInfoDirty(true);
+	}
 }
 
 
@@ -9339,6 +9436,12 @@ void CvPlot::removeUnit(CvUnit* pUnit, bool bUpdate)
 		updateCenterUnit();
 
 		setFlagDirty(true);
+	}
+
+	// PAE 7.24 Symbol fuer Spionageabwehr im Stadtbanner
+	if (pUnit->isCounterSpy() && getPlotCity() != NULL)
+	{
+		getPlotCity()->setInfoDirty(true);
 	}
 }
 
@@ -11038,7 +11141,10 @@ bool CvPlot::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible) const
 					{
 						if (pLoopPlot->isWater())
 						{
-							if (!pUnit.getTerrainImpassable(pLoopPlot->getTerrainType()))
+							// PAE 7.24 Schiffe am See erst ab iMinAreaSize Wasserfeldern, Fluss und Furt immer
+							if (!pUnit.getTerrainImpassable(pLoopPlot->getTerrainType()) &&
+								(pLoopPlot->getTerrainType() == PAE_INFO_TYPE("TERRAIN_RIVER") || pLoopPlot->getTerrainType() == PAE_INFO_TYPE("TERRAIN_RIVER_FORD") ||
+								pLoopPlot->area()->getNumTiles() >= pUnit.getMinAreaSize()))
 							{
 								bValid = true;
 								break;
@@ -11049,7 +11155,8 @@ bool CvPlot::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible) const
 
 				if (!bValid) return false;
 				// Ships not in lakes
-				if (GC.getUnitInfo(eUnit).getMinAreaSize() != -1 && !pCity->isCoastal(GC.getUnitInfo(eUnit).getMinAreaSize())) return false;
+				// PAE 7.24 nur grosse Schiffe brauchen Salzwasser
+				if (GC.getUnitInfo(eUnit).getMinAreaSize() >= GC.getMIN_WATER_SIZE_FOR_OCEAN() && !pCity->isCoastal(GC.getUnitInfo(eUnit).getMinAreaSize())) return false;
 
 			}
 			/********************/

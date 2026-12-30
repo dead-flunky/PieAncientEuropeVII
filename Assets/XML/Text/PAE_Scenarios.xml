@@ -2,11 +2,11 @@
 <Civ4GameText xmlns="https://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_ADJ_SARDINIEN</Tag>
-		<English>sardian</English>
-		<French>sarde</French>
-		<German>sardisch/e/r</German>
-		<Italian>sardo</Italian>
-		<Spanish>sardo</Spanish>
+		<English>Sardinian</English>
+		<French><Text>sarde:sarde:sardes:sardes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sardisch:sardischen:sardische:sardischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>sardo:sarda:sardi:sarde</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>sardo:sarda:sardos:sardas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_AQUITANE_ADJECTIVE</Tag>
@@ -242,83 +242,83 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_AKRAGAS</Tag>
-		<English>akratinian</English>
-		<French>acrigan</French>
-		<German>akratinisch/e/r</German>
-		<Italian>akratini</Italian>
-		<Spanish>akratine</Spanish>
+		<English>Akratinian</English>
+		<French><Text>acragantin:acragantine:acragantins:acragantines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>akratinisch:akratinischen:akratinische:akratinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>acragantino:acragantina:acragantini:acragantine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>acragantino:acragantina:acragantinos:acragantinas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_ELMYRER</Tag>
-		<English>elmyrian</English>
-		<French>elmyrien</French>
-		<German>elmyrisch/e/r</German>
-		<Italian>elmyre</Italian>
-		<Spanish>elmyre</Spanish>
+		<English>Elmyrian</English>
+		<French><Text>elmyrien:elmyrienne:elmyriens:elmyriennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>elmyrisch:elmyrischen:elmyrische:elmyrischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>elimo:elima:elimi:elime</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>&#233;limo:&#233;lima:&#233;limos:&#233;limas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_GELON</Tag>
 		<English>Gelonian</English>
-		<French>G&#233;lon</French>
-		<German>gelonisch/e/r</German>
-		<Italian>gelon</Italian>
-		<Spanish>gelon</Spanish>
+		<French><Text>g&#233;lonien:g&#233;lonienne:g&#233;loniens:g&#233;loniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>gelonisch:gelonischen:gelonische:gelonischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>gelonio:gelonia:geloni:gelonie</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>gelonio:gelonia:gelonios:gelonias</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_HIMERA</Tag>
-		<English>himeranian</English>
-		<French>himeranien</French>
-		<German>himeranisch/e/r</German>
-		<Italian>himeran</Italian>
-		<Spanish>himeran</Spanish>
+		<English>Himeranian</English>
+		<French><Text>himeranien:himeranienne:himeraniens:himeraniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>himeranisch:himeranischen:himeranische:himeranischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>imerese:imerese:imeresi:imeresi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>himerano:himerana:himeranos:himeranas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_KAMARINA</Tag>
-		<English>kamarinian</English>
-		<French>camarins</French>
-		<German>kamarinisch/e/r</German>
-		<Italian>kamarin</Italian>
-		<Spanish>kamarine</Spanish>
+		<English>Kamarinian</English>
+		<French><Text>camarinien:camarinienne:camariniens:camariniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>kamarinisch:kamarinischen:kamarinische:kamarinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>camarinense:camarinense:camarinensi:camarinensi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>camarinense:camarinense:camarinenses:camarinenses</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_MESSANA</Tag>
-		<English>messanian</English>
-		<French>mamertin</French>
-		<German>messanisch/e/r</German>
-		<Italian>messan</Italian>
-		<Spanish>messan</Spanish>
+		<English>Messanian</English>
+		<French><Text>mamertin:mamertine:mamertins:mamertines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>messanisch:messanischen:messanische:messanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>messanese:messanese:messanesi:messanesi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>messanense:messanense:messanenses:messanenses</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_RHEGION</Tag>
-		<English>rhegionian</English>
-		<French>rh&#233;gionien</French>
-		<German>rhegionisch/e/r</German>
-		<Italian>rhegioni</Italian>
-		<Spanish>rhegione</Spanish>
+		<English>Rhegionian</English>
+		<French><Text>rh&#233;gionien:rh&#233;gionienne:rh&#233;gioniens:rh&#233;gioniennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>rhegionisch:rhegionischen:rhegionische:rhegionischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>reggino:reggina:reggini:reggine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>rhegiano:rhegiana:rhegianos:rhegianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_SELINUS</Tag>
-		<English>selinian</English>
-		<French>selinien</French>
-		<German>selinisch/e/r</German>
-		<Italian>selin</Italian>
-		<Spanish>selin</Spanish>
+		<English>Selinian</English>
+		<French><Text>s&#233;linontin:s&#233;linontine:s&#233;linontins:s&#233;linontines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>selinisch:selinischen:selinische:selinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>selinuntino:selinuntina:selinuntini:selinuntine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>selinuntino:selinuntina:selinuntinos:selinuntinas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_SIKANER</Tag>
-		<English>sikan</English>
-		<French>sicane</French>
-		<German>sikanisch/e/r</German>
-		<Italian>sikani</Italian>
-		<Spanish>sikane</Spanish>
+		<English>Sikan</English>
+		<French><Text>sicane:sicane:sicanes:sicanes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sikanisch:sikanischen:sikanische:sikanischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>sicano:sicana:sicani:sicane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>sicano:sicana:sicanos:sicanas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ADJ_SIKULER</Tag>
-		<English>sikulian</English>
-		<French>sicule</French>
-		<German>sikulisch/e/r</German>
-		<Italian>sikule</Italian>
-		<Spanish>sikule</Spanish>
+		<English>Sikulian</English>
+		<French><Text>sicule:sicule:sicules:sicules</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>sikulisch:sikulischen:sikulische:sikulischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>siculo:sicula:siculi:sicule</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>s&#237;culo:s&#237;cula:s&#237;culos:s&#237;culas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_ALEMANNEN_ADJECTIVE</Tag>
@@ -1058,11 +1058,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_ABYDOS3</Tag>
-		<English>abydosian</English>
+		<English>Abydosian</English>
 		<French><Text>abydosien:abydosienne:abydosiens:abydosiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>abydosisch:abydosischen:abydosische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
+		<German><Text>abydosisch:abydosischen:abydosische:abydosischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>abydosiano:abydosiana:abydosiani:abydosiane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>abydosiano:abydosiana:abydosianes:abydosianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Spanish><Text>abydosiano:abydosiana:abydosianos:abydosianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_ARGILOS1</Tag>
@@ -1084,9 +1084,9 @@
 		<Tag>TXT_KEY_CIV_POLIS_ARGILOS3</Tag>
 		<English>Argilusian</English>
 		<French><Text>argilusien:argilusienne:argilusiens:argilusiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>Argilosisch:argilosischen:argilosische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
+		<German><Text>argilosisch:argilosischen:argilosische:argilosischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>argilosiano:argilosiana:argilosiani:argilosiane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>argilosiano:argilosiana:argilosianes:argilosianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Spanish><Text>argilosiano:argilosiana:argilosianos:argilosianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_ASTAKOS1</Tag>
@@ -1107,10 +1107,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_ASTAKOS3</Tag>
 		<English>Astacusian</English>
-		<French>astacusien</French>
-		<German>Astakosische</German>
-		<Italian>astacusiano</Italian>
-		<Spanish>astacusiano</Spanish>
+		<French><Text>astacusien:astacusienne:astacusiens:astacusiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>astakosisch:astakosischen:astakosische:astakosischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>astacusiano:astacusiana:astacusiani:astacusiane</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>astacusiano:astacusiana:astacusianos:astacusianas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_ATHEN1</Tag>
@@ -1146,11 +1146,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_BYZANTION3</Tag>
-		<English>byzantine</English>
-		<French>byzantin</French>
-		<German>byzantinische</German>
-		<Italian>bizantino</Italian>
-		<Spanish>bizantino</Spanish>
+		<English>Byzantine</English>
+		<French><Text>byzantin:byzantine:byzantins:byzantines</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
+		<German><Text>byzantinisch:byzantinischen:byzantinische:byzantinischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>bizantino:bizantina:bizantini:bizantine</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>bizantino:bizantina:bizantinos:bizantinas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_CHALKIS</Tag>
@@ -1212,9 +1212,9 @@
 		<Tag>TXT_KEY_CIV_POLIS_KNOSSOS3</Tag>
 		<English>Cretan</English>
 		<French><Text>cr&#233;tois:cr&#233;toise:cr&#233;tois:cr&#233;toises</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>Kretisch:kretischen:kretische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
-		<Italian><Text>creteso:cretesa:cretesi:cretese</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>cretensa:cretensa:cretensas:cretensas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<German><Text>kretisch:kretischen:kretische:kretischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
+		<Italian><Text>cretese:cretese:cretesi:cretesi</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
+		<Spanish><Text>cretense:cretense:cretenses:cretenses</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_KORINTH1</Tag>
@@ -1250,11 +1250,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_LARISSA3</Tag>
-		<English>larissic</English>
+		<English>Larissic</English>
 		<French><Text>larissien:larissienne:larissiens:larissiennes</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></French>
-		<German><Text>Larissisch:larissischen:larissische</Text><Gender>Neuter:Neuter:Neuter</Gender><Plural>0:0:0</Plural></German>
+		<German><Text>larissisch:larissischen:larissische:larissischer</Text><Gender>Neuter:Neuter:Neuter:Male</Gender><Plural>0:0:0:0</Plural></German>
 		<Italian><Text>larisso:larissa:larissi:larisse</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Italian>
-		<Spanish><Text>larisso:larissa:larisses:larissas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
+		<Spanish><Text>larisso:larissa:larissos:larissas</Text><Gender>Male:Female:Male:Female</Gender><Plural>0:0:1:1</Plural></Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_POLIS_MAKEDONIEN1</Tag>
@@ -2996,7 +2996,7 @@
 		<Tag>TXT_KEY_MESSAGE_WDG_ARMINIUS_TOT1</Tag>
 		<English>The Cherusci are shocked by the death of Arminius![NEWLINE]His successor, the %s1, had long been opposed to the so-called oppression of his tribe. He convinces his followers to break off their vassalage to you![NEWLINE][NEWLINE][ICON_BULLET] The %s2 renounces vassal status</English>
 		<French>Les Ch&#233;rusques sont boulevers&#233;s par la mort d'Arminius ![NEWLINE]Son successeur, le %s1, s'&#233;tait depuis longtemps oppos&#233; &#224; la pr&#233;tendue oppression de son peuple. Il convainc ses fid&#232;les de rompre leur vassalit&#233; envers vous ![NEWLINE][NEWLINE][ICON_BULLET] Le %s2 met fin &#224; son statut de vassal</French>
-		<German>Das Volk der Cherusker ist entsetzt &#252;ber den Tod von Arminius! [NEWLINE][NEWLINE]Und dann setzt sich auch noch %s1 als Nachfolger durch, der schon immer gegen die sogenannte Unterdr&#252;ckung seines Stammes durch die Goten war. Er &#252;berzeugt seine Getreuen, das Vasallenverh&#228;ltnis mit Euch aufzuk&#252;ndigen![NEWLINE][NEWLINE][ICON_BULLET] %s1 K&#220;NDIGT DEN VASALLENSTATUS</German>
+		<German>Das Volk der Cherusker ist entsetzt &#252;ber den Tod von Arminius! [NEWLINE][NEWLINE]Und dann setzt sich auch noch %s1 als Nachfolger durch, der schon immer gegen die sogenannte Unterdr&#252;ckung seines Stammes durch die Goten war. Er &#252;berzeugt seine Getreuen, das Vasallenverh&#228;ltnis mit Euch aufzuk&#252;ndigen![NEWLINE][NEWLINE][ICON_BULLET] %s2 K&#220;NDIGT DEN VASALLENSTATUS</German>
 		<Italian>The Cherusci are shocked by the death of Arminius![NEWLINE]His successor, the %s1, had long been opposed to the so-called oppression of his tribe. He convinces his followers to break off their vassalage to you![NEWLINE][NEWLINE][ICON_BULLET] The %s2 renounces vassal status</Italian>
 		<Spanish>The Cherusci are shocked by the death of Arminius![NEWLINE]His successor, the %s1, had long been opposed to the so-called oppression of his tribe. He convinces his followers to break off their vassalage to you![NEWLINE][NEWLINE][ICON_BULLET] The %s2 renounces vassal status</Spanish>
 	</TEXT>

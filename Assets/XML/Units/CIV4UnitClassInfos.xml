@@ -1210,7 +1210,7 @@
 			<Description>TXT_KEY_UNIT_ARCHER_KRETA</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_ARCHER_KRETA</DefaultUnit>
 		</UnitClassInfo>
@@ -1219,7 +1219,7 @@
 			<Description>TXT_KEY_UNIT_BALEAREN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_BALEAREN</DefaultUnit>
 		</UnitClassInfo>
@@ -1228,7 +1228,7 @@
 			<Description>TXT_KEY_UNIT_TEUTONEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_TEUTONEN</DefaultUnit>
 		</UnitClassInfo>
@@ -1237,7 +1237,7 @@
 			<Description>TXT_KEY_UNIT_MARS</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_MARS</DefaultUnit>
 		</UnitClassInfo>
@@ -1246,7 +1246,7 @@
 			<Description>TXT_KEY_UNIT_BAKTRIEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_BAKTRIEN</DefaultUnit>
 		</UnitClassInfo>
@@ -1255,7 +1255,7 @@
 			<Description>TXT_KEY_UNIT_HORSE_ARCHER_BAKTRIEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_HORSE_ARCHER_BAKTRIEN</DefaultUnit>
 		</UnitClassInfo>
@@ -1264,7 +1264,7 @@
 			<Description>TXT_KEY_UNIT_THRAKIEN_PELTAST</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_THRAKIEN_PELTAST</DefaultUnit>
 		</UnitClassInfo>
@@ -1273,7 +1273,7 @@
 			<Description>TXT_KEY_UNIT_THRAKIEN_WARRIOR</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_THRAKIEN_WARRIOR</DefaultUnit>
 		</UnitClassInfo>
@@ -1282,9 +1282,18 @@
 			<Description>TXT_KEY_UNIT_WAR_HORSE_THRAKER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_THRAKIEN_WAR_HORSE</DefaultUnit>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_HORSE_ARCHER_THRAKIEN</Type>
+			<Description>TXT_KEY_UNIT_HORSE_ARCHER_THRAKIEN</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_HORSE_ARCHER_THRAKIEN</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_REED_BOAT</Type>
@@ -1408,7 +1417,7 @@
 			<Description>TXT_KEY_UNIT_KILIKIEN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>2</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_KILIKIEN</DefaultUnit>
 		</UnitClassInfo>

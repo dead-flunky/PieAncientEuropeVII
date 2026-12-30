@@ -536,7 +536,7 @@ BeginPlayer
 	LeaderName=TXT_KEY_CIV_BELGER_LEADER
 	CivDesc=TXT_KEY_CIV_BELGER
 	CivShortDesc=TXT_KEY_CIV_BELGER
-	CivAdjective=TXT_KEY_CIV_BELGER_ADJECTIV
+	CivAdjective=TXT_KEY_CIV_BELGER_ADJECTIVE
 	FlagDecal=Art/Interface/TeamColor/vBUpdate/FlagDECAL_Germanic_Knotwork.dds
 	WhiteFlag=0
 	CivType=CIVILIZATION_GALLIEN

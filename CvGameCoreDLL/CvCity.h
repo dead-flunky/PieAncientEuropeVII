@@ -212,6 +212,10 @@ public:
 	int badHealth(bool bNoAngry = false, int iExtra = 0) const;		// Exposed to Python
 	int healthRate(bool bNoAngry = false, int iExtra = 0) const;	// Exposed to Python
 	int foodConsumption(bool bNoAngry = false, int iExtra = 0) const;				// Exposed to Python
+	// PAE 7.24 Truppen essen Nahrung der Stadt
+	int getUnitFoodNeed(int iExtra = 0) const;										// Exposed to Python
+	int getUnitFoodWagon(int iExtra = 0) const;										// Exposed to Python
+	int getUnitFoodWagonUsed() const;												// Exposed to Python
 	int foodDifference(bool bBottom = true) const;								// Exposed to Python
 	int growthThreshold() const;																	// Exposed to Python
 
@@ -836,6 +840,8 @@ public:
 
 	int getEspionageDefenseModifier() const;										// Exposed to Python
 	void changeEspionageDefenseModifier(int iChange);
+	int getCounterSpyPercent() const;
+	bool isCounterSpyOnGuard() const;
 
 	bool isWorkingPlot(int iIndex) const;													// Exposed to Python
 	bool isWorkingPlot(const CvPlot* pPlot) const;													// Exposed to Python
@@ -922,6 +928,7 @@ public:
 	bool isNoBonus(BonusTypes eBonus) const;   // Exposed to Python
 
 	bool isAutoRaze() const;
+	bool isWonderRazeProtected() const; // PAE 7.24, Exposed to Python
 
 	DllExport int getMusicScriptId() const;
 	DllExport int getSoundscapeScriptId() const;
@@ -1033,6 +1040,7 @@ protected:
 	int m_iDefyResolutionAngerTimer;
 	int m_iHappinessTimer;
 	int m_iMilitaryHappinessUnits;
+	int m_iUnitFoodWagonUsed; // PAE 7.24 nur innerhalb der Runde, nicht gespeichert
 	int m_iBuildingGoodHappiness;
 	int m_iBuildingBadHappiness;
 	int m_iExtraBuildingGoodHappiness;

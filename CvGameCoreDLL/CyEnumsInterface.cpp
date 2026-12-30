@@ -534,6 +534,7 @@ void CyEnumsPythonInterface()
 		.value("GAMEOPTION_PAE_APOCALYPSE", GAMEOPTION_PAE_APOCALYPSE) // PAE more bad global disasters
 		.value("GAMEOPTION_PAE_PANDORA", GAMEOPTION_PAE_PANDORA) // PAE more plague
 		.value("GAMEOPTION_PAE_SETH", GAMEOPTION_PAE_SETH) // PAE more civil wars
+		.value("GAMEOPTION_PAE_NO_WONDER_RAZING", GAMEOPTION_PAE_NO_WONDER_RAZING) // PAE 7.24 Option: Staedte mit Weltwunder nicht abreissbar
 		.value("NUM_GAMEOPTION_TYPES", NUM_GAMEOPTION_TYPES)
 		;
 

@@ -405,6 +405,7 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 	m_iDefyResolutionAngerTimer = 0;
 	m_iHappinessTimer = 0;
 	m_iMilitaryHappinessUnits = 0;
+	m_iUnitFoodWagonUsed = 0; // PAE 7.24
 	m_iBuildingGoodHappiness = 0;
 	m_iBuildingBadHappiness = 0;
 	m_iExtraBuildingGoodHappiness = 0;
@@ -1241,7 +1242,10 @@ void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool 
 		break;
 
 	case TASK_DISBAND:
-		GET_PLAYER(getOwnerINLINE()).disband(this);
+		if (!isWonderRazeProtected()) // PAE 7.24
+		{
+			GET_PLAYER(getOwnerINLINE()).disband(this);
+		}
 		break;
 
 	case TASK_GIFT:
@@ -2469,7 +2473,8 @@ void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
 {
 	int iI;
 
-	if (pUnit->canAcquirePromotionAny())
+	// PAE 7.24 XP auch ohne sofort waehlbare Befoerderung, z.B. Seher mit Sanitaeter 1 vor Medizin 2
+	if (pUnit->getUnitCombatType() != NO_UNITCOMBAT)
 	{
 		pUnit->changeExperience(getProductionExperience(pUnit->getUnitType()) / ((bConscript) ? 2 : 1));
 	}
@@ -4260,7 +4265,8 @@ int CvCity::getCulturePercentAnger() const
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
-		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		// PAE 7.24 Barbarenkultur macht keinen Unmut
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && !GET_PLAYER((PlayerTypes)iI).isBarbarian())
 		{
 			if (GET_PLAYER((PlayerTypes)iI).getTeam() != getTeam())
 			{
@@ -4713,7 +4719,53 @@ int CvCity::healthRate(bool bNoAngry, int iExtra) const
 
 int CvCity::foodConsumption(bool bNoAngry, int iExtra) const
 {
-	return ((((getPopulation() + iExtra) - ((bNoAngry) ? angryPopulation(iExtra) : 0)) * GC.getFOOD_CONSUMPTION_PER_POPULATION()) - healthRate(bNoAngry, iExtra));
+	return ((((getPopulation() + iExtra) - ((bNoAngry) ? angryPopulation(iExtra) : 0)) * GC.getFOOD_CONSUMPTION_PER_POPULATION()) - healthRate(bNoAngry, iExtra))
+		+ getUnitFoodNeed(iExtra) - getUnitFoodWagon(iExtra); // PAE 7.24 Truppen
+}
+
+
+// PAE 7.24 Nahrung fuer Truppen in der Stadt: frei sind 3 oder die halbe Bevoelkerung, jede weitere Einheit isst 1.
+// Gezaehlt wie beim Versorgungslimit, Barbaren ausgenommen
+int CvCity::getUnitFoodNeed(int iExtra) const
+{
+	static const int iFoodPerUnit = GC.getDefineINT("PAE_CITY_UNIT_FOOD");
+	static const int iFreeUnits = GC.getDefineINT("PAE_CITY_UNIT_FOOD_FREE");
+	static const int iPopPerFreeUnit = GC.getDefineINT("PAE_CITY_UNIT_FOOD_POP_PER_FREE");
+
+	if (iFoodPerUnit <= 0 || isBarbarian())
+	{
+		return 0;
+	}
+	int iFree = iFreeUnits;
+	if (iPopPerFreeUnit > 0)
+	{
+		iFree = std::max(iFree, (getPopulation() + iExtra) / iPopPerFreeUnit);
+	}
+	return std::max(0, PAECitySupplyUnits(this) - iFree) * iFoodPerUnit;
+}
+
+
+// PAE 7.24 Teil davon, den Versorger in der Stadt mit ihren Tickets bezahlen
+int CvCity::getUnitFoodWagon(int iExtra) const
+{
+	int iNeed = getUnitFoodNeed(iExtra);
+	if (iNeed <= 0)
+	{
+		return 0;
+	}
+	// KI schont die Versorger fuer den Feldzug, sie zahlen erst bei fast leerem Nahrungslager oder ueber dem Limit
+	if (!isHuman() && getFood() >= 2 * iNeed && PAECitySupplyUnits(this) <= PAECitySupplyLimit(this))
+	{
+		return 0;
+	}
+	return std::min(iNeed, PAECityWagonSupply(this));
+}
+
+
+// PAE 7.24 in dieser Runde von Versorgern bezahlt, Python zieht die Tickets danach ab
+int CvCity::getUnitFoodWagonUsed() const
+{
+	return m_iUnitFoodWagonUsed;
 }
 
 
@@ -10129,6 +10181,18 @@ int CvCity::getEspionageDefenseModifier() const
 }
 
 
+// PAE 7.24 Zuschlag auf die Abfangchance gegen fremde Spione, wie getSpyInterceptPercent
+int CvCity::getCounterSpyPercent() const
+{
+	return (plot()->isEspionageCounterSpy(getTeam()) ? GC.getDefineINT("ESPIONAGE_INTERCEPT_COUNTERSPY") : 0);
+}
+
+// PAE 7.24 steht ein eigener Spion in der Stadt, Hunde zaehlen nicht
+bool CvCity::isCounterSpyOnGuard() const
+{
+	return (plot()->plotCount(PUF_isSpy, -1, -1, NO_PLAYER, getTeam()) > 0);
+}
+
 void CvCity::changeEspionageDefenseModifier(int iChange)
 {
 	if (0 != iChange)
@@ -10778,7 +10842,8 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 					if (getOwnerINLINE() == iI || GET_PLAYER((PlayerTypes)iI).hasHeadquarters(eIndex))
 					{
 						CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_SPREAD", GC.getCorporationInfo(eIndex).getTextKeyWide(), getNameKey());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), bArrows, bArrows);
+						// PAE 7.24: eigene Stadt sofort melden, sonst kommt die Meldung erst spaeter
+						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (getOwnerINLINE() == iI), GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), bArrows, bArrows);
 
 						if (getOwnerINLINE() == iI)
 						{
@@ -10787,6 +10852,7 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 
 							CvWString szBonusList;
 							bool bFirst = true;
+							int iNumCorpBonuses = 0; // PAE 7.24
 							for (int iJ = 0; iJ < GC.getDefineINT("NUM_CORPORATION_PREREQ_BONUSES"); ++iJ)
 							{
 								int iBonus = GC.getCorporationInfo(eIndex).getPrereqBonus(iJ);
@@ -10796,11 +10862,23 @@ void CvCity::setHasCorporation(CorporationTypes eIndex, bool bNewValue, bool bAn
 									szTemp.Format(L"%s", GC.getBonusInfo((BonusTypes)iBonus).getDescription());
 									setListHelp(szBonusList, L"", szTemp, L", ", bFirst);
 									bFirst = false;
+									iNumCorpBonuses += getNumBonuses((BonusTypes)iBonus);
 								}
 							}
 
-							szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_SPREAD_BONUS", GC.getCorporationInfo(eIndex).getTextKeyWide(), szBonusString.getCString(), getNameKey(), szBonusList.GetCString());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MINOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), bArrows, bArrows);
+							// PAE 7.24: Hinweis auf mehr Ressourcen nur bei der ersten Stadt mit diesem Kult und nur unter dem Maximum
+							int iMaxCorpBonuses = GC.getDefineINT("CORPORATION_MAX_BONUS");
+							bool bHint = (GET_PLAYER(getOwnerINLINE()).countCorporations(eIndex) <= 1) && (iMaxCorpBonuses <= 0 || iNumCorpBonuses < iMaxCorpBonuses);
+							if (bHint)
+							{
+								szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_SPREAD_BONUS", GC.getCorporationInfo(eIndex).getTextKeyWide(), szBonusString.getCString(), getNameKey(), szBonusList.GetCString());
+							}
+							else
+							{
+								szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_SPREAD_BONUS_SHORT", GC.getCorporationInfo(eIndex).getTextKeyWide(), szBonusString.getCString(), getNameKey());
+							}
+							// PAE 7.24: ohne Sound, die erste Meldung hat ihn schon
+							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), bArrows, bArrows);
 						}
 					}
 				}
@@ -11245,6 +11323,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 					pUnit->automate(AUTOMATE_RELIGION);
 				}
 			}
+
+			PAEOnUnitTrained(this, pUnit); // 7.24 Log mit Zweck, Begleitschutz fuer wartende Siedler
 
 			CvEventReporter::getInstance().unitBuilt(this, pUnit);
 
@@ -11698,6 +11778,10 @@ void CvCity::doGrowth()
 
 	iDiff = foodDifference();
 
+	// PAE 7.24 vor der Aenderung von Nahrung und Bevoelkerung merken
+	m_iUnitFoodWagonUsed = getUnitFoodWagon();
+	int iUnitFoodCity = getUnitFoodNeed() - getUnitFoodWagon();
+
 	changeFood(iDiff);
 	changeFoodKept(iDiff);
 
@@ -11724,6 +11808,12 @@ void CvCity::doGrowth()
 
 		if (getPopulation() > 1)
 		{
+			// PAE 7.24 Hunger wegen Truppen ins KI-Log
+			if (iUnitFoodCity > 0 && !isHuman() && PAE_AI_LOG_ON(1))
+			{
+				PAEAILog("%s VERSORGUNG %s schrumpft auf %d, Grund: Hunger, Nahrung %+d je Runde, davon essen Truppen %d, %d Einheiten in der Stadt", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+					PAEAILogName(getName().GetCString()).c_str(), getPopulation() - 1, iDiff, iUnitFoodCity, PAECitySupplyUnits(this));
+			}
 			changePopulation(-1);
 		}
 	}
@@ -13198,6 +13288,27 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 
 		// PAE 7.23 bWater mit bRiver jedes Wasserfeld auch See und Fluss, sonst nur Salzwasser
 		if (!GC.getBuildingInfo(eBuilding).isRiver() && !plot()->isCoastalLand(GC.getBuildingInfo(eBuilding).getMinAreaSize())) return false;
+
+		// PAE 7.24 Hafen am See erst ab iMinAreaSize Wasserfeldern, Fluss und Furt immer
+		if (GC.getBuildingInfo(eBuilding).isRiver() && GC.getBuildingInfo(eBuilding).getMinAreaSize() > 0)
+		{
+			const int iRiver = PAE_INFO_TYPE("TERRAIN_RIVER");
+			const int iFord = PAE_INFO_TYPE("TERRAIN_RIVER_FORD");
+			bool bValid = false;
+
+			for (int iI = 0; iI < NUM_DIRECTION_TYPES && !bValid; ++iI)
+			{
+				const CvPlot* pLoopPlot = plotDirection(getX_INLINE(), getY_INLINE(), ((DirectionTypes)iI));
+
+				if (pLoopPlot != NULL && pLoopPlot->isWater())
+				{
+					bValid = (pLoopPlot->getTerrainType() == iRiver || pLoopPlot->getTerrainType() == iFord ||
+						pLoopPlot->area()->getNumTiles() >= GC.getBuildingInfo(eBuilding).getMinAreaSize());
+				}
+			}
+
+			if (!bValid) return false;
+		}
 	}
 
 	// PAE 7.23 Landgroesse nur bei Gebaeuden ohne bWater, bei bWater gilt die Groesse fuer das Wasser
@@ -14393,9 +14504,15 @@ int CvCity::getBestYieldAvailable(YieldTypes eYield) const
 	return iBestYieldAvailable;
 }
 
+// PAE 7.24 Option: Staedte mit Weltwunder nicht abreissbar
+bool CvCity::isWonderRazeProtected() const
+{
+	return (GC.getGameINLINE().isOption(GAMEOPTION_PAE_NO_WONDER_RAZING) && getNumWorldWonders() > 0);
+}
+
 bool CvCity::isAutoRaze() const
 {
-	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING))
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING) && !isWonderRazeProtected())
 	{
 		if (getHighestPopulation() == 1)
 		{

@@ -752,6 +752,10 @@ def isPitbossHost():
 
 	return __isPitbossHost
 
+# PAE 7.24: PB-Mod-Funktionen, Schalter PAE_PBMOD in GlobalDefinesAlt.xml
+def isPBMod():
+	return CyGlobalContext().getDefineINT("PAE_PBMOD") > 0
+
 
 # Liefert alle Städte eines Spielers. Ersetzt "for i in range(getNumCities()): getCity(i)",
 # das nach Eroberungen/Zerstörungen Städte in hohen Slots übersieht.

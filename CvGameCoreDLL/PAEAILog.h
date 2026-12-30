@@ -45,4 +45,10 @@ void PAEAILogStrategy(PlayerTypes ePlayer, int iHash);
 void PAEAILogStatus(PlayerTypes ePlayer, int iStrategyHash);
 void PAEAILogTrade(const TradeData& trade, PlayerTypes eFromPlayer, PlayerTypes eToPlayer);
 
+// 7.24 Begleitschutz fuer wartende Siedler und Einheiten-Log
+bool PAESettlerNeedsEscort(const CvUnit* pUnit); // Siedler wartet in einer Stadt auf Begleitschutz
+int PAECountCityGuards(const CvPlot* pPlot, PlayerTypes ePlayer, const CvUnit* pSkip); // Wachen ohne Siedler-Gruppen
+void PAEOnUnitTrained(CvCity* pCity, CvUnit* pUnit); // fertige Einheit: Log mit Zweck, Begleitschutz
+void PAELogGuardLeaves(const CvUnit* pUnit, const CvPlot* pOldPlot, const CvPlot* pNewPlot); // Stadtwache zieht ab
+
 #endif	// PAEAILog_h

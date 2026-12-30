@@ -346,27 +346,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_PROMO_FLUCHT1</Tag>
-		<English>[NEWLINE][ICON_BULLET]40% chance to flee in a lost battle! Unit survives with 40% damage.</English>
-		<French>[ICON_BULLET]40% de chances de fuir une bataille perdue (L'unit&#233; survit avec un maximum de 10% de sa sant&#233; maximale)</French>
-		<German>[NEWLINE][ICON_BULLET]40% Chance in einem verlorenen Kampf zu fl&#252;chten! Einheit &#252;berlebt mit 40% Schaden.</German>
-		<Italian>[NEWLINE][ICON_BULLET]40% di possibilit&#224; di fuggire in una battaglia persa! L'unit&#224; sopravvive con il 40% di danni.</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]&#161;Probabilidad del 40% de huir de una batalla perdida! La unidad sobrevive con un da&#241;o del 40%.</Spanish>
+		<English>[NEWLINE][ICON_BULLET]40% chance to escape as the defender when a hit would be deadly! Unit keeps its current health.</English>
+		<French>[NEWLINE][ICON_BULLET]40% de chances de fuir en d&#233;fense lorsqu'un coup serait mortel ! L'unit&#233; conserve sa sant&#233; actuelle.</French>
+		<German>[NEWLINE][ICON_BULLET]40% Chance, als Verteidiger vor einem t&#246;dlichen Treffer zu fl&#252;chten! Einheit beh&#228;lt ihre aktuelle Lebensenergie.</German>
+		<Italian>[NEWLINE][ICON_BULLET]40% di possibilit&#224; di fuggire in difesa quando un colpo sarebbe mortale! L'unit&#224; mantiene la sua salute attuale.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]&#161;Probabilidad del 40% de huir como defensor cuando un golpe ser&#237;a mortal! La unidad conserva su salud actual.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_PROMO_FLUCHT2</Tag>
-		<English>[NEWLINE][ICON_BULLET]60% chance to flee in a lost battle! Unit survives with 30% damage.</English>
-		<French>[ICON_BULLET]60% de chances de fuir une bataille perdue (L'unit&#233; survit avec un maximum de 15% de sa sant&#233; maximale)</French>
-		<German>[NEWLINE][ICON_BULLET]60% Chance in einem verlorenen Kampf zu fl&#252;chten! Einheit &#252;berlebt mit 30% Schaden.</German>
-		<Italian>[NEWLINE][ICON_BULLET]60% di possibilit&#224; di fuggire in una battaglia persa! L'unit&#224; sopravvive con il 30% di danni.</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]&#161;Probabilidad del 60% de huir de una batalla perdida! La unidad sobrevive con un da&#241;o del 30%.</Spanish>
+		<English>[NEWLINE][ICON_BULLET]50% chance to escape as the defender when a hit would be deadly! Unit keeps its current health.</English>
+		<French>[NEWLINE][ICON_BULLET]50% de chances de fuir en d&#233;fense lorsqu'un coup serait mortel ! L'unit&#233; conserve sa sant&#233; actuelle.</French>
+		<German>[NEWLINE][ICON_BULLET]50% Chance, als Verteidiger vor einem t&#246;dlichen Treffer zu fl&#252;chten! Einheit beh&#228;lt ihre aktuelle Lebensenergie.</German>
+		<Italian>[NEWLINE][ICON_BULLET]50% di possibilit&#224; di fuggire in difesa quando un colpo sarebbe mortale! L'unit&#224; mantiene la sua salute attuale.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]&#161;Probabilidad del 50% de huir como defensor cuando un golpe ser&#237;a mortal! La unidad conserva su salud actual.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_PROMO_FLUCHT3</Tag>
-		<English>[NEWLINE][ICON_BULLET]80% chance to flee in a lost battle! Unit survives with 20% damage.</English>
-		<French>[ICON_BULLET]80% de chances de fuir une bataille perdue (L'unit&#233; survit avec un maximum de 20% de sa sant&#233; maximale)</French>
-		<German>[NEWLINE][ICON_BULLET]80% Chance in einem verlorenen Kampf zu fl&#252;chten! Einheit &#252;berlebt mit nur 20% Schaden.</German>
-		<Italian>[NEWLINE][ICON_BULLET]80% di possibilit&#224; di fuggire in una battaglia persa! L'unit&#224; sopravvive con solo il 20% di danni.</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]&#161;Probabilidad del 80% de huir de una batalla perdida! La unidad sobrevive con un da&#241;o del 20%.</Spanish>
+		<English>[NEWLINE][ICON_BULLET]60% chance to escape as the defender when a hit would be deadly! Unit keeps its current health.</English>
+		<French>[NEWLINE][ICON_BULLET]60% de chances de fuir en d&#233;fense lorsqu'un coup serait mortel ! L'unit&#233; conserve sa sant&#233; actuelle.</French>
+		<German>[NEWLINE][ICON_BULLET]60% Chance, als Verteidiger vor einem t&#246;dlichen Treffer zu fl&#252;chten! Einheit beh&#228;lt ihre aktuelle Lebensenergie.</German>
+		<Italian>[NEWLINE][ICON_BULLET]60% di possibilit&#224; di fuggire in difesa quando un colpo sarebbe mortale! L'unit&#224; mantiene la sua salute attuale.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]&#161;Probabilidad del 60% de huir como defensor cuando un golpe ser&#237;a mortal! La unidad conserva su salud actual.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUTTON_SCHULE</Tag>
@@ -610,19 +610,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_TAXES1_HELP</Tag>
-		<English>[ICON_BULLET]Riots can start at 75%[ICON_GOLD] taxes</English>
-		<French>[ICON_BULLET]&#201;meutes &#224; partir de 75%[ICON_GOLD] d'imp&#244;ts</French>
-		<German>[ICON_BULLET]Unruhen ab 75%[ICON_GOLD] Steuern</German>
-		<Italian>[ICON_BULLET]Rivolte dalle tasse al 75%[ICON_GOLD]</Italian>
-		<Spanish>[ICON_BULLET]Rivolte dalle tasse al 75%[ICON_GOLD]</Spanish>
+		<English>[ICON_BULLET]Loyalty penalty above 75%[ICON_GOLD] taxes</English>
+		<French>[ICON_BULLET]Malus de loyaut&#233; au-del&#224; de 75%[ICON_GOLD] d'imp&#244;ts</French>
+		<German>[ICON_BULLET]Loyalit&#228;tsabzug &#252;ber 75%[ICON_GOLD] Steuern</German>
+		<Italian>[ICON_BULLET]Malus di lealt&#224; oltre il 75%[ICON_GOLD] di tasse</Italian>
+		<Spanish>[ICON_BULLET]Penalizaci&#243;n de lealtad por encima del 75%[ICON_GOLD] de impuestos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_TAXES2_HELP</Tag>
-		<English>[ICON_BULLET]Riots can start at 50%[ICON_GOLD] taxes</English>
-		<French>[ICON_BULLET]&#201;meutes &#224; partir de 50%[ICON_GOLD] d'imp&#244;ts</French>
-		<German>[ICON_BULLET]Unruhen ab 50%[ICON_GOLD] Steuern</German>
-		<Italian>[ICON_BULLET]Rivolte dalle tasse al 50%[ICON_GOLD]</Italian>
-		<Spanish>[ICON_BULLET]Disturbios por impuestos del 50%[ICON_GOLD]</Spanish>
+		<English>[ICON_BULLET]Loyalty penalty above 50%[ICON_GOLD] taxes</English>
+		<French>[ICON_BULLET]Malus de loyaut&#233; au-del&#224; de 50%[ICON_GOLD] d'imp&#244;ts</French>
+		<German>[ICON_BULLET]Loyalit&#228;tsabzug &#252;ber 50%[ICON_GOLD] Steuern</German>
+		<Italian>[ICON_BULLET]Malus di lealt&#224; oltre il 50%[ICON_GOLD] di tasse</Italian>
+		<Spanish>[ICON_BULLET]Penalizaci&#243;n de lealtad por encima del 50%[ICON_GOLD] de impuestos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_WE_LOVE_SENAT</Tag>
@@ -655,6 +655,14 @@
 		<German>Kultzentren:</German>
 		<Italian>Centri di culti:</Italian>
 		<Spanish>Centros de Cultura:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CORPORATION_SCREEN_MAX_YIELD</Tag>
+		<English>Max. per city:</English>
+		<French>Max. par ville :</French>
+		<German>Max. je Stadt:</German>
+		<Italian>Max. per citt&#224;:</Italian>
+		<Spanish>M&#225;x. por ciudad:</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CORPORATION_SCREEN_TITLE</Tag>
@@ -1252,6 +1260,46 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<Spanish>[COLOR_HIGHLIGHT_TEXT]Crear un gran general a partir de tu unidad legendaria[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_HELP_MERCENARIES_SPY</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Commission mercenaries[COLOR_REVERT] (-%d1 [ICON_ESPIONAGE])[NEWLINE]The mercenaries appear exactly on the spy's plot and attack this realm. Gold is charged as usual, the spy stays.</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]Missionner des mercenaires[COLOR_REVERT] (-%d1 [ICON_ESPIONAGE])[NEWLINE]Les mercenaires apparaissent exactement sur la case de l'espion et attaquent ce royaume. L'or est d&#251; comme d'habitude, l'espion reste.</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]S&#246;ldner beauftragen[COLOR_REVERT] (-%d1 [ICON_ESPIONAGE])[NEWLINE]Die S&#246;ldner erscheinen genau auf dem Feld des Spions und greifen dieses Reich an. Gold kostet es wie gewohnt, der Spion bleibt.</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Commissiona mercenari[COLOR_REVERT] (-%d1 [ICON_ESPIONAGE])[NEWLINE]I mercenari appaiono esattamente sulla casella della spia e attaccano questo regno. L'oro si paga come al solito, la spia resta.</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Encomendar mercenarios[COLOR_REVERT] (-%d1 [ICON_ESPIONAGE])[NEWLINE]Los mercenarios aparecen exactamente en la casilla del esp&#237;a y atacan este reino. El oro se paga como siempre, el esp&#237;a se queda.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HELP_MERCENARIES_SPY_NO_1</Tag>
+		<English>[COLOR_WARNING_TEXT]Too close to a fort or a city: 1 plot distance is required, 2 plots for cities of size 6 or more.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Trop pr&#232;s d'un fort ou d'une ville : 1 case d'&#233;cart est requise, 2 cases pour les villes de taille 6 ou plus.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Zu nah an einer Festung oder Stadt: 1 Feld Abstand ist n&#246;tig, bei St&#228;dten ab Gr&#246;&#223;e 6 sind es 2 Felder.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Troppo vicino a un forte o a una citt&#224;: serve 1 casella di distanza, 2 caselle per le citt&#224; di dimensione 6 o pi&#249;.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Demasiado cerca de un fuerte o una ciudad: se requiere 1 casilla de distancia, 2 casillas para ciudades de tama&#241;o 6 o m&#225;s.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HELP_MERCENARIES_SPY_NO_2</Tag>
+		<English>[COLOR_WARNING_TEXT]Not enough espionage points against this civilization.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Pas assez de points d'espionnage contre cette civilisation.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Zu wenig Spionagepunkte gegen diese Zivilisation.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Punti spionaggio insufficienti contro questa civilt&#224;.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]No hay suficientes puntos de espionaje contra esta civilizaci&#243;n.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HELP_MERCENARIES_SPY_NO_3</Tag>
+		<English>[COLOR_WARNING_TEXT]The plot must be passable and free of other units.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]La case doit &#234;tre praticable et libre de toute autre unit&#233;.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Das Feld muss begehbar und frei von anderen Einheiten sein.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]La casella deve essere praticabile e libera da altre unit&#224;.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]La casilla debe ser transitable y estar libre de otras unidades.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HELP_MERCENARIES_SPY_NO_4</Tag>
+		<English>[COLOR_WARNING_TEXT]Mercenaries were already commissioned this turn.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Des mercenaires ont d&#233;j&#224; &#233;t&#233; missionn&#233;s ce tour-ci.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]In dieser Runde wurden bereits S&#246;ldner beauftragt.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]In questo turno sono gi&#224; stati commissionati dei mercenari.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]En este turno ya se han encomendado mercenarios.[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_HELP_MERCENARIES_CITYBUTTON</Tag>
 		<English>[COLOR_HIGHLIGHT_TEXT]Hire or Commission Mercenaries[COLOR_REVERT]</English>
 		<French>[COLOR_HIGHLIGHT_TEXT]Engager ou missionner des mercenaires[COLOR_REVERT]</French>
@@ -1305,7 +1353,7 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<French>1000 avant JC, 21&#232; dynastie. L'Egypte devient une th&#233;ocratie sous le r&#232;gne de Smendes.</French>
 		<German>1000 v. Chr.: 21. Dynastie, &#196;gypten wird unter Smendes zum Gottesstaat.</German>
 		<Italian>1000 aC. 21. Dinastia. L'Egitto sotto Smendes diventa una teocrazia.</Italian>
-		<Spanish>1000 a.C. 21&#170; Dinast&#237;a. Egipto bajo Esmendes se convierte en una teocracia.</Spanish>
+		<Spanish>1000 a.C. Dinast&#237;a XXI. Egipto bajo Esmendes se convierte en una teocracia.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HISTORY_1000BC_3</Tag>
@@ -4421,19 +4469,19 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_INQUISITION</Tag>
-		<English>Your religious ejector has purged %s1_city of a non-state religion.</English>
-		<French>Votre fanatique religieux a chass&#233; une religion non officielle de %s1_city.</French>
-		<German>Euer Religionsaustreiber hat eine nicht-staatliche Religion aus %s1_city vertrieben.</German>
-		<Italian>Il tuo espulsore religioso ha espulso una religione non statale da %s1_city.</Italian>
-		<Spanish>Tu inquisidor ha purificado %s1_city de una religi&#243;n no oficial.</Spanish>
+		<English>Your High Priest has purged %s1_city of a non-state religion.</English>
+		<French>Votre grand pr&#234;tre a chass&#233; une religion non officielle de %s1_city.</French>
+		<German>Euer Hohepriester hat eine nicht-staatliche Religion aus %s1_city vertrieben.</German>
+		<Italian>Il tuo sommo sacerdote ha espulso una religione non statale da %s1_city.</Italian>
+		<Spanish>Tu sumo sacerdote ha purificado %s1_city de una religi&#243;n no oficial.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_INQUISITION_FAIL</Tag>
-		<English>Your religious ejector has failed to purge %s1_city of a non-state religion.</English>
-		<French>Votre fanatique religieux a &#233;chou&#233; &#224; chasser une religion non officielle de %s1_city.</French>
-		<German>Euer Religionsaustreiber scheiterte beim Versuch eine nicht-staatliche Religion aus %s1_city zu vertreiben.</German>
-		<Italian>Il tuo espulsore religioso non &#232; riuscito a ripulire %s1_city da una religione non statale.</Italian>
-		<Spanish>Tu inquisidor ha fallado al purificar %s1_city de una religi&#243;n no oficial.</Spanish>
+		<English>Your High Priest has failed to purge %s1_city of a non-state religion.</English>
+		<French>Votre grand pr&#234;tre a &#233;chou&#233; &#224; chasser une religion non officielle de %s1_city.</French>
+		<German>Euer Hohepriester scheiterte beim Versuch, eine nicht-staatliche Religion aus %s1_city zu vertreiben.</German>
+		<Italian>Il tuo sommo sacerdote non &#232; riuscito a ripulire %s1_city da una religione non statale.</Italian>
+		<Spanish>Tu sumo sacerdote ha fallado al purificar %s1_city de una religi&#243;n no oficial.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_INQUISITION_GLOBAL</Tag>
@@ -4522,6 +4570,14 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<German>Die S&#246;ldner nahmen den Auftrag an und haben sich im Reich der %s1 versammelt!</German>
 		<Italian>I mercenari hanno accettato la commissione e si sono riuniti nel regno di %s1!</Italian>
 		<Spanish>&#161;Los mercenarios aceptaron el encargo y se han reunido en el reino de %s1!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_MERCENARIES_NO_PLOT</Tag>
+		<English>The mercenaries found no place in the realm of %s1 far enough from the cities. Your gold has been returned.</English>
+		<French>Les mercenaires n'ont trouv&#233; aucun endroit assez &#233;loign&#233; des villes dans le royaume des %s1. Votre or vous a &#233;t&#233; rendu.</French>
+		<German>Die S&#246;ldner fanden im Reich der %s1 keinen Ort weit genug von den St&#228;dten entfernt. Euer Gold wurde zur&#252;ckgegeben.</German>
+		<Italian>I mercenari non hanno trovato nel regno di %s1 alcun luogo abbastanza lontano dalle citt&#224;. Il vostro oro &#232; stato restituito.</Italian>
+		<Spanish>Los mercenarios no encontraron en el reino de %s1 ning&#250;n lugar lo bastante lejos de las ciudades. Se os ha devuelto el oro.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_MERCENARIES_DONE_2</Tag>
@@ -5516,6 +5572,14 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<Spanish>[ICON_TRADE] Afortunadamente, la ciudad de %s1 da algunos de sus tesoros.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TRADE_SPECIAL_7</Tag>
+		<English>[ICON_TRADE] %s1_name (%s2_civ) is grateful to you for completing the special order (+%d3 attitude)!</English>
+		<French>[ICON_TRADE] %s1_name (%s2_civ) vous est reconnaissant pour la commande sp&#233;ciale honor&#233;e (+%d3 attitude) !</French>
+		<German>[ICON_TRADE] %s1_name (%s2_civ) ist Euch f&#252;r den erf&#252;llten Sonderauftrag dankbar (+%d3 Haltung)!</German>
+		<Italian>[ICON_TRADE] %s1_name (%s2_civ) vi &#232; grato per l'ordine speciale completato (+%d3 atteggiamento)!</Italian>
+		<Spanish>[ICON_TRADE] %s1_name (%s2_civ) os agradece el pedido especial completado (+%d3 actitud)!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_TROJAN_HORSE_CITY</Tag>
 		<English>The defense of your city of %s1 was destroyed by the cunning of a wooden horse manned with %s2 soldiers! The gates are now wide open!</English>
 		<French>Les d&#233;fenses de notre ville de %s1 ont &#233;t&#233; r&#233;duites &#224; n&#233;ant par un fourbe cadeau %s2, un grand cheval de bois ... rempli de soldats ! Les portes sont maintenant grandes ouvertes !</French>
@@ -6052,6 +6116,14 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 		<Spanish>[COLOR_HIGHLIGHT_TEXT]%s1_CorpName[COLOR_REVERT] se ha expandido a %s2_CityName.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_CORPORATION_SPREAD_BONUS_SHORT</Tag>
+		<English>%s1_corporation has brought %s2_bonus to %s3_city.</English>
+		<French>%s1_corporation a amen&#233; un bonus en %s2_bonus &#224; %s3_city.</French>
+		<German>%s1_corporation hat %s3_city den Bonus %s2_bonus verschafft.</German>
+		<Italian>%s1_corporation ha portato %s2_bonus a %s3_city.</Italian>
+		<Spanish>La %s1_corporation ha llevado %s2_bonus a %s3_city.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_HELP_CORPORATION_COMMERCE</Tag>
 		<English>[ICON_BULLET]%D1%F2 from cults</English>
 		<French>[ICON_BULLET]%D1%F2 gr&#226;ce aux cultes</French>
@@ -6269,11 +6341,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_FAV_CIVIC</Tag>
-		<English>Favorite Civic</English>
-		<French>Doctrine pr&#233;f&#233;r&#233;e</French>
-		<German>Bevorzugte Staatsform</German>
-		<Italian>Forma di governo preferite</Italian>
-		<Spanish>Forma de gobierno favorito</Spanish>
+		<English>Favorite Civics</English>
+		<French>Doctrines pr&#233;f&#233;r&#233;es</French>
+		<German>Bevorzugte Staatsformen</German>
+		<Italian>Forme di governo preferite</Italian>
+		<Spanish>Formas de gobierno favoritas</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PEDIA_MAX_GLOBAL</Tag>
@@ -7421,19 +7493,19 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_REVOLT_1</Tag>
-		<English>To the gods sake! Pay %d1 gold pieces to the citizens! (90% chance to prevent the revolt)</English>
-		<French>Pour l'amour des dieux ! Donnez %d1 [ICON_GOLD] aux citoyens ! (90% de chances d'&#233;viter une r&#233;volte)</French>
-		<German>Um der G&#246;tter Willen! Bezahlt %d1 Goldst&#252;cke an die B&#252;rger! (90% Chance die Revolte zu verhindern)</German>
-		<Italian>Per gli Dei! Paga %d1 pezzi d'oro ai cittadini! (90% di probabilit&#224; di prevenire la rivolta)</Italian>
-		<Spanish>&#161;Por Dios! &#161;Paga %d1 piezas de oro a los ciudadanos! (probabilidad del 90% de prevenir la sublevaci&#243;n)</Spanish>
+		<English>To the gods sake! Pay %d1 gold pieces to the citizens! (90% chance to prevent the revolt, loyalty +20% for a few turns)</English>
+		<French>Pour l'amour des dieux ! Donnez %d1 [ICON_GOLD] aux citoyens ! (90% de chances d'&#233;viter une r&#233;volte, loyaut&#233; +20% pour quelques tours)</French>
+		<German>Um der G&#246;tter Willen! Bezahlt %d1 Goldst&#252;cke an die B&#252;rger! (90% Chance die Revolte zu verhindern, Loyalit&#228;t +20% f&#252;r einige Runden)</German>
+		<Italian>Per gli Dei! Paga %d1 pezzi d'oro ai cittadini! (90% di probabilit&#224; di prevenire la rivolta, lealt&#224; +20% per alcuni turni)</Italian>
+		<Spanish>&#161;Por Dios! &#161;Paga %d1 piezas de oro a los ciudadanos! (probabilidad del 90% de prevenir la sublevaci&#243;n, lealtad +20% durante algunos turnos)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_REVOLT_2</Tag>
-		<English>Pay only %d1 gold pieces to the citizens! (50% chance to prevent the revolt)</English>
-		<French>Donnez seulement %d1 [ICON_GOLD] aux citoyens ! (50% de chances d'&#233;viter une r&#233;volte)</French>
-		<German>Bezahlt nur %d1 Goldst&#252;cke an die B&#252;rger! (50% Chance die Revolte zu verhindern)</German>
-		<Italian>Paga solo %d1 pezzi d'oro ai cittadini! (50% di probabilit&#224; di prevenire la rivolta)</Italian>
-		<Spanish>&#161;Paga s&#243;lo %d1 piezas de oro a los ciudadanos! (probabilidad del 50% de prevenir la sublevaci&#243;n)</Spanish>
+		<English>Pay only %d1 gold pieces to the citizens! (50% chance to prevent the revolt, loyalty +10% for a few turns)</English>
+		<French>Donnez seulement %d1 [ICON_GOLD] aux citoyens ! (50% de chances d'&#233;viter une r&#233;volte, loyaut&#233; +10% pour quelques tours)</French>
+		<German>Bezahlt nur %d1 Goldst&#252;cke an die B&#252;rger! (50% Chance die Revolte zu verhindern, Loyalit&#228;t +10% f&#252;r einige Runden)</German>
+		<Italian>Paga solo %d1 pezzi d'oro ai cittadini! (50% di probabilit&#224; di prevenire la rivolta, lealt&#224; +10% per alcuni turni)</Italian>
+		<Spanish>&#161;Paga s&#243;lo %d1 piezas de oro a los ciudadanos! (probabilidad del 50% de prevenir la sublevaci&#243;n, lealtad +10% durante algunos turnos)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_REVOLT_CANCEL</Tag>
@@ -7773,11 +7845,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_10</Tag>
-		<English>[H1]A glorious victory![\H1][NEWLINE]We have just successfully conquered the city of %s1_city. Our spies report that together with the opponent's %s2_civ_adjective vassal %s3_leader, we are stronger than its hegemon! Will you offer %s3_leader to change sides?</English>
-		<French>[H1]Une glorieuse victoire ![\H1][NEWLINE]Nous venons de conqu&#233;rir la ville de %s1_city. Nos espions nous signalent qu'avec l'aide de %s3_leader, le vassal %s2_civ_adjective de notre adversaire, nous serions plus puissant que son suzerain ! Devons-nous tenter de soudoyer %s3_leader ?</French>
-		<German>[H1]Ein ruhmvoller Sieg![\H1][NEWLINE]Wir haben soeben erfolgreich die Stadt %s1_city eingenommen. Unsere Spione berichten, dass wir gemeinsam mit dem gegnerischen %s2_civ_adjective Vasall %s3_leader st&#228;rker sind als dessen Hegemon! Wollt ihr %s3_leader anbieten die Seite zu wechseln?</German>
-		<Italian>[H1]Una vittoria gloriosa![\H1][NEWLINE]Abbiamo appena conquistato con successo la citt&#224; di %s1_city. Le nostre spie riferiscono che insieme al vassallo %s2_civ_adjective dell'avversario %s3_leader, siamo pi&#249; forti del loro signore! Offriamo a %s3_leader di cambiare schieramento?</Italian>
-		<Spanish>[H1]&#161;Una victoria gloriosa![\H1][NEWLINE]Acabamos de conquistar con &#233;xito la ciudad de %s1_city. Nuestros esp&#237;as reportan que junto el vasallo %s2_civ_adjective del oponente %s3_leader, &#161;somos mas fuertes que su se&#241;or! &#191;Ofrecermos a %s3_leader que se cambie de lado?</Spanish>
+		<English>[H1]A glorious victory![\H1][NEWLINE]We have just successfully conquered the city of %s1_city. Our spies report that together with the opponent's %s2_civ_adjective vassal %s3_leader, we are stronger than its hegemon! Will you offer %s4_leader to change sides?</English>
+		<French>[H1]Une glorieuse victoire ![\H1][NEWLINE]Nous venons de conqu&#233;rir la ville de %s1_city. Nos espions nous signalent qu'avec l'aide de %s3_leader, le vassal %s2_civ_adjective de notre adversaire, nous serions plus puissant que son suzerain ! Devons-nous tenter de soudoyer %s4_leader ?</French>
+		<German>[H1]Ein ruhmvoller Sieg![\H1][NEWLINE]Wir haben soeben erfolgreich die Stadt %s1_city eingenommen. Unsere Spione berichten, dass wir gemeinsam mit dem gegnerischen %s2_civ_adjective Vasall %s3_leader st&#228;rker sind als dessen Hegemon! Wollt ihr %s4_leader anbieten die Seite zu wechseln?</German>
+		<Italian>[H1]Una vittoria gloriosa![\H1][NEWLINE]Abbiamo appena conquistato con successo la citt&#224; di %s1_city. Le nostre spie riferiscono che insieme al vassallo %s2_civ_adjective dell'avversario %s3_leader, siamo pi&#249; forti del loro signore! Offriamo a %s4_leader di cambiare schieramento?</Italian>
+		<Spanish>[H1]&#161;Una victoria gloriosa![\H1][NEWLINE]Acabamos de conquistar con &#233;xito la ciudad de %s1_city. Nuestros esp&#237;as reportan que junto el vasallo %s2_civ_adjective del oponente %s3_leader, &#161;somos mas fuertes que su se&#241;or! &#191;Ofrecermos a %s4_leader que se cambie de lado?</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_10_NO</Tag>
@@ -7869,11 +7941,11 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_14</Tag>
-		<English>[H1]A glorious victory![\H1]We have just successfully defeated a general! Our spies report that together with the opponent's %s2_civ_adjective vassal %s3_leader, we are stronger than its hegemon! Will you offer %s3_leader to change sides?</English>
-		<French>[H1]Une glorieuse victoire ![\H1]Nous venons de vaincre un g&#233;n&#233;ral ! Nos espions nous signalent qu'avec l'aide de %s3_leader, le vassal %s2_civ_adjective de notre adversaire, nous serions plus puissant que son suzerain ! Devons-nous tenter de soudoyer %s3_leader ?</French>
-		<German>[H1]Ein ruhmvoller Sieg![\H1]Wir haben soeben einen General besiegt! Unsere Spione berichten, dass wir gemeinsam mit dem gegnerischen %s2_civ_adjective Vasall %s3_leader st&#228;rker sind als dessen Hegemon! Wollt ihr %s3_leader anbieten die Seite zu wechseln?</German>
-		<Italian>[H1]Una vittoria gloriosa![\H1]Abbiamo appena sconfitto un generale! Le nostre spie riferiscono che insieme al vassallo %s2_civ_adjective dell'avversario %s3_leader, siamo pi&#249; forti del loro signore! Offriamo a %s3_leader di cambiare schieramento?</Italian>
-		<Spanish>[H1]&#161;Una victoria gloriosa![\H1]&#161;Acabamos de derrotar a un general! Nuestros esp&#237;as reportan que junto el vasallo %s2_civ_adjective del oponente %s3_leader, &#161;somos mas fuertes que su se&#241;or! &#191;Ofrecermos a %s3_leader que se cambie de lado?</Spanish>
+		<English>[H1]A glorious victory![\H1]We have just successfully defeated a general! Our spies report that together with the opponent's %s1_civ_adjective vassal %s2_leader, we are stronger than its hegemon! Will you offer %s3_leader to change sides?</English>
+		<French>[H1]Une glorieuse victoire ![\H1]Nous venons de vaincre un g&#233;n&#233;ral ! Nos espions nous signalent qu'avec l'aide de %s2_leader, le vassal %s1_civ_adjective de notre adversaire, nous serions plus puissant que son suzerain ! Devons-nous tenter de soudoyer %s3_leader ?</French>
+		<German>[H1]Ein ruhmvoller Sieg![\H1]Wir haben soeben einen General besiegt! Unsere Spione berichten, dass wir gemeinsam mit dem gegnerischen %s1_civ_adjective Vasall %s2_leader st&#228;rker sind als dessen Hegemon! Wollt ihr %s3_leader anbieten die Seite zu wechseln?</German>
+		<Italian>[H1]Una vittoria gloriosa![\H1]Abbiamo appena sconfitto un generale! Le nostre spie riferiscono che insieme al vassallo %s1_civ_adjective dell'avversario %s2_leader, siamo pi&#249; forti del loro signore! Offriamo a %s3_leader di cambiare schieramento?</Italian>
+		<Spanish>[H1]&#161;Una victoria gloriosa![\H1]&#161;Acabamos de derrotar a un general! Nuestros esp&#237;as reportan que junto el vasallo %s1_civ_adjective del oponente %s2_leader, &#161;somos mas fuertes que su se&#241;or! &#191;Ofrecermos a %s3_leader que se cambie de lado?</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_15</Tag>
@@ -8021,19 +8093,19 @@ El sol se alza en el a&#241;o %s1_year. %s3_leader, vuestro pueblo os ha conferi
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_TECH_MONEY</Tag>
-		<English>Only if they pay the regular price for it! (+%d1 [ICON_GOLD] and deterioration of relationship by -1)</English>
-		<French>Seulement s'ils peuvent nous verser le prix r&#233;gulier en &#233;change ! (+%d1 [ICON_GOLD] et d&#233;t&#233;rioration de nos relations -1)</French>
-		<German>Nur wenn sie uns daf&#252;r den regul&#228;ren Preis zahlen! (+%d1 [ICON_GOLD] und Verschlechterung der Beziehungen um -1)</German>
-		<Italian>Solo se pagheranno il prezzo normale per essa! (+%d1 [ICON_GOLD] e peggioramento della relazione di -1)</Italian>
-		<Spanish>&#161;Solo si ellos pagan el precio regular por ello! (+%d1 [ICON_GOLD] y deterioro de relaciones en -1)</Spanish>
+		<English>Only if they pay the regular price for it! (+%d1 [ICON_GOLD])</English>
+		<French>Seulement s'ils peuvent nous verser le prix r&#233;gulier en &#233;change ! (+%d1 [ICON_GOLD])</French>
+		<German>Nur wenn sie uns daf&#252;r den regul&#228;ren Preis zahlen! (+%d1 [ICON_GOLD])</German>
+		<Italian>Solo se pagheranno il prezzo normale per essa! (+%d1 [ICON_GOLD])</Italian>
+		<Spanish>&#161;Solo si ellos pagan el precio regular por ello! (+%d1 [ICON_GOLD])</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_TECH_NO</Tag>
-		<English>Never! Our knowledge is our secret! (deterioration of relationship by -2)</English>
-		<French>Jamais ! Le secret de nos connaissances restera bien gard&#233; ! (D&#233;t&#233;rioration de nos relations -2)</French>
-		<German>Niemals! Unser Wissen bleibt unser Geheimnis! (Verschlechterung der Beziehungen um -2)</German>
-		<Italian>Mai! Le nostre conoscenze sono segrete! (peggioramento della relazione di -2)</Italian>
-		<Spanish>&#161;Nunca! &#161;Nuestra sabidur&#237;a es nuesro secreto! (deterioro de relaciones en -2)</Spanish>
+		<English>Never! Our knowledge is our secret! (deterioration of relationship by -1)</English>
+		<French>Jamais ! Le secret de nos connaissances restera bien gard&#233; ! (D&#233;t&#233;rioration de nos relations -1)</French>
+		<German>Niemals! Unser Wissen bleibt unser Geheimnis! (Verschlechterung der Beziehungen um -1)</German>
+		<Italian>Mai! Le nostre conoscenze sono segrete! (peggioramento della relazione di -1)</Italian>
+		<Spanish>&#161;Nunca! &#161;Nuestra sabidur&#237;a es nuesro secreto! (deterioro de relaciones en -1)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_VASSAL_TECH_THX</Tag>

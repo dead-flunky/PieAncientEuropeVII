@@ -294,6 +294,8 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iCombatTimer = 0;
 	m_iCombatFirstStrikes = 0;
 	m_iFortifyTurns = 0;
+	m_iMarchSteps = 0; // 7.24 Marschmalus
+	m_bMarchNoRest = false;
 	m_iBlitzCount = 0;
 	m_iAmphibCount = 0;
 	m_iRiverCount = 0;
@@ -436,6 +438,8 @@ void CvUnit::convert(CvUnit* pUnit)
 	setGameTurnCreated(pUnit->getGameTurnCreated());
 	setDamage(pUnit->getDamage());
 	setMoves(pUnit->getMoves());
+	m_iMarchSteps = pUnit->m_iMarchSteps; // 7.24 Marschmalus
+	m_bMarchNoRest = pUnit->m_bMarchNoRest;
 
 	setLevel(pUnit->getLevel());
 	int iOldModifier = std::max(1, 100 + GET_PLAYER(pUnit->getOwnerINLINE()).getLevelExperienceModifier());
@@ -647,6 +651,19 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	{
 		eCaptureUnitType = getUnitType();
 	}
+	// 7.24 Handelsschiff im Hafen wird zum Goldkarren, sonst zu viele Handelseinheiten
+	if (bShipInCity)
+	{
+		static UnitTypes eTradeShip1 = (UnitTypes)PAE_INFO_TYPE("UNIT_TRADE_MERCHANTMAN");
+		static UnitTypes eTradeShip2 = (UnitTypes)PAE_INFO_TYPE("UNIT_GAULOS");
+		static UnitTypes eTradeShip3 = (UnitTypes)PAE_INFO_TYPE("UNIT_CARVEL_TRADE");
+		static UnitTypes eGoldCart = (UnitTypes)PAE_INFO_TYPE("UNIT_GOLDKARREN");
+		UnitTypes eUnit = getUnitType();
+		if (eGoldCart != NO_UNIT && eUnit != NO_UNIT && (eUnit == eTradeShip1 || eUnit == eTradeShip2 || eUnit == eTradeShip3))
+		{
+			eCaptureUnitType = eGoldCart;
+		}
+	}
 
 	// 7.23 KI-Log: Goldkarren an einen Feind verloren
 	if (eCapturingPlayer != NO_PLAYER && pPlot != NULL && !isBarbarian() && PAE_AI_LOG_ON(1))
@@ -689,7 +706,15 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 					kMission.setMissionType(MISSION_CAPTURED);
 					gDLL->getEntityIFace()->AddMission(&kMission);
 
-					pkCapturedUnit->finishMoves();
+					// 7.24 ausserhalb von Staedten volle Bewegung zum Verlassen des Feldes, aber kein Angriff
+					if (pPlot->isCity())
+					{
+						pkCapturedUnit->finishMoves();
+					}
+					else
+					{
+						pkCapturedUnit->setMadeAttack(true);
+					}
 
 					if (!GET_PLAYER(eCapturingPlayer).isHuman())
 					{
@@ -802,6 +827,13 @@ void CvUnit::doTurn()
 			changeFortifyTurns(1);
 		}
 	}
+
+	// 7.24 Marschmalus, eine Runde ohne Schritt und Angriff macht ausgeruht
+	if (!m_bMarchNoRest)
+	{
+		m_iMarchSteps = 0;
+	}
+	m_bMarchNoRest = false;
 
 	changeImmobileTimer(-1);
 
@@ -2043,7 +2075,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 				if (!bAdvance)
 				{
-					changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+					changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot(), true))); // 7.24 Kampf neben Festung ohne Bremse
 					checkRemoveSelectionAfterAttack();
 				}
 			}
@@ -2076,7 +2108,7 @@ void CvUnit::updateCombat(bool bQuick)
 
 				if (!bAdvance)
 				{
-					changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+					changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot(), true))); // 7.24 Kampf neben Festung ohne Bremse
 					checkRemoveSelectionAfterAttack();
 				}
 			}
@@ -2111,7 +2143,7 @@ void CvUnit::updateCombat(bool bQuick)
 			}
 			/****************/
 
-			changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+			changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot(), true))); // 7.24 Kampf neben Festung ohne Bremse
 			checkRemoveSelectionAfterAttack();
 
 			// PAE (used for catapults)
@@ -2243,7 +2275,30 @@ bool CvUnit::isActionRecommended(int iAction)
 				eBonus = pPlot->getBonusType(getTeam());
 				pWorkingCity = pPlot->getWorkingCity();
 
-				if (pPlot->getImprovementType() == NO_IMPROVEMENT)
+				// 7.24 auf anschliessbarer Ressource nur die Modernisierungen hervorheben, die sie anschliessen
+				bool bOtherThanBonus = (eImprovement != NO_IMPROVEMENT && CvPlot::isPAEBonusConnectable(eBonus) && !GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus));
+
+				// 7.24 Ressource schon angeschlossen: bessere Modernisierung fuer sie hervorheben, z. B. Lager zu Plantage bei Bananen
+				if (eImprovement != NO_IMPROVEMENT && eBonus != NO_BONUS && pPlot->getImprovementType() != NO_IMPROVEMENT && pPlot->getImprovementType() != eImprovement)
+				{
+					ImprovementTypes eOldImprovement = pPlot->getImprovementType();
+					if (GC.getImprovementInfo(eOldImprovement).isImprovementBonusTrade(eBonus) && GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eBonus))
+					{
+						int iOldYield = 0;
+						int iNewYield = 0;
+						for (int iYield = 0; iYield < NUM_YIELD_TYPES; iYield++)
+						{
+							iOldYield += pPlot->calculateImprovementYieldChange(eOldImprovement, (YieldTypes)iYield, getOwnerINLINE());
+							iNewYield += pPlot->calculateImprovementYieldChange(eImprovement, (YieldTypes)iYield, getOwnerINLINE());
+						}
+						if (iNewYield > iOldYield)
+						{
+							return true;
+						}
+					}
+				}
+
+				if (pPlot->getImprovementType() == NO_IMPROVEMENT && !bOtherThanBonus)
 				{
 					if (pWorkingCity != NULL)
 					{
@@ -3679,6 +3734,8 @@ void CvUnit::attack(CvPlot* pPlot, bool bQuick)
 	FAssert(canMoveInto(pPlot, true));
 	FAssert(getCombatTimer() == 0);
 
+	m_bMarchNoRest = true; // 7.24 Marschmalus, Angriff ist keine Rast
+
 	setAttackPlot(pPlot, false);
 
 	// PAE defend with ranged attack first: Fernkaempfer des Verteidigers schiesst zuerst.
@@ -3836,6 +3893,10 @@ void CvUnit::move(CvPlot* pPlot, bool bShow)
 	CvPlot* pOldPlot = plot();
 
 	changeMoves(pPlot->movementCost(this, plot()));
+
+	// 7.24 Marschmalus, nur echte Schritte zaehlen
+	m_iMarchSteps++;
+	m_bMarchNoRest = true;
 
 	setXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true, bShow && pPlot->isVisibleToWatchingHuman(), bShow);
 
@@ -6719,7 +6780,8 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		else
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_RELIGION_FAILED_TO_SPREAD", getNameKey(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
+			// PAE 7.24: NoSpread.wav fehlt in BTS, daher hoerbarer Fehlton
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 			bSuccess = false;
 		}
 
@@ -6887,7 +6949,8 @@ bool CvUnit::spreadCorporation(CorporationTypes eCorporation)
 		else
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_FAILED_TO_SPREAD", getNameKey(), GC.getCorporationInfo(eCorporation).getChar(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
+			// PAE 7.24: NoSpread.wav fehlt in BTS, daher hoerbarer Fehlton
+			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)PAE_INFO_TYPE("COLOR_RED"), pCity->getX_INLINE(), pCity->getY_INLINE());
 		}
 	}
 
@@ -7035,6 +7098,17 @@ bool CvUnit::construct(BuildingTypes eBuilding)
 		pCity->setNumRealBuilding(eBuilding, pCity->getNumRealBuilding(eBuilding) + 1);
 
 		CvEventReporter::getInstance().buildingBuilt(pCity, eBuilding);
+
+		// PAE 7.24 Bau-Sound, wenn eine Einheit ein Gebaeude errichtet. Gebaeude mit Film bekommen den Ton vom Filmbildschirm
+		if (getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+		{
+			const TCHAR* szMovie = GC.getBuildingInfo(eBuilding).getMovieDefineTag();
+			const TCHAR* szSound = GC.getBuildingInfo(eBuilding).getConstructSound();
+			if ((szMovie == NULL || szMovie[0] == 0 || strcmp(szMovie, "NONE") == 0) && szSound != NULL && szSound[0] != 0)
+			{
+				gDLL->getInterfaceIFace()->playGeneralSound(szSound);
+			}
+		}
 	}
 
 	if (plot()->isActiveVisible(false))
@@ -8496,6 +8570,12 @@ void CvUnit::upgrade(UnitTypes eUnit)
 
 	pUpgradeUnit->joinGroup(getGroup());
 
+	// PAE 7.24 Haendler behalten Ware und Handelsroute beim Aufruesten
+	if (m_pUnitInfo->getDefaultUnitAIType() == UNITAI_MERCHANT)
+	{
+		pUpgradeUnit->setScriptData(getScriptData());
+	}
+
 	pUpgradeUnit->convert(this);
 
 	pUpgradeUnit->finishMoves();
@@ -9005,7 +9085,7 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 	int iModifier = 0;
 	int iExtraModifier;
 
-	iExtraModifier = getExtraCombatPercent();
+	iExtraModifier = getExtraCombatPercent() + marchModifier(); // 7.24 Marschmalus
 	iModifier += iExtraModifier;
 	if (pCombatDetails != NULL)
 	{
@@ -9820,6 +9900,26 @@ bool CvUnit::isFortifyable() const
 	}
 
 	return true;
+}
+
+
+// 7.24 Marschmalus in Prozent, 0 oder negativ. Nur Landeinheiten, keine Tiere, mit Heilung im Marsch die Haelfte
+int CvUnit::marchModifier() const
+{
+	if (m_iMarchSteps == 0 || getDomainType() != DOMAIN_LAND || isAnimal())
+	{
+		return 0;
+	}
+	if (m_iMarchSteps <= GC.getDefineINT("PAE_MARCH_FREE_STEPS"))
+	{
+		return 0;
+	}
+	int iMalus = GC.getDefineINT("PAE_MARCH_MALUS");
+	if (isAlwaysHeal())
+	{
+		iMalus /= 2;
+	}
+	return -iMalus;
 }
 
 
@@ -10676,6 +10776,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	}
 
 	pOldPlot = plot();
+
+	PAELogGuardLeaves(this, pOldPlot, pNewPlot); // 7.24 Stadtwache zieht ab
 
 	if (pOldPlot != NULL)
 	{
@@ -12907,12 +13009,19 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Read(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+
+	// 7.24 Marschmalus
+	if (uiFlag > 2)
+	{
+		pStream->Read(&m_iMarchSteps);
+		pStream->Read(&m_bMarchNoRest);
+	}
 }
 
 
 void CvUnit::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=2;
+	uint uiFlag=3; // 7.24 Marschmalus
 	pStream->Write(uiFlag);		// flag for expansion
 
 	pStream->Write(m_iID);
@@ -13008,6 +13117,9 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
 	pStream->Write(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
 	pStream->Write(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
+
+	pStream->Write(m_iMarchSteps); // 7.24 Marschmalus
+	pStream->Write(m_bMarchNoRest);
 }
 
 // Protected Functions...
@@ -13978,7 +14090,8 @@ bool CvUnit::canApplyEvent(EventTypes eEvent) const
 
 	if (0 != kEvent.getUnitExperience())
 	{
-		if (!canAcquirePromotionAny())
+		// PAE 7.24 XP auch ohne sofort waehlbare Befoerderung
+		if (getUnitCombatType() == NO_UNITCOMBAT)
 		{
 			return false;
 		}

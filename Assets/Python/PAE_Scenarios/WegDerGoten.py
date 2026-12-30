@@ -24,9 +24,12 @@
 
 # Imports
 from CvPythonExtensions import (CyGlobalContext, UnitAITypes, CyMap, CyPopupInfo, ButtonPopupTypes, DirectionTypes,
-		plotDirection, CyTranslator, CyInterface, ColorTypes, CyCamera, plotXY, CyGInterfaceScreen, EventContextTypes, CyGame)
+		plotDirection, CyTranslator, CyInterface, ColorTypes, CyCamera, plotXY, EventContextTypes, CyGame)
 # import CvEventInterface
 import CvUtil
+# PAE 7.24: gibt es in der Pitboss-EXE nicht
+if not CvUtil.isPitbossHost():
+	from CvPythonExtensions import CyGInterfaceScreen
 import PyHelpers
 # import CvCameraControls
 import PAE_Unit
@@ -1653,6 +1656,9 @@ def doRevealPlot(iTeam, pPlot, bZoom):
 
 # PopUps mit dds-Bild
 def PopUpDDS(ddsPIC, txtHEADER, txtBODY, alignment):
+	# PAE 7.24: kein Fenster auf dem Pitboss-Host
+	if CvUtil.isPitbossHost():
+		return
 	screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
 	if alignment == "CENTER":
 		iX = screen.getXResolution() / 2 - 200

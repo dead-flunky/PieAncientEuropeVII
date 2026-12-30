@@ -2385,6 +2385,7 @@ public:
 	int getAIDeclareWarProb() const;								// Exposed to Python
 	int getAIWorkRateModifier() const;				// Exposed to Python
 	int getAIGrowthPercent() const;				// Exposed to Python
+	int getAIResearchPercent() const;			// 7.24 Exposed to Python
 	int getAITrainPercent() const;				// Exposed to Python
 	int getAIWorldTrainPercent() const;				// Exposed to Python
 	int getAIConstructPercent() const;				// Exposed to Python
@@ -2459,6 +2460,7 @@ protected:
 	int m_iAIDeclareWarProb;
 	int m_iAIWorkRateModifier;
 	int m_iAIGrowthPercent;
+	int m_iAIResearchPercent; // 7.24
 	int m_iAITrainPercent;
 	int m_iAIWorldTrainPercent;
 	int m_iAIConstructPercent;
@@ -3562,6 +3564,10 @@ public:
 	int getVassalRefuseAttitudeThreshold() const;				// Exposed to Python
 	int getVassalPowerModifier() const;				// Exposed to Python
 	int getFavoriteCivic() const;																// Exposed to Python
+	// PAE 7.24 mehrere Lieblings-Staatsformen, die erste ist immer FavoriteCivic
+	int getNumFavoriteCivics() const;				// Exposed to Python
+	int getFavoriteCivics(int i) const;				// Exposed to Python
+	bool isFavoriteCivic(int eCivic) const;				// Exposed to Python
 	int getFavoriteReligion() const;																// Exposed to Python
 	int getFreedomAppreciation() const;																// Exposed to Python
 
@@ -3678,6 +3684,7 @@ protected:
 	int m_iVassalPowerModifier;
 	int m_iFreedomAppreciation;
 	int m_iFavoriteCivic;
+	std::vector<int> m_aiFavoriteCivics; // PAE 7.24
 	int m_iFavoriteReligion;
 
 	CvString m_szArtDefineTag;

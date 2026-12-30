@@ -708,6 +708,16 @@ protected:
 	mutable bool m_bUpdaterShown;
 	mutable int m_iMainMenuDrawnCounter;
 // PBmod-updater END
+	// PAE 7.24 Einheitendurchlauf: nur Oberflaeche, nicht gespeichert
+	mutable std::vector<int> m_aiCycleWaitGroups;
+	mutable int m_iCycleWaitTurn;
+	mutable int m_iCycleWaitPlayer;
+	mutable int m_iCycleLastX;
+	mutable int m_iCycleLastY;
+	CvSelectionGroup* findNextCycleGroup(CvUnit* pCycleUnit, bool bWorkers) const;
+public:
+	void setCycleReferenceUnit(CvUnit* pUnit) const;
+protected:
 
 	void doTurn();
 	void doDeals();

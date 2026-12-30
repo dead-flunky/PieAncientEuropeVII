@@ -42,7 +42,6 @@ localText = CyTranslator()
 global bFirstWrite
 bFirstWrite = True
 
-PBMod = False
 #############
 
 
@@ -779,7 +778,7 @@ class CvPlayerDesc:
 						f.write("\tArtStyle=%s\n" % (gc.getArtStyleTypes(pPlayer.getArtStyleType())))
 						f.write("\tPlayableCiv=%d\n" % (int(pPlayer.isPlayable())))
 						f.write("\tMinorNationStatus=%d\n" % (pPlayer.isMinorCiv()))
-						if PBMod: f.write("\tWatchingCiv=%d\n" %(pPlayer.isWatchingCiv())) # PB Mod, Beobachter Ziv
+						if CvUtil.isPBMod(): f.write("\tWatchingCiv=%d\n" %(pPlayer.isWatchingCiv())) # PB Mod, Beobachter Ziv
 						f.write("\tStartingGold=%d\n" % (pPlayer.getGold()))
 
 						if pPlayer.isAlive():
@@ -938,7 +937,7 @@ class CvPlayerDesc:
 										continue
 
 								# PB Mod Beobachter Ziv #
-								if PBMod:
+								if CvUtil.isPBMod():
 										v = parser.findTokenValue(toks, "WatchingCiv")
 										if v != -1:
 											self.isWatchingCiv = int(v)
@@ -2456,7 +2455,7 @@ class CvWBDesc:
 								pPlot.setRevealed(iTeamLoop, True, False, TeamTypes.NO_TEAM)
 
 				# PB Mod BeobachterZiv
-				if PBMod:
+				if CvUtil.isPBMod():
 						for iPlayerLoop in xrange(len(self.playersDesc)):
 							pPlayer = gc.getPlayer(iPlayerLoop)
 							pWBPlayer = self.playersDesc[iPlayerLoop]

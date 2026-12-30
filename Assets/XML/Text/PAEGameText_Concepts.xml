@@ -424,4 +424,28 @@
 		<Italian>Le 7 Meraviglie</Italian>
 		<Spanish>Las 7 Maravillas</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_TIMELINE_JUDAISM</Tag>
+		<English>Timeline of Judaism</English>
+		<French>Chronologie du juda&#239;sme</French>
+		<German>Zeittafel Judentum</German>
+		<Italian>Cronologia dell'ebraismo</Italian>
+		<Spanish>Cronolog&#237;a del juda&#237;smo</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_TIMELINE_CHRISTIANITY</Tag>
+		<English>Timeline of Christianity</English>
+		<French>Chronologie du christianisme</French>
+		<German>Zeittafel Christentum</German>
+		<Italian>Cronologia del cristianesimo</Italian>
+		<Spanish>Cronolog&#237;a del cristianismo</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_TIMELINE_ISLAM</Tag>
+		<English>Timeline of Islam</English>
+		<French>Chronologie de l'islam</French>
+		<German>Zeittafel Islam</German>
+		<Italian>Cronologia dell'islam</Italian>
+		<Spanish>Cronolog&#237;a del islam</Spanish>
+	</TEXT>
 </Civ4GameText>

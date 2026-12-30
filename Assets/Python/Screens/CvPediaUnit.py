@@ -307,6 +307,8 @@ class CvPediaUnit:
 					gc.getInfoTypeForString("UNIT_GREAT_GENERAL"): [
 						gc.getInfoTypeForString("BUILDING_HEROIC_EPIC"),
 						gc.getInfoTypeForString("BUILDING_HEROIC_EPIC_SUMER"),
+						gc.getInfoTypeForString("BUILDING_HEROIC_EPIC_EGYPT"),
+						gc.getInfoTypeForString("BUILDING_HEROIC_EPIC_ARABIA"),
 						gc.getInfoTypeForString("BUILDING_HEROIC_EPIC_INDIA"),
 						gc.getInfoTypeForString("BUILDING_MILITARY_ACADEMY"),
 						gc.getInfoTypeForString("BUILDING_ROMAN_SHRINE"),
@@ -343,6 +345,9 @@ class CvPediaUnit:
 						gc.getInfoTypeForString("BUILDING_NATIONAL_EPIC"),
 						gc.getInfoTypeForString("BUILDING_NATIONAL_EPIC_ROME"),
 						gc.getInfoTypeForString("BUILDING_NATIONAL_EPIC_MESO"),
+						gc.getInfoTypeForString("BUILDING_NATIONAL_EPIC_ETRUSC"),
+						gc.getInfoTypeForString("BUILDING_NATIONAL_EPIC_ISRAEL"),
+						gc.getInfoTypeForString("BUILDING_NATIONAL_EPIC_ARABIA"),
 						gc.getInfoTypeForString("BUILDING_NATIONAL_EPIC_INDIA")
 					],
 					gc.getInfoTypeForString("UNIT_SCIENTIST"): [

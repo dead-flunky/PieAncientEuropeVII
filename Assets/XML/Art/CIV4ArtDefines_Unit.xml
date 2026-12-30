@@ -9236,6 +9236,31 @@
 				</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+				<!-- PAE 7.24 Malik -->
+				<Type>ART_DEF_UNIT_STATTHALTER_ARABIA</Type>
+				<Button>Art/Interface/Buttons/Units/button_unit_arabia_malik.dds</Button>
+				<fScale>0.44</fScale>
+				<fInterfaceScale>1.0</fInterfaceScale>
+				<bActAsLand>0</bActAsLand>
+				<bActAsAir>0</bActAsAir>
+				<NIF>Art/Units/Arabia/Malik/ArabMalik.nif</NIF>
+				<KFM>Art/Units/Pikeman/Pikeman.kfm</KFM>
+				<SHADERNIF>Art/Units/Arabia/Malik/ArabMalik.nif</SHADERNIF>
+				<ShadowDef>
+								<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+								<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+								<fShadowScale>1.0</fShadowScale>
+				</ShadowDef>
+				<fBattleDistance>0.35</fBattleDistance>
+				<fRangedDeathTime>0.31</fRangedDeathTime>
+				<bActAsRanged>0</bActAsRanged>
+				<TrainSound>AS2D_UNIT_BUILD_UNIQUE_UNIT</TrainSound>
+				<AudioRunSounds>
+								<AudioRunTypeLoop/>
+								<AudioRunTypeEnd/>
+				</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_HOPLIT_PERSIA</Type>
 			<Button>Art/Interface/Buttons/Units/button_unit_pezoi.dds</Button>
 			<fScale>0.42</fScale>
@@ -12760,6 +12785,55 @@
 			</AudioRunSounds>
 		</UnitArtInfo>
 		<UnitArtInfo>
+			<!-- PAE 7.24 -->
+			<Type>ART_DEF_UNIT_HEAVY_HORSEMAN_SKYTHEN</Type>
+			<Button>Art/Interface/Buttons/Units/button_heavy_horseman.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+				<NIF>Art/Units/Horse_War/Skuda/Nobles.nif</NIF>
+				<KFM>Art/Units/Unique_Byzantine_Cataphract/Unique_Byzantine_Cataphract.kfm</KFM>
+				<SHADERNIF>Art/Units/Horse_War/Skuda/Nobles.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_HORSEMAN_THRAKER</Type>
+			<Button>Art/Interface/Buttons/Units/button_unit_thrak_lanzenreiter.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Horseman_Light/RiderThrak/ThrakRider.nif</NIF>
+			<KFM>Art/Units/Unique/Persia/Immortal/PersianImmortal.kfm</KFM>
+			<SHADERNIF>Art/Units/Horseman_Light/RiderThrak/ThrakRider.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>HorseBip Spine1</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_WAR_HORSE_THRAKER</Type>
 			<Button>Art/Interface/Buttons/Units/button_unit_thrak_reiter.dds</Button>
 			<fScale>0.42</fScale>
@@ -12777,6 +12851,30 @@
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
 			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_HORSE_ARCHER_THRAKIEN</Type>
+			<Button>Art/Interface/Buttons/Units/button_unit_thrak_bogenreiter.dds</Button>
+			<fScale>0.42</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Horse_Archers/ahh_scyth_hero/horsearcher.nif</NIF>
+			<KFM>Art/Units/Horse_Archers/anim_ahh/horsearcher_2.kfm</KFM>
+			<SHADERNIF>Art/Units/Horse_Archers/ahh_scyth_hero/horsearcher_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
@@ -14943,14 +15041,24 @@
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>1.0</fShadowScale>
 			</ShadowDef>
+			<TrailDefinition>
+				<Texture>Art/Shared/water_ship_wake.dds</Texture>
+				<fWidth>1</fWidth>
+				<fLength>180.0</fLength>
+				<fTaper>1</fTaper>
+				<fFadeStartTime>.2</fFadeStartTime>
+				<fFadeFalloff>0.35</fFadeFalloff>
+			</TrailDefinition>
 			<fBattleDistance>0.35</fBattleDistance>
 			<fRangedDeathTime>0.31</fRangedDeathTime>
 			<bActAsRanged>0</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
-				<AudioRunTypeLoop/>
-				<AudioRunTypeEnd/>
+				<AudioRunTypeLoop>LOOPSTEP_OCEAN1</AudioRunTypeLoop>
+				<AudioRunTypeEnd>ENDSTEP_OCEAN1</AudioRunTypeEnd>
 			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_OCEAN_END1</SelectionSound>
+			<ActionSound>AS3D_UN_OCEAN_END1</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_MISSIONARY_GENERAL</Type>

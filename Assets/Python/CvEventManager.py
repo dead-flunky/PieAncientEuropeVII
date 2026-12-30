@@ -122,25 +122,24 @@ PAEMod = "Pie'sAncientEurope"
 bAutomatischePfade = True
 
 # PB Mod
-PBMod = False
+# PAE 7.24: Schalter jetzt PAE_PBMOD in GlobalDefinesAlt.xml, Abfrage mit CvUtil.isPBMod
 
 # Civ4 shell funktioniert nicht auf dem PB Server, ist sowieso primär als Debugtool nötig
 # Ungetestet, ob das Abfragen so funktioniert
-if not PBMod:
-	# Flag to enable Civ4 shell (See Extras/Pyconsole).
-	# Note that the flag will also be used to enable/disable
-	# other debugging features of Ramkhamhaeng
-	CIV4_SHELL = False
-	RAMK_EXTENDED_DEBUG = False
-	RAMK_WRAP_FUNCTIONS = False
-	if CIV4_SHELL:
-			import Civ4ShellBackend
-			civ4Console = Civ4ShellBackend.Server(tcp_port=3333)
+# Flag to enable Civ4 shell (See Extras/Pyconsole).
+# Note that the flag will also be used to enable/disable
+# other debugging features of Ramkhamhaeng
+CIV4_SHELL = False
+RAMK_EXTENDED_DEBUG = False
+RAMK_WRAP_FUNCTIONS = False
+if CIV4_SHELL and not CvUtil.isPBMod():
+		import Civ4ShellBackend
+		civ4Console = Civ4ShellBackend.Server(tcp_port=3333)
 
-	if RAMK_EXTENDED_DEBUG:
-			# Ramk - Redirect exception handler
-			import ExtendedDebug
-			ExtendedDebug.init_extended_debug()  # Made game very slow!
+if RAMK_EXTENDED_DEBUG and not CvUtil.isPBMod():
+		# Ramk - Redirect exception handler
+		import ExtendedDebug
+		ExtendedDebug.init_extended_debug()  # Made game very slow!
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -176,7 +175,7 @@ class CvEventManager:
 				#################### ON EVENT MAP ######################
 				# print "EVENTMANAGER INIT"
 				# In CvEventManager.__init__:
-				if not PBMod: # Siehe Civ4 shell weiter oben
+				if not CvUtil.isPBMod(): # Siehe Civ4 shell weiter oben
 					if CIV4_SHELL:
 							self.glob = globals()
 							self.loc = locals()
@@ -546,7 +545,7 @@ class CvEventManager:
 								elif theKey == int(InputTypes.KB_F1):
 										# Das hier ist im PB Fork für PAE6.17 ausgeklammert; Grund unklar - vermutlich ein Problem mit dem Import ?
 										# Unklar ob das Ausklammern mit Anfrage funktioniert
-										if not PBMod:
+										if not CvUtil.isPBMod():
 												if self.bShift and self.bAlt:
 														CyInterface().addImmediateMessage("BEGIN Python file optimization", "")
 														import ResolveConstantFunctions
@@ -558,7 +557,7 @@ class CvEventManager:
 														return 1
 												# don't return 1 unless you want the input consumed
 										# Beibehalten von möglich viel des ursprünglichen Codes, diese Option scheint zu funktioieren
-										if PBMod:
+										if CvUtil.isPBMod():
 												if self.bShift:
 													CvScreensInterface.replayScreen.showScreen(False)
 													return 1
@@ -567,7 +566,7 @@ class CvEventManager:
 								elif theKey == int(InputTypes.KB_F2):
 										# Das hier ist im PB Fork für PAE6.17 ausgeklammert; Grund unklar - vermutlich ein Problem mit dem Import ?
 										# Unklar ob das Ausklammern mit Anfrage funktioniert
-										if not PBMod:
+										if not CvUtil.isPBMod():
 												if self.bShift and self.bAlt:
 														import remote_pdb
 														remote_pdb.RemotePdb("127.0.0.1", 4444).set_trace()
@@ -578,7 +577,7 @@ class CvEventManager:
 														return 1
 												
 										# Beibehalten von möglich viel des ursprünglichen Codes, diese Option scheint zu funktioieren
-										if PBMod:
+										if CvUtil.isPBMod():
 												if self.bShift:
 													CvScreensInterface.showDebugInfoScreen()
 													return 1
@@ -605,7 +604,7 @@ class CvEventManager:
 				CvUtil.pyPrint('onModNetMessage')
 
 				# PB Mod, assemble chat message.
-				if PBMod:
+				if CvUtil.isPBMod():
 						chatFlags = (iData5 >> 24) & 0x7F
 						if (chatFlags & 0x70) == 0x70:
 							try:
@@ -719,40 +718,11 @@ class CvEventManager:
 						CyInterface().addMessage(iData2, True, 10, CyTranslator().getText("TXT_KEY_POPUP_HUNS_PAID", ()), None, 2, None, ColorTypes(14), 0, 0, False, False)
 				# City Revolten
 				elif iData1 == 675:
-						# iData2 = iPlayer , iData3 = City ID, iData4 = Revolt Turns , iData5 = Button
-						# Button 0: 1st Payment: pop * 10 - 5% chance
-						# Button 1: 2nd Payment: pop * 5 - 30% chance
-						# Button 2: Cancel: 100% revolt
-						pPlayer = gc.getPlayer(iData2)
-						pCity = pPlayer.getCity(iData3)
-						pPlot = pCity.plot()
-
-						iGold = int(pCity.getPopulation() * (1 + pPlayer.getCurrentEra()))
-						if iData5 == 0:
-								iGold *= 2
-								if pPlayer.getGold() >= iGold:
-										pPlayer.changeGold(-iGold)
-										iChance = 1
-								else:
-										iChance = 10
-						elif iData5 == 1:
-								if pPlayer.getGold() >= iGold:
-										pPlayer.changeGold(-iGold)
-										iChance = 5
-								else:
-										iChance = 10
-						else:
-								iChance = 10
-
-						iRand = CvUtil.myRandom(10, "675")
-						if iRand < iChance:
-								if pPlot.getNumUnits() > pCity.getPopulation():
-										iData4 = 2
-								CyInterface().addMessage(iData2, True, 10, CyTranslator().getText("TXT_KEY_POPUP_REVOLT_DONE_1", (pCity.getName(),)), None, 2, None, ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
-								#PAE_City.doCityRevolt(pCity, iData4)
-								PAE_City.doStartCivilWar(pCity, 100, "Aufstand, Wahl im Popup")
-						else:
-								CyInterface().addMessage(iData2, True, 10, CyTranslator().getText("TXT_KEY_POPUP_REVOLT_DONE_2", (pCity.getName(),)), None, 2, None, ColorTypes(8), pCity.getX(), pCity.getY(), True, True)
+						# iData2 = iPlayer, iData3 = City ID, iData4 = Loyalitaet, iData5 = Button
+						# PAE 7.24 Freikaufen aus dem Loyalitaets-Aufstand, Button 0 doppelt, 1 einfach, 2 nichts
+						pCity = gc.getPlayer(iData2).getCity(iData3)
+						if pCity is not None and not pCity.isNone():
+								PAE_City.doRevoltPayment(pCity, iData5, iData4)
 
 				# 676 vergeben (Tech - Unit)
 
@@ -975,7 +945,7 @@ class CvEventManager:
 										# set city and temple slaves => 0
 										PAE_Sklaven.doEnslaveCity(pCity)
 
-						elif iData5 == 2 and PAE_City.isRenegadeRazeAllowed():
+						elif iData5 == 2 and PAE_City.isRenegadeRazeAllowed(pCity):
 								if not pCity.isNone():
 										# 7.23 ganze POP als Sklaven, Beutegold wie beim Versklaven, gleiche Regel wie im Popup
 										PAE_City.doRazeRenegadeCity(pCity, pPlayer)
@@ -1022,8 +992,14 @@ class CvEventManager:
 						# 721, iCityID, eBonus, iPlayer, iUnitID
 						pPlayer = gc.getPlayer(iData4)
 						pUnit = pPlayer.getUnit(iData5)
-						if iData3 != -1:
-								PAE_Cultivation.doCultivateBonus(pUnit.plot(), pUnit, iData3, False)
+						if pUnit is None or pUnit.isNone() or iData3 == -1:
+								return
+						# PAE 7.24 aus der Stadt auf ein freies Feld im Stadtradius
+						pTargetPlot = pUnit.plot()
+						if iData2 != -1 and pTargetPlot.isCity():
+								pTargetPlot = PAE_Cultivation.getCityCultivationPlot(pTargetPlot.getPlotCity(), iData3)
+						if pTargetPlot is None or not PAE_Cultivation.doCultivateBonus(pTargetPlot, pUnit, iData3, False):
+								return
 						"""
 						if iData3 == 1:
 								pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_ELEPHANT_STABLE"), 1)
@@ -1093,8 +1069,10 @@ class CvEventManager:
 						pCity = pPlayer.getCity(iData2)
 						pUnit = pPlayer.getUnit(iData5)
 
-						pCity.changeFreeSpecialistCount(gc.getInfoTypeForString("SPECIALIST_RESERVIST"), 1)  # SPECIALIST_RESERVIST
-						pUnit.doCommand(CommandTypes.COMMAND_DELETE, 1, 1)
+						# PAE 7.24: gleiche Bedingungen wie der Button
+						if PAE_Unit.canBecomeReservist(pUnit, pCity):
+								pCity.changeFreeSpecialistCount(gc.getInfoTypeForString("SPECIALIST_RESERVIST"), 1)  # SPECIALIST_RESERVIST
+								pUnit.doCommand(CommandTypes.COMMAND_DELETE, 1, 1)
 						pUnit = None
 
 				# Reservist -> Veteran
@@ -1546,6 +1524,13 @@ class CvEventManager:
 						pPlayer = gc.getPlayer(iData4)
 						pUnit = pPlayer.getUnit(iData5)
 						PAE_Sklaven.doSlave2Library(pCity, pUnit)
+
+				# PAE 7.24 Sklaven -> Palastbibliothek: 795, iX, iY, iPlayer, iUnitID
+				elif iData1 == 795:
+						pCity = CyMap().plot(iData2, iData3).getPlotCity()
+						pUnit = gc.getPlayer(iData4).getUnit(iData5)
+						if pUnit is not None and not pUnit.isNone() and pCity is not None and not pCity.isNone():
+								PAE_Sklaven.doSlave2PalaceLibrary(pCity, pUnit)
 
 				# Release slaves
 				elif iData1 == 730:
@@ -2248,10 +2233,7 @@ class CvEventManager:
 						pUnit.doCommand(CommandTypes.COMMAND_DELETE, 1, 1)
 						pUnit = None
 
-						if iData4 == gc.getGame().getActivePlayer():
-								CyAudioGame().Play2DSound("AS2D_BUILD_BARRACKS")
-
-						# Movie
+						# Movie, PAE 7.24: Bau-Sound kommt aus CvWonderMovieScreen
 						popupInfo = CyPopupInfo()
 						popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON_SCREEN)
 						popupInfo.setData1(iBuilding)
@@ -2318,7 +2300,7 @@ class CvEventManager:
 						PAE_Disasters.doWonderRuinsChoice(iData4, iData2, iData3, iData5)
 
 				# 7.22 Haendler-Autoroute: 779, iAction, -1, iPlayer, iUnitID
-				# iAction 0 = am Ziel aufwachen umschalten, 1 = gespeicherte Route fortsetzen, 2 = zuerst heilen umschalten
+				# iAction 0 = am Ziel aufwachen umschalten, 1 = gespeicherte Route fortsetzen, 2 = zuerst heilen umschalten, 3 = Route loeschen
 				elif iData1 == 779:
 						pUnit = gc.getPlayer(iData4).getUnit(iData5)
 						if pUnit is not None and not pUnit.isNone():
@@ -2337,8 +2319,10 @@ class CvEventManager:
 												CvUtil.removeScriptData(pUnit, "autS")
 												CvUtil.addScriptData(pUnit, "autA", 1)
 												PAE_Trade.doAutomateMerchant(pUnit)
+								elif iData2 == 3:
+										PAE_Trade.doDeleteTradeRoute(pUnit)
 
-				# ab 780 ist frei
+				# ab 780 ist frei, 795 ist Palastbibliothek
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -2347,7 +2331,7 @@ class CvEventManager:
 				'Called when Civ starts up'
 				CvUtil.pyPrint('OnInit')
 				# PB Host hat probleme mit verschiedenen Importen
-				if not PBMod:
+				if not CvUtil.isPBMod():
 						if RAMK_WRAP_FUNCTIONS:
 								import Wrappers
 								Wrappers.addWrappers()
@@ -2373,11 +2357,11 @@ class CvEventManager:
 				Das müsste also so zu Fehlern führen
 				Es ist gut, dass die Funktionen mit eingebaut sind, aber wird vermutlich nicht genutzt werden.
 				# PB Mod - Mod Updater
-				if PBMod and not hasattr(CvScreensInterface, "showModUpdaterScreen"):
+				if CvUtil.isPBMod() and not hasattr(CvScreensInterface, "showModUpdaterScreen"):
 						CvModUpdaterScreen.integrate()
 
 				# Show ModUpdater screen after Window switch
-				if PBMod and bActive:
+				if CvUtil.isPBMod() and bActive:
 						CvScreensInterface.showModUpdaterScreen(True)
 				# PB Mod - Mod Updater END
 				'''
@@ -2387,7 +2371,7 @@ class CvEventManager:
 				'Called when Civ shuts down'
 				CvUtil.pyPrint('OnUnInit')
 				# Start PB Mod Copy
-				if PBMod and "__ee_whip_handle" in self.__dict__:
+				if CvUtil.isPBMod() and "__ee_whip_handle" in self.__dict__:
 						CyAudioGame().Destroy2DSound(self.__ee_whip_handle)
 						del self.__dict__["__ee_whip_handle"]
 				# End PB Mod Copy
@@ -2428,6 +2412,9 @@ class CvEventManager:
 
 				PAE_Christen.init()
 
+				# PAE 7.24 Kopfzeile im KI-Log
+				self.logAIGameHeader("geladen")
+
 				# ---------------- Schmelzen 2/4 (BoggyB) --------
 				# Beim Neuladen (Felder aus 3/4 bleiben nicht gespeichert)
 				sScenarioName = CvUtil.getScriptData(CyMap().plot(0, 0), ["S", "t"])
@@ -2442,13 +2429,38 @@ class CvEventManager:
 				# Attention, for iPlayerOptionCheck = 1 you will check aggainst
 				# the option values stored in the save file, but not the current one!
 				iPlayerOptionCheck = 8   # 1 = 1/4 sec
-				if PBMod and "__ee_whip_handle" in self.__dict__:
+				if CvUtil.isPBMod() and "__ee_whip_handle" in self.__dict__:
 					CyAudioGame().Destroy2DSound(self.__ee_whip_handle)
 					del self.__dict__["__ee_whip_handle"]
 
 				# End PB Mod Copy
 
 				return 0
+
+		def logAIGameHeader(self, szMode):
+				# PAE 7.24 Kopfzeile im KI-Log: Version, Karte bzw. Szenario, Groesse, Schwierigkeit, Tempo, Optionen
+				pGame = gc.getGame()
+				pMap = CyMap()
+				szVersion = CyTranslator().getText("TXT_KEY_MISC_PAE_VERSION", ()).encode("latin-1", "replace")
+				szMapScript = pMap.getMapScriptName().encode("latin-1", "replace")
+				szScenario = CvUtil.getScriptData(pMap.plot(0, 0), ["S", "t"], "")
+				if not szScenario:
+						szScenario = "-"
+				szSize = gc.getWorldInfo(pMap.getWorldSize()).getType().replace("WORLDSIZE_", "")
+				szHandicap = gc.getHandicapInfo(pGame.getHandicapType()).getType().replace("HANDICAP_", "")
+				szSpeed = gc.getGameSpeedInfo(pGame.getGameSpeedType()).getType().replace("GAMESPEED_", "")
+				szEra = gc.getEraInfo(pGame.getStartEra()).getType().replace("ERA_", "")
+				iHumans = 0
+				for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+						if gc.getPlayer(iPlayer).isAlive() and gc.getPlayer(iPlayer).isHuman():
+								iHumans += 1
+				lOptions = []
+				for iOption in range(GameOptionTypes.NUM_GAMEOPTION_TYPES):
+						if pGame.isOption(GameOptionTypes(iOption)):
+								lOptions.append(gc.getGameOptionInfo(iOption).getType().replace("GAMEOPTION_", ""))
+				pGame.logAIDecision(1, "SPIEL %s: %s | Karte %s, PAE-Szenario %s, Groesse %s %dx%d, Schwierigkeit %s, Tempo %s, Startaera %s, Jahr %d, Voelker %d davon Menschen %d, KI-Log-Stufe %d | Optionen %s" % (
+						szMode, szVersion, szMapScript, szScenario, szSize, pMap.getGridWidth(), pMap.getGridHeight(), szHandicap, szSpeed, szEra,
+						pGame.getGameTurnYear(), pGame.countCivPlayersAlive(), iHumans, gc.getDefineINT("PAE_AI_LOG"), ", ".join(lOptions) or "keine"))
 
 		# +++++ PAE Debug: disband/delete things (for different reasons: CtD or OOS)
 		def onGameStartAndKickSomeAss(self):
@@ -2524,6 +2536,9 @@ class CvEventManager:
 				PAE_Trade.init()
 
 				PAE_Christen.init()
+
+				# PAE 7.24 Kopfzeile im KI-Log
+				self.logAIGameHeader("neu gestartet")
 
 				### Starting points part 2 ###
 				MapName = CyMap().getMapScriptName()
@@ -2771,7 +2786,7 @@ class CvEventManager:
 				# CvTopCivs.CvTopCivs().turnChecker(iGameTurn)
 
 				## PB Mod ##
-				if PBMod:
+				if CvUtil.isPBMod():
 						genEndTurnSave(iGameTurn, self.latestPlayerEndsTurn)
 						self.bGameTurnProcessing = True
 				## PB Mod ##
@@ -2880,7 +2895,7 @@ class CvEventManager:
 				# PAE Debug Mark 1 end
 
 				## PB Mod ##
-				if PBMod: self.bGameTurnProcessing = False
+				if CvUtil.isPBMod(): self.bGameTurnProcessing = False
 
 		# global
 		def onBeginPlayerTurn(self, argsList):
@@ -3021,9 +3036,10 @@ class CvEventManager:
 					if pPlayer.getAnarchyTurns() <= 0:
 							PAE_Turn_Features.doRevoltAnarchy(iPlayer)
 
-					# +++++ HI-Hegemon TECH Vasallenfeature (Chance 33% every 5th round) / Vassal Tech
+					# +++++ HI-Hegemon TECH Vasallenfeature (Chance 10% every 5th round, PAE 7.24) / Vassal Tech
 					if iGameTurn % 5 == 0:
-							if pPlayer.isHuman():
+							# PAE 7.24 nicht ohne Techhandel
+							if pPlayer.isHuman() and not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_TECH_TRADING):
 									iTech = gc.getInfoTypeForString("TECH_VASALLENTUM")
 									iTeam = pPlayer.getTeam()
 									pTeam = gc.getTeam(iTeam)
@@ -3038,7 +3054,7 @@ class CvEventManager:
 															vTeam = gc.getTeam(iTeam)
 															if vTeam.isVassal(pTeam.getID()):
 																	TechArray = []
-																	if CvUtil.myRandom(3, "Vasallenfeature") == 1:
+																	if CvUtil.myRandom(10, "Vasallenfeature") == 1:
 																			# Tech raussuchen, die der Vasall nicht hat
 																			iTechNum = gc.getNumTechInfos()
 																			for j in range(iTechNum):
@@ -3085,7 +3101,7 @@ class CvEventManager:
 				# PAE Debug Mark 2 end
 
 				## PB Mod ## 
-				if PBMod and gc.getPlayer(iPlayer).isHuman():
+				if CvUtil.isPBMod() and gc.getPlayer(iPlayer).isHuman():
 						self.latestPlayerEndsTurn = iPlayer
 
 ############################################
@@ -3168,18 +3184,20 @@ class CvEventManager:
 							PAE_Barbaren.createCampUnit(iPlayer, iGameTurn)
 
 					# PAE 6.16: Triggering PAE events
-					iEvent = -1
-					iRand = CvUtil.myRandom(20, "Trigger PAE Events")
-					if iRand < 2:
-							iEvent = gc.getInfoTypeForString("EVENTTRIGGER_MOOR")
-					elif iRand < 4:
-							iEvent = gc.getInfoTypeForString("EVENTTRIGGER_MOORPROMO")
-					elif iRand < 6:
-							iEvent = gc.getInfoTypeForString("EVENTTRIGGER_BORDELL")
+					# PAE 7.24 nicht bei Keine Zufallsevents
+					if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS):
+							iEvent = -1
+							iRand = CvUtil.myRandom(20, "Trigger PAE Events")
+							if iRand < 2:
+									iEvent = gc.getInfoTypeForString("EVENTTRIGGER_MOOR")
+							elif iRand < 4:
+									iEvent = gc.getInfoTypeForString("EVENTTRIGGER_MOORPROMO")
+							elif iRand < 6:
+									iEvent = gc.getInfoTypeForString("EVENTTRIGGER_BORDELL")
 
-					if iEvent != -1: 
-							pPlayer.trigger(iEvent)
-							pPlayer.resetEventOccured(iEvent)
+							if iEvent != -1: 
+									pPlayer.trigger(iEvent)
+									pPlayer.resetEventOccured(iEvent)
 					# -------------------------------
 
 					# MESSAGES: city growing (nur im Hot-Seat-Modus)
@@ -3308,7 +3326,7 @@ class CvEventManager:
 						WegDerGoten.onFirstContact(argsList)
 
 				## PB Mod ##
-				if PBMod:
+				if CvUtil.isPBMod():
 						if self.__LOG_CONTACT:
 							CvUtil.pyPrint('Team %d has met Team %d' %(iTeamX, iHasMetTeamY))
 
@@ -3678,7 +3696,8 @@ class CvEventManager:
 													bUnitDone = True
 													# Create a new unit
 													NewUnit = pWinnerPlayer.initUnit(iLoserUnitType, iNewUnitX, iNewUnitY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-													NewUnit.finishMoves()
+													# PAE 7.24 gefangene Einheit behaelt ihre Bewegung, darf aber nicht angreifen
+													NewUnit.setMadeAttack(True)
 													if pWinnerPlayer.isHuman():
 															CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_UNIT_EROBERT", (unitY.getDescription(), 0)), None, 2, None, ColorTypes(8), 0, 0, False, False)
 					# ----- Ende Loser Unit (not captured)
@@ -3703,6 +3722,9 @@ class CvEventManager:
 											pLoserFlucht = pLoser
 							elif not pLoser.canDefend(pLoserPlot):
 									bUnitFlucht, pLoserFlucht = PAE_Unit.flee(pLoser, pWinner, iWinnerDamage)
+							# PAE 7.24 Handelsschiff wirft Treibgut ab, 1 bei Flucht, 2 wenn besiegt
+							if bNavalUnit:
+									PAE_Unit.doTradeShipFlotsam(pWinner, pLoser, bUnitFlucht and pLoserFlucht is not None)
 							if bUnitFlucht and pLoserFlucht is not None:
 									PAE_Unit.doUnitGetsPromo(pLoserFlucht, pWinner, pLoserPlot, False, bWinnerAnimal)
 									# 7.20: kein Abzug am XP-Limit gegen Barbaren oder Tiere, dort gab der Kampf 0 XP
@@ -4361,12 +4383,13 @@ class CvEventManager:
 												iUnitType = unit.getUnitType()
 												iUnitClass = unit.getUnitClassType()
 												iUnitCombat = unit.getUnitCombatType()
-												if iUnitClass in DFern:
+												# PAE 7.24: getrennte Listen, Einheit vor Klasse vor Kampfart
+												if iUnitType in L.DFernangriffCostsUnit:
+														iGold += L.DFernangriffCostsUnit[iUnitType]
+												elif iUnitClass in DFern:
 														iGold += DFern[iUnitClass]
-												elif iUnitType in DFern:
-														iGold += DFern[iUnitType]
-												elif iUnitCombat in DFern:
-														iGold += DFern[iUnitCombat]
+												elif iUnitCombat in L.DFernangriffCostsCombat:
+														iGold += L.DFernangriffCostsCombat[iUnitCombat]
 												else:
 														iGold += 1
 
@@ -4753,7 +4776,8 @@ class CvEventManager:
 							#          PAE_Unit.doCityUnitPromotions4Ships(city, unit)
 							# else:
 							PAE_Unit.doCityUnitPromotions(city, unit)
-							if unit.getUnitCombatType() in L.DManufakturen:
+							# PAE 7.24 kaempfende Statthalter nicht doppelt
+							if unit.getUnitCombatType() in L.DManufakturen and unit.getUnitClassType() != gc.getInfoTypeForString("UNITCLASS_STATTHALTER"):
 								iBuilding = L.DManufakturen[unit.getUnitCombatType()]
 								if city.isHasBuilding(iBuilding):
 									NewUnit = CvUtil.spawnUnit(iUnitType, city.plot(), pPlayer)
@@ -5325,6 +5349,9 @@ class CvEventManager:
 				# Setzt bei fortgeschrittenen Spielen den Palast
 				PAE_City.doCheckCapital(city)
 
+				# 7.24 Startgebaeude je nach erreichter Aera
+				PAE_City.doFreeEraBuildings(city)
+
 				# PAE VII
 				iPlayer = city.getOwner()
 				pPlayer = gc.getPlayer(iPlayer)
@@ -5502,6 +5529,9 @@ class CvEventManager:
 					# War Weariness
 					PAE_City.doWarWeariness(iPreviousOwner, iNewOwner)
 
+					# PAE 7.24 Hauptstadt erobert, Karten des Verlierers werden schwarz
+					PAE_Turn_Features.doLoseMaps(iPreviousOwner, pCity, bConquest)
+
 					# 7.19.2 Popup bei Kulturflip, die Meldung allein wird leicht uebersehen
 					if not bConquest and not bTrade and pPreviousOwner.isHuman():
 							popupInfo = CyPopupInfo()
@@ -5538,7 +5568,9 @@ class CvEventManager:
 
 									# PAE 7.11: Revolt reset
 									pCity.setOccupationTimer(0)
-									pCity.changePopulation(1) # kleiner Bonus (hidden citizens)
+									# PAE 7.24 nicht nach Barbaren, sonst lohnt Stadt im Buergerkrieg verlieren
+									if iPreviousOwner != gc.getBARBARIAN_PLAYER():
+										pCity.changePopulation(1) # kleiner Bonus (hidden citizens)
 
 					# ------- Stadtnamenswechsel: Rename barbarian tribes (cities) B(xy) to C(xy)
 					if iOriginalOwner == gc.getBARBARIAN_PLAYER() or iPreviousOwner == gc.getBARBARIAN_PLAYER():
@@ -5580,7 +5612,8 @@ class CvEventManager:
 									if iPreviousOwner != gc.getBARBARIAN_PLAYER():
 											PAE_City.doPartisans(pCity, iPreviousOwner)
 
-							if not bAssimilation:
+							# PAE 7.24 keine Sklaven und Deportation aus der eigenen Gruendung
+							if not bAssimilation and iOriginalOwner != iNewOwner:
 									# --- Slaves (max num = City Population)
 									PAE_City.doCaptureSlaves(pCity, iNewOwner, iPreviousOwner)
 									# ---- Settled slaves -> Freed Slaves (Befreite Sklaven)
@@ -5684,6 +5717,8 @@ class CvEventManager:
 		def onCityLost(self, argsList):
 				'City Lost'
 				city = argsList[0]
+				# PAE 7.24 Hauptstadt merken, Kartenverlust in onCityAcquired
+				PAE_Turn_Features.checkLostCapital(city)
 				player = PyPlayer(city.getOwner())
 				PAE_City.doCheckGlobalTraitBuildings(city.getOwner())
 				# 7.22 Sicht auf Stadt mit Sonderauftrag zuruecknehmen, ScriptData geht mit der Stadt verloren
@@ -5828,6 +5863,8 @@ class CvEventManager:
 					# +++++ AI Hires Units (mercenaries)
 					else:
 							PAE_City.AI_defendAndHire(pCity, iPlayer)
+							# PAE 7.24 Statthalter stellt bei Belagerung einen Versorger bereit
+							PAE_City.AI_doGovernorWagon(pCity, iPlayer)
 
 					# MESSAGE: city growing
 					if pPlayer.isHuman() and not gc.getGame().isHotSeat():
@@ -5917,9 +5954,7 @@ class CvEventManager:
 							if not bRevoltEnd and pCity.getPopulation() > 1:
 									# kann Stadt nicht zerstören
 									bCheckCityState = PAE_City.doRevoltShrink(pCity)
-					elif pCity.getPopulation() > 3:
-							# kann Stadt nicht zerstören
-							PAE_City.doTurnCityRevolt(pCity)
+					# PAE 7.24 Stadtaufstand kommt aus der Loyalitaet, siehe PAE_City.doLoyaltyRevolt
 
 					# Judenaufstand Judentum: 2%, ab 200 BC
 					bRevolt = False
@@ -5995,7 +6030,7 @@ class CvEventManager:
 				iHurryType = argsList[1]
 
 				## PB Mod ##
-				if PBMod:
+				if CvUtil.isPBMod():
 						# EE
 						if (pCity.getOwner() == gc.getGame().getActivePlayer()
 							and iHurryType == 0):
@@ -6052,9 +6087,12 @@ class CvEventManager:
 				# genericArgs = argsList[0][0]  # tuple of tuple of my args
 				# turnSlice = genericArgs[0]
 
+				# PAE 7.24: Handelsrouten nach dem Diplofenster wieder oeffnen
+				CvScreensInterface.traderouteAdvisor2.checkReopen()
+
 				## PB Mod ##
 				global iPlayerOptionCheck
-				if PBMod:
+				if CvUtil.isPBMod():
 						if iPlayerOptionCheck > 0:
 							iPlayerOptionCheck -= 1
 							if iPlayerOptionCheck == 0:
@@ -6062,7 +6100,7 @@ class CvEventManager:
 								check_show_ressources()
 				## PB Mod ##
 				# Civ4 shell funktioniert nicht auf dem PB Server, ist sowieso primär als Debugtool nötig
-				if not PBMod:
+				if not CvUtil.isPBMod():
 					if CIV4_SHELL:
 							civ4Console.update(self.glob, self.loc)
 					# Added by Gerikes for OOS logging.
@@ -6253,7 +6291,7 @@ def check_stack_attack():
 def check_show_ressources():
 	iPlayer = gc.getGame().getActivePlayer()
 	# Requires implementation of doControlWithoutWidget in DLL. Comment in after implementation.
-	if PBMod:
+	if CvUtil.isPBMod():
 		if (iPlayer != -1 and gc.getPlayer(iPlayer).isOption(PlayerOptionTypes.PLAYEROPTION_MODDER_1)):
 			CvUtil.pyPrint('toggle resource symbols on')
 			bResourceOn = ControlTypes.CONTROL_RESOURCE_ALL + 1001

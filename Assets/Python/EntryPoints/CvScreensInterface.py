@@ -12,7 +12,6 @@ import CvCorporationScreen
 import CvCivicsScreen
 import CvVictoryScreen
 import CvEspionageAdvisor
-import CvTradeRouteAdvisor
 import CvTradeRouteAdvisor2
 
 import CvOptionsScreen
@@ -70,7 +69,7 @@ from CvScreenEnums import (SPACE_SHIP_SCREEN, MAIN_INTERFACE,
 							WB_EVENT, WB_BUILDING, WB_CITYDATA, WB_CITYEDIT, WB_TECH,
 							WB_PROJECT, WB_TEAM, WB_PLAYER, WB_UNIT, WB_PROMOTION,
 							WB_DIPLOMACY, WB_GAMEDATA, WB_UNITLIST, WB_RELIGION,
-							WB_CORPORATION, WB_INFO, WB_TRADE, TRADEROUTE_ADVISOR,
+							WB_CORPORATION, WB_INFO, WB_TRADE,
 							TRADEROUTE_ADVISOR2)
 
 import PAE_Trade
@@ -208,20 +207,18 @@ def showDomesticAdvisor(argsList):
 				domesticAdvisor.interfaceScreen()
 
 
-traderouteAdvisor = CvTradeRouteAdvisor.CvTradeRouteAdvisor()
+traderouteAdvisor2 = CvTradeRouteAdvisor2.CvTradeRouteAdvisor2()
 
 
+# PAE 7.24: Icon neben Spionage, oeffnet die Handelsrouten mit dem ersten Tab Handelsstaedte
 def showTradeRouteAdvisor(argsList):
 		if CyGame().getActivePlayer() > -1:
-				traderouteAdvisor.interfaceScreen()
-
-
-traderouteAdvisor2 = CvTradeRouteAdvisor2.CvTradeRouteAdvisor2()
+				traderouteAdvisor2.openScreen(3)
 
 
 def showTradeRouteAdvisor2(argsList):
 		if CyGame().getActivePlayer() > -1:
-				traderouteAdvisor2.interfaceScreen()
+				traderouteAdvisor2.openScreen(1)
 
 
 militaryAdvisor = CvMilitaryAdvisor.CvMilitaryAdvisor(MILITARY_ADVISOR)
@@ -1477,8 +1474,8 @@ def popupVassalTech(argsList):
 		# iButton:
 		# Yes   0: Tech, Beziehung +1
 		# Half money 1: Tech mit halbem Geld, keine weiteren Auswirkungen
-		# Money 2: Tech mit Geld, Beziehung -1
-		# NO:   3: Keine Tech, Beziehung -2
+		# Money 2: Tech mit Geld, keine weiteren Auswirkungen
+		# NO:   3: Keine Tech, Beziehung -1
 		if iButtonId == 0:
 				iData4 = -1
 		elif iButtonId == 1:
@@ -1531,7 +1528,7 @@ def popupRenegadeCity(argsList):
 		# iWinner , pCity.getID , iLoser
 		# iButtonId: Keep | Enslave | Raze | Erkunden
 		# 7.23 ohne Schleifen-Button (Option keine Staedte schleifen) ist Button 2 die Stadteinsicht
-		if iButtonId == 2 and not PAE_City.isRenegadeRazeAllowed():
+		if iButtonId == 2 and not PAE_City.isRenegadeRazeAllowed(gc.getPlayer(iData1).getCity(iData2)):
 				iButtonId = 3
 		# 7.23 Erkunden: Stadtbildschirm oeffnen und Popup neu zeigen, ohne Netzmeldung
 		if iButtonId == 3:
@@ -1824,7 +1821,16 @@ def popupTradeRouteChooseCiv(argsList):
 		iUnitId = argsList[2]
 		bFirst = argsList[3]
 		pUnit = gc.getPlayer(iUnitOwner).getUnit(iUnitId)
+		if pUnit is None or pUnit.isNone():
+				return
 		lCivList = PAE_Trade.getPossibleTradeCivs(iUnitOwner)
+		# PAE 7.24: Liste hat sich bei offenem Popup geaendert, Schritt neu anzeigen
+		iType = 4
+		if bFirst:
+				iType = 1
+		if argsList[4] != PAE_Trade.getRouteListCheck(pUnit, iType, lCivList):
+				PAE_Trade.doPopupAutomatedTradeRoute(pUnit, iType, -1, -1)
+				return
 
 		if bFirst and not pUnit.plot().isCity():
 				# In the first panel, there are :
@@ -1872,7 +1878,13 @@ def popupTradeRouteChooseCity1(argsList):
 		iUnitId = argsList[2]
 		iCityOwner = argsList[3]
 		pUnit = gc.getPlayer(iUnitOwner).getUnit(iUnitId)
+		if pUnit is None or pUnit.isNone():
+				return
 		lCityList = PAE_Trade.getPossibleTradeCitiesForCiv(pUnit, iCityOwner, 1)
+		# PAE 7.24: Liste hat sich bei offenem Popup geaendert, Schritt neu anzeigen
+		if argsList[4] != PAE_Trade.getRouteListCheck(pUnit, 2, [pCity.getID() for pCity in lCityList]):
+				PAE_Trade.doPopupAutomatedTradeRoute(pUnit, 2, iCityOwner, -1)
+				return
 		if iButtonId < len(lCityList):
 				CyMessageControl().sendModNetMessage(745, iCityOwner, lCityList[iButtonId].getID(), iUnitOwner, iUnitId)
 
@@ -1883,7 +1895,13 @@ def popupTradeRouteChooseCity2(argsList):
 		iUnitId = argsList[2]
 		iCityOwner = argsList[3]
 		pUnit = gc.getPlayer(iUnitOwner).getUnit(iUnitId)
+		if pUnit is None or pUnit.isNone():
+				return
 		lCityList = PAE_Trade.getPossibleTradeCitiesForCiv(pUnit, iCityOwner, 2)
+		# PAE 7.24: Liste hat sich bei offenem Popup geaendert, Schritt neu anzeigen
+		if argsList[4] != PAE_Trade.getRouteListCheck(pUnit, 5, [pCity.getID() for pCity in lCityList]):
+				PAE_Trade.doPopupAutomatedTradeRoute(pUnit, 5, iCityOwner, -1)
+				return
 		if iButtonId < len(lCityList):
 				CyMessageControl().sendModNetMessage(746, iCityOwner, lCityList[iButtonId].getID(), iUnitOwner, iUnitId)
 
@@ -1894,6 +1912,8 @@ def popupTradeRouteChooseBonus(argsList):
 		iUnitId = argsList[2]
 		bFirst = argsList[3]
 		pUnit = gc.getPlayer(iUnitOwner).getUnit(iUnitId)
+		if pUnit is None or pUnit.isNone():
+				return
 		if bFirst:
 				iX = int(CvUtil.getScriptData(pUnit, ["autX1"], -1))
 				iY = int(CvUtil.getScriptData(pUnit, ["autY1"], -1))
@@ -1902,10 +1922,16 @@ def popupTradeRouteChooseBonus(argsList):
 				iY = int(CvUtil.getScriptData(pUnit, ["autY2"], -1))
 
 		pCity = CyMap().plot(iX, iY).getPlotCity()
-		lGoods1 = PAE_Trade.getCitySaleableGoods(pCity, -1)
-		lGoodsAll = PAE_Trade.getCitySaleableGoodsAll(pCity)
-		lGoods2 = list(set(lGoodsAll) - set(lGoods1))
-		lGoods = lGoods1 + lGoods2
+		if pCity is None or pCity.isNone():
+				return
+		lGoods = PAE_Trade.getRouteGoods(pCity)
+		# PAE 7.24: Liste hat sich bei offenem Popup geaendert, Schritt neu anzeigen
+		iType = 6
+		if bFirst:
+				iType = 3
+		if argsList[4] != PAE_Trade.getRouteListCheck(pUnit, iType, lGoods):
+				PAE_Trade.doPopupAutomatedTradeRoute(pUnit, iType, pCity.getOwner(), pCity.getID())
+				return
 		lGoods.append(-1)
 		# 7.22: -2 = keine Ware und am Ziel aufwachen (nur zweite Stadt)
 		if not bFirst:
@@ -1913,7 +1939,7 @@ def popupTradeRouteChooseBonus(argsList):
 		if iButtonId < len(lGoods):
 				CyMessageControl().sendModNetMessage(747, lGoods[iButtonId], bFirst, iUnitOwner, iUnitId)
 
-# 7.22: Haendler am Ziel aufgewacht. 0 = Route fortsetzen, 1 = neue Route, sonst nichts
+# 7.22: Haendler am Ziel aufgewacht. 0 = Route fortsetzen, 1 = neue Route, 2 = Route loeschen
 def popupTradeRouteWake(argsList):
 		iButtonId = argsList[0]
 		iUnitOwner = argsList[1]
@@ -1922,6 +1948,8 @@ def popupTradeRouteWake(argsList):
 				CyMessageControl().sendModNetMessage(779, 1, -1, iUnitOwner, iUnitId)
 		elif iButtonId == 1:
 				CyMessageControl().sendModNetMessage(744, -1, -1, iUnitOwner, iUnitId)
+		elif iButtonId == 2:
+				CyMessageControl().sendModNetMessage(779, 3, -1, iUnitOwner, iUnitId)
 
 # --- End of cultivation / trade
 
@@ -1993,7 +2021,7 @@ def popupUsurpatorTribut(argsList):
 		CyMessageControl().sendModNetMessage(743, -1, iButtonId, iData1, iData2)
 
 # Provinzstatthalter / Tribut
-# iCityID, iOwner, iTyp (-1, 0 = Einfluss, 1 = Tribut)
+# iCityID, iOwner, iTyp (-1, 0 = Einfluss, 1 = Tribut, 2 = Entfernen, 3 = Versorger)
 # Statische iButtonId Werte
 def popupStatthalterTribut(argsList):
 		iButtonId = argsList[0]
@@ -2004,7 +2032,9 @@ def popupStatthalterTribut(argsList):
 
 		# NetID , iCity, iOwner, iButton, -1
 		if iData3 == -1:
-				CyMessageControl().sendModNetMessage(737, iData1, iData2, iButtonId, -1)
+				# PAE 7.24 Abbrechen nicht senden, dessen Nummer haengt von der Anzahl der Buttons ab
+				if iButtonId != iData4:
+						CyMessageControl().sendModNetMessage(737, iData1, iData2, iButtonId, -1)
 		# NetID, iCity, iOwner, iTyp, iButton
 		elif iButtonId != iData4:
 				CyMessageControl().sendModNetMessage(737, iData1, iData2, iData3, iButtonId)
@@ -2918,7 +2948,6 @@ HandleInputMap = {MAIN_INTERFACE: mainInterface,
 									WB_INFO: WBInfoScreen.WBInfoScreen(),
 									WB_TRADE: WBTradeScreen.WBTradeScreen(),
 
-									TRADEROUTE_ADVISOR: traderouteAdvisor,
 									TRADEROUTE_ADVISOR2: traderouteAdvisor2,
 
 									}

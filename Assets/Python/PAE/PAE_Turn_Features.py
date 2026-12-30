@@ -606,6 +606,21 @@ def doStrandgut():
 						loopUnit.kill(True, -1)  # RAMK_CTD
 						# --------- Strandgut -----------
 
+# 7.24: Feld fuer Seewind geeignet, fremder Wind im Umkreis von 5x5 Feldern sperrt, eigene Felder in lOwnPlots zaehlen nicht
+def canSetSeewind(pPlot, lOceanTerrains, lIce, lOwnPlots):
+		if pPlot is None or pPlot.isNone():
+				return False
+		if pPlot.getTerrainType() not in lOceanTerrains or pPlot.getFeatureType() in lIce:
+				return False
+		for iX in range(5):
+				for iY in range(5):
+						loopPlot = gc.getMap().plot(pPlot.getX() - 2 + iX, pPlot.getY() - 2 + iY)
+						if loopPlot is None or loopPlot.isNone():
+								continue
+						if loopPlot.getFeatureType() in L.LSeewind and (loopPlot.getX(), loopPlot.getY()) not in lOwnPlots:
+								return False
+		return True
+
 # New Fair wind-Feature (Seewind) together with Elwood (ideas) and the TAC-Team (diagonal arrows)
 def doSeewind():
 		terr_ocean = gc.getInfoTypeForString("TERRAIN_OCEAN")
@@ -636,36 +651,42 @@ def doSeewind():
 				#  4 = WORLDSIZE_LARGE
 				#  5 = WORLDSIZE_HUGE
 				iMaxEffects = (gc.getMap().getWorldSize() + 1) * 2
+				lOceanTerrains = [terr_ocean, terr_ocean2]
+				lIce = [feat_ice, iDarkIce]
+				# 7.24: mehr Ozeanfelder als Landfelder, dann ist der Wind 3 statt 1 Feld breit
+				bWide = len(OceanPlots) > gc.getMap().getLandPlots()
+
 				for i in range(iMaxEffects):
 						# get first ocean plot
 						iRand = CvUtil.myRandom(len(OceanPlots), "doSeewind1")
 						loopPlot = OceanPlots[iRand]
 						# First direction
 						iDirection = CvUtil.myRandom(iNumDirection, "doSeewind2")
+						# 7.24: Felder dieses Windes, vorher brach er nach dem ersten Pfeil am eigenen Feld ab
+						lOwnPlots = []
 
 						# Start Windplots
 						for j in range(iWindplots):
-								if loopPlot and not loopPlot.isNone():
-										if loopPlot.getFeatureType() == iDarkIce:
-												continue
-										if loopPlot.getFeatureType() != feat_ice and (loopPlot.getTerrainType() == terr_ocean or loopPlot.getTerrainType() == terr_ocean2):
-												# Im Umkreis von 5 soll kein weiteres Windfeature sein
-												bSet = True
-												for iX in range(5):
-														for iY in range(5):
-																pPlot2 = gc.getMap().plot(loopPlot.getX() - 2 + iX, loopPlot.getY() - 2 + iY)
-																if pPlot2.getFeatureType() in L.LSeewind:
-																		bSet = False
-																		break
-														if not bSet:
-																break
+								if not canSetSeewind(loopPlot, lOceanTerrains, lIce, lOwnPlots):
+										break
+								loopPlot.setFeatureType(L.LSeewind[iDirection], 0)
+								lOwnPlots.append((loopPlot.getX(), loopPlot.getY()))
 
-												if bSet:
-														loopPlot.setFeatureType(L.LSeewind[iDirection], 0)
-														iDirection = (iDirection+CvUtil.myRandom(3, "doSeewind3")-1) % iNumDirection
-														loopPlot = plotDirection(loopPlot.getX(), loopPlot.getY(), DirectionTypes(iDirection))
-												else:
-														break
+								if bWide:
+										# gerade Richtung: Felder quer dazu, schraege Richtung: die beiden geraden Nachbarn, damit keine Luecken entstehen
+										iSide = 2
+										if iDirection % 2 == 1:
+												iSide = 1
+										for iTurn in [-iSide, iSide]:
+												pSidePlot = plotDirection(loopPlot.getX(), loopPlot.getY(), DirectionTypes((iDirection + iTurn) % iNumDirection))
+												if canSetSeewind(pSidePlot, lOceanTerrains, lIce, lOwnPlots):
+														tSide = (pSidePlot.getX(), pSidePlot.getY())
+														if tSide not in lOwnPlots:
+																pSidePlot.setFeatureType(L.LSeewind[iDirection], 0)
+																lOwnPlots.append(tSide)
+
+								iDirection = (iDirection+CvUtil.myRandom(3, "doSeewind3")-1) % iNumDirection
+								loopPlot = plotDirection(loopPlot.getX(), loopPlot.getY(), DirectionTypes(iDirection))
 
 # ++++++++++++++++++ Historische Texte ++++++++++++++++++
 def doHistory():
@@ -821,6 +842,61 @@ def doFogOfWar(iPlayer, iGameTurn):
 								if CvUtil.getScriptData(pPlot, ["H", "t"]) == "X":
 										continue
 								pPlot.setRevealed(iTeam, 0, 0, -1)
+
+
+# PAE 7.24 Eroberte Hauptstadt, der Verlierer verliert seine Karten
+# Zuletzt verlorene Hauptstadt mit Besitzer, x, y, nur zwischen onCityLost und onCityAcquired
+lLostCapital = []
+
+
+# Kommt in der DLL vor onCityAcquired, da ist die alte Stadt noch die Hauptstadt
+def checkLostCapital(pCity):
+		global lLostCapital
+		lLostCapital = []
+		if pCity.isCapital():
+				lLostCapital = [pCity.getOwner(), pCity.getX(), pCity.getY()]
+
+
+# Alles nicht Sichtbare wird schwarz, auch mit Strassenkarten
+def doLoseMaps(iOldOwner, pCity, bConquest):
+		global lLostCapital
+		bCapital = lLostCapital == [iOldOwner, pCity.getX(), pCity.getY()]
+		lLostCapital = []
+		if not bCapital or not bConquest or iOldOwner == gc.getBARBARIAN_PLAYER():
+				return
+		pOldOwner = gc.getPlayer(iOldOwner)
+		if not pOldOwner.isAlive() or pOldOwner.getNumCities() == 0:
+				return
+		iTeam = pOldOwner.getTeam()
+		# Teampartner haben noch Abschriften
+		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):
+				pPlayer = gc.getPlayer(iPlayer)
+				if iPlayer != iOldOwner and pPlayer.isAlive() and pPlayer.getTeam() == iTeam:
+						return
+
+		iLost = 0
+		pMap = CyMap()
+		for iI in range(pMap.numPlots()):
+				pPlot = pMap.plotByIndex(iI)
+				if not pPlot.isRevealed(iTeam, 0) or pPlot.isVisible(iTeam, 0):
+						continue
+				# Hauptstaedte, Weltwunder und die verlorene Stadt bleiben in Erinnerung
+				if pPlot.isCity():
+						loopCity = pPlot.getPlotCity()
+						if loopCity.isCapital() or loopCity.getNumWorldWonders() > 0:
+								continue
+						if pPlot.getX() == pCity.getX() and pPlot.getY() == pCity.getY():
+								continue
+				# Heiliger Berg
+				if CvUtil.getScriptData(pPlot, ["H", "t"]) == "X":
+						continue
+				pPlot.setRevealed(iTeam, 0, 0, -1)
+				iLost += 1
+
+		gc.getGame().logAIDecision(1, "P%d KARTEN verloren, Hauptstadt erobert, %d Felder schwarz" % (iOldOwner, iLost))
+		if iLost > 0 and pOldOwner.isHuman():
+				CyInterface().addMessage(iOldOwner, True, 20, CyTranslator().getText("TXT_KEY_MESSAGE_CAPITAL_LOST_MAPS", (pCity.getName(),)),
+				None, 2, None, ColorTypes(7), pCity.getX(), pCity.getY(), True, True)
 
 
 def doMoveGrasshoppers(pPlot):

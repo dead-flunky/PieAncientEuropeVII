@@ -104,10 +104,10 @@ def onCityAcquired(pCity, iNewOwner, iPreviousOwner):
 																popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
 																if pCity == None:
 																		popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_VASSAL_14", (
-																											pPlayer.getCivilizationAdjective(3), pPlayer.getName())))
+																											pPlayer.getCivilizationAdjective(3), pPlayer.getName(), pPlayer.getName())))
 																else:
 																		popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_VASSAL_10", (pCity.getName(),
-																											pPlayer.getCivilizationAdjective(3), pPlayer.getName())))
+																											pPlayer.getCivilizationAdjective(3), pPlayer.getName(), pPlayer.getName())))
 																popupInfo.setData1(iNewOwner)
 																popupInfo.setData2(iPreviousOwner)
 																popupInfo.setData3(iVassal)
@@ -193,6 +193,9 @@ def onCityAcquired(pCity, iNewOwner, iPreviousOwner):
 												# ------------------------------
 												else:
 														bDeclareWar = False
+														# PAE 7.24 Gold erst nach der Kriegserklaerung zahlen
+														iBribe = 0
+														szReason = "staerker als der Hegemon"
 														if iVassalPower > iLoserPower:
 																# 2/3 Chance, dass Vasall dem Hegemon Krieg erklaert
 																if CvUtil.myRandom(3, "2/3 Chance, dass Vasall dem Hegemon Krieg erklaert") < 2:
@@ -203,25 +206,20 @@ def onCityAcquired(pCity, iNewOwner, iPreviousOwner):
 														if not bDeclareWar and iMinGold <= iWinnerGold * fGold:
 																if CvUtil.myRandom(2, "Winner hat mehr als das erforderte Gold") < 1:
 																		bDeclareWar = True
-																		pPlayer.changeGold(int(iWinnerGold * fGold))
-																		pWinner.changeGold(int(iWinnerGold * fGold) * (-1))
+																		iBribe = int(iWinnerGold * fGold)
+																		szReason = "vom Sieger bezahlt"
 
 														# Winner hat das mindest geforderte Gold, Akzeptanz: Winner: 100%, Loser: 50%
 														if not bDeclareWar and iWinnerGold >= iMinGold:
 																if CvUtil.myRandom(2, "Winner hat das mindest geforderte Gold") < 1:
 																		bDeclareWar = True
-																		pPlayer.changeGold(iMinGold)
-																		pWinner.changeGold(iMinGold * (-1))
+																		iBribe = iMinGold
+																		szReason = "vom Sieger bezahlt"
 
-														if bDeclareWar:
-																VassalUnsetHegemon(iVassal)
-																pTeam.declareWar(iLoserTeam, 0, 4)
-																if pWinner.isHuman():
-																		popupInfo = CyPopupInfo()
-																		popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
-																		popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_VASSAL_09_1", (pLoser.getCivilizationAdjective(3),
-																											pPlayer.getName(),)))
-																		popupInfo.addPopup(iNewOwner)
+														if bDeclareWar and doVassalRevolt(iNewOwner, iPreviousOwner, iVassal, False, szReason):
+																if iBribe > 0:
+																		pPlayer.changeGold(iBribe)
+																		pWinner.changeGold(-iBribe)
 
 				# Hegemon verliert Stadt Ende -----
 
@@ -229,6 +227,10 @@ def onCityAcquired(pCity, iNewOwner, iPreviousOwner):
 				# Wenn man selbst eine Stadt verliert
 				# Loser und Winner-Werte von oben
 				# ------------
+
+				# PAE 7.24 hat gerade ein Vasall die Seite gewechselt, wird der Verlierer in dieser Runde nicht selbst Vasall
+				if isVassalRevoltTurn(iPreviousOwner):
+						return
 
 				# -------------------------------
 				# Wird der Verlierer zum Vasall ?
@@ -295,6 +297,86 @@ def onCityAcquired(pCity, iNewOwner, iPreviousOwner):
 	#     iGold = pLoser.getGold() / 2 + CvUtil.myRandom(pLoser.getGold() / 2, "iGold KI-KI Vasall")
 	#     pWinner.changeGold(iGold)
 	#     pLoser.changeGold(iGold * (-1))
+
+# PAE 7.24 Runde merken, in der ein Vasall gegen diesen Hegemon aufgestanden ist
+def isVassalRevoltTurn(iHegemon):
+		return CvUtil.getScriptData(gc.getPlayer(iHegemon), ["vrt"], -1) == gc.getGame().getGameTurn()
+
+
+# PAE 7.24 Grund, warum der Seitenwechsel nicht mehr geht, sonst leer
+# Zwischen Fenster und Klick kann sich alles geaendert haben
+def getVassalRevoltDenial(iWinner, iLoser, iVassal):
+		pWinner = gc.getPlayer(iWinner)
+		pLoser = gc.getPlayer(iLoser)
+		pVassal = gc.getPlayer(iVassal)
+		if not pWinner.isAlive() or not pLoser.isAlive() or not pVassal.isAlive():
+				return "ein Volk ist ausgeschieden"
+		iWinnerTeam = pWinner.getTeam()
+		iLoserTeam = pLoser.getTeam()
+		if not gc.getTeam(pVassal.getTeam()).isVassal(iLoserTeam):
+				return "kein Vasall dieses Hegemons mehr"
+		if iWinnerTeam == iLoserTeam or gc.getTeam(iLoserTeam).isVassal(iWinnerTeam):
+				return "Hegemon gehoert schon zum Sieger"
+		return ""
+
+
+# PAE 7.24 gemeinsamer Ablauf: lossagen, Frieden mit dem Sieger, dann Krieg gegen den alten Hegemon
+# bPeaceAll: Frieden mit allen Kriegsgegnern
+# Rueckgabe: True, wenn wirklich Krieg herrscht
+def doVassalRevolt(iWinner, iLoser, iVassal, bPeaceAll, szReason):
+		pVassal = gc.getPlayer(iVassal)
+		szCiv = gc.getCivilizationInfo(pVassal.getCivilizationType()).getType().replace("CIVILIZATION_", "")
+		szLog = "%s/P%d VASALL Seitenwechsel gegen Hegemon P%d, Sieger P%d" % (szCiv, iVassal, iLoser, iWinner)
+
+		szDenial = getVassalRevoltDenial(iWinner, iLoser, iVassal)
+		if szDenial:
+				gc.getGame().logAIDecision(1, "%s: nein, Grund: %s" % (szLog, szDenial))
+				return False
+
+		iWinnerTeam = gc.getPlayer(iWinner).getTeam()
+		pWinnerTeam = gc.getTeam(iWinnerTeam)
+		iLoserTeam = gc.getPlayer(iLoser).getTeam()
+		iVassalTeam = pVassal.getTeam()
+		pVassalTeam = gc.getTeam(iVassalTeam)
+
+		# Vom Hegemon loesen
+		VassalUnsetHegemon(iVassal)
+
+		# Frieden mit dem Sieger und dessen Hegemon, Vasallen des Siegers folgen in der DLL
+		for i in range(gc.getMAX_PLAYERS()):
+				if i == gc.getBARBARIAN_PLAYER() or not gc.getPlayer(i).isAlive():
+						continue
+				iTeam = gc.getPlayer(i).getTeam()
+				if iTeam != iLoserTeam and pVassalTeam.isAtWar(iTeam):
+						if bPeaceAll or iTeam == iWinnerTeam or pWinnerTeam.isVassal(iTeam):
+								gc.getTeam(iTeam).makePeace(iVassalTeam)
+
+		# Danach dem alten Hegemon Krieg erklaeren
+		pVassalTeam.declareWar(iLoserTeam, 0, 4)
+
+		if not pVassalTeam.isAtWar(iLoserTeam):
+				gc.getGame().logAIDecision(1, "%s: frei, aber kein Krieg" % szLog)
+				return False
+		CvUtil.addScriptData(gc.getPlayer(iLoser), "vrt", gc.getGame().getGameTurn())
+		gc.getGame().logAIDecision(1, "%s: ja, Grund: %s" % (szLog, szReason))
+		return True
+
+
+# PAE 7.24 Hinweis an den Menschen, dessen Zusage nicht mehr gilt
+def doVassalOfferExpired(iPlayer, iSpeaker):
+		if gc.getPlayer(iPlayer).isHuman():
+				szText = gc.getPlayer(iSpeaker).getName() + u": " + CyTranslator().getText("TXT_KEY_DENIAL_RECENT_CANCEL", ())
+				CyInterface().addMessage(iPlayer, True, 10, szText, None, 2, None, ColorTypes(7), 0, 0, False, False)
+
+
+# PAE 7.24 True, wenn der Verlierer in dieser Runde nicht Vasall werden kann, weil sein Vasall gerade die Seite gewechselt hat
+def isVassalOfferBlocked(iWinner, iLoser, iClicker, iSpeaker):
+		if not isVassalRevoltTurn(iLoser):
+				return False
+		gc.getGame().logAIDecision(1, "P%d VASALL von P%d: nein, Grund: eigener Vasall hat in dieser Runde die Seite gewechselt" % (iLoser, iWinner))
+		doVassalOfferExpired(iClicker, iSpeaker)
+		return True
+
 
 # Vasall soll seinen Hegemon verlieren
 def VassalUnsetHegemon(iVassal):
@@ -567,6 +649,14 @@ def do671(iWinner, iLoser, iGold, iData5):
 												gc.getPlayer(i).AI_changeAttitudeExtra(iLoser, 1)
 
 		else:
+				# PAE 7.24 nicht in der Runde, in der sein Vasall die Seite gewechselt hat
+				# iData5: 0 = Sieger hat zugesagt, 1 = Verlierer hat zugesagt
+				if iData5 == 1:
+						iClicker, iSpeaker = iLoser, iWinner
+				else:
+						iClicker, iSpeaker = iWinner, iLoser
+				if isVassalOfferBlocked(iWinner, iLoser, iClicker, iSpeaker):
+						return
 				if pLoserTeam.isAVassal():
 						VassalUnsetHegemon(iLoser)  # Vasall verliert seinen Hegemon
 				VassalHegemonGetsVassal(iLoser)  # Hegemon verliert seine Vasallen
@@ -691,6 +781,9 @@ def do684(iWinner, iLoser, iGold):
 										gc.getPlayer(i).AI_changeAttitudeExtra(iLoser, 1)
 
 		else:
+				# PAE 7.24 nicht in der Runde, in der sein Vasall die Seite gewechselt hat
+				if isVassalOfferBlocked(iWinner, iLoser, iLoser, iWinner):
+						return
 				if pLoserTeam.isAVassal():
 						VassalUnsetHegemon(iLoser)  # Vasall verliert seinen Hegemon
 				VassalHegemonGetsVassal(iLoser)  # Hegemon verliert seine Vasallen
@@ -746,6 +839,9 @@ def do685(iWinner, iLoser, iGold):
 
 		# Vasall werden
 		else:
+				# PAE 7.24 nicht in der Runde, in der sein Vasall die Seite gewechselt hat
+				if isVassalOfferBlocked(iWinner, iLoser, iWinner, iLoser):
+						return
 				if pLoserTeam.isAVassal():
 						VassalUnsetHegemon(iLoser)  # Vasall verliert seinen Hegemon
 				VassalHegemonGetsVassal(iLoser)  # Hegemon verliert seine Vasallen
@@ -760,29 +856,13 @@ def do685(iWinner, iLoser, iGold):
 
 def do687(iWinner, iLoser, iVassal, iGold):
 		pWinner = gc.getPlayer(iWinner)
-		pLoser = gc.getPlayer(iLoser)
 		pVassal = gc.getPlayer(iVassal)
 
-		#iWinnerTeam = pWinner.getTeam()
-		#pWinnerTeam = gc.getTeam(iWinnerTeam)
-		iLoserTeam = pLoser.getTeam()
-		# pLoserTeam = gc.getTeam(iLoserTeam)
-		iVassalTeam = pVassal.getTeam()
-		pVassalTeam = gc.getTeam(iVassalTeam)
+		# PAE 7.24 Gold nur, wenn der Vasall wirklich die Seite wechselt
+		if not doVassalRevolt(iWinner, iLoser, iVassal, True, "vom Sieger bezahlt"):
+				doVassalOfferExpired(iWinner, iVassal)
+				return
 
-		# Vasall vom Hegemon loesen
-		VassalUnsetHegemon(iVassal)
-
-		# Dann mit allen Frieden schliessen
-		iRange = gc.getMAX_PLAYERS()
-		for i in range(iRange):
-				if gc.getPlayer(i).isAlive():
-						iTeam = gc.getPlayer(i).getTeam()
-						if pVassalTeam.isAtWar(iTeam) and i != gc.getBARBARIAN_PLAYER():
-								gc.getTeam(iTeam).makePeace(iVassalTeam)
-
-		# Danach dem alten Hegemon Krieg erklaeren
-		pVassalTeam.declareWar(iLoserTeam, 0, 4)
 		pVassal.changeGold(iGold)
 		pWinner.changeGold(iGold * (-1))
 		if iVassal == gc.getGame().getActivePlayer():
@@ -793,13 +873,12 @@ def do688(iWinner, iLoser, iVassal, iFlag):
 		pWinner = gc.getPlayer(iWinner)
 		pLoser = gc.getPlayer(iLoser)
 		pVassal = gc.getPlayer(iVassal)
-		#iWinnerTeam = pWinner.getTeam()
-		#pWinnerTeam = gc.getTeam(iWinnerTeam)
-		iLoserTeam = pLoser.getTeam()
-		#pLoserTeam = gc.getTeam(iLoserTeam)
 
 		if iFlag == 0:
-				gc.getTeam(pVassal.getTeam()).declareWar(iLoserTeam, 0, 4)
+				# PAE 7.24 Meldungen nur, wenn wirklich Krieg herrscht
+				if not doVassalRevolt(iWinner, iLoser, iVassal, False, "Mensch, staerker als der Hegemon"):
+						doVassalOfferExpired(iVassal, iWinner)
+						return
 				# Beziehungsstatus aendern
 				pLoser.AI_changeAttitudeExtra(iVassal, -2)
 				pWinner.AI_changeAttitudeExtra(iVassal, 2)
@@ -871,12 +950,7 @@ def do689(iWinner, iLoser, iVassal, iGold):
 
 def do690(iWinner, iLoser, iVassal, iGold):
 		pWinner = gc.getPlayer(iWinner)
-		pLoser = gc.getPlayer(iLoser)
 		pVassal = gc.getPlayer(iVassal)
-		#iWinnerTeam = pWinner.getTeam()
-		#pWinnerTeam = gc.getTeam(iWinnerTeam)
-		iLoserTeam = pLoser.getTeam()
-		# pLoserTeam = gc.getTeam(iLoserTeam)
 
 		# Botschafter-Kill
 		if iGold == -1:
@@ -889,21 +963,11 @@ def do690(iWinner, iLoser, iVassal, iGold):
 
 		# Angebot angenommen mit Kriegserklaerung
 		else:
-				# Zuerst mit allen Frieden schliessen
-				iVassalTeam = pVassal.getTeam()
-				pVassalTeam = gc.getTeam(iVassalTeam)
-				iRange = gc.getMAX_PLAYERS()
-				for i in range(iRange):
-						if gc.getPlayer(i).isAlive():
-								iTeam = gc.getPlayer(i).getTeam()
-								if pVassalTeam.isAtWar(iTeam) and i != gc.getBARBARIAN_PLAYER():
-										gc.getTeam(iTeam).makePeace(iVassalTeam)
+				# PAE 7.24 Gold und Meldung nur, wenn wirklich Krieg herrscht
+				if not doVassalRevolt(iWinner, iLoser, iVassal, True, "Mensch, vom Sieger bezahlt"):
+						doVassalOfferExpired(iVassal, iWinner)
+						return
 
-				# Vom Hegemon loesen
-				VassalUnsetHegemon(iLoserTeam)
-
-				# Danach Krieg erklaeren
-				gc.getTeam(pVassal.getTeam()).declareWar(iLoserTeam, 0, 4)
 				pVassal.changeGold(iGold)
 				pWinner.changeGold(iGold * (-1))
 				if iVassal == gc.getGame().getActivePlayer():
@@ -918,16 +982,12 @@ def do690(iWinner, iLoser, iVassal, iGold):
 
 def do691(iWinner, iLoser, iVassal):
 		pWinner = gc.getPlayer(iWinner)
-		pLoser = gc.getPlayer(iLoser)
 		pVassal = gc.getPlayer(iVassal)
-		#iWinnerTeam = pWinner.getTeam()
-		#pWinnerTeam = gc.getTeam(iWinnerTeam)
-		iLoserTeam = pLoser.getTeam()
-		# pLoserTeam = gc.getTeam(iLoserTeam)
 
-		# Vom Hegemon loesen
-		VassalUnsetHegemon(iLoserTeam)
-		gc.getTeam(pVassal.getTeam()).declareWar(iLoserTeam, 0, 4)
+		# PAE 7.24 Meldung nur, wenn wirklich Krieg herrscht
+		if not doVassalRevolt(iWinner, iLoser, iVassal, False, "Mensch, eigenmaechtig"):
+				doVassalOfferExpired(iVassal, iWinner)
+				return
 
 		if pWinner.isHuman():
 				popupInfo = CyPopupInfo()
@@ -981,16 +1041,9 @@ def do702(iHegemon, iVassal, iTech, iTechCost):
 								if iHegemon == gc.getGame().getActivePlayer():
 										CyAudioGame().Play2DSound('AS2D_COINS')
 
-								# Tech cost check
-								# the more CIVs do have this tech, the cheaper
-								iFaktor = gc.getGame().countKnownTechNumTeams(iTech)
-								if iFaktor < 2:
-										iFaktor = 2
-								iTechCostRegular = gc.getTechInfo(iTech).getResearchCost() / iFaktor
-								if iTechCost < iTechCostRegular and iHegemon == gc.getGame().getActivePlayer():
+								# PAE 7.24 auch der regulaere Preis aendert die Beziehung nicht
+								if iHegemon == gc.getGame().getActivePlayer():
 										CyInterface().addMessage(iHegemon, True, 10, CyTranslator().getText("TXT_KEY_POPUP_VASSAL_TECH_THX", (gc.getTechInfo(iTech).getDescription(),)), None, 2, None, ColorTypes(8), 0, 0, False, False)
-								else:
-										pVassal.AI_changeAttitudeExtra(iHegemon, -1)
 				else:
 						popupInfo = CyPopupInfo()
 						popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
@@ -999,7 +1052,8 @@ def do702(iHegemon, iVassal, iTech, iTechCost):
 
 		# No
 		elif not pVassal.isHuman():
-				pVassal.AI_changeAttitudeExtra(iHegemon, -2)
+				# PAE 7.24 -1 statt -2
+				pVassal.AI_changeAttitudeExtra(iHegemon, -1)
 
 # 703 , iHegemon (HI) , iVassal (HI), iTech , iTechCost
 # Yes  : iTech und iTechCost

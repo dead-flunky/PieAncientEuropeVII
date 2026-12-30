@@ -390,7 +390,8 @@ def doSeevoelker():
 										CvUtil.spawnUnit(iUnitTypeWarrior3, loopPlot, pBarbPlayer)
 
 		# Meldung PopUp
-		if gc.getGame().getGameTurnYear() > -1400 and gc.getGame().getGameTurnYear() < -1380:
+		# PAE 7.24 nur bei der ersten Welle, Aufruf alle 10 Runden: die vorige lag noch vor dem Zeitraum
+		if gc.getGame().getTurnYear(gc.getGame().getGameTurn() - 10) <= -1400:
 				for iPlayer in range(gc.getMAX_PLAYERS()):
 						pPlayer = gc.getPlayer(iPlayer)
 						if pPlayer.isAlive() and pPlayer.isHuman():

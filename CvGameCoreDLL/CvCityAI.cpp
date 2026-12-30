@@ -218,6 +218,11 @@ void CvCityAI::AI_disbandSurplusGuard()
 	}
 	int iUnits = PAECitySupplyUnits(this);
 	int iLimit = PAECitySupplyLimit(this);
+	// PAE 7.24 hungert die Stadt, zaehlt schon, was sie an Truppen ernaehren kann
+	if (foodDifference(false) < 0)
+	{
+		iLimit = PAECityFoodLimit(this);
+	}
 	if (iUnits <= iLimit || AI_isDanger())
 	{
 		return;
@@ -855,6 +860,14 @@ void CvCityAI::AI_chooseProduction()
 
 	AI_chooseProductionInner();
 
+	// 7.24 Zweck einer Einheit fuer die Zeile EINHEIT fertig merken
+	CLLNode<OrderData>* pNewNode = headOrderQueueNode();
+	if (pNewNode != NULL && pNewNode->m_data.eOrderType == ORDER_TRAIN
+		&& (pNewNode->m_data.eOrderType != eBeforeType || pNewNode->m_data.iData1 != iBeforeData1 || pNewNode->m_data.iData2 != iBeforeData2))
+	{
+		m_szTrainReason = m_szBauGrund.empty() ? "unbekannt" : m_szBauGrund;
+	}
+
 	// 7.23 Barbaren nur im ausfuehrlichen Log
 	if (isHuman() || !PAE_AI_LOG_ON(isBarbarian() ? 2 : 1))
 	{
@@ -1260,6 +1273,32 @@ void CvCityAI::AI_chooseProductionInner()
 		}
 	}
 
+
+	// 7.24 wartender Siedler bekommt zuerst eine Begleiteinheit, die Stadt behaelt eine Wache
+	if (!isHuman() && !isBarbarian())
+	{
+		bool bWaitingSettler = false;
+		CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+			pUnitNode = plot()->nextUnitNode(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && PAESettlerNeedsEscort(pLoopUnit))
+			{
+				bWaitingSettler = true;
+				break;
+			}
+		}
+		int iGuards = bWaitingSettler ? PAECountCityGuards(plot(), getOwnerINLINE(), NULL) : 0;
+		if (bWaitingSettler && iGuards < 2)
+		{
+			m_szBauGrund.Format("Begleitschutz fuer wartenden Siedler, Wachen %d", iGuards);
+			if (AI_chooseUnit(UNITAI_CITY_DEFENSE))
+			{
+				return;
+			}
+		}
+	}
 
 	// 7.23 Anfangsaera: Jaeger fuer den Lagerbau, einer je Stadt, zwei solange noch kein Lager steht
 	if (!isBarbarian() && !isHuman() && !bLandWar && !bAssault && kPlayer.getCurrentEra() == 0 && plot()->getNumDefenders(getOwnerINLINE()) >= std::min(2, AI_minDefenders()))
@@ -2110,7 +2149,8 @@ void CvCityAI::AI_chooseProductionInner()
 /* orginal bts code
 		if (iNeededWorkers < iExistingWorkers)
 */
-		if ( iExistingWorkers < iNeededWorkers )
+		// 7.24 nicht mehr bauen, als AI_workerMove behaelt
+		if ( iExistingWorkers < iNeededWorkers && iExistingWorkers < kPlayer.AI_maxWorkers(pArea) )
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -2856,7 +2896,11 @@ UnitTypes CvCityAI::AI_bestUnit(bool bAsync, AdvisorTypes eIgnoreAdvisor, UnitAI
 		aiUnitAIVal[UNITAI_SETTLE]++;
 	}
 
-	aiUnitAIVal[UNITAI_WORKER] += GET_PLAYER(getOwnerINLINE()).AI_neededWorkers(area());
+	// 7.24 nicht mehr bauen, als AI_workerMove behaelt
+	if (GET_PLAYER(getOwnerINLINE()).AI_totalAreaUnitAIs(area(), UNITAI_WORKER) < GET_PLAYER(getOwnerINLINE()).AI_maxWorkers(area()))
+	{
+		aiUnitAIVal[UNITAI_WORKER] += GET_PLAYER(getOwnerINLINE()).AI_neededWorkers(area());
+	}
 
 	aiUnitAIVal[UNITAI_ATTACK] += ((iMilitaryWeight / ((bWarPlan || bLandWar || bAssault) ? 7 : 12)) + ((bPrimaryArea && bWarPossible) ? 2 : 0) + 1);
 
@@ -5278,7 +5322,8 @@ int CvCityAI::AI_neededDefenders()
 	// 7.23 ohne Gefahr nicht mehr Verteidiger, als die Stadt versorgen kann, im Buergerkrieg schon
 	if (!AI_isDanger() && PAECivilWarDefenders(this) == 0)
 	{
-		iDefenders = std::min(iDefenders, PAECitySupplyLimit(this));
+		// PAE 7.24 nur so viele, wie die Stadt ernaehren kann, aber nie unter der Mindestzahl
+		iDefenders = std::min(iDefenders, std::min(PAECitySupplyLimit(this), std::max(AI_minDefenders(), PAECityFoodLimit(this))));
 	}
 
 	return iDefenders;
@@ -7023,6 +7068,37 @@ int CvCityAI::AI_campPlotValue(const CvPlot* pPlot) const
 	return iValue;
 }
 
+// 7.24 Kastell nur fuer ein bewirtschaftetes Feld je Stadt vormerken und nur mit Bautrupp der es bauen kann
+// Sonst bleiben die Felder leer, normale Bautrupps koennen kein Kastell bauen
+bool CvCityAI::AI_isKastellPlot(const CvPlot* pPlot) const
+{
+	static BuildTypes eKastell = (BuildTypes)PAE_INFO_TYPE("BUILD_KASTELL");
+	if (eKastell == NO_BUILD || !pPlot->isBeingWorked())
+	{
+		return false;
+	}
+
+	for (int iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		if (iI != CITY_HOME_PLOT && m_aeBestBuild[iI] == eKastell && getCityIndexPlot(iI) != pPlot)
+		{
+			return false;
+		}
+	}
+
+	int iLoop;
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	for (CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kOwner.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->AI_getUnitAIType() == UNITAI_WORKER && pLoopUnit->area() == area() && GC.getUnitInfo(pLoopUnit->getUnitType()).getBuilds(eKastell))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // 7.23 Lagerbedarf: etwa so viele Modernisierungen wie Einwohner, mehr verfallen als Brachland.
 // Zaehlt alle Modernisierungen der Stadt, auch auf Feldern, die sie gerade nicht bewirtschaftet
 int CvCityAI::AI_campRoom() const
@@ -7217,7 +7293,7 @@ static bool PAESupplyBlocksUnit(CvCityAI* pCity, UnitTypes eUnit, UnitAITypes eU
 		return false;
 	}
 	int iUnits = PAECitySupplyUnits(pCity);
-	int iLimit = PAECitySupplyLimit(pCity);
+	int iLimit = PAECityFoodLimit(pCity); // PAE 7.24 vorher PAECitySupplyLimit
 	if (iUnits < iLimit)
 	{
 		return false;
@@ -8783,7 +8859,11 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 			}
 		}
 	}
-	
+
+	// 7.24 Ressource kann angeschlossen werden: nur Modernisierungen bauen, die sie anschliessen.
+	// Vorher wurde z. B. ein Bauernhof auf Schwein gebaut, wenn Zaeune und Jagd fehlten.
+	bool bOnlyBonusImprovement = CvPlot::isPAEBonusConnectable(eNonObsoleteBonus);
+
 	for (iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
 	{
 		aiBestDiffYields[iJ] = 0;
@@ -8950,7 +9030,8 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 						// Die kann kein Arbeiter ausfuehren, sonst bleibt das Feld unbebaut (sie sind schneller und wuerden den normalen Auftrag verdraengen).
 						if (GC.getBuildInfo(eBuild).getImprovement() == eImprovement && !GC.getBuildInfo(eBuild).isKill())
 						{
-							if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild, false))
+							static BuildTypes eKastell = (BuildTypes)PAE_INFO_TYPE("BUILD_KASTELL");
+							if (GET_PLAYER(getOwnerINLINE()).canBuild(pPlot, eBuild, false) && (eBuild != eKastell || AI_isKastellPlot(pPlot)))
 							{
 								iValue = 10000;
 
@@ -9031,6 +9112,20 @@ void CvCityAI::AI_bestPlotBuild(CvPlot* pPlot, int* piBestValue, BuildTypes* peB
 			if (bValid && !isHuman() && CvPlot::isPAESiegeImprovement(eImprovement))
 			{
 				if (eImprovement == pPlot->getImprovementType() ? pPlot->isPAETowerToReplace(getOwnerINLINE()) : pPlot->isPAENextToCity(getOwnerINLINE()))
+				{
+					bValid = false;
+				}
+			}
+
+			// 7.24 Feld mit anschliessbarer Ressource: keine andere neue Modernisierung, lieber auf die Technologie warten
+			if (bValid && bOnlyBonusImprovement && eImprovement != pPlot->getImprovementType())
+			{
+				ImprovementTypes eCheck = finalImprovementUpgrade(eImprovement);
+				if (eCheck == NO_IMPROVEMENT)
+				{
+					eCheck = eImprovement;
+				}
+				if (!GC.getImprovementInfo(eImprovement).isImprovementBonusTrade(eNonObsoleteBonus) && !GC.getImprovementInfo(eCheck).isImprovementBonusTrade(eNonObsoleteBonus))
 				{
 					bValid = false;
 				}
@@ -10861,4 +10956,25 @@ void CvCityAI::write(FDataStreamBase* pStream)
 	pStream->Write(m_iNeededFloatingDefendersCacheTurn);
 	pStream->Write(m_iWorkersNeeded);
 	pStream->Write(m_iWorkersHave);
+}
+
+
+// 7.24 fertige Einheit einer KI-Stadt: zuerst Begleitschutz fuer einen wartenden Siedler, dann Log mit dem Zweck der Bauwahl
+bool PAEEscortNewUnit(CvUnit* pUnit, CvString& szInfo); // CvUnitAI.cpp
+void PAEOnUnitTrained(CvCity* pCity, CvUnit* pUnit)
+{
+	if (pCity == NULL || pUnit == NULL || pCity->isHuman() || pCity->isBarbarian())
+	{
+		return;
+	}
+	UnitAITypes eBuiltAI = pUnit->AI_getUnitAIType();
+	CvString szInfo;
+	PAEEscortNewUnit(pUnit, szInfo);
+	if (PAE_AI_LOG_ON(2))
+	{
+		const CvString& szReason = static_cast<CvCityAI*>(pCity)->AI_getTrainReason();
+		PAEAILog("%s EINHEIT fertig in %s: %s als %s, Zweck: %s%s%s", PAEAILogPlayer(pCity->getOwnerINLINE()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str(),
+			pUnit->getUnitInfo().getType(), (eBuiltAI != NO_UNITAI) ? GC.getUnitAIInfo(eBuiltAI).getType() : "NO_UNITAI",
+			szReason.empty() ? "unbekannt" : szReason.c_str(), szInfo.empty() ? "" : ", ", szInfo.c_str());
+	}
 }

@@ -240,6 +240,8 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 		.def("isFreePromotion", &CyCity::isFreePromotion, "bool (int (PromotionTypes) eIndex)")
 		.def("getSpecialistFreeExperience", &CyCity::getSpecialistFreeExperience, "int ()")
 		.def("getEspionageDefenseModifier", &CyCity::getEspionageDefenseModifier, "int ()")
+		.def("getCounterSpyPercent", &CyCity::getCounterSpyPercent, "int ()")
+		.def("isCounterSpyOnGuard", &CyCity::isCounterSpyOnGuard, "bool ()")
 
 		.def("isWorkingPlotByIndex", &CyCity::isWorkingPlotByIndex, "bool (int iIndex) - true if a worker is working this city's plot iIndex")
 		.def("isWorkingPlot", &CyCity::isWorkingPlot, "bool (int iIndex) - true if a worker is working this city's pPlot")

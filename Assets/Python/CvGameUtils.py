@@ -13,6 +13,7 @@ from CvPythonExtensions import (CyGlobalContext, PlotStyles, OrderTypes,
 								CyGame, CyEngine, MissionTypes, YieldTypes,
 								TechTypes, CommerceTypes, BuildingTypes,
 								CyGameTextMgr, WidgetTypes,
+								TradeData, TradeableItems, DenialTypes,
 								UnitTypes, isLimitedWonderClass,
 								plotDirection, MissionAITypes, plotDistance)
 # import CvEventInterface
@@ -26,6 +27,7 @@ import PAE_Unit
 import PAE_Sklaven
 import PAE_Disasters
 import PAE_Barbaren
+import PAE_Mercenaries
 import PAE_Lists as L
 
 # TODO remove
@@ -185,6 +187,9 @@ class CvGameUtils:
 											iBuildingStadt = gc.getInfoTypeForString("BUILDING_STADT")
 											iSchule = gc.getInfoTypeForString("BUILDING_SCHULE")
 											iLibrary = gc.getInfoTypeForString("BUILDING_LIBRARY")
+											# PAE 7.24 Palastbibliothek
+											iPalaceLibrary = gc.getInfoTypeForString("BUILDING_LIBRARY3")
+											iPalaceLibraryClass = gc.getBuildingInfo(iPalaceLibrary).getBuildingClassType()
 											# Settled Slaves and Glads
 											eSpecialistGlad = gc.getInfoTypeForString("SPECIALIST_GLADIATOR")
 											eSpecialistHouse = gc.getInfoTypeForString("SPECIALIST_SLAVE")
@@ -219,6 +224,11 @@ class CvGameUtils:
 														elif loopCity.isHasBuilding(iLibrary):
 															iCulture = loopCity.getBuildingCommerceByBuilding(CommerceTypes.COMMERCE_RESEARCH, iLibrary)
 															if iCulture < 10:
+																CyEngine().addColoredPlotAlt(loopCity.getX(), loopCity.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_GREEN", 1)
+
+														# PAE 7.24 Palastbibliothek / Palace Library
+														if not bOK and loopCity.isHasBuilding(iPalaceLibrary):
+															if loopCity.getBuildingCommerceChange(iPalaceLibraryClass, CommerceTypes.COMMERCE_RESEARCH) < PAE_Sklaven.iMaxPalaceLibraryResearch:
 																CyEngine().addColoredPlotAlt(loopCity.getX(), loopCity.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_GREEN", 1)
 
 													(loopCity, pIter) = loopPlayer.nextCity(pIter, False)
@@ -448,21 +458,23 @@ class CvGameUtils:
 													if not loopCity.isNone() and loopCity.getOwner() == iPlayer:
 														bShip = pHeadSelectedUnit.getDomainType() == DomainTypes.DOMAIN_SEA
 														lGreenPlots = []
+														# PAE 7.24 Gruen nur auf Feldern ohne Ressource, sonst ueberdeckte Gruen das Orange bzw Rot
 														for iI in range(gc.getNUM_CITY_PLOTS()):
 															pLoopPlot = loopCity.getCityIndexPlot(iI)
-															if pLoopPlot is not None and not pLoopPlot.isNone():
-																if bShip and not pLoopPlot.isWater():
-																	continue
-																if PAE_Cultivation._isBonusCultivationChance(iPlayer, pLoopPlot, eBonus, False, loopCity):
+															if pLoopPlot is None or pLoopPlot.isNone():
+																continue
+															if bShip and not pLoopPlot.isWater():
+																continue
+															ePlotBonus = pLoopPlot.getBonusType(iTeam)
+															bChance = PAE_Cultivation._isBonusCultivationChance(iPlayer, pLoopPlot, eBonus, False, loopCity)
+															if ePlotBonus == -1:
+																if bChance:
 																	lGreenPlots.append(pLoopPlot)
-																elif eBonus not in L.LBonusPlantation:
-																	lPlots = PAE_Cultivation.getCityCultivatedPlots(loopCity, eBonus)
-																	for p in lPlots:
-																		ePlotBonus = p.getBonusType(pHeadSelectedUnit.getOwner())
-																		if ePlotBonus in L.LBonusCorn and eBonus in L.LBonusCorn or ePlotBonus in L.LBonusLivestock and eBonus in L.LBonusLivestock:
-																			CyEngine().addColoredPlotAlt(p.getX(), p.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_YIELD_FOOD", 1)
-																		else:
-																			CyEngine().addColoredPlotAlt(p.getX(), p.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_PLAYER_PALE_RED", 1)
+															elif bChance or eBonus not in L.LBonusPlantation and ePlotBonus in L.LBonusCultivatable:
+																if ePlotBonus in L.LBonusCorn and eBonus in L.LBonusCorn or ePlotBonus in L.LBonusLivestock and eBonus in L.LBonusLivestock:
+																	CyEngine().addColoredPlotAlt(pLoopPlot.getX(), pLoopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_YIELD_FOOD", 1)
+																else:
+																	CyEngine().addColoredPlotAlt(pLoopPlot.getX(), pLoopPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_PLAYER_PALE_RED", 1)
 														# PAE 7.22: Stadtfeld nur wenn einziger moeglicher Plot
 														for pLoopPlot in lGreenPlots:
 															if pLoopPlot.isCity() and len(lGreenPlots) > 1:
@@ -475,6 +487,25 @@ class CvGameUtils:
 														#    if pSecondBestPlot:
 														#        CyEngine().addColoredPlotAlt(pSecondBestPlot.getX(), pSecondBestPlot.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_HIGHLIGHT_TEXT", 1.0)
 													(loopCity, pIter) = pPlayer.nextCity(pIter, False)
+
+										# PAE 7.24 leeres Fuhrwerk: blau = Gut von hier passt dort, weiss = freier Platz fuer Getreide oder Vieh
+										elif iUnitType == gc.getInfoTypeForString("UNIT_SUPPLY_FOOD"):
+											lLocalGoods = []
+											if pHeadSelectedUnit.plot().isCity():
+												lLocalGoods = PAE_Cultivation._getCollectableGoods4Cultivation(pHeadSelectedUnit.plot().getPlotCity(), pHeadSelectedUnit)
+											(loopCity, pIter) = pPlayer.firstCity(False)
+											while loopCity:
+												if not loopCity.isNone():
+													bBlue = False
+													for eLocalBonus in lLocalGoods:
+														if PAE_Cultivation._bonusIsCultivatableFromCity(iPlayer, loopCity, eLocalBonus, False):
+															bBlue = True
+															break
+													if bBlue:
+														CyEngine().addColoredPlotAlt(loopCity.getX(), loopCity.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_CYAN", 1)
+													elif PAE_Cultivation._isCityCultivationPossible(loopCity, 0):
+														CyEngine().addColoredPlotAlt(loopCity.getX(), loopCity.getY(), PlotStyles.PLOT_STYLE_CIRCLE, PlotLandscapeLayers.PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS, "COLOR_WHITE", 1)
+												(loopCity, pIter) = pPlayer.nextCity(pIter, False)
 
 								# Donkey/Esel
 								elif iUnitType == gc.getInfoTypeForString("UNIT_ESEL"):
@@ -898,7 +929,7 @@ class CvGameUtils:
 				eUnit = argsList[1]
 				bContinue = argsList[2]
 				bTestVisible = argsList[3]
-				# bIgnoreCost = argsList[4]
+				bIgnoreCost = argsList[4]
 				# bIgnoreUpgrades = argsList[5]
 
 				# PAE Performance: Einheiten ohne Sonderregel sofort freigeben
@@ -908,7 +939,8 @@ class CvGameUtils:
 				#pUnit = gc.getUnitInfo(eUnit)
 
 				# PAE Trade units
-				if eUnit in L.LTradeUnits:
+				# PAE 7.24 bIgnoreCost nur beim Aufruesten, da kommt keine Einheit dazu
+				if eUnit in L.LTradeUnits and not bIgnoreCost:
 						iPlayer = pCity.getOwner()
 						pPlayer = gc.getPlayer(iPlayer)
 						if not PAE_Trade.canCreateTradeUnit(pPlayer, pCity):
@@ -1072,46 +1104,13 @@ class CvGameUtils:
 								return True
 
 				# Buildings, die pro Ressource baubar sind
-				elif eBuilding == L.BUILDING_SCHMIEDE_BRONZE:
+				# PAE 7.24 Limit steht in PAE_City.getBonusBuildingLimit, auch der Inlandsberater zeigt es
+				elif eBuilding in [L.BUILDING_SCHMIEDE_BRONZE, L.BUILDING_SCHMIEDE_MESSING, L.BUILDING_GOLDSCHMIED, L.BUILDING_GUSS_IRON]:
 						pPlayer = gc.getPlayer(pCity.getOwner())
-						#iAnzB = pPlayer.getBuildingClassCountPlusMaking(gc.getInfoTypeForString("BUILDINGCLASS_SCHMIEDE_BRONZE")) => BTS Befehl funkt nicht richtig (Gebäude wird ständig unterbrochen)
-						iAnzB = self.getBuildingClassCountPlusOtherCitiesMaking(pPlayer, pCity, eBuilding, L.BUILDINGCLASS_SCHMIEDE_BRONZE)
-						iAnz1 = pPlayer.getNumAvailableBonuses(L.BONUS_COPPER)
-						iAnz2 = pPlayer.getNumAvailableBonuses(L.BONUS_COAL)
-						iAnz2 += pPlayer.getNumAvailableBonuses(L.BONUS_ZINN)
-						iCheck = min(iAnz1, iAnz2)
-						if iCheck == 0 or iAnzB >= iCheck:
-								return True
-
-				elif eBuilding == L.BUILDING_SCHMIEDE_MESSING:
-						pPlayer = gc.getPlayer(pCity.getOwner())
-						iAnzB = self.getBuildingClassCountPlusOtherCitiesMaking(pPlayer, pCity, eBuilding, L.BUILDINGCLASS_SCHMIEDE_MESSING)
-						iAnz1 = pPlayer.getNumAvailableBonuses(L.BONUS_COPPER)
-						iAnz2 = pPlayer.getNumAvailableBonuses(L.BONUS_ZINK)
-						iCheck = min(iAnz1, iAnz2)
-						if iCheck == 0 or iAnzB >= iCheck:
-								return True
-
-				# Goldschmied: nur wenn man mehr von einer Resource besitzt
-				elif eBuilding == L.BUILDING_GOLDSCHMIED:
-						pPlayer = gc.getPlayer(pCity.getOwner())
-						iAnzB = self.getBuildingClassCountPlusOtherCitiesMaking(pPlayer, pCity, eBuilding, L.BUILDINGCLASS_GOLDSCHMIED)
-						sAnz = []
-						sAnz.append(pPlayer.getNumAvailableBonuses(L.BONUS_GOLD))
-						sAnz.append(pPlayer.getNumAvailableBonuses(L.BONUS_SILVER))
-						sAnz.append(pPlayer.getNumAvailableBonuses(L.BONUS_PEARL))
-						sAnz.append(pPlayer.getNumAvailableBonuses(L.BONUS_GEMS))
-						sAnz.append(pPlayer.getNumAvailableBonuses(L.BONUS_BERNSTEIN))
-						if iAnzB >= max(sAnz):
-								return True
-
-				elif eBuilding == L.BUILDING_GUSS_IRON:
-						pPlayer = gc.getPlayer(pCity.getOwner())
-						iAnzB = self.getBuildingClassCountPlusOtherCitiesMaking(pPlayer, pCity, eBuilding, L.BUILDINGCLASS_GUSS_IRON)
-						iAnz = pPlayer.getNumAvailableBonuses(L.BONUS_IRON)
-						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Building",iAnzB)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Bonus",iAnz)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-						if iAnzB >= iAnz:
+						# getBuildingClassCountPlusMaking allein geht nicht, sonst wird der Bau in der eigenen Stadt staendig unterbrochen
+						iAnzB = self.getBuildingClassCountPlusOtherCitiesMaking(pPlayer, pCity, eBuilding, gc.getBuildingInfo(eBuilding).getBuildingClassType())
+						iMax = PAE_City.getBonusBuildingLimit(pPlayer, eBuilding)[0]
+						if iMax <= 0 or iAnzB >= iMax:
 								return True
 
 				# Palisaden nur wenn Wald im angrenzenden Gebiet ist (5x5)
@@ -1690,6 +1689,10 @@ class CvGameUtils:
 																						bUnit = True
 																						break
 																(loopCity, pIter) = pPlayer.nextCity(pIter, False)
+														# PAE 7.24 Handelsschiff nur, wenn es von hier aus eine lohnende Route gibt
+														if not bUnit and iUnit in L.LTradeUnits and gc.getUnitInfo(iUnit).getDomainType() == DomainTypes.DOMAIN_SEA:
+																if PAE_Trade.findTradeRoute_AI(iOwner, pCity.plot(), True, iUnit) is None:
+																		bUnit = True
 														# Auf zur Produktion
 														if not bUnit:
 																pCity.pushOrder(OrderTypes.ORDER_TRAIN, iUnit, -1, False, False, True, False)
@@ -2148,7 +2151,7 @@ class CvGameUtils:
 
 								# Handelsschiffe tauchen in Inlandsstädten auf
 								# PAE 7.23: nur in einer Stadt, isCoastalLand ist auf jedem Meerfeld falsch, 26 Schiffe auf See in 6 Runden aufgeloest
-								if pPlot.isCity() and not pPlot.isCoastalLand() and pUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
+								if pPlot.isCity() and pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and not PAE_Trade.isShipPlot(pPlot):
 										pOwner.changeGold(25)
 										pUnit.kill(True, -1)
 										return True
@@ -2907,12 +2910,14 @@ class CvGameUtils:
 
 								# Escorte
 								if iUnitType in L.LTradeUnits and pUnit.getDomainType() == DomainTypes.DOMAIN_LAND:
-										iPromo == gc.getInfoTypeForString("PROMOTION_SCHUTZ")
+										# PAE 7.24 Zuweisung statt Vergleich, Kosten abziehen
+										iPromo = gc.getInfoTypeForString("PROMOTION_SCHUTZ")
 										if not pUnit.isHasPromotion(iPromo):
 												iCost = 20
 												if pOwner.isCivic(gc.getInfoTypeForString("CIVIC_SOELDNERTUM")):
 														iCost = 15
 												if pOwner.getGold() > iCost:
+														pOwner.changeGold(-iCost)
 														pUnit.setHasPromotion(iPromo, True)
 														pUnit.finishMoves()
 														return True
@@ -3524,8 +3529,9 @@ class CvGameUtils:
 				if eWidgetType == WidgetTypes.WIDGET_GENERAL:
 						# PAE TradeRoute Advisor
 						if iData1 == 10000:
+								# PAE 7.24: ein Icon fuer alle Tabs, Name des Fensters
 								if iData2 == 1:
-										return CyTranslator().getText("TXT_KEY_TRADE_ROUTE_ADVISOR_SCREEN", ())
+										return CyTranslator().getText("TXT_KEY_TRADE_ROUTE2_ADVISOR_SCREEN", ())
 								if iData2 == 2:
 										return CyTranslator().getText("TXT_KEY_TRADE_ROUTE2_ADVISOR_SCREEN", ())
 								# 7.19.2 Klingelton zu Rundenbeginn
@@ -3569,6 +3575,10 @@ class CvGameUtils:
 						elif iData1 == 673:
 								if bOption:
 										return CyTranslator().getText("TXT_KEY_BUTTON_DISBAND_CITY", ())
+								# PAE 7.24 Grund nennen
+								pHeadUnit = CyInterface().getHeadSelectedUnit()
+								if pHeadUnit and pHeadUnit.plot().isCity() and pHeadUnit.plot().getPlotCity().isWonderRazeProtected():
+										return CyTranslator().getText("TXT_KEY_GAMEOPTION_PAE_NO_WONDER_RAZING", ())
 								return CyTranslator().getText("TXT_KEY_BUTTON_DISBAND_CITY2", ())
 
 						# ID 674 vergeben durch Hunnen-PopUp (CvScreensInterface - popupHunsPayment)
@@ -3676,6 +3686,13 @@ class CvGameUtils:
 								return sText
 
 						# ID 706 PopUp Renegade City (keep or raze)
+
+						# PAE 7.24 Soeldner beauftragen beim Spion, iData2 = 1000 + Status
+						elif iData1 == 707 and iData2 >= 1000:
+								sText = CyTranslator().getText("TXT_KEY_HELP_MERCENARIES_SPY", (PAE_Mercenaries.SPY_COMMISSION_COST,))
+								if iData2 > 1000:
+										sText += CyTranslator().getText("[NEWLINE]", ()) + CyTranslator().getText("TXT_KEY_HELP_MERCENARIES_SPY_NO_" + str(iData2 - 1000), ())
+								return sText
 
 						# PopUp Hire/Assign Mercenaries (City Button)
 						elif iData1 == 707:
@@ -3787,6 +3804,9 @@ class CvGameUtils:
 						# Slave -> Library
 						elif iData1 == 729:
 								return CyTranslator().getText("TXT_KEY_BUTTON_SLAVE2LIBRARY", ())
+						# PAE 7.24 Slave -> Palace Library
+						elif iData1 == 795:
+								return CyTranslator().getText("TXT_KEY_BUTTON_SLAVE2PALACELIBRARY", ())
 						# Release slaves
 						elif iData1 == 730:
 								return CyTranslator().getText("TXT_KEY_BUTTON_RELEASESLAVES", ())
@@ -3824,7 +3844,12 @@ class CvGameUtils:
 								return CyTranslator().getText("TXT_KEY_BUTTON_HANDELSPOSTEN", (gc.getBonusInfo(iData2).getDescription(),)) + u" %c" % (gc.getBonusInfo(iData2).getChar())
 						# Provinzstatthalter / Tribut
 						elif iData1 == 737:
-								return CyTranslator().getText("TXT_KEY_BUTTON_CONTACT_STATTHALTER", ())
+								# PAE 7.24 Bischof statt Statthalter
+								sKey = "TXT_KEY_BUTTON_CONTACT_STATTHALTER"
+								pUnit = CyInterface().getHeadSelectedUnit()
+								if pUnit and not pUnit.isNone() and pUnit.plot().isCity():
+										sKey = PAE_City.getGovernorTextKey(pUnit.plot().getPlotCity(), sKey)
+								return CyTranslator().getText(sKey, ())
 						# Cultivation / Trade
 						elif iData1 == 738:
 								if bOption:
@@ -3857,6 +3882,9 @@ class CvGameUtils:
 								return CyTranslator().getText("TXT_KEY_TRADE_ROUTE_WAKE_HELP", ())
 						elif iData1 == 780:
 								return CyTranslator().getText("TXT_KEY_TRADE_ROUTE_HEAL_HELP", ())
+						# PAE 7.24: Basisprofit und Praemie
+						elif iData1 == 781:
+								return CyTranslator().getText("TXT_KEY_TRADE_ADVISOR_PREMIUM_HELP", ())
 						# -------------------------------------
 						# Allgemeine Infos (aktionslose Buttons)
 						elif iData1 == 749:
@@ -4146,6 +4174,27 @@ class CvGameUtils:
 
 
 						# CITY_TAB replacements
+						# PAE 7.24 Aussenberater Seite Krieg, Angreifer und Ziel in einer Zahl
+						elif iData1 >= 500000 and iData1 < 600000:
+								iAttacker = (iData1 - 500000) // 1000
+								iTarget = (iData1 - 500000) % 1000
+								pAttacker = gc.getPlayer(iAttacker)
+								tradeData = TradeData()
+								tradeData.ItemType = TradeableItems.TRADE_WAR
+								tradeData.iData = gc.getPlayer(iTarget).getTeam()
+								if gc.getTeam(pAttacker.getTeam()).isAtWar(tradeData.iData):
+										return u""
+								tNames = (pAttacker.getName(), gc.getPlayer(iTarget).getName())
+								eDenial = pAttacker.getTradeDenial(CyGame().getActivePlayer(), tradeData)
+								if eDenial == DenialTypes.NO_DENIAL:
+										return CyTranslator().getText("TXT_KEY_FOREIGN_ADVISOR_WAR_JOIN_HELP", tNames)
+								return CyTranslator().getText("TXT_KEY_FOREIGN_ADVISOR_WAR_REFUSE_HELP", tNames) + u"\n" + gc.getDenialInfo(int(eDenial)).getDescription()
+						# PAE 7.24 Inlandsberater, Seite Gefahren: ganzer Revolte-Text
+						elif iData1 == 88002:
+								pCity = gc.getActivePlayer().getCity(iData2)
+								if pCity and not pCity.isNone():
+										return PAE_City.getRevoltStatus(pCity, False)[0]
+								return u""
 						elif iData1 == 88000:
 								return gc.getCityTabInfo(iData2).getDescription()
 						# PAE 7.22: Sortier-Symbole der Gebaeudeliste
@@ -4309,7 +4358,8 @@ class CvGameUtils:
 				iStateReligion = pOwner.getStateReligion()
 
 				# CAN AI use inquisitor
-				if iStateReligion >= 0 and pUnit.getGroup().getMissionType(0) != 0:
+				# PAE 7.24 canMove: der Inquisitor ueberlebt jetzt und darf nur einmal je Runde
+				if iStateReligion >= 0 and pUnit.canMove() and pUnit.getGroup().getMissionType(0) != 0:
 						#iTurn = gc.getGame().getGameTurn()
 						#iOwnCulture = pOwner.getCultureHistory(iTurn)
 						#lPlayers = PyGame().getCivPlayerList()
@@ -4401,6 +4451,9 @@ class CvGameUtils:
 				iLibrary = gc.getInfoTypeForString("BUILDING_LIBRARY")
 				iSchoolClass = gc.getBuildingInfo(iSchool).getBuildingClassType()
 				iLibraryClass = gc.getBuildingInfo(iLibrary).getBuildingClassType()
+				# PAE 7.24 Palastbibliothek
+				iPalaceLibrary = gc.getInfoTypeForString("BUILDING_LIBRARY3")
+				iPalaceLibraryClass = gc.getBuildingInfo(iPalaceLibrary).getBuildingClassType()
 				iSpecialist = gc.getInfoTypeForString("SPECIALIST_SLAVE_EDUCATED")
 				lSlaves = [
 						iSpecialist,
@@ -4410,7 +4463,7 @@ class CvGameUtils:
 						gc.getInfoTypeForString("SPECIALIST_SLAVE_PROD")
 				]
 
-				# Aufgaben: 0 Schule oder Bibliothek, 1 Privatschule errichten, 2 ansiedeln, 3 ansiedeln ohne Nahrungsueberschuss
+				# Aufgaben: 0 Schule oder Bibliothek, 1 Privatschule errichten, 2 Palastbibliothek, 3 ansiedeln, 4 ansiedeln ohne Nahrungsueberschuss
 				lTargets = []
 				for loopCity in CvUtil.getCities(pOwner):
 						loopPlot = loopCity.plot()
@@ -4425,6 +4478,9 @@ class CvGameUtils:
 										iJob = 0
 								elif pUnit.canConstruct(loopPlot, iSchool):
 										iJob = 1
+								# PAE 7.24 nur +1 Forschung, darum nach Schule und Bibliothek
+								elif loopCity.isHasBuilding(iPalaceLibrary) and loopCity.getBuildingCommerceChange(iPalaceLibraryClass, CommerceTypes.COMMERCE_RESEARCH) < PAE_Sklaven.iMaxPalaceLibraryResearch:
+										iJob = 2
 						# nicht foodDifference, das ist bei Unruhe und Siedlerbau hoechstens 0
 						iFood = loopCity.getYieldRate(YieldTypes.YIELD_FOOD) - loopCity.foodConsumption(False, 0)
 						if iJob == -1 and iFood >= 0:
@@ -4432,9 +4488,9 @@ class CvGameUtils:
 								for iSpec in lSlaves:
 										iSlaves += loopCity.getFreeSpecialistCount(iSpec)
 								if iSlaves < loopCity.getPopulation():
-										iJob = 2
+										iJob = 3
 										if iFood == 0:
-												iJob = 3
+												iJob = 4
 						if iJob != -1:
 								lTargets.append((iJob, iDist, loopCity.getID()))
 				lTargets.sort()
@@ -4449,7 +4505,7 @@ class CvGameUtils:
 						if iDist > 0:
 								if not pUnit.generatePath(pCity.plot(), 0, False, None):
 										continue
-								szReason = ("Platz in Schule oder Bibliothek", "Privatschule moeglich", "Platz zum Ansiedeln", "Platz zum Ansiedeln")[iJob]
+								szReason = ("Platz in Schule oder Bibliothek", "Privatschule moeglich", "Platz in der Palastbibliothek", "Platz zum Ansiedeln", "Platz zum Ansiedeln")[iJob]
 								gc.getGame().logAIDecision(1, "%s bei %d,%d geht nach %s, Grund: %s" % (szLog, iX, iY, szCity, szReason))
 								pUnit.getGroup().pushMoveToMission(pCity.getX(), pCity.getY())
 								# ohne Bewegung Zuege verbrauchen, sonst ruft die DLL die Einheit erneut auf
@@ -4470,6 +4526,10 @@ class CvGameUtils:
 								gc.getGame().logAIDecision(1, "%s in %s: Privatschule errichtet, Grund: Stadt ohne Schule" % (szLog, szCity))
 								pUnit.kill(True, -1)
 								return True
+						elif iJob == 2:
+								if PAE_Sklaven.doSlave2PalaceLibrary(pCity, pUnit):
+										gc.getGame().logAIDecision(1, "%s in %s: Palastbibliothek, Grund: noch Platz, Schulen und Bibliotheken voll" % (szLog, szCity))
+										return True
 						else:
 								gc.getGame().logAIDecision(1, "%s in %s: angesiedelt, Grund: keine Schule frei, Nahrungsueberschuss %d" % (szLog, szCity, pCity.getYieldRate(YieldTypes.YIELD_FOOD) - pCity.foodConsumption(False, 0)))
 								pCity.changeFreeSpecialistCount(iSpecialist, 1)

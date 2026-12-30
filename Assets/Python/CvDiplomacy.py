@@ -636,7 +636,8 @@ class CvDiplomacy:
 
 				# If we refuse to join their war
 				elif (self.isComment(eComment, "USER_DIPLOCOMMENT_NO_JOIN_WAR")):
-						diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_NO_JOIN_WAR, -1, -1)
+						# 7.24 Zielteam mitgeben, damit der Kriegsgegner die Absage positiv merkt
+						diploScreen.diploEvent(DiploEventTypes.DIPLOEVENT_NO_JOIN_WAR, diploScreen.getData(), -1)
 						self.setAIComment(self.getCommentID("AI_DIPLOCOMMENT_JOIN_DENIED"))
 
 				# If we stop the trading

@@ -2,7 +2,8 @@
 # Copyright Firaxis Games 2005
 from CvPythonExtensions import (CyGlobalContext, CyArtFileMgr, CyTranslator,
 																FontTypes, GenericButtonSizes,
-																WidgetTypes, PanelStyles, CivilopediaPageTypes)
+																WidgetTypes, PanelStyles, CivilopediaPageTypes,
+																isWorldWonderClass)
 import CvUtil
 # import ScreenInput
 import CvScreenEnums
@@ -126,9 +127,20 @@ class CvPediaCivilization:
 				for iBuilding in range(gc.getNumBuildingClassInfos()):
 						iUniqueBuilding = gc.getCivilizationInfo(self.iCivilization).getCivilizationBuildings(iBuilding)
 						iDefaultBuilding = gc.getBuildingClassInfo(iBuilding).getDefaultBuildingIndex()
-						if (iDefaultBuilding > -1 and iUniqueBuilding > -1 and iDefaultBuilding != iUniqueBuilding):
+						# PAE 7.24 auch Weltwunder, die nur bestimmte Nationen bauen koennen, zB Stonehenge
+						if (iDefaultBuilding > -1 and iUniqueBuilding > -1 and (iDefaultBuilding != iUniqueBuilding or self.isCivWonder(iBuilding))):
 								screen.attachImageButton(panelName, "", gc.getBuildingInfo(iUniqueBuilding).getButton(), GenericButtonSizes.BUTTON_SIZE_CUSTOM,
 																				 WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iUniqueBuilding, 1, False)
+
+		# PAE 7.24 Weltwunder, das mindestens einer spielbaren Nation fehlt
+		def isCivWonder(self, iBuildingClass):
+				if not isWorldWonderClass(iBuildingClass):
+						return False
+				for iCiv in range(gc.getNumCivilizationInfos()):
+						pCiv = gc.getCivilizationInfo(iCiv)
+						if pCiv.isPlayable() and pCiv.getCivilizationBuildings(iBuildingClass) == -1:
+								return True
+				return False
 
 		def placeUnit(self):
 				screen = self.top.getScreen()

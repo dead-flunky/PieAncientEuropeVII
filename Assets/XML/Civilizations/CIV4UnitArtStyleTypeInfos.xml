@@ -2461,6 +2461,11 @@
 					<UnitType>UNIT_AUXILIAR_HORSE</UnitType>
 					<UnitMeshGroup><EarlyArtDefineTag>ART_DEF_UNIT_AUXILIAR_HORSE_SCYTHS</EarlyArtDefineTag></UnitMeshGroup>
 				</StyleUnit>
+				<!-- PAE 7.24 -->
+				<StyleUnit>
+					<UnitType>UNIT_HEAVY_HORSEMAN</UnitType>
+					<UnitMeshGroup><EarlyArtDefineTag>ART_DEF_UNIT_HEAVY_HORSEMAN_SKYTHEN</EarlyArtDefineTag></UnitMeshGroup>
+				</StyleUnit>
 				<StyleUnit>
 					<UnitType>UNIT_LIGHT_CHARIOT</UnitType>
 					<UnitMeshGroup><EarlyArtDefineTag>ART_DEF_UNIT_DISC_CHARIOT_MESO</EarlyArtDefineTag></UnitMeshGroup>

@@ -267,6 +267,11 @@ void CvEventReporter::unitPromoted(CvUnit *pUnit, PromotionTypes ePromotion)
 
 void CvEventReporter::unitSelected( CvUnit *pUnit)
 {
+	// PAE 7.24 angeklickte bereite Einheit bestimmt das Feld fuer den Einheitendurchlauf
+	if (pUnit != NULL && pUnit->getGroup() != NULL && pUnit->getGroup()->readyToSelect(true))
+	{
+		GC.getGameINLINE().setCycleReferenceUnit(pUnit);
+	}
 	m_kPythonEventMgr.reportUnitSelected(pUnit);
 }
 

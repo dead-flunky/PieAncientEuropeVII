@@ -319,7 +319,11 @@ def doCultivateBonus(pPlot, pUnit, eBonus, replace=False):
 		iPlayer = pUnit.getOwner()
 		pPlayer = gc.getPlayer(iPlayer)
 		bOnlyVisible = False
-		bCanCultivate = replace or _isBonusCultivationChance(iPlayer, pPlot, eBonus, bOnlyVisible, None)
+		# PAE 7.24 Stadtfeld als Ziel erlauben, sonst brach der Klick still ab
+		pPlotCity = None
+		if pPlot.isCity():
+				pPlotCity = pPlot.getPlotCity()
+		bCanCultivate = replace or _isBonusCultivationChance(iPlayer, pPlot, eBonus, bOnlyVisible, pPlotCity)
 		if eBonus in L.LBonusLivestock:
 				iChance = 100
 		elif not pPlayer.hasBonus(eBonus):
@@ -364,11 +368,8 @@ def doCultivateBonus(pPlot, pUnit, eBonus, replace=False):
 		return bCanCultivate
 
 
-def getCityCultivationPlot(pCity, eBonus):
-		"""
-										Cultivates eBonus on random plot within radius of iRange around pUnit.
-										Never replaces existing bonus.
-		"""
+# PAE 7.24 Liste der besten Felder, getrennt vom Wuerfel, damit die KI vorher pruefen kann
+def _getCityCultivationPlots(pCity, eBonus):
 		iPlayer = pCity.getOwner()
 		lPrio1 = []  # Valid plot with correct improvement
 		lPrio2 = []  # Valid plot without improvemnt
@@ -377,12 +378,16 @@ def getCityCultivationPlot(pCity, eBonus):
 		lPrio4 = []  # with quarries or mines
 		lPrio4Imps = [gc.getInfoTypeForString("IMPROVEMENT_QUARRY"), gc.getInfoTypeForString("IMPROVEMENT_MINE")]
 		lPrio5 = []  # gc.getImprovementInfo(iImprovement).getDefenseModifier(): villages, forts
+		pCityPlot = None  # PAE 7.24 Stadtfeld nur wenn einziger Plot, wie gruene Kreise
 
 		for iI in range(gc.getNUM_CITY_PLOTS()):
 				pLoopPlot = pCity.getCityIndexPlot(iI)
 				if pLoopPlot is not None and not pLoopPlot.isNone():
 						ePlotBonus = pLoopPlot.getBonusType(-1)
 						if ePlotBonus == -1 and _isBonusCultivationChance(iPlayer, pLoopPlot, eBonus, False, pCity):
+								if pLoopPlot.isCity():
+										pCityPlot = pLoopPlot
+										continue
 								iImprovement = pLoopPlot.getImprovementType()
 								if iImprovement != -1 and gc.getImprovementInfo(iImprovement).isImprovementBonusMakesValid(eBonus):
 										lPrio1.append(pLoopPlot)
@@ -407,8 +412,21 @@ def getCityCultivationPlot(pCity, eBonus):
 		elif len(lPrio5):
 				lPlotList = lPrio5
 
-		if len(lPlotList):
+		if not lPlotList and pCityPlot is not None:
+				lPlotList = [pCityPlot]
+		return lPlotList
+
+
+def getCityCultivationPlot(pCity, eBonus):
+		"""
+		Random plot within city radius where eBonus can be cultivated.
+		Never replaces existing bonus.
+		"""
+		lPlotList = _getCityCultivationPlots(pCity, eBonus)
+		if len(lPlotList) > 1:
 				return lPlotList[CvUtil.myRandom(len(lPlotList), "getCityCultivationPlot")]
+		if lPlotList:
+				return lPlotList[0]
 		return None
 
 # Returns list of bonuses which can be cultivated by this particular cultivation unit
@@ -478,6 +496,30 @@ def AI_bestCultivation(pCity, iSkipN=-1, eBonus=-1):
 				return None
 				# TODO: find overall best plot, i.e. prefer food and rare resources
 
+# PAE 7.24 KI-Log VERBREITUNG, szKey verhindert dieselbe Zeile jede Runde
+def _logCultivationAI(pUnit, szText, szKey=None):
+		if szKey is not None:
+				if CvUtil.getScriptData(pUnit, ["vl"], "") == szKey:
+						return
+				CvUtil.addScriptData(pUnit, "vl", szKey)
+		iPlayer = pUnit.getOwner()
+		szCiv = gc.getCivilizationInfo(gc.getPlayer(iPlayer).getCivilizationType()).getType().replace("CIVILIZATION_", "")
+		gc.getGame().logAIDecision(1, "%s/P%d VERBREITUNG %s bei %d,%d: %s" % (szCiv, iPlayer, gc.getUnitInfo(pUnit.getUnitType()).getType().replace("UNIT_", ""), pUnit.getX(), pUnit.getY(), szText))
+
+
+def _logBonusName(eBonus):
+		return gc.getBonusInfo(eBonus).getType().replace("BONUS_", "")
+
+
+def _logCityName(pCity):
+		return pCity.getName().encode("latin-1", "replace")
+
+
+# PAE 7.24 Stadt fuer die Einheit erreichbar, Gefahr am Weg sperrt ihn wie bei pushMoveToMission
+def _canReachCity(pUnit, pCity):
+		return pUnit.atPlot(pCity.plot()) or pUnit.generatePath(pCity.plot(), 0, False, None)
+
+
 # Lets pUnit cultivate bonus at nearest city
 
 
@@ -497,6 +539,9 @@ def doCultivation_AI(pUnit):
 		iPlayer = pUnit.getOwner()
 		pPlayer = gc.getPlayer(iPlayer)
 		eBonusOnBoard = CvUtil.getScriptData(pUnit, ["b"], -1)
+		# PAE 7.24 Fischerboote nur Krabben und Muscheln
+		bSea = pUnit.getDomainType() == DomainTypes.DOMAIN_SEA
+		bBlocked = False
 		# if eBonusOnBoard == -1: return False
 		# iTyp = getBonusCultivationType(eBonusOnBoard)
 
@@ -512,8 +557,16 @@ def doCultivation_AI(pUnit):
 				pCityPlot = loopCity.plot()
 				iDistance = CyMap().calculatePathDistance(pUnitPlot, pCityPlot)
 				# exclude unreachable cities
-				if iDistance != -1:
-						if eBonusOnBoard in L.LBonusCultivatableCoast:
+				# PAE 7.24 Landgut auf einem Boot: keine Stadt, wird unten erstattet
+				if iDistance != -1 and not (bSea and eBonusOnBoard != -1 and eBonusOnBoard not in L.LBonusCultivatableCoast):
+						# PAE 7.24 leeres Fuhrwerk: jede erreichbare Stadt, Gueter prueft die Schleife unten
+						# vorher zaehlte isCityHasBonus mit -1 jedes leere Feld, die Liste blieb leer
+						if eBonusOnBoard == -1:
+								if iDistance == 0:
+										iValue = 2
+								else:
+										iValue = 1.0/iDistance
+						elif eBonusOnBoard in L.LBonusCultivatableCoast:
 								if _isCityCultivationPossibleCoast(loopCity, eBonusOnBoard):
 										if iDistance == 0:
 												iValue = 1
@@ -552,69 +605,117 @@ def doCultivation_AI(pUnit):
 
 		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Cities: " + str(len(lSortedCities)), None, 2, None, ColorTypes(2), 0, 0, False, False)
 
-		for iTry in range(2):
-				for tTuple in lSortedCities:
-						pLoopCity = tTuple[1]
-						if eBonusOnBoard != -1:
-								#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren hat Bonusgut: " + gc.getBonusInfo(eBonusOnBoard).getDescription(), None, 2, None, ColorTypes(2), 0, 0, False, False)
-								if _bonusIsCultivatableFromCity(iPlayer, pLoopCity, eBonusOnBoard, False):
-										if pUnit.atPlot(pLoopCity.plot()):
-												pPlot = getCityCultivationPlot(pLoopCity, eBonusOnBoard)
-												if pPlot != None:
-														doCultivateBonus(pPlot, pUnit, eBonusOnBoard, False)
-										else:
-												pUnit.getGroup().pushMoveToMission(pLoopCity.getX(), pLoopCity.getY())
-										return True
-						else:
-								#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren hat keinen Bonus geladen.", None, 2, None, ColorTypes(2), 0, 0, False, False)
-
-								lLocalCityBonuses = []
-								pLocalCity = None
-								if pUnitPlot.isCity():  # and iPlayer == pUnitPlot.getOwner():
-										pLocalCity = pUnitPlot.getPlotCity()
-										lLocalCityBonuses = _getCollectableGoods4Cultivation(pLocalCity, pUnit)
-
-								lCityBonuses = _getCollectableGoods4Cultivation(pLoopCity, pUnit)  # bonuses that city has access to
-								# bonuses for which fertility conditions are met
-								lBonuses = []
-								for eBonus in lCityBonuses+lLocalCityBonuses:
-										# has this city capacity to cultivate?
-										if _bonusIsCultivatableFromCity(iPlayer, pLoopCity, eBonus, False):
-												lBonuses.append(eBonus)
-								# prefer food if possible
-								lFoodIntersect = CvUtil.getIntersection(lBonuses, lFood)
-								if lFoodIntersect:
-										lBonuses = lFoodIntersect
-
-								# kauf was, das es hier gibt und dort gebraucht wird und los geht's
-								for eBonus in lBonuses:
-										iLocalPrice = -1
-										iPrice = _calculateBonusBuyingPrice4Cultivation(eBonus, iPlayer, pLoopCity.plot())
-										if eBonus in lLocalCityBonuses:
-												iLocalPrice = _calculateBonusBuyingPrice4Cultivation(eBonus, iPlayer, pLocalCity.plot())
-										if iLocalPrice != -1 and iLocalPrice <= iPrice:
-												# buy here. wait if not enough money
-												#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren beladet sich mit Bonusgut: " + gc.getBonusInfo(eBonus).getDescription(), None, 2, None, ColorTypes(2), 0, 0, False, False)
-												doBuyBonus4Cultivation(pUnit, eBonus)
-												pUnit.finishMoves()
-												return True
-										elif iPrice != -1:
-												# move to destination
-												#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren jagt zur Stadt " + pLoopCity.getName(), None, 2, None, ColorTypes(2), 0, 0, False, False)
-												pUnit.getGroup().pushMoveToMission(pLoopCity.getX(), pLoopCity.getY())
-												return True
-				# if we didn't find a city which could use the loaded bonus, delete it and refund the AI
+		for tTuple in lSortedCities:
+				pLoopCity = tTuple[1]
 				if eBonusOnBoard != -1:
-						CvUtil.removeScriptData(pUnit, "b")
-						# DERTUEK
-						CvUtil.removeScriptData(pUnit, "x")
-						CvUtil.removeScriptData(pUnit, "y")
-						CvUtil.removeScriptData(pUnit, "originCiv")
-						# PAE 7.23 Kreise neu zeichnen
-						CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
+						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren hat Bonusgut: " + gc.getBonusInfo(eBonusOnBoard).getDescription(), None, 2, None, ColorTypes(2), 0, 0, False, False)
+						# PAE 7.24 gleiche Pruefung wie bei der Feldwahl, sonst haengt das Fuhrwerk
+						if _getCityCultivationPlots(pLoopCity, eBonusOnBoard):
+								# PAE 7.24 Weg gesperrt: naechste Stadt versuchen
+								if not _canReachCity(pUnit, pLoopCity):
+										bBlocked = True
+										continue
+								CvUtil.removeScriptData(pUnit, "vt")
+								if pUnit.atPlot(pLoopCity.plot()):
+										pPlot = getCityCultivationPlot(pLoopCity, eBonusOnBoard)
+										if pPlot != None:
+												# PAE 7.24 KI-Log, Erfolg an der Ressource erkennen, kill mit Verzoegerung setzt isDead nicht
+												szLogBonus = _logBonusName(eBonusOnBoard)
+												szLogCity = _logCityName(pLoopCity)
+												iLogX = pPlot.getX()
+												iLogY = pPlot.getY()
+												eLogPrev = pPlot.getBonusType(-1)
+												bLogCan = doCultivateBonus(pPlot, pUnit, eBonusOnBoard, False)
+												if eLogPrev != eBonusOnBoard and pPlot.getBonusType(-1) == eBonusOnBoard:
+														gc.getGame().logAIDecision(1, "%s/P%d VERBREITUNG %s bei %d,%d fuer %s verbreitet" % (gc.getCivilizationInfo(pPlayer.getCivilizationType()).getType().replace("CIVILIZATION_", ""), iPlayer, szLogBonus, iLogX, iLogY, szLogCity))
+												elif bLogCan:
+														_logCultivationAI(pUnit, "%s in %s misslungen, Ware weg, Grund: Zufall" % (szLogBonus, szLogCity))
+												else:
+														_logCultivationAI(pUnit, "%s in %s nicht moeglich auf %d,%d" % (szLogBonus, szLogCity, iLogX, iLogY), "n%d" % eBonusOnBoard)
+										else:
+												_logCultivationAI(pUnit, "%s in %s: kein Feld gefunden, Fuhrwerk haengt" % (_logBonusName(eBonusOnBoard), _logCityName(pLoopCity)), "f%d" % eBonusOnBoard)
+								else:
+										_logCultivationAI(pUnit, "faehrt mit %s nach %s, Grund: dort Platz" % (_logBonusName(eBonusOnBoard), _logCityName(pLoopCity)), "m%d,%d" % (pLoopCity.getX(), pLoopCity.getY()))
+										pUnit.getGroup().pushMoveToMission(pLoopCity.getX(), pLoopCity.getY())
+								return True
+				else:
+						#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren hat keinen Bonus geladen.", None, 2, None, ColorTypes(2), 0, 0, False, False)
 
-						iPrice = PAE_Trade.getBonusValue(eBonusOnBoard)
-						pPlayer.changeGold(iPrice)
+						lLocalCityBonuses = []
+						pLocalCity = None
+						if pUnitPlot.isCity():  # and iPlayer == pUnitPlot.getOwner():
+								pLocalCity = pUnitPlot.getPlotCity()
+								lLocalCityBonuses = _getCollectableGoods4Cultivation(pLocalCity, pUnit)
+
+						lCityBonuses = _getCollectableGoods4Cultivation(pLoopCity, pUnit)  # bonuses that city has access to
+						# bonuses for which fertility conditions are met
+						lBonuses = []
+						for eBonus in lCityBonuses+lLocalCityBonuses:
+								# has this city capacity to cultivate?
+								# PAE 7.24 gleiche Pruefung wie bei der Feldwahl
+								if bSea and eBonus not in L.LBonusCultivatableCoast:
+										continue
+								# PAE 7.24 Stadt hat das Gut schon, beladen waere sie kein Ziel mehr
+								if isCityHasBonus(pLoopCity, eBonus):
+										continue
+								if eBonus in L.LBonusCultivatableCoast and not _isCityCultivationPossibleCoast(pLoopCity, eBonus):
+										continue
+								if eBonus not in lBonuses and _getCityCultivationPlots(pLoopCity, eBonus):
+										lBonuses.append(eBonus)
+						# PAE 7.24 nichts kaufen, wenn der Weg gesperrt ist
+						if lBonuses and not _canReachCity(pUnit, pLoopCity):
+								continue
+						# prefer food if possible
+						lFoodIntersect = CvUtil.getIntersection(lBonuses, lFood)
+						if lFoodIntersect:
+								lBonuses = lFoodIntersect
+
+						# kauf was, das es hier gibt und dort gebraucht wird und los geht's
+						for eBonus in lBonuses:
+								iLocalPrice = -1
+								iPrice = _calculateBonusBuyingPrice4Cultivation(eBonus, iPlayer, pLoopCity.plot())
+								if eBonus in lLocalCityBonuses:
+										iLocalPrice = _calculateBonusBuyingPrice4Cultivation(eBonus, iPlayer, pLocalCity.plot())
+								if iLocalPrice != -1 and iLocalPrice <= iPrice:
+										# buy here. wait if not enough money
+										#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren beladet sich mit Bonusgut: " + gc.getBonusInfo(eBonus).getDescription(), None, 2, None, ColorTypes(2), 0, 0, False, False)
+										if doBuyBonus4Cultivation(pUnit, eBonus):
+												_logCultivationAI(pUnit, "kauft %s in %s fuer %d Gold, Ziel %s, Rest %d" % (_logBonusName(eBonus), _logCityName(pLocalCity), iLocalPrice, _logCityName(pLoopCity), pPlayer.getGold()), "k%d" % eBonus)
+										else:
+												_logCultivationAI(pUnit, "wartet in %s auf Gold fuer %s, Preis %d, Gold %d" % (_logCityName(pLocalCity), _logBonusName(eBonus), iLocalPrice, pPlayer.getGold()), "w%d" % eBonus)
+										pUnit.finishMoves()
+										return True
+								elif iPrice != -1:
+										# move to destination
+										#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, "doCultivation_AI: Karren jagt zur Stadt " + pLoopCity.getName(), None, 2, None, ColorTypes(2), 0, 0, False, False)
+										_logCultivationAI(pUnit, "faehrt leer nach %s, Grund: %s dort kaufen und verbreiten, Preis %d" % (_logCityName(pLoopCity), _logBonusName(eBonus), iPrice), "e%d,%d" % (pLoopCity.getX(), pLoopCity.getY()))
+										pUnit.getGroup().pushMoveToMission(pLoopCity.getX(), pLoopCity.getY())
+										return True
+		# if we didn't find a city which could use the loaded bonus, delete it and refund the AI
+		if eBonusOnBoard != -1:
+				# PAE 7.24 Weg gesperrt: 5 Runden warten, dann Ware zurueckgeben
+				if bBlocked:
+						iTurn = gc.getGame().getGameTurn()
+						iSince = int(CvUtil.getScriptData(pUnit, ["vt"], -1))
+						if iSince == -1:
+								iSince = iTurn
+								CvUtil.addScriptData(pUnit, "vt", iTurn)
+						if iTurn - iSince < 5:
+								_logCultivationAI(pUnit, "wartet mit %s, Grund: Weg zu allen Staedten mit Platz gesperrt" % _logBonusName(eBonusOnBoard), "g%d" % eBonusOnBoard)
+								pUnit.finishMoves()
+								return True
+				CvUtil.removeScriptData(pUnit, "vt")
+				CvUtil.removeScriptData(pUnit, "b")
+				# DERTUEK
+				CvUtil.removeScriptData(pUnit, "x")
+				CvUtil.removeScriptData(pUnit, "y")
+				CvUtil.removeScriptData(pUnit, "originCiv")
+				# PAE 7.23 Kreise neu zeichnen
+				CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
+
+				iPrice = PAE_Trade.getBonusValue(eBonusOnBoard)
+				pPlayer.changeGold(iPrice)
+				_logCultivationAI(pUnit, "%s verworfen, %d Gold zurueck, Grund: keine erreichbare Stadt mit Platz" % (_logBonusName(eBonusOnBoard), iPrice))
 
 		# TODO get a ship
 		return False
@@ -916,9 +1017,11 @@ def horse(pCity, bPrioPlotOnly):
 		# if seekBonusOnOwnedPlots(eBonus, iPlayer): return []
 
 		# sorted by priority
+		# PAE 7.24 Tundra fuer kaeltefeste Rassen, nach Ebene und Grasland
 		lTerrains = [
 				gc.getInfoTypeForString("TERRAIN_PLAINS"),
-				gc.getInfoTypeForString("TERRAIN_GRASS")
+				gc.getInfoTypeForString("TERRAIN_GRASS"),
+				gc.getInfoTypeForString("TERRAIN_TUNDRA")
 		]
 		iFirstBlock = len(lTerrains)
 

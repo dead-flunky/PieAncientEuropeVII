@@ -1833,6 +1833,14 @@
 		<Spanish>Usar esclavo como [COLOR_HIGHLIGHT_TEXT]esclavo bibliotecario[COLOR_REVERT].[NEWLINE][ICON_BULLET]+2 [ICON_RESEARCH] para una biblioteca. M&#225;ximo de 5 esclavos posibles. Esto eliminar&#225; la unidad.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUTTON_SLAVE2PALACELIBRARY</Tag>
+		<English>Use slave as [COLOR_HIGHLIGHT_TEXT]palace library slave[COLOR_REVERT].[NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] for the palace library. Max. 5 slaves possible. This will remove the unit.</English>
+		<French>Affecter &#224; la [COLOR_HIGHLIGHT_TEXT]biblioth&#232;que du palais[COLOR_REVERT].[NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] pour la biblioth&#232;que du palais. 5 esclaves maximum. L'unit&#233; sera supprim&#233;e.</French>
+		<German>Sklave in der [COLOR_HIGHLIGHT_TEXT]Palastbibliothek[COLOR_REVERT] einstellen.[NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] f&#252;r die Palastbibliothek. Bis zu 5 Sklaven m&#246;glich. Die Einheit wird dabei verbraucht.</German>
+		<Italian>Assegna lo schiavo alla [COLOR_HIGHLIGHT_TEXT]biblioteca del palazzo[COLOR_REVERT].[NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] per la biblioteca del palazzo. Sono possibili fino a 5 schiavi. L'unit&#224; viene consumata.</Italian>
+		<Spanish>Asignar el esclavo a la [COLOR_HIGHLIGHT_TEXT]biblioteca del palacio[COLOR_REVERT].[NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] para la biblioteca del palacio. M&#225;ximo de 5 esclavos posibles. Esto eliminar&#225; la unidad.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUTTON_SLAVE_BROTMANUFAKTUR</Tag>
 		<English>Allocate slave to the [COLOR_HIGHLIGHT_TEXT]Bread manufactory[COLOR_REVERT].[NEWLINE][ICON_BULLET]+1[ICON_FOOD]. 3 slaves maximum. This will remove the unit.</English>
 		<French>Assigner &#224; la [COLOR_HIGHLIGHT_TEXT]Manufacture de pain[COLOR_REVERT][NEWLINE][ICON_BULLET]+1[ICON_FOOD] (Bonus maximum : 3[ICON_PRODUCTION]). Supprimera l'unit&#233;.</French>
@@ -4617,6 +4625,14 @@
 		<Spanish>Consigue mano de obra (%s1): +%d2 [ICON_UNHAPPY]</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_POPUP_STATTHALTER_WAGON</Tag>
+		<English>Provide a supply wagon (%s1): -%d2 [ICON_FOOD] (half of the stored food, at least %d3 must be in storage)</English>
+		<French>Fournir un ravitaillement (%s1) : -%d2 [ICON_FOOD] (moiti&#233; des r&#233;serves de nourriture, au moins %d3 en r&#233;serve)</French>
+		<German>Versorger bereitstellen (%s1): -%d2 [ICON_FOOD] (halber Nahrungsvorrat, mindestens %d3 im Lager n&#246;tig)</German>
+		<Italian>Fornire rifornimenti (%s1): -%d2 [ICON_FOOD] (met&#224; delle scorte di cibo, almeno %d3 in magazzino)</Italian>
+		<Spanish>Proporcionar suministros (%s1): -%d2 [ICON_FOOD] (la mitad de las reservas de alimentos, al menos %d3 en el almac&#233;n)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_POPUP_TRADE_CHOOSE_BONUS</Tag>
 		<English>Choose goods</English>
 		<French>Choisir les marchandises &#224; acqu&#233;rir</French>
@@ -4959,6 +4975,14 @@
 		<German>Fourage</German>
 		<Italian>Foraggio</Italian>
 		<Spanish>Forrajear</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FORM_FOURAGE_HELP</Tag>
+		<English>[ICON_BULLET]Supply wagons on the same tile: +10 supply tickets per turn for each mounted unit with this formation[NEWLINE][ICON_BULLET]Only possible in enemy territory</English>
+		<French>[ICON_BULLET]Chariots de ravitaillement sur la m&#234;me case : +10 tickets de ravitaillement par tour pour chaque unit&#233; mont&#233;e dans cette formation[NEWLINE][ICON_BULLET]Uniquement possible en territoire ennemi</French>
+		<German>[ICON_BULLET]Versorgungskarren auf demselben Feld: +10 Versorgungstickets pro Runde f&#252;r jeden Reiter mit dieser Formation[NEWLINE][ICON_BULLET]Nur in feindlichem Gebiet m&#246;glich</German>
+		<Italian>[ICON_BULLET]Carri di rifornimento sulla stessa casella: +10 ticket di rifornimento per turno per ogni unit&#224; a cavallo con questa formazione[NEWLINE][ICON_BULLET]Possibile solo in territorio nemico</Italian>
+		<Spanish>[ICON_BULLET]Caravanas de suministros en la misma casilla: +10 tickets de suministro por turno por cada unidad montada con esta formaci&#243;n[NEWLINE][ICON_BULLET]Solo es posible en territorio enemigo</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_FORM_GASSE</Tag>
@@ -7217,6 +7241,14 @@
 		<Spanish>Arqueros montados bactrianos</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_HORSE_ARCHER_THRAKIEN</Tag>
+		<English>Thracian Horse Archer</English>
+		<French>Archer &#224; cheval thrace</French>
+		<German>Thrakischer Bogenreiter</German>
+		<Italian>Arciere tracio a cavallo</Italian>
+		<Spanish>Arquero montado tracio</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_HORSE_ARCHER_ROMAN</Tag>
 		<English>Equites Sagittarii</English>
 		<French>Equites Sagittarii</French>
@@ -7737,6 +7769,14 @@
 		<Spanish>Soberano de Gau</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_STATTHALTER_CELT</Tag>
+		<English>Vergobret</English>
+		<French>Vergobret</French>
+		<German>Vergobret</German>
+		<Italian>Vergobreto</Italian>
+		<Spanish>Vergobreto</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_STATTHALTER_PERSIA</Tag>
 		<English>Satrap</English>
 		<French>Satrape</French>
@@ -8026,11 +8066,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WAR_HORSE_THRAKER</Tag>
-		<English>Thracian Horseman</English>
-		<French>Cavalier thrace</French>
-		<German>Thrakischer Reiter</German>
-		<Italian><Text>Cavaliere Tracio:Cavalieri Traci</Text><Gender>Male:Male</Gender><Plural>0:1</Plural></Italian>
-		<Spanish>Jinete Tracio</Spanish>
+		<English>Thracian Lancer</English>
+		<French>Lancier thrace &#224; cheval</French>
+		<German>Thrakischer Lanzenreiter</German>
+		<Italian><Text>Lanciere Tracio a cavallo:Lancieri Traci a cavallo</Text><Gender>Male:Male</Gender><Plural>0:1</Plural></Italian>
+		<Spanish>Lancero tracio montado</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WOLF</Tag>

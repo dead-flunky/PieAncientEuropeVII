@@ -59,6 +59,12 @@ class CvPediaLeader:
 
 				self.iLeader = iLeader
 
+				# PAE 7.24 Feld der Staatsformen waechst mit der Anzahl, der Geschichtstext wird entsprechend kleiner
+				self.H_CIVIC = 30 + 34 * max(1, gc.getLeaderHeadInfo(self.iLeader).getNumFavoriteCivics())
+				self.H_TRAITS = self.H_LEADERHEAD_PANE + 10 + self.H_CIVIC
+				self.Y_HISTORY = self.Y_CIVIC + self.H_CIVIC + 5
+				self.H_HISTORY = 344 - self.H_CIVIC
+
 				self.top.deleteAllWidgets()
 
 				screen = self.top.getScreen()
@@ -134,16 +140,18 @@ class CvPediaLeader:
 				screen.addPanel(panelName, localText.getText("TXT_KEY_PEDIA_FAV_CIVIC", ()), "", True, True,
 												self.X_CIVIC, self.Y_CIVIC, self.W_CIVIC, self.H_CIVIC, PanelStyles.PANEL_STYLE_BLUE50)
 
-				iCivic = gc.getLeaderHeadInfo(self.iLeader).getFavoriteCivic()
-				if (-1 != iCivic):
+				# PAE 7.24 alle Lieblings-Staatsformen untereinander
+				for i in range(gc.getLeaderHeadInfo(self.iLeader).getNumFavoriteCivics()):
+						iCivic = gc.getLeaderHeadInfo(self.iLeader).getFavoriteCivics(i)
+						iY = self.Y_CIVIC + 30 + i * 34
 
 						# Civic button
-						screen.setImageButton(self.top.getNextWidgetName(), gc.getCivicInfo(iCivic).getButton(), self.X_CIVIC+10, self.Y_CIVIC+30, 32, 32, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, iCivic, 1)
+						screen.setImageButton(self.top.getNextWidgetName(), gc.getCivicInfo(iCivic).getButton(), self.X_CIVIC+10, iY, 32, 32, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, iCivic, 1)
 
 						# Civic name
 						szCivicText = u"<link=literal>" + gc.getCivicInfo(iCivic).getDescription() + u"</link>"
 						listName = self.top.getNextWidgetName()
-						screen.addMultilineText(listName, szCivicText, self.X_CIVIC+10+32, self.Y_CIVIC+32, self.W_CIVIC, self.H_CIVIC, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+						screen.addMultilineText(listName, szCivicText, self.X_CIVIC+10+32, iY+2, self.W_CIVIC-10-32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 		def placeHistory(self):
 				screen = self.top.getScreen()

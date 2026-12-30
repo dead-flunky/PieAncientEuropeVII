@@ -1084,6 +1084,12 @@ bool CyGame::isPitbossHost() const				// remove once CvApp is exposed
 	return gDLL->IsPitbossHost();
 }
 
+// PAE 7.24
+bool CyGame::isDiplomacyScreenUp() const
+{
+	return (gDLL->isDiplomacy() || gDLL->isMPDiplomacyScreenUp());
+}
+
 int CyGame::getCurrentLanguage() const				// remove once CvApp is exposed
 {
 	return gDLL->getCurrentLanguage();

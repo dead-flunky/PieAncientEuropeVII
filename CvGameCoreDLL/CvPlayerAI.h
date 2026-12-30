@@ -8,6 +8,9 @@
 #include "CvPlayer.h"
 #include "AI_defines.h"
 
+// 7.24 Ruhezeit nach Frieden, fuer KI-Anfragen an Menschen und Kriegsbeitritt der KI
+#define PAE_REQUEST_PEACE_TURNS 10
+
 class CvEventTriggerInfo;
 
 class CvPlayerAI : public CvPlayer
@@ -166,6 +169,7 @@ public:
 	int AI_getRivalVassalAttitude(PlayerTypes ePlayer) const;
 	int AI_getShareWarAttitude(PlayerTypes ePlayer) const;
 	int AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const;
+	int AI_countSharedFavoriteCivics(PlayerTypes ePlayer) const; // PAE 7.24
 	int AI_getTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getRivalTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getMemoryAttitude(PlayerTypes ePlayer, MemoryTypes eMemory) const;
@@ -210,6 +214,7 @@ public:
 
 	int AI_neededExplorers(CvArea* pArea) const;
 	int AI_neededWorkers(CvArea* pArea) const;
+	int AI_maxWorkers(CvArea* pArea) const; // 7.24 gleiche Grenze fuer Bauen und Aufloesen
 	int AI_neededMissionaries(CvArea* pArea, ReligionTypes eReligion) const;
 	int AI_neededExecutives(CvArea* pArea, CorporationTypes eCorporation) const;
 	

@@ -539,6 +539,7 @@ public:
 
 	int getWarWearinessPercentAnger() const;																																	// Exposed to Python 
 	void updateWarWearinessPercentAnger();
+	int getWarWearinessAgainst(TeamTypes eTeam) const;
 	int getModifiedWarWearinessPercentAnger(int iWarWearinessPercentAnger) const;
 
 	int getWarWearinessModifier() const;																																			// Exposed to Python

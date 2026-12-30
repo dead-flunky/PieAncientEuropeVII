@@ -79,6 +79,8 @@ LUnitSkirmish = []
 LClassSkirmish = []
 LFernangriffNoCosts = []
 DFernangriffCosts = {}
+DFernangriffCostsUnit = {}
+DFernangriffCostsCombat = {}
 LSeewind = []
 LBuildArchers = []
 LBuildCatapults = []
@@ -198,6 +200,8 @@ def init():
 		global LClassSkirmish
 		global LFernangriffNoCosts
 		global DFernangriffCosts
+		global DFernangriffCostsUnit
+		global DFernangriffCostsCombat
 		global LSeewind
 		global LBuildArchers
 		global LBuildCatapults
@@ -444,6 +448,7 @@ def init():
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_ROMAN"),
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_SCYTHS"),
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_BAKTRIEN"),
+			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_THRAKIEN"),
 			gc.getInfoTypeForString("UNIT_ARABIA_CAMELARCHER")
 		]
 		LCivPirates = [
@@ -479,6 +484,7 @@ def init():
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_ROMAN"),
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_SCYTHS"),
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_BAKTRIEN"),
+			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_THRAKIEN"),
 			gc.getInfoTypeForString("UNIT_ARABIA_CAMELARCHER")
 		]
 		LKeilUnits = [
@@ -657,6 +663,7 @@ def init():
 		LUnitSkirmish = [
 			gc.getInfoTypeForString("UNIT_BALEAREN"),
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_BAKTRIEN"),
+			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_THRAKIEN"),
 			gc.getInfoTypeForString("UNIT_MONGOL_KESHIK"),
 			gc.getInfoTypeForString("UNIT_THRAKIEN_PELTAST")
 		]
@@ -673,30 +680,36 @@ def init():
 			gc.getInfoTypeForString("CIVILIZATION_SKYTHEN")
 		]
 		# Individuelle Kosten fuer iAirRange-Units
+		# PAE 7.24: getrennt nach UnitClass, Unit und UnitCombat, die Nummern ueberschneiden sich
 		DFernangriffCosts = {
 			gc.getInfoTypeForString("UNITCLASS_HUNTER"): 0,
 			gc.getInfoTypeForString("UNITCLASS_LIGHT_ARCHER"): 0,
 			gc.getInfoTypeForString("UNITCLASS_ARCHER"): 1,
 			gc.getInfoTypeForString("UNITCLASS_COMPOSITE_ARCHER"): 2,
-			gc.getInfoTypeForString("UNIT_ARCHER_KRETA"): 2,
 			gc.getInfoTypeForString("UNITCLASS_REFLEX_ARCHER"): 2,
 			gc.getInfoTypeForString("UNITCLASS_ARCHER_LEGION"): 2,
+			gc.getInfoTypeForString("UNITCLASS_PELTIST"): 0,
+			gc.getInfoTypeForString("UNITCLASS_SKIRMISHER"): 2,
+			gc.getInfoTypeForString("UNITCLASS_CHARIOT_ARCHER"): 2,
+			gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER"): 2,
+			gc.getInfoTypeForString("UNITCLASS_CAMEL_ARCHER"): 2
+		}
+		DFernangriffCostsUnit = {
+			gc.getInfoTypeForString("UNIT_ARCHER_KRETA"): 2,
 			gc.getInfoTypeForString("UNIT_INDIAN_LONGBOW"): 3,
 			gc.getInfoTypeForString("UNIT_LIBYAN_AMAZON"): 3,
-			gc.getInfoTypeForString("UNITCLASS_PELTIST"): 0,
 			gc.getInfoTypeForString("UNIT_BALEAREN"): 1,
 			gc.getInfoTypeForString("UNIT_CHARIOT_RUNNER"): 1,
-			gc.getInfoTypeForString("UNITCLASS_SKIRMISHER"): 2,
 			gc.getInfoTypeForString("UNIT_THRAKIEN_PELTAST"): 2,
-			gc.getInfoTypeForString("UNITCLASS_CHARIOT_ARCHER"): 2,
+			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_THRAKIEN"): 2,
 			gc.getInfoTypeForString("UNIT_HETHIT_WARCHARIOT"): 2,
 			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_SCYTHS"): 2,
-			gc.getInfoTypeForString("UNIT_BAKTRIEN"): 2,
-			gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER"): 2,
-			gc.getInfoTypeForString("UNITCLASS_CAMEL_ARCHER"): 2,
+			gc.getInfoTypeForString("UNIT_HORSE_ARCHER_BAKTRIEN"): 2,
 			gc.getInfoTypeForString("UNIT_SCORPION"): 1,
-			gc.getInfoTypeForString("UNITCOMBAT_SIEGE"): 1,
 			gc.getInfoTypeForString("UNIT_ROME_DECAREME"): 3
+		}
+		DFernangriffCostsCombat = {
+			gc.getInfoTypeForString("UNITCOMBAT_SIEGE"): 1
 		}
 
 		LSeewind = [
@@ -952,6 +965,10 @@ def init():
 			gc.getInfoTypeForString("UNIT_EGYPT_CHEPESCH_RIDER"): {
 				None: gc.getInfoTypeForString("UNIT_EGYPT_CHEPESCH")
 			},
+			# PAE 7.24: Persischer Lanzenreiter sitzt ab zu Lanzentraeger
+			gc.getInfoTypeForString("UNIT_HORSEMAN_PERSIA"): {
+				None: gc.getInfoTypeForString("UNIT_SPEARMAN_PERSIA")
+			},
 			gc.getInfoTypeForString("UNIT_MOUNTED_SCOUT"): {
 				None: gc.getInfoTypeForString("UNIT_SCOUT"),
 				gc.getInfoTypeForString("CIVILIZATION_ATHENS"): gc.getInfoTypeForString("UNIT_SCOUT_GREEK"),
@@ -980,6 +997,8 @@ def init():
 			gc.getInfoTypeForString("UNIT_SCOUT"): gc.getInfoTypeForString("UNIT_MOUNTED_SCOUT"),
 			gc.getInfoTypeForString("UNIT_SCOUT_GREEK"): gc.getInfoTypeForString("UNIT_MOUNTED_SCOUT"),
 			gc.getInfoTypeForString("UNIT_EGYPT_CHEPESCH"): gc.getInfoTypeForString("UNIT_EGYPT_CHEPESCH_RIDER"),
+			# PAE 7.24: Persischer Lanzentraeger sitzt auf zu Lanzenreiter
+			gc.getInfoTypeForString("UNIT_SPEARMAN_PERSIA"): gc.getInfoTypeForString("UNIT_HORSEMAN_PERSIA"),
 			gc.getInfoTypeForString("UNIT_STAMMESFUERST"): gc.getInfoTypeForString("UNIT_WAR_CHARIOT")
 		}
 		# gc.getInfoTypeForString("UNIT_PRAETORIAN"): gc.getInfoTypeForString("UNIT_PRAETORIAN_RIDER"),
@@ -1428,6 +1447,8 @@ def init():
 			(iRome, gc.getInfoTypeForString("UNIT_HASTATI"),   gc.getInfoTypeForString("UNIT_TRIARII"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(iRome, gc.getInfoTypeForString("UNIT_PILUMNI"),   gc.getInfoTypeForString("UNIT_TRIARII"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(iRome, gc.getInfoTypeForString("UNIT_TRIARII"),   gc.getInfoTypeForString("UNIT_PRAETORIAN2"), gc.getInfoTypeForString("PROMOTION_COMBAT5")),
+			# PAE 7.24: Cohors Praetoria zu Praetorianer
+			(iRome, gc.getInfoTypeForString("UNIT_PRAETORIAN2"), gc.getInfoTypeForString("UNIT_PRAETORIAN"), gc.getInfoTypeForString("PROMOTION_COMBAT4")),
 			(iRome, gc.getInfoTypeForString("UNIT_LEGION"), gc.getInfoTypeForString("UNIT_LEGION_OPTIO"), gc.getInfoTypeForString("PROMOTION_RANG_ROM_4")),
 			(iRome, gc.getInfoTypeForString("UNIT_LEGION_OPTIO"), gc.getInfoTypeForString("UNIT_LEGION_CENTURIO"), gc.getInfoTypeForString("PROMOTION_RANG_ROM_7")),
 			(iRome, gc.getInfoTypeForString("UNIT_LEGION_CENTURIO"), gc.getInfoTypeForString("UNIT_LEGION_TRIBUN"), gc.getInfoTypeForString("PROMOTION_RANG_ROM_11")),
@@ -1588,7 +1609,8 @@ def init():
 			gc.getInfoTypeForString("UNIT_CLIBANARII"),
 			gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"),
 			gc.getInfoTypeForString("UNIT_WAR_ELEPHANT"),
-			gc.getInfoTypeForString("UNIT_STATTHALTER_NORTH")
+			gc.getInfoTypeForString("UNIT_STATTHALTER_NORTH"),
+			gc.getInfoTypeForString("UNIT_STATTHALTER_CELT")  # PAE 7.24
 		]
 
 		LRankUnitBuilt = [

@@ -231,8 +231,13 @@ def stackDoTurn(iPlayer, iGameTurn):
 		dHealerPlots = {}
 		dPlotsChecked = {}
 		dSupplyPlots = {}
+		# PAE 7.24 Gelaende-Ereignisse, nicht bei Keine Zufallsevents und nicht in den 5 Runden Ruhe
+		bTerrainEvents = not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_EVENTS) and iGameTurn - CvUtil.getScriptData(pPlayer, ["gev"], -99) > 5
+		dTerrainPlots = {}
+		lTerrainPlots = []
 		iPromoFort = gc.getInfoTypeForString("PROMOTION_FORM_FORTRESS")
 		iPromoFort2 = gc.getInfoTypeForString("PROMOTION_FORM_FORTRESS2")
+		iPromoFourage = gc.getInfoTypeForString("PROMOTION_FORM_FOURAGE")
 		# es soll nur der Versorgungskarren groessere Armeen versorgen koennen und nicht die Heiler.
 		eSupplyUnit = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
 		# PAE 7.12 Usurpatoren (nicht in Städten und Festungen)
@@ -263,6 +268,13 @@ def stackDoTurn(iPlayer, iGameTurn):
 				tmpA = [sUnit.getX(), sUnit.getY()]
 				tKey = (tmpA[0], tmpA[1])
 				tmpPlot = sUnit.plot()
+
+				# PAE 7.24 Eis zaehlt als Wasser, darum vor der Wasserabfrage
+				if bTerrainEvents and tKey not in dTerrainPlots:
+						dTerrainPlots[tKey] = 1
+						if tmpPlot.getNumUnits() >= 5:
+								lTerrainPlots.append(tmpPlot)
+
 				if not tmpPlot.isWater():
 
 						# PAE 7.12 Usurpatoren (nicht in Städten oder Festungen)
@@ -303,6 +315,10 @@ def stackDoTurn(iPlayer, iGameTurn):
 														#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST", ("Stack (Zeile 3377)", tmpPlot.getNumDefenders(iPlayer))), None, 2, None, ColorTypes(10), 0, 0, False, False)
 
 				# PAE V - Formations ++++
+
+				# PAE 7.24 Fourage endet ausserhalb von feindlichem Gebiet
+				if sUnit.isHasPromotion(iPromoFourage) and not isFouragePlot(iPlayer, tmpPlot):
+						sUnit.setHasPromotion(iPromoFourage, False)
 
 				# AI Formations
 				if not pPlayer.isHuman():
@@ -599,6 +615,132 @@ def stackDoTurn(iPlayer, iGameTurn):
 		if len(lLeaders) > 1:
 				doUsurpatorCheck(lLeaders)
 
+		# PAE 7.24 Gelaende-Ereignisse
+		if lTerrainPlots:
+				doTerrainEvents(iPlayer, iGameTurn, lTerrainPlots)
+
+
+# PAE 7.24 Gelaende-Ereignisse fuer Truppen auf Eis, Tundra, Schnee und Wueste
+# je Stapel ab 5 Kampfeinheiten, danach 5 Runden Ruhe fuer den Spieler
+# Schaden immer anteilig von den aktuellen Lebenspunkten, daran stirbt niemand
+def doTerrainEvents(iPlayer, iGameTurn, lPlots):
+		eIce = gc.getInfoTypeForString("FEATURE_ICE")
+		eDesert = gc.getInfoTypeForString("TERRAIN_DESERT")
+		lCold = [gc.getInfoTypeForString("TERRAIN_TUNDRA"), gc.getInfoTypeForString("TERRAIN_SNOW")]
+		lOasis = [gc.getInfoTypeForString("FEATURE_OASIS"), gc.getInfoTypeForString("FEATURE_FLOOD_PLAINS")]
+
+		for pPlot in lPlots:
+				if pPlot.isCity() or pPlot.getImprovementType() in L.LImprFortSentry:
+						continue
+
+				bIce = pPlot.getFeatureType() == eIce
+				bDesert = False
+				if not bIce:
+						if pPlot.isWater():
+								continue
+						if pPlot.getTerrainType() == eDesert:
+								# Wasser schuetzt vor der Hitze
+								if pPlot.getFeatureType() in lOasis or pPlot.isRiver() or pPlot.isFreshWater():
+										continue
+								bDesert = True
+						elif pPlot.getTerrainType() not in lCold:
+								continue
+
+				if doTerrainEvent(iPlayer, pPlot, bIce, bDesert):
+						CvUtil.addScriptData(gc.getPlayer(iPlayer), "gev", iGameTurn)
+						return
+
+
+# PAE 7.24 ein Gelaende-Ereignis auswuerfeln, True wenn eines eingetreten ist
+def doTerrainEvent(iPlayer, pPlot, bIce, bDesert):
+		eSiege = gc.getInfoTypeForString("UNITCOMBAT_SIEGE")
+		eSupplyUnit = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
+		iPromoLeader = gc.getInfoTypeForString("PROMOTION_LEADER")
+
+		iCount = 0
+		lUnits = []
+		lSiege = []
+		bSupply = False
+		for i in range(pPlot.getNumUnits()):
+				pLoopUnit = pPlot.getUnit(i)
+				if pLoopUnit.getOwner() != iPlayer or pLoopUnit.getDomainType() != DomainTypes.DOMAIN_LAND or pLoopUnit.isCargo():
+						continue
+				if pLoopUnit.getUnitType() == eSupplyUnit and getSupply(pLoopUnit) > 0:
+						bSupply = True
+				if pLoopUnit.baseCombatStr() <= 0 or pLoopUnit.getUnitAIType() == UnitAITypes.UNITAI_ANIMAL:
+						continue
+				iCount += 1
+				if pLoopUnit.getUnitCombatType() == eSiege and not pLoopUnit.isHasPromotion(iPromoLeader):
+						lSiege.append(pLoopUnit)
+				# Kamele vertragen die Hitze
+				if bDesert and pLoopUnit.getUnitType() in L.LCamelUnits:
+						continue
+				lUnits.append(pLoopUnit)
+
+		if iCount < 5 or not lUnits:
+				return False
+
+		pPlayer = gc.getPlayer(iPlayer)
+		iX = pPlot.getX()
+		iY = pPlot.getY()
+
+		# Einbruch im Eis kostet eine Belagerungswaffe
+		if bIce and lSiege and CvUtil.myRandom(100, "Terrain event siege") < 10:
+				pUnit = lSiege[CvUtil.myRandom(len(lSiege), "Terrain event siege unit")]
+				if pPlayer.isHuman():
+						CyInterface().addMessage(iPlayer, True, 15, CyTranslator().getText("TXT_KEY_MESSAGE_TERRAIN_ICE_SIEGE", (pUnit.getName(),)), None, 2, pUnit.getButton(), ColorTypes(7), iX, iY, True, True)
+				else:
+						gc.getGame().logAIDecision(1, "P%d GELAENDE: %s bei %d,%d verloren, Grund: im Eis eingebrochen, %d Einheiten" % (iPlayer, gc.getUnitInfo(pUnit.getUnitType()).getType(), iX, iY, iCount))
+				pUnit.kill(True, -1)
+				return True
+
+		iChance = 3
+		if bIce:
+				iChance = 5
+		if CvUtil.myRandom(100, "Terrain event") >= iChance:
+				return False
+
+		iMin = 30
+		szKey = "TXT_KEY_MESSAGE_TERRAIN_TUNDRA"
+		szLog = "Kaelte"
+		if bIce:
+				iMin = 50
+				szKey = "TXT_KEY_MESSAGE_TERRAIN_ICE"
+		elif bDesert:
+				szKey = "TXT_KEY_MESSAGE_TERRAIN_DESERT"
+				szLog = "Hitze"
+		iMax = iMin
+		if bDesert and CvUtil.myRandom(4, "Terrain event exhaustion") == 0:
+				iMax = 80
+				szKey = "TXT_KEY_MESSAGE_TERRAIN_DESERT_EXHAUSTED"
+				szLog = "Erschoepfung"
+
+		# Versorger mit Vorrat halbiert den Schaden
+		if bSupply:
+				iMin /= 2
+				iMax /= 2
+
+		for pLoopUnit in lUnits:
+				iPercent = iMin
+				if iMax > iMin:
+						iPercent += CvUtil.myRandom(iMax - iMin + 1, "Terrain event damage")
+				# je Stufe Wueste 15 Prozent weniger Schaden
+				if bDesert:
+						iReduce = 0
+						for iLevel in range(1, 6):
+								if pLoopUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_DESERT%d" % iLevel)):
+										iReduce += 15
+						iPercent = iPercent * (100 - iReduce) / 100
+				iHP = 100 - pLoopUnit.getDamage()
+				iDamage = min(iHP - 1, max(1, iHP * iPercent / 100))
+				if iDamage > 0:
+						pLoopUnit.changeDamage(iDamage, -1)
+
+		if pPlayer.isHuman():
+				CyInterface().addMessage(iPlayer, True, 15, CyTranslator().getText(szKey, (iMax,)), None, 2, gc.getTerrainInfo(pPlot.getTerrainType()).getButton(), ColorTypes(7), iX, iY, True, True)
+		else:
+				gc.getGame().logAIDecision(1, "P%d GELAENDE: %d Einheiten bei %d,%d geschwaecht, Grund: %s, Schaden %d bis %d Prozent, Versorger %d" % (iPlayer, len(lUnits), iX, iY, szLog, iMin, iMax, bSupply))
+		return True
 
 
 def doStackRebellion(iPlayer, PlotArrayRebellion, iStackLimit2):
@@ -1058,6 +1200,24 @@ def getPromoInfoReason(pUnit, iNewUnit, bGold):
 				return 2
 		return -1
 
+# PAE 7.24: Veteran als Reservist ansiedeln, ModNetMessage 724
+# nur ab Staerke 11 und mit Combat 3 oder 4, gleiche Pruefung fuer Button und Ausfuehrung
+def canBecomeReservist(pUnit, pCity):
+		if pUnit is None or pUnit.isNone() or pCity is None or pCity.isNone():
+				return False
+		if pUnit.getDomainType() != DomainTypes.DOMAIN_LAND or not pUnit.canMove():
+				return False
+		if pUnit.getOwner() != pCity.getOwner() or pUnit.getX() != pCity.getX() or pUnit.getY() != pCity.getY():
+				return False
+		if pUnit.getUnitType() in L.LNoRankUnits:
+				return False
+		if pUnit.baseCombatStr() < 11:
+				return False
+		if not pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT3")) and not pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT4")):
+				return False
+		return gc.getTeam(pUnit.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_RESERVISTEN"))
+
+
 # PAE 7.19.2: Veteranenbelobigung (ModNetMessage 705) erlaubt? Gleiche Bedingungen wie die Buttons in CvMainInterface
 def canUpgradeVeteran(pUnit, iNewUnit):
 		if pUnit is None or pUnit.isNone() or iNewUnit == -1:
@@ -1254,7 +1414,8 @@ def canDoFormation(pUnit, iFormation):
 				# Fourage
 				if iFormation == gc.getInfoTypeForString("PROMOTION_FORM_FOURAGE"):
 						if pTeam.isHasTech(gc.getInfoTypeForString("TECH_BRANDSCHATZEN")):
-								if iUnitType not in L.LUnitWarAnimals:
+								# PAE 7.24 nur in feindlichem Gebiet
+								if iUnitType not in L.LUnitWarAnimals and isFouragePlot(pUnit.getOwner(), pUnit.plot()):
 										return True
 
 				# Partherschuss oder Kantabrischer Kreis
@@ -1415,11 +1576,9 @@ def doAIPlotFormations(pPlot, iPlayer):
 		# bContinue = False
 		pPlayer = gc.getPlayer(iPlayer)
 		pTeam = gc.getTeam(pPlayer.getTeam())
-		bSupplyUnit = False
 		bCity = False
 		bElefant = False
 		lPlayerUnits = []
-		lMountedUnits = []
 		iCountDamage = 0
 		iStackStatus = 0
 		# 0: > 75% stength: 80% offensive
@@ -1464,10 +1623,6 @@ def doAIPlotFormations(pPlot, iPlayer):
 				if pPlot.getUnit(i).getOwner() == iPlayer:
 						if pPlot.getUnit(i).getUnitCombatType() in lUnitTypes:
 								lPlayerUnits.append(pPlot.getUnit(i))
-								# Supply
-								if not bSupplyUnit:
-										if pPlot.getUnit(i).isHasPromotion(gc.getInfoTypeForString("PROMOTION_MEDIC2")):
-												bSupplyUnit = True
 								iCountDamage += pPlot.getUnit(i).getDamage()
 
 		# StackStatus
@@ -1493,27 +1648,76 @@ def doAIPlotFormations(pPlot, iPlayer):
 				else:
 						i = 0
 						for unit in lPlayerUnits:
-								if not bSupplyUnit:
-										if unit.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_MOUNTED"):
-												if unit.getUnitType() not in L.LUnitWarAnimals:
-														lMountedUnits.append(unit)
 								if i <= iLimit:
 										doAIUnitFormations(unit, True, bCity, bElefant)
 								else:
 										doAIUnitFormations(unit, False, bCity, bElefant)
 								i += 1
 
-						# Fourage - Supply
-						if not bSupplyUnit:
-								if lMountedUnits:
-										iLevel = 10
-										if pTeam.isHasTech(gc.getInfoTypeForString("TECH_BRANDSCHATZEN")):
-												pUnit = lMountedUnits[0]
-												for unit in lMountedUnits:
-														if unit.getLevel() < iLevel:
-																pUnit = unit
-																iLevel = unit.getLevel()
-												doUnitFormation(pUnit, gc.getInfoTypeForString("PROMOTION_FORM_FOURAGE"))
+				# PAE 7.24 Fourage - Supply
+				doAIFourage(pPlot, iPlayer, lPlayerUnits)
+
+
+# PAE 7.24 KI: Fourage nur, wenn der Vorrat der Versorger im Stack knapp wird
+# Knapp = der Vorrat reicht keine 5 Runden mehr. Dann so viele Reiter, dass der Verbrauch gedeckt ist
+def doAIFourage(pPlot, iPlayer, lPlayerUnits):
+		iPromoFourage = gc.getInfoTypeForString("PROMOTION_FORM_FOURAGE")
+		# jede Runde neu berechnen
+		for unit in lPlayerUnits:
+				if unit.isHasPromotion(iPromoFourage):
+						unit.setHasPromotion(iPromoFourage, False)
+
+		if not gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isHasTech(gc.getInfoTypeForString("TECH_BRANDSCHATZEN")):
+				return
+		if not isFouragePlot(iPlayer, pPlot):
+				return
+		# Versorgung noetig erst ab dieser Stackgroesse, wie in stackDoTurn
+		if pPlot.getNumDefenders(iPlayer) <= getStackLimit() + 20:
+				return
+
+		# Verbrauch und Vorrat
+		iCost = 0
+		iStock = 0
+		bWagon = False
+		iMountedCost = 1
+		if pPlot.getTerrainType() == gc.getInfoTypeForString("TERRAIN_DESERT"):
+				iMountedCost = 2
+		for i in range(pPlot.getNumUnits()):
+				pLoopUnit = pPlot.getUnit(i)
+				if pLoopUnit.getOwner() == iPlayer:
+						if pLoopUnit.getUnitType() == gc.getInfoTypeForString("UNIT_SUPPLY_WAGON"):
+								bWagon = True
+								iStock += getSupply(pLoopUnit)
+						elif pLoopUnit.getUnitCombatType() in L.LMountedSupplyCombats:
+								iCost += iMountedCost
+						elif pLoopUnit.getUnitCombatType() in L.LMeleeSupplyCombats:
+								iCost += 1
+
+		# ohne Versorger im Stack bringt die Formation nichts
+		if not bWagon:
+				return
+
+		iLoss = iCost - getSupplyFromPlot(iPlayer, pPlot)
+		if iLoss <= 0 or iStock >= iLoss * 5:
+				return
+
+		lForager = []
+		for unit in lPlayerUnits:
+				if unit.getUnitCombatType() != gc.getInfoTypeForString("UNITCOMBAT_MOUNTED") or unit.getUnitType() in L.LUnitWarAnimals:
+						continue
+				if unit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_MERCENARY")) or unit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_LEADER")):
+						continue
+				lForager.append((unit.getLevel(), unit.getID(), unit))
+		if not lForager:
+				return
+
+		# 10 Tickets je Reiter, niedrigste Stufe zuerst
+		lForager.sort()
+		lForager = lForager[:(iLoss + 9) / 10]
+		for (iLevel, iID, unit) in lForager:
+				doUnitFormation(unit, iPromoFourage)
+		gc.getGame().logAIDecision(1, "P%d FOURAGE: %d Reiter bei %d,%d, Grund: Vorrat %d, Verbrauch %d, Fehlbetrag %d je Runde" % (
+				iPlayer, len(lForager), pPlot.getX(), pPlot.getY(), iStock, iCost, iLoss))
 
 
 def doAIUnitFormations(pUnit, bOffensive, bCity, bElefant):
@@ -1862,11 +2066,13 @@ def doUnitGetsPromo(pUnitTarget, pUnitSource, pPlot, bMadeAttack, bOpponentAnima
 			if pPlayer.getCivilizationType() in LRome:
 				iRand = CvUtil.myRandom(100, "combatTypePromoComes")
 				if iChanceUnitType > iRand:
-					if pUnitTarget.getUnitType() == gc.getInfoTypeForString("UNIT_ROME_PROTECTORES"):
+					# PAE 7.24: auch Palatini
+					if pUnitTarget.getUnitType() in [gc.getInfoTypeForString("UNIT_ROME_PROTECTORES"), gc.getInfoTypeForString("UNIT_ROME_PALATINI")]:
 						iNewPromo = gc.getInfoTypeForString("PROMOTION_PROTECTOR")
 					elif pUnitTarget.getUnitType() == gc.getInfoTypeForString("UNIT_ROME_EXCUBITORES"):
 						iNewPromo = gc.getInfoTypeForString("PROMOTION_EXCUBITOR")
-					if iNewPromo != -1:
+					# PAE 7.24: nicht nochmals vergeben
+					if iNewPromo != -1 and not pUnitTarget.isHasPromotion(iNewPromo):
 						pUnitTarget.setHasPromotion(iNewPromo, True)
 						CvUtil.addScriptData(pUnitTarget, "ifp", 1)
 						if pPlayer.isHuman():
@@ -3045,13 +3251,13 @@ def getFleeData(pLoser, pWinner, iWinnerDamage):
 				bIsCity = True
 				iCityStatus = PAE_City.getCityStatus(pLoserPlot.getPlotCity(), 0, 0, False)
 
-		# Tiere
+		# Tiere, PAE 7.24 Chancen 40, 50, 60 statt 40, 60, 80
 		if pLoser.getUnitAIType() == UnitAITypes.UNITAI_ANIMAL:
 				if pLoser.getUnitType() == gc.getInfoTypeForString("UNIT_UR") or pLoser.getLevel() > 2:
-						iChance = 80
+						iChance = 60
 						iMaxHealth = 40
 				elif pLoser.getLevel() > 1:
-						iChance = 60
+						iChance = 50
 						iMaxHealth = 30
 				else:
 						iChance = 40
@@ -3059,11 +3265,12 @@ def getFleeData(pLoser, pWinner, iWinnerDamage):
 
 		else:
 				# PAE 7.23 Promo und Ort getrennt, die hoehere Chance zaehlt samt ihrer Lebensenergie
+				# PAE 7.24 Flucht 1 bis 3: 40, 50, 60 statt 40, 60, 80
 				if pLoser.isHasPromotion(gc.getInfoTypeForString("PROMOTION_FLUCHT3")):
-						iChance = 80
+						iChance = 60
 						iMaxHealth = 20
 				elif pLoser.isHasPromotion(gc.getInfoTypeForString("PROMOTION_FLUCHT2")):
-						iChance = 60
+						iChance = 50
 						iMaxHealth = 15
 				elif pLoser.isHasPromotion(gc.getInfoTypeForString("PROMOTION_FLUCHT1")):
 						iChance = 40
@@ -3146,6 +3353,17 @@ def doFleeMessages(pLoser, pWinner, bIsCity, bIsVillage):
 						CyInterface().addMessage(iWinnerPlayer, True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_ESCAPE_2", (pLoser.getName(), pWinner.getName())), None, 2, None, ColorTypes(13), 0, 0, False, False)
 
 
+def doFleeMessagesGeneral(pUnit, pWinner, pPlot):
+		# PAE 7.24 eigene Zeile mit Generalssymbol, pPlot = Ort des Kampfes
+		szButton = gc.getPromotionInfo(gc.getInfoTypeForString("PROMOTION_LEADER")).getButton()
+		iLoserPlayer = pUnit.getOwner()
+		iWinnerPlayer = pWinner.getOwner()
+		if gc.getPlayer(iLoserPlayer).isHuman():
+				CyInterface().addMessage(iLoserPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_GENERAL_ESCAPE", (pUnit.getName(), pWinner.getName())), None, 2, szButton, ColorTypes(8), pUnit.getX(), pUnit.getY(), True, True)
+		if gc.getPlayer(iWinnerPlayer).isHuman():
+				CyInterface().addMessage(iWinnerPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_GENERAL_ESCAPE_2", (pUnit.getName(), pWinner.getName())), None, 2, szButton, ColorTypes(13), pPlot.getX(), pPlot.getY(), True, True)
+
+
 def doFleePlot(pUnit, pPlot, pWinner):
 		# Fluchtplot: zufaelliges freies Nachbarfeld, sonst naechstes gueltiges Feld
 		# PAE 7.23 nie in eine feindliche Stadt und nie auf das Feld des Siegers, der unsichtbar sein kann
@@ -3173,11 +3391,21 @@ def doFled(pLoser, pWinner, iWinnerDamage):
 		iChance, iMaxHealth, bIsCity, bIsVillage, bGeneralForm = getFleeData(pLoser, pWinner, iWinnerDamage)
 		if bGeneralForm:
 				pLoser.setHasPromotion(gc.getInfoTypeForString("PROMOTION_FORM_LEADER_POSITION"), False)
-		doFleeMessages(pLoser, pWinner, bIsCity, bIsVillage)
+		# PAE 7.24 General: Daten vorher merken, ohne Fluchtfeld ist die Einheit danach geloescht
+		bGeneral = pLoser.getLeaderUnitType() > -1
+		pLoserPlot = pLoser.plot()
+		lDead = (pLoser.getOwner(), pLoserPlot)
+		if not bGeneral:
+				doFleeMessages(pLoser, pWinner, bIsCity, bIsVillage)
 		if not bIsCity and not bIsVillage:
 				# letzter Wert True: neue eigene Gruppe, ohne Gruppe Ausnahme in canMoveInto und CtD
 				pLoser.joinGroup(None, True, True)
-				return doFleePlot(pLoser, pLoser.plot(), pWinner)
+				if not doFleePlot(pLoser, pLoserPlot, pWinner):
+						if bGeneral:
+								doDyingGeneral(None, pWinner.getOwner(), lDead)
+						return False
+		if bGeneral:
+				doFleeMessagesGeneral(pLoser, pWinner, pLoserPlot)
 		return True
 
 
@@ -3226,7 +3454,10 @@ def flee(pLoser, pWinner, iWinnerDamage):
 
 				copyName(NewUnit, pLoser.getUnitType(), pLoser.getName())
 
-				doFleeMessages(NewUnit, pWinner, bIsCity, bIsVillage)
+				# PAE 7.24 General bekommt die eigene Zeile, erst wenn er ein Fluchtfeld hat
+				bGeneral = pLoser.getLeaderUnitType() > -1
+				if not bGeneral:
+						doFleeMessages(NewUnit, pWinner, bIsCity, bIsVillage)
 
 				# Fluchtplot
 				if not bIsCity and not bIsVillage:
@@ -3237,6 +3468,8 @@ def flee(pLoser, pWinner, iWinnerDamage):
 				if pLoser.getLeaderUnitType() > -1:
 						NewUnit.setLeaderUnitType(pLoser.getLeaderUnitType())
 						pLoser.setLeaderUnitType(-1)  # avoids ingame message "GG died in combat"
+				if bGeneral:
+						doFleeMessagesGeneral(NewUnit, pWinner, pLoserPlot)
 
 		return bUnitFlucht, NewUnit
 
@@ -3491,12 +3724,17 @@ def doTrojanHorse(pCity, pUnit):
 		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST", ("Trojanisches Pferd (Zeile 9497)", 0)), None, 2, None, ColorTypes(10), 0, 0, False, False)
 
 # PAE Feature: Auswirkungen, wenn ein General oder Held stirbt
-def doDyingGeneral(pUnit, iWinnerPlayer=-1):
+def doDyingGeneral(pUnit, iWinnerPlayer=-1, lDead=None):
+		# PAE 7.24 lDead = Besitzer, Feld eines schon geloeschten Generals, pUnit ist dann None
 		# PROMOTION_LEADER
-		if pUnit.getLeaderUnitType() > -1: # or pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_HERO")):
+		if lDead is not None or pUnit.getLeaderUnitType() > -1: # or pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_HERO")):
 				# Inits
 				iPromoMercenary = gc.getInfoTypeForString("PROMOTION_MERCENARY")
-				iPlayer = pUnit.getOwner()
+				if lDead is not None:
+						iPlayer, pPlot = lDead
+				else:
+						iPlayer = pUnit.getOwner()
+						pPlot = pUnit.plot()
 				pPlayer = gc.getPlayer(iPlayer)
 				# PAE 6.14
 				bNoCivilWar = pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_POLYARCHIE"))
@@ -3506,7 +3744,6 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 
 				iTeam = pPlayer.getTeam()
 				pTeam = gc.getTeam(iTeam)
-				pPlot = pUnit.plot()
 				#iNumLeadersOnPlot = 0 # bis PAE 6.13
 
 				# Anzahl der Generaele des Spielers
@@ -3534,6 +3771,9 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 								#if i % iNumLeadersOnPlot == 0:
 								if pLoopUnit.isMilitaryHappiness():
 										pLoopUnit.setHasPromotion(iPromoMercenary, True)
+										# PAE 7.24 Formation aufloesen, sonst haengt die Einheit darin fest
+										for iFormation in L.LFormationen:
+												pLoopUnit.setHasPromotion(iFormation, False)
 
 				# PopUp
 				if pPlayer.isHuman():
@@ -3553,17 +3793,8 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 				while loopCity:
 						if not loopCity.isNone():  # only valid cities
 
-								# PAE 6.14: -1 in jeder Stadt (Stadtstatus: Stadt)
-								if loopCity.isHasBuilding(eBuildingStadt):
-										iHappy = loopCity.getBuildingHappyChange(eBuildingClass)
-										iHappy -= 1
-										loopCity.setBuildingHappyChange(eBuildingClass, iHappy)
-
-										#if pPlayer.isHuman():
-										#		CyInterface().addMessage(
-										#			iPlayer, False, 20, "", None, 2, "Art/Interface/Buttons/General/button_icon_angry.dds",
-										#			ColorTypes(7), loopCity.getX(), loopCity.getY(), True, True
-										#		)
+								# PAE 7.24 Trauer um den General: Loyalitaet -50 in jeder Stadt, klingt je Runde um 2 ab
+								PAE_City.setLoyaltyMourning(loopCity)
 
 								# PAE 7.12: Usurpatoren 1:4
 								if not bNoCivilWar:
@@ -3598,10 +3829,6 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 											iDamage = int(iDefense * 2 / 3)
 											loopCity.changeDefenseDamage(iDamage)
 
-								# Civil War (ab PAE 6.3.2)
-								# PAE 7.23 25 statt 33 Prozent, Diadochen: bis 8 Staedte auf einmal, leere fielen an Barbaren
-								PAE_City.doStartCivilWar(loopCity, 25, "Tod des Generals")
-
 						(loopCity, pIter) = pPlayer.nextCity(pIter, False)
 
 
@@ -3611,7 +3838,8 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 						# War Weariness
 						# Verlierer: + 1/3
 						iWarWeariness = pTeam.getWarWeariness(pWinnerPlayer.getTeam())
-						iWarWeariness = iWarWeariness + int(iWarWeariness / 3)
+						# PAE 7.24 nur das Drittel dazugeben, vorher stieg sie auf das 2.3 fache
+						iWarWeariness = int(iWarWeariness / 3)
 						pTeam.changeWarWeariness(pWinnerPlayer.getTeam(), iWarWeariness)
 						# Gewinner: - 2/3
 						iWarWeariness = pWinnerTeam.getWarWeariness(pPlayer.getTeam())
@@ -3619,7 +3847,7 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 						pWinnerTeam.changeWarWeariness(pPlayer.getTeam(), -iWarWeariness)
 
 						# PAE Movie (only a Great General)
-						if pUnit.getLeaderUnitType() > -1 and (pPlayer.isHuman() and pPlayer.isTurnActive() or pWinnerPlayer.isHuman() and pWinnerPlayer.isTurnActive()):
+						if (pPlayer.isHuman() and pPlayer.isTurnActive() or pWinnerPlayer.isHuman() and pWinnerPlayer.isTurnActive()):
 
 								if pPlayer.getCurrentEra() > 2 or pWinnerPlayer.getCurrentEra() > 2:
 										iVids = 14
@@ -3659,17 +3887,13 @@ def doDyingGeneral(pUnit, iWinnerPlayer=-1):
 						(loopCity, pIter) = pWinnerPlayer.firstCity(False)
 						while loopCity:
 								if not loopCity.isNone():  # only valid cities
+										# PAE 7.24 Sieg ueber einen General baut 10 Trauer ab statt +1 Zufriedenheit
+										PAE_City.changeLoyaltyTemp(loopCity, "lu", 10)
+										# alte -1 Zufriedenheit aus Spielstaenden vor PAE 7.24 zurueckgeben
 										if loopCity.isHasBuilding(eBuildingStadt):
 												iHappy = loopCity.getBuildingHappyChange(eBuildingClass)
-												#if iHappy < 0:
-												iHappy += 1
-												loopCity.setBuildingHappyChange(eBuildingClass, iHappy)
-
-												#if pWinnerPlayer.isHuman():
-												#		CyInterface().addMessage(
-												#			iWinnerPlayer, False, 20, "", None, 2, "Art/Interface/Buttons/General/button_icon_happy.dds",
-												#			ColorTypes(8), loopCity.getX(), loopCity.getY(), True, True
-												#		)
+												if iHappy < 0:
+														loopCity.setBuildingHappyChange(eBuildingClass, iHappy + 1)
 
 								(loopCity, pIter) = pWinnerPlayer.nextCity(pIter, False)
 
@@ -4055,6 +4279,8 @@ def copyPromotions(OldUnit, NewUnit):
 				NewUnit.setHasPromotion(iPromo, True)
 		NewUnit.setExperience(OldUnit.getExperience(), -1)
 		NewUnit.setLevel(OldUnit.getLevel())
+		# PAE 7.24 Befoerderung gleich waehlbar, setExperience prueft das nicht
+		NewUnit.setPromotionReady(NewUnit.getExperience() >= NewUnit.experienceNeeded() and NewUnit.canAcquirePromotionAny())
 
 
 def initSupply(pUnit):
@@ -4161,7 +4387,9 @@ def renegade(pWinner, pLoser):
 				bUnitRenegades = False
 		# elif pLoser.hasCargo() and pLoser.canAttack():
 		#    bUnitRenegades = False
-		elif pLoserPlot.getNumUnits() == 1 and pLoser.getCaptureUnitType(pLoser.getCivilizationType()) != -1:
+		# PAE 7.24 kaperbare Einheit ohne weitere Verteidiger am Feld kapert schon das SDK, sonst doppelte Beute
+		elif pLoser.getCaptureUnitType(pLoser.getCivilizationType()) != -1 and (pLoserPlot.getNumUnits() == 1 or
+				pLoserPlot.getNumVisibleEnemyDefenders(pWinner) <= int(pLoser.canDefend(pLoserPlot))):
 				bUnitRenegades = False
 		# Attacking from Coast
 		elif pWinner.isCargo():
@@ -4215,6 +4443,61 @@ def renegade(pWinner, pLoser):
 		return bUnitRenegades
 
 
+def getFlotsamPlots(pUnit, iNum):
+		"""
+		# PAE 7.24 freie Wasserfelder fuer Treibgut, naechster Ring zuerst, hoechstens 3 Felder weit
+		# nur Gewaesser, die an das Feld der Einheit grenzen
+		"""
+		lIce = [gc.getInfoTypeForString("FEATURE_ICE"), gc.getInfoTypeForString("FEATURE_DARK_ICE")]
+		iX = pUnit.getX()
+		iY = pUnit.getY()
+		lAreas = []
+		lPlots = []
+		for iRing in range(1, 4):
+				lRing = []
+				for iDX in range(-iRing, iRing + 1):
+						for iDY in range(-iRing, iRing + 1):
+								if max(abs(iDX), abs(iDY)) != iRing:
+										continue
+								loopPlot = gc.getMap().plot(iX + iDX, iY + iDY)
+								if loopPlot is None or loopPlot.isNone() or not loopPlot.isWater():
+										continue
+								if iRing == 1:
+										lAreas.append(loopPlot.getArea())
+								elif loopPlot.getArea() not in lAreas:
+										continue
+								if loopPlot.isPeak() or loopPlot.isHills() or loopPlot.isCity() or loopPlot.isUnit():
+										continue
+								if loopPlot.getFeatureType() in lIce:
+										continue
+								lRing.append(loopPlot)
+				# nur so viele aus diesem Ring, wie noch fehlen
+				while lRing and len(lPlots) < iNum:
+						lPlots.append(lRing.pop(CvUtil.myRandom(len(lRing), "FlotsamPlots")))
+				if len(lPlots) >= iNum:
+						break
+		return lPlots
+
+
+def doTradeShipFlotsam(pWinner, pLoser, bFled):
+		"""
+		# PAE 7.24 attackiertes Handelsschiff wirft immer Treibgut ab: 1 bei Flucht, 2 wenn besiegt
+		"""
+		if pLoser.getDomainType() != DomainTypes.DOMAIN_SEA or pLoser.getUnitType() not in L.LTradeUnits:
+				return
+		iNum = 2
+		if bFled:
+				iNum = 1
+		iWinnerPlayer = pWinner.getOwner()
+		iUnitTreibgut = gc.getInfoTypeForString("UNIT_TREIBGUT")
+		barbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+		for loopPlot in getFlotsamPlots(pLoser, iNum):
+				barbPlayer.initUnit(iUnitTreibgut, loopPlot.getX(), loopPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+				if gc.getPlayer(iWinnerPlayer).isHuman():
+						CyInterface().addMessage(iWinnerPlayer, True, 10, CyTranslator().getText("TXT_KEY_UNIT_ERSTELLT", (gc.getUnitInfo(iUnitTreibgut).getDescription(),)),
+																		 None, 2, gc.getUnitInfo(iUnitTreibgut).getButton(), ColorTypes(11), loopPlot.getX(), loopPlot.getY(), True, True)
+
+
 def doNavalOnCombatResult(pWinner, pLoser, bWinnerIsDead):
 		bUnitDone = False
 		iWinnerPlayer = pWinner.getOwner()
@@ -4230,7 +4513,8 @@ def doNavalOnCombatResult(pWinner, pLoser, bWinnerIsDead):
 		# Seeeinheiten (Treibgut erzeugen)
 		iUnitTreibgut = gc.getInfoTypeForString("UNIT_TREIBGUT")
 		# ---- SEA: Schiffe sollen Treibgut erzeugen
-		if pLoser.getUnitType() not in L.LUnitLootLessSeaUnits:
+		# PAE 7.24 Handelsschiffe erst nach dem Fluchtwurf, siehe doTradeShipFlotsam
+		if iLoserUnitType not in L.LUnitLootLessSeaUnits:
 				# Treibgut Chance 50%
 				if CvUtil.myRandom(2, "Treibgut") == 0:
 						terrain1 = gc.getInfoTypeForString("TERRAIN_OCEAN")
@@ -4565,7 +4849,6 @@ def doRenegadeUnit(pLoser, pWinner, pLoserPlayer, pWinnerPlayer):
 				#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_TEST", ("UnitType zum Ueberlaufen: ", iNewUnitType)), None, 2, None, ColorTypes(14), pWinner.getX(), pWinner.getY(), False, False)
 				# Create a new unit
 				NewUnit = pWinnerPlayer.initUnit(iNewUnitType, pWinner.getX(), pWinner.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-				NewUnit.finishMoves()
 
 				if pLoser.getUnitCombatType() != -1:
 						NewUnit = initUnitFromUnit(pLoser, NewUnit)
@@ -4594,6 +4877,9 @@ def doRenegadeUnit(pLoser, pWinner, pLoserPlayer, pWinnerPlayer):
 								if NewUnit.isHasPromotion(iPromo):
 										NewUnit.setHasPromotion(iPromo, False)
 
+				# PAE 7.24 gefangene Einheit behaelt ihre Bewegung, darf aber nicht angreifen
+				NewUnit.setMadeAttack(True)
+
 				if pWinnerPlayer.isHuman():
 						CyInterface().addMessage(pWinnerPlayer.getID(), True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_DESERTION_1",
 						(gc.getUnitInfo(iLoserUnitType).getDescription(), 0)), None, 2, None, ColorTypes(14), pWinner.getX(), pWinner.getY(), False, False)
@@ -4620,7 +4906,8 @@ def doRenegadeUnit(pLoser, pWinner, pLoserPlayer, pWinnerPlayer):
 								else:
 									pPlotS = pWinner.plot()
 								NewUnit = pWinnerPlayer.initUnit(gc.getInfoTypeForString("UNIT_SLAVE"), pPlotS.getX(), pPlotS.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-								NewUnit.finishMoves()
+								# PAE 7.24 gefangene Einheit behaelt ihre Bewegung, darf aber nicht angreifen
+								NewUnit.setMadeAttack(True)
 								if pWinnerPlayer.isHuman():
 										CyInterface().addMessage(pWinnerPlayer.getID(), True, 5, CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_SLAVERY_1",
 										(gc.getUnitInfo(iLoserUnitType).getDescription(), 0)), None, 2, None, ColorTypes(14), 0, 0, False, False)
@@ -4994,6 +5281,13 @@ def doDecreaseFoodOnUnitBuilt(pCity, pUnit):
 												text = CyTranslator().getText("TXT_KEY_INFO_UNIT_FOOD", (pUnit.getName(), pCity.getName(), iFaktor, iCostFood))
 												CyInterface().addMessage(iPlayer, True, 5, text, None, 2, None, ColorTypes(14), -1, -1, False, False)
 
+# PAE 7.24 Fourage nur auf Land in Gebiet, dessen Besitzer mit dem Spieler Krieg hat
+def isFouragePlot(iPlayer, pPlot):
+		iPlotOwner = pPlot.getOwner()
+		if iPlotOwner == -1 or pPlot.isWater():
+				return False
+		return gc.getTeam(gc.getPlayer(iPlayer).getTeam()).isAtWar(gc.getPlayer(iPlotOwner).getTeam())
+
 # PAE supply wagon UNIT_SUPPLY_WAGON
 def getSupplyFromPlot(iPlayer, pPlot):
 		# Init
@@ -5061,7 +5355,23 @@ def getSupplyFromPlot(iPlayer, pPlot):
 		if pPlot.isRiver() or pPlot.isFreshWater():
 				iSupplyChange += 10
 
-		if iSupplyChange <= 0: return 0
+		if iSupplyChange < 0: iSupplyChange = 0
+
+		# PAE 7.24 Fourage: +10 je Reiter mit dieser Formation, wirkt nur ueber einen Versorger auf dem Feld
+		if isFouragePlot(iPlayer, pPlot):
+				iPromoFourage = gc.getInfoTypeForString("PROMOTION_FORM_FOURAGE")
+				iSupplyWagon = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
+				bWagon = False
+				iFourage = 0
+				for i in range(pPlot.getNumUnits()):
+						pLoopUnit = pPlot.getUnit(i)
+						if pLoopUnit.getOwner() == iPlayer:
+								if pLoopUnit.getUnitType() == iSupplyWagon:
+										bWagon = True
+								elif pLoopUnit.isHasPromotion(iPromoFourage):
+										iFourage += 10
+				if bWagon:
+						iSupplyChange += iFourage
 
 		return iSupplyChange
 

@@ -38,7 +38,6 @@ import PAE_City
 gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
-PBMod = False
 
 class CvDomesticAdvisor:
 		"Domestic Advisor Screen"
@@ -66,6 +65,9 @@ class CvDomesticAdvisor:
 				# PAE 7.21: Seite 7 beginnt wie 2, 4 und 5 bei Y 61
 				if self.iActiveTab in [2,4,5,7]:
 						self.nTableHeight = self.nScreenHeight - 125
+				# PAE 7.24 Seite 8 mit zwei Textzeilen unter der Tabelle
+				elif self.iActiveTab == 8:
+						self.nTableHeight = self.nScreenHeight - 170
 				else:
 						self.nTableHeight = self.nScreenHeight - 85
 				self.nNormalizedTableWidth = 970
@@ -97,7 +99,7 @@ class CvDomesticAdvisor:
 				screen.setText("DomesticExit", "Background", u"<font=4>" + localText.getText("TXT_KEY_PEDIA_SCREEN_EXIT", ()).upper() + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY,
 											 self.nScreenWidth - 25, self.nScreenHeight - 45, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1)
 				# PB Mod Unpause MOD - Änderung auf PB Mod boolean
-				if PBMod:
+				if CvUtil.isPBMod():
 						screen.setText("DomesticUnpause", "Background", localText.getText("TXT_KEY_MOD_UNPAUSE", ()).upper(), CvUtil.FONT_LEFT_JUSTIFY, 25, self.nScreenHeight - 45, -0.1, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, 301311, 2013 )
 
 				# PAE: Page 2 for Slave Buildings
@@ -107,23 +109,34 @@ class CvDomesticAdvisor:
 				# PAE 7.21: Reiter als Schleife, 7. Reiter Gefahren, Abstand 62 statt 70 (passt auch bei 768 Pixel Hoehe)
 				self.X_TABS = 40
 				lTabKeys = ["TXT_KEY_DOMESTIC_ADVISOR_TAB1", "TXT_KEY_DOMESTIC_ADVISOR_TAB2", "TXT_KEY_TECH_KULTIVIERUNG",
-						"TXT_KEY_LABEL_SPECIALISTS", "TXT_KEY_LABEL_GENERALS", "TXT_KEY_LABEL_BUILDING_PROMO", "TXT_KEY_DOMESTIC_ADVISOR_TAB_DANGER"]
+						"TXT_KEY_LABEL_SPECIALISTS", "TXT_KEY_LABEL_GENERALS", "TXT_KEY_LABEL_BUILDING_PROMO", "TXT_KEY_DOMESTIC_ADVISOR_TAB_DANGER",
+						"TXT_KEY_DOMESTIC_ADVISOR_TAB_CRAFT"]
 				lTabButtons = ["Art/Interface/Buttons/Actions/button_emigrant.dds",
 						gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_SLAVE")).getButton(),
 						"Art/Interface/Buttons/Actions/button_bonusverbreitung.dds",
 						gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_ENGINEER")).getButton(),
 						gc.getSpecialistInfo(gc.getInfoTypeForString("SPECIALIST_GREAT_GENERAL")).getButton(),
 						gc.getPromotionInfo(gc.getInfoTypeForString("PROMOTION_COMBAT5")).getButton(),
-						"Art/Interface/Buttons/Actions/button_stadtbrand.dds"]
+						"Art/Interface/Buttons/Actions/button_stadtbrand.dds",
+						gc.getBuildingInfo(gc.getInfoTypeForString("BUILDING_SCHMIEDE_BRONZE")).getButton()]
+				# PAE 7.24 8. Reiter Handwerk, bei wenig Hoehe weiter oben beginnen und enger setzen
+				# Reihenfolge der Reiter von oben nach unten, die Zahlen sind die Seitennummern
+				lTabOrder = [1, 7, 3, 8, 2, 4, 5, 6]
+				iTabY = 90
+				iTabStep = 62
+				if self.nScreenHeight < iTabY + iTabStep * (len(lTabKeys) - 1) + 105:
+						iTabY = 50
+						iTabStep = min(62, (self.nScreenHeight - iTabY - 105) / (len(lTabKeys) - 1))
 
 				self.deleteAllWidgets()
 
 				self.lTabWidgets = []
-				for iTab in range(len(lTabKeys)):
+				for iPos in range(len(lTabOrder)):
+						iTab = lTabOrder[iPos] - 1
 						szTabA = self.getNextWidgetName()
 						szTabB = self.getNextWidgetName()
-						self.lTabWidgets.append((szTabA, szTabB))
-						iY = 90 + 62 * iTab
+						self.lTabWidgets.append((szTabA, szTabB, iTab + 1))
+						iY = iTabY + iTabStep * iPos
 						screen.setImageButton(szTabA, lTabButtons[iTab], 18, iY, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
 						if self.iActiveTab == iTab + 1:
 								szText = u"<font=1>" + localText.getColorText(lTabKeys[iTab], (), gc.getInfoTypeForString("COLOR_YELLOW")) + u"</font>"
@@ -161,10 +174,13 @@ class CvDomesticAdvisor:
 				screen.moveToFront("Background")
 
 				# Build the table
-				if (self.iActiveTab == 7):
-						screen.addTableControlGFC("CityListBackground", 14, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+				if (self.iActiveTab == 8):
+						lLimit, lLocal = PAE_City.getAdvisorBonusBuildings(player)
+						screen.addTableControlGFC("CityListBackground", len(lLimit) + len(lLocal) + 2, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+				elif (self.iActiveTab == 7):
+						screen.addTableControlGFC("CityListBackground", 16, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				elif (self.iActiveTab == 6):
-						screen.addTableControlGFC("CityListBackground", 12, 78, 61, self.nTableWidth, self.nTableHeight - 50, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+						screen.addTableControlGFC("CityListBackground", len(self.getPromoBuildings()) + 3, 78, 61, self.nTableWidth, self.nTableHeight - 50, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				elif (self.iActiveTab == 5):
 						screen.addTableControlGFC("CityListBackground", 12, 78, 61, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				elif (self.iActiveTab == 4):
@@ -172,7 +188,7 @@ class CvDomesticAdvisor:
 				elif (self.iActiveTab == 3):
 						screen.addTableControlGFC("CityListBackground", len(self.getBonuses())+2, 78, 61, self.nTableWidth, self.nTableHeight - 65, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				elif (self.iActiveTab == 2):
-						screen.addTableControlGFC("CityListBackground", 18, 78, 61, self.nTableWidth, self.nTableHeight - 25, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
+						screen.addTableControlGFC("CityListBackground", 19, 78, 61, self.nTableWidth, self.nTableHeight - 25, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				else:
 						screen.addTableControlGFC("CityListBackground", 22, 78, 21, self.nTableWidth, self.nTableHeight, True, False, 24, 24, TableStyles.TABLE_STYLE_STANDARD)
 				screen.enableSelect("CityListBackground", True)
@@ -187,7 +203,9 @@ class CvDomesticAdvisor:
 						screen.appendTableRow("CityListBackground")
 						if (loopCity.getName() in self.listSelectedCities):
 								screen.selectRow("CityListBackground", i, True)
-						if (self.iActiveTab == 7):
+						if (self.iActiveTab == 8):
+								self.updateTable8(loopCity, i)
+						elif (self.iActiveTab == 7):
 								self.updateTable7(loopCity, i)
 						elif (self.iActiveTab == 6):
 								self.updateTable6(loopCity, i)
@@ -204,7 +222,9 @@ class CvDomesticAdvisor:
 						i += 1
 						(loopCity, iter) = player.nextCity(iter, False)
 
-				if (self.iActiveTab == 7):
+				if (self.iActiveTab == 8):
+						self.drawHeaders8()
+				elif (self.iActiveTab == 7):
 						self.drawHeaders7()
 				elif (self.iActiveTab == 6):
 						self.drawHeaders6()
@@ -226,6 +246,11 @@ class CvDomesticAdvisor:
 				self.updateAppropriateCitySelection()
 
 				CyInterface().setDirty(InterfaceDirtyBits.Domestic_Advisor_DIRTY_BIT, True)
+
+		# PAE 7.24 Spaltenkopf Name mit Anzahl der Staedte, auf allen Seiten gleich
+		def getNameHeader(self):
+				iNumCities = gc.getPlayer(CyGame().getActivePlayer()).getNumCities()
+				return localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + u" (" + localText.getText("TXT_KEY_CONCEPT_CITIES", ()) + u": %d)" % iNumCities
 
 		# ################### PAGE 1 ###################################
 
@@ -249,8 +274,7 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 0, "", (20 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Name Column
-				szText = localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + u" (" + localText.getText("TXT_KEY_CONCEPT_CITIES", ()) + u": %d)" % gc.getPlayer(iPlayer).getNumCities()
-				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + szText + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + self.getNameHeader() + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Population Column
 				# BTS: localText.getText("TXT_KEY_POPULATION", ())
@@ -301,17 +325,17 @@ class CvDomesticAdvisor:
 				# Great Person Column
 				screen.setTableColumnHeader("CityListBackground", 17, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.GREAT_PEOPLE_CHAR)) + "</font>", (40 * self.nTableWidth) / self.nNormalizedTableWidth)
 
-				# Garrison Column
-				screen.setTableColumnHeader("CityListBackground", 18, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.DEFENSE_CHAR)) + "</font>", (35 * self.nTableWidth) / self.nNormalizedTableWidth)
+				# Garrison Column, PAE 7.24 breiter fuer die Loyalitaet
+				screen.setTableColumnHeader("CityListBackground", 18, "<font=2>" + (u"%c (LOY)" % CyGame().getSymbolID(FontSymbols.DEFENSE_CHAR)) + "</font>", (50 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Production Column
-				screen.setTableColumnHeader("CityListBackground", 19, "<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_PRODUCING", ()) + "</font>", (105 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 19, "<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_PRODUCING", ()) + "</font>", (95 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Liberate Column
 				screen.setTableColumnHeader("CityListBackground", 20, "", (25 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Stop Growth Column
-				screen.setTableColumnHeader("CityListBackground", 21, "<font=2>" + localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()) + "</font>", (95 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 21, "<font=2>" + localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()) + "</font>", (90 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 		def updateTable(self, pLoopCity, i):
 
@@ -452,8 +476,14 @@ class CvDomesticAdvisor:
 
 				screen.setTableInt("CityListBackground", 17, i, szGreatPerson, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
-				# Garrison
-				screen.setTableInt("CityListBackground", 18, i, unicode(pLoopCity.plot().getNumDefenders(pLoopCity.getOwner())), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				# Garrison, PAE 7.24 daneben Loyalitaet: gruen ab 50, darunter rot
+				iLoyalty = PAE_City.getLoyalty(pLoopCity)[0]
+				if iLoyalty >= 50:
+						iState = 3
+				else:
+						iState = 2
+				szText = unicode(pLoopCity.plot().getNumDefenders(pLoopCity.getOwner())) + u" " + self.getDangerText(u"(%d%%)" % iLoyalty, iState)
+				screen.setTableInt("CityListBackground", 18, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Producing
 				screen.setTableText("CityListBackground", 19, i, pLoopCity.getProductionName() + " (" + str(pLoopCity.getGeneralProductionTurnsLeft()) + ")",
@@ -503,8 +533,10 @@ class CvDomesticAdvisor:
 
 				ButtonSize = 46
 				ButtonY = 12
-				MarginX = (56 * self.nTableWidth) / self.nNormalizedTableWidth
-				ColWidth = (56 * self.nTableWidth) / self.nNormalizedTableWidth
+				# PAE 7.24 17 Spalten in die Tabellenbreite einpassen, mindestens Buttonbreite
+				iColsWidth = self.nTableWidth - (20 * self.nTableWidth) / self.nNormalizedTableWidth - (120 * self.nTableWidth) / self.nNormalizedTableWidth - 15
+				ColWidth = max(iColsWidth / 17, ButtonSize)
+				MarginX = ColWidth
 				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
 				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth + (ColWidth - ButtonSize) / 2
 				
@@ -673,7 +705,7 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 0, "", (20 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# City name
-				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + self.getNameHeader() + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Population
 				screen.setTableColumnHeader("CityListBackground", 2, "<font=2>" + u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR) + "</font>", ColWidth)
@@ -721,43 +753,48 @@ class CvDomesticAdvisor:
 				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*7, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
 				screen.setTableColumnHeader("CityListBackground", 10, "<font=2>" + (u"%c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar()) + "</font>", ColWidth)
 
+				# PAE 7.24 Palace Library
+				iData = gc.getInfoTypeForString("BUILDING_LIBRARY3")
+				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*8, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
+				screen.setTableColumnHeader("CityListBackground", 11, "<font=2>" + (u"+1%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar()) + "</font>", ColWidth)
+
 				# School
 				iData = gc.getInfoTypeForString("BUILDING_SCHULE")
-				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*8, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
-				screen.setTableColumnHeader("CityListBackground", 11, "<font=2>" + (u"+2%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar()) + "</font>", ColWidth)
-
-				# Library
-				iData = gc.getInfoTypeForString("BUILDING_LIBRARY")
 				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*9, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
 				screen.setTableColumnHeader("CityListBackground", 12, "<font=2>" + (u"+2%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar()) + "</font>", ColWidth)
 
+				# Library
+				iData = gc.getInfoTypeForString("BUILDING_LIBRARY")
+				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*10, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
+				screen.setTableColumnHeader("CityListBackground", 13, "<font=2>" + (u"+2%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_RESEARCH).getChar()) + "</font>", ColWidth)
+
 				# Fire station
 				iData = gc.getInfoTypeForString("BUILDING_FEUERWEHR")
-				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*10, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
-				screen.setTableColumnHeader("CityListBackground", 13, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR)) + "</font>", ColWidth)
+				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*11, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
+				screen.setTableColumnHeader("CityListBackground", 14, "<font=2>" + (u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR)) + "</font>", ColWidth)
 
 				# Bordell
 				iData = gc.getInfoTypeForString("BUILDING_BORDELL")
-				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*11, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
-				screen.setTableColumnHeader("CityListBackground", 14, "<font=2>" + (u"+2%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
-
-				# Theatre
-				iData = gc.getInfoTypeForString("BUILDING_THEATER")
 				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*12, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
 				screen.setTableColumnHeader("CityListBackground", 15, "<font=2>" + (u"+2%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
 
+				# Theatre
+				iData = gc.getInfoTypeForString("BUILDING_THEATER")
+				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*13, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
+				screen.setTableColumnHeader("CityListBackground", 16, "<font=2>" + (u"+2%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
+
 				# Temple slaves
-				screen.setImageButton(self.getNextWidgetName(), "Art/Interface/Buttons/Buildings/Temple.dds", ButtonX+MarginX*13, ButtonY, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				screen.setImageButton(self.getNextWidgetName(), "Art/Interface/Buttons/Buildings/Temple.dds", ButtonX+MarginX*14, ButtonY, 46, 46, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				# Trait Creative: 3 Kultur pro Sklave / 3 culture per slave
 				if gc.getPlayer(CyGame().getActivePlayer()).hasTrait(gc.getInfoTypeForString("TRAIT_CREATIVE")):
-						screen.setTableColumnHeader("CityListBackground", 16, "<font=2>" + (u"+3%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
+						screen.setTableColumnHeader("CityListBackground", 17, "<font=2>" + (u"+3%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
 				else:
-						screen.setTableColumnHeader("CityListBackground", 16, "<font=2>" + (u"%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
+						screen.setTableColumnHeader("CityListBackground", 17, "<font=2>" + (u"%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
 
 				# Palace slaves
 				iData = gc.getInfoTypeForString("BUILDING_PALACE")
-				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*14, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
-				screen.setTableColumnHeader("CityListBackground", 17, "<font=2>" + (u"%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
+				screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*15, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
+				screen.setTableColumnHeader("CityListBackground", 18, "<font=2>" + (u"%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_CULTURE).getChar()) + "</font>", ColWidth)
 
 		def updateTable2(self, pLoopCity, i):
 
@@ -844,30 +881,35 @@ class CvDomesticAdvisor:
 				szText = self.getTable2Value(pLoopCity, eBuilding, 5)
 				screen.setTableInt("CityListBackground", 10, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
+				# PAE 7.24 Palace Library
+				eBuilding = gc.getInfoTypeForString("BUILDING_LIBRARY3")
+				szText = self.getTable2Value(pLoopCity, eBuilding, 5)
+				screen.setTableInt("CityListBackground", 11, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
 				# School
 				eBuilding = gc.getInfoTypeForString("BUILDING_SCHULE")
 				szText = self.getTable2Value(pLoopCity, eBuilding, 5)
-				screen.setTableInt("CityListBackground", 11, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 12, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Library
 				eBuilding = gc.getInfoTypeForString("BUILDING_LIBRARY")
 				szText = self.getTable2Value(pLoopCity, eBuilding, 5)
-				screen.setTableInt("CityListBackground", 12, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 13, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Fire station
 				eBuilding = gc.getInfoTypeForString("BUILDING_FEUERWEHR")
 				szText = self.getTable2Value(pLoopCity, eBuilding, 3)
-				screen.setTableInt("CityListBackground", 13, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 14, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Bordell
 				eBuilding = gc.getInfoTypeForString("BUILDING_BORDELL")
 				szText = self.getTable2Value(pLoopCity, eBuilding, 5)
-				screen.setTableInt("CityListBackground", 14, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 15, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Theatre
 				eBuilding = gc.getInfoTypeForString("BUILDING_THEATER")
 				szText = self.getTable2Value(pLoopCity, eBuilding, 5)
-				screen.setTableInt("CityListBackground", 15, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 16, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Temple slaves
 				iCulture = 0
@@ -892,7 +934,7 @@ class CvDomesticAdvisor:
 						szText = localText.getText("TXT_KEY_COLOR_GRAY", ()) + u"0" + localText.getText("TXT_KEY_COLOR_REVERT", ())
 				else:
 						szText = u""
-				screen.setTableInt("CityListBackground", 16, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 17, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Palace slaves
 				eBuilding = gc.getInfoTypeForString("BUILDING_PALACE")
@@ -905,7 +947,7 @@ class CvDomesticAdvisor:
 								szText = localText.getText("TXT_KEY_COLOR_GRAY", ()) + u"0" + localText.getText("TXT_KEY_COLOR_REVERT", ())
 				else:
 						szText = u""
-				screen.setTableInt("CityListBackground", 17, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableInt("CityListBackground", 18, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 		def getTable2Value(self, pLoopCity, eBuilding, iMax):
 
@@ -918,6 +960,9 @@ class CvDomesticAdvisor:
 								iValue = pLoopCity.getBuildingYieldChange(eBuildingClass, YieldTypes.YIELD_PRODUCTION)
 						elif eBuilding == gc.getInfoTypeForString("BUILDING_LIBRARY"):
 								iValue = pLoopCity.getBuildingCommerceChange(eBuildingClass, CommerceTypes.COMMERCE_RESEARCH) / 2
+						# PAE 7.24
+						elif eBuilding == gc.getInfoTypeForString("BUILDING_LIBRARY3"):
+								iValue = pLoopCity.getBuildingCommerceChange(eBuildingClass, CommerceTypes.COMMERCE_RESEARCH)
 						elif eBuilding == gc.getInfoTypeForString("BUILDING_SCHULE"):
 								iValue = pLoopCity.getBuildingCommerceChange(eBuildingClass, CommerceTypes.COMMERCE_RESEARCH) / 2
 						elif eBuilding == gc.getInfoTypeForString("BUILDING_FEUERWEHR"):
@@ -969,7 +1014,7 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 0, "", (20 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Name Column
-				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + "</font>", (170 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + self.getNameHeader() + "</font>", (170 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Bonus buttons and Cultivation status
 				j = 0
@@ -1115,7 +1160,7 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 0, "", (20 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Name Column
-				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + self.getNameHeader() + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Population Column
 				screen.setTableColumnHeader("CityListBackground", 2, "<font=2>" + u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR) + "</font>", ColWidth-10)
@@ -1199,7 +1244,7 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 0, "", (20 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# City name
-				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + self.getNameHeader() + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Population
 				screen.setTableColumnHeader("CityListBackground", 2, "<font=2>" + u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR) + "</font>", ColWidth)
@@ -1290,15 +1335,52 @@ class CvDomesticAdvisor:
 
 		# ################### PAGE 6 ###################################
 
+		# PAE 7.24 Ausbildungsgebaeude der Seite 6 fuer Kopf und Zeilen, Militaerakademie direkt vor den Ausbildungsstaetten
+		# Volksgebaeude nur, wenn das eigene Volk sie bauen kann
+		def getPromoBuildings(self):
+				pCiv = gc.getCivilizationInfo(gc.getPlayer(gc.getGame().getActivePlayer()).getCivilizationType())
+				lTypes = [
+						"BUILDING_BARRACKS",
+						"BUILDING_MILITARY_ACADEMY_SPARTA",
+						"BUILDING_WARFT",
+						"BUILDING_CELTIC_DUN",
+						"BUILDING_VIKING_TRADING_POST",
+						"BUILDING_STABLE_GOTHS",
+						"BUILDING_JURTE",
+						"BUILDING_PIRATENNEST",
+						"BUILDING_FORGE_HORSE",
+						"BUILDING_CIRCUS",
+						"BUILDING_HIPPODROME",
+						"BUILDING_MILITARY_ACADEMY",
+						"BUILDING_PROMO_CITY_D",
+						"BUILDING_PROMO_CITY_A",
+						"BUILDING_PROMO_HILLS",
+						"BUILDING_PROMO_PILLAGE",
+						"BUILDING_PROMO_JUNGLE",
+						"BUILDING_PROMO_SWAMP",
+						"BUILDING_PROMO_FOREST",
+						"BUILDING_PROMO_DESERT",
+						"BUILDING_PROMO_NAVI"
+				]
+				lBuildings = []
+				for szType in lTypes:
+						eBuilding = gc.getInfoTypeForString(szType)
+						if eBuilding != -1 and pCiv.getCivilizationBuildings(gc.getBuildingInfo(eBuilding).getBuildingClassType()) == eBuilding:
+								lBuildings.append(eBuilding)
+				return lBuildings
+
 		def drawHeaders6(self):
 
 				# Get the screen and the player
 				screen = self.getScreen()
 
-				ButtonSize = 46
 				ButtonY = 12
-				# PAE 7.21: 10 Spalten fuellen die Tabellenbreite
-				ColWidth = self.getFillColWidth(10)
+				# PAE 7.24 Spalten fuellen die Tabellenbreite: Bevoelkerung und Gebaeude
+				# ohne Mindestbreite, bei schmalem Bildschirm werden die Buttons kleiner
+				List = self.getPromoBuildings()
+				iFixed = (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth
+				ColWidth = (self.nTableWidth - iFixed - 15) / (len(List) + 1)
+				ButtonSize = min(46, ColWidth - 2)
 				MarginX = ColWidth
 				# PAE 7.19.2: Buttons mittig ueber den Spalten, Tabelle beginnt bei X 78
 				ButtonX = 78 + (20 * self.nTableWidth) / self.nNormalizedTableWidth + (120 * self.nTableWidth) / self.nNormalizedTableWidth + ColWidth + (ColWidth - ButtonSize) / 2
@@ -1342,27 +1424,16 @@ class CvDomesticAdvisor:
 				screen.setTableColumnHeader("CityListBackground", 0, "", (20 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# City name
-				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()) + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
+				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + self.getNameHeader() + "</font>", (120 * self.nTableWidth) / self.nNormalizedTableWidth)
 
 				# Population
 				screen.setTableColumnHeader("CityListBackground", 2, "<font=2>" + u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR) + "</font>", ColWidth)
 
 				# Buildings
-				List = [
-						gc.getInfoTypeForString("BUILDING_PROMO_CITY_D"),
-						gc.getInfoTypeForString("BUILDING_PROMO_CITY_A"),
-						gc.getInfoTypeForString("BUILDING_PROMO_HILLS"),
-						gc.getInfoTypeForString("BUILDING_PROMO_PILLAGE"),
-						gc.getInfoTypeForString("BUILDING_PROMO_JUNGLE"),
-						gc.getInfoTypeForString("BUILDING_PROMO_SWAMP"),
-						gc.getInfoTypeForString("BUILDING_PROMO_FOREST"),
-						gc.getInfoTypeForString("BUILDING_PROMO_DESERT"),
-						gc.getInfoTypeForString("BUILDING_PROMO_NAVI")
-				]
 				n = 0
 				for iData in List:
 						eBuildingClass = gc.getBuildingInfo(iData).getBuildingClassType()
-						screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*n, ButtonY, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
+						screen.setImageButton(self.getNextWidgetName(), gc.getBuildingInfo(iData).getButton(), ButtonX+MarginX*n, ButtonY, ButtonSize, ButtonSize, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, iData, -1)
 						szText = u""
 						screen.setTableColumnHeader("CityListBackground", 3+n, szText, ColWidth)
 						n += 1
@@ -1388,17 +1459,7 @@ class CvDomesticAdvisor:
 				screen.setTableInt("CityListBackground", 2, i, unicode(iPop), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Buildings
-				List = [
-						gc.getInfoTypeForString("BUILDING_PROMO_CITY_D"),
-						gc.getInfoTypeForString("BUILDING_PROMO_CITY_A"),
-						gc.getInfoTypeForString("BUILDING_PROMO_HILLS"),
-						gc.getInfoTypeForString("BUILDING_PROMO_PILLAGE"),
-						gc.getInfoTypeForString("BUILDING_PROMO_JUNGLE"),
-						gc.getInfoTypeForString("BUILDING_PROMO_SWAMP"),
-						gc.getInfoTypeForString("BUILDING_PROMO_FOREST"),
-						gc.getInfoTypeForString("BUILDING_PROMO_DESERT"),
-						gc.getInfoTypeForString("BUILDING_PROMO_NAVI")
-				]
+				List = self.getPromoBuildings()
 				n = 0
 				for iData in List:
 						if pLoopCity.getNumRealBuilding(iData):
@@ -1417,28 +1478,32 @@ class CvDomesticAdvisor:
 				N = self.nNormalizedTableWidth
 				lCols = [
 						(u"", 20),
-						(localText.getText("TXT_KEY_DOMESTIC_ADVISOR_NAME", ()), 110),
-						(u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), 35),
-						(localText.getText("TXT_KEY_DA_DANGER_REVOLT", ()), 140),
-						(u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR), 55),
-						(u"%c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), 55),
-						(u"%c " % CyGame().getSymbolID(FontSymbols.RELIGION_CHAR) + localText.getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 70),
-						(localText.getText("TXT_KEY_WB_STATE_RELIGION", ()), 70),
+						(self.getNameHeader(), 120),
+						(u"%c" % CyGame().getSymbolID(FontSymbols.ANGRY_POP_CHAR), 30),
+						(localText.getText("TXT_KEY_DA_DANGER_REVOLT", ()), 110),
+						# PAE 7.24 Loyalitaet der Stadt
+						(localText.getText("TXT_KEY_PROMOTION_LOYALITAT", ()), 45),
+						(u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR), 50),
+						(u"%c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR) + u"/" + u"%c" % CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR), 50),
+						(u"%c " % CyGame().getSymbolID(FontSymbols.RELIGION_CHAR) + localText.getText("TXT_KEY_PEDIA_CATEGORY_RELIGION", ()), 60),
+						(localText.getText("TXT_KEY_WB_STATE_RELIGION", ()), 60),
 						(localText.getText("TXT_KEY_DA_DANGER_FOREIGN", ()), 70),
 						(localText.getText("TXT_KEY_DA_DANGER_EMIGRATION", ()), 70),
-						(localText.getText("TXT_KEY_DA_DANGER_FIRE", ()), 70),
-						(localText.getText("TXT_KEY_DA_DANGER_SUPPLY", ()), 70),
-						(u"%c " % CyGame().getSymbolID(FontSymbols.EATEN_FOOD_CHAR) + localText.getText("TXT_KEY_DA_DANGER_HUNGER", ()), 65),
-						(localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()), 70)
+						(localText.getText("TXT_KEY_DA_DANGER_FIRE", ()), 65),
+						(localText.getText("TXT_KEY_DA_DANGER_SUPPLY", ()), 65),
+						(u"%c " % CyGame().getSymbolID(FontSymbols.EATEN_FOOD_CHAR) + localText.getText("TXT_KEY_DA_DANGER_HUNGER", ()), 60),
+						# PAE 7.24 Gegenspionage
+						(u"%c" % gc.getCommerceInfo(CommerceTypes.COMMERCE_ESPIONAGE).getChar(), 35),
+						(localText.getText("TXT_KEY_DOM_ADVISOR_GROWTH1", ()), 60)
 				]
 				# Buttons mittig ueber den Spalten: Spalte, Bild, Widget, Data1, Data2
 				iUnitEmigrant = gc.getInfoTypeForString("UNIT_EMIGRANT")
 				iUnitSupply = gc.getInfoTypeForString("UNIT_SUPPLY_WAGON")
 				dButtons = {
-						8: ("Art/Interface/Buttons/Process/ProcessCulture.dds", WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, gc.getInfoTypeForString("CONCEPT_CITIES")),
-						9: (gc.getUnitInfo(iUnitEmigrant).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitEmigrant, -1),
-						10: ("Art/Interface/Buttons/Actions/button_stadtbrand.dds", WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, gc.getInfoTypeForString("CONCEPT_CITIES")),
-						11: (gc.getUnitInfo(iUnitSupply).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitSupply, -1)
+						9: ("Art/Interface/Buttons/Process/ProcessCulture.dds", WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, gc.getInfoTypeForString("CONCEPT_CITIES")),
+						10: (gc.getUnitInfo(iUnitEmigrant).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitEmigrant, -1),
+						11: ("Art/Interface/Buttons/Actions/button_stadtbrand.dds", WidgetTypes.WIDGET_PEDIA_DESCRIPTION, CivilopediaPageTypes.CIVILOPEDIA_PAGE_CONCEPT, gc.getInfoTypeForString("CONCEPT_CITIES")),
+						12: (gc.getUnitInfo(iUnitSupply).getButton(), WidgetTypes.WIDGET_PEDIA_JUMP_TO_UNIT, iUnitSupply, -1)
 				}
 				ButtonSize = 46
 				iX = 78
@@ -1473,6 +1538,14 @@ class CvDomesticAdvisor:
 						return localText.changeTextColor(szText, gc.getInfoTypeForString("COLOR_RED"))
 				return szText
 
+		# PAE 7.24 Text auf eine Breite in Pixel kuerzen
+		def getFittingText(self, szText, iWidth):
+				if CyInterface().determineWidth(szText) <= iWidth:
+						return szText
+				while szText and CyInterface().determineWidth(szText + u"...") > iWidth:
+						szText = szText[:-1]
+				return szText.rstrip() + u"..."
+
 		def updateTable7(self, pLoopCity, i):
 				screen = self.getScreen()
 				iOwner = pLoopCity.getOwner()
@@ -1484,11 +1557,23 @@ class CvDomesticAdvisor:
 
 				# Revolte: gleicher Text wie der Balken im Stadtbildschirm, ohne Brand (eigene Spalte)
 				szText, iState = PAE_City.getRevoltStatus(pLoopCity, False)
-				screen.setTableText("CityListBackground", 3, i, self.getDangerText(szText, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				# PAE 7.24 zu langer Text endet mit Punkten, der ganze Text steht im Mouseover
+				szText = self.getFittingText(szText, (110 * self.nTableWidth) / self.nNormalizedTableWidth - 14)
+				screen.setTableText("CityListBackground", 3, i, self.getDangerText(szText, iState), "", WidgetTypes.WIDGET_GENERAL, 88002, pLoopCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
+
+				# PAE 7.24 Loyalitaet wie der Balken im Stadtbildschirm: unter 25 rot Buergerkrieg, unter 50 orange Kapitulation
+				iValue = PAE_City.getLoyalty(pLoopCity)[0]
+				if iValue < 25:
+						iState = 2
+				elif iValue < 50:
+						iState = 1
+				else:
+						iState = 3
+				screen.setTableInt("CityListBackground", 4, i, self.getDangerText(u"%d%%" % iValue, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Zufrieden/Unzufrieden und Gesund/Ungesund: gruen, orange wenn gleich, rot wenn schlechter
-				self.setDangerRatio(4, i, pLoopCity.happyLevel(), pLoopCity.unhappyLevel(0))
-				self.setDangerRatio(5, i, pLoopCity.goodHealth(), pLoopCity.badHealth(False))
+				self.setDangerRatio(5, i, pLoopCity.happyLevel(), pLoopCity.unhappyLevel(0))
+				self.setDangerRatio(6, i, pLoopCity.goodHealth(), pLoopCity.badHealth(False))
 
 				# Religionen vorhanden/erlaubt
 				iAnz, iMax = PAE_City.getCityReligionCount(pLoopCity)
@@ -1498,7 +1583,7 @@ class CvDomesticAdvisor:
 						iState = 0
 				else:
 						iState = -1
-				screen.setTableText("CityListBackground", 6, i, self.getDangerText(u"%d/%d" % (iAnz, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableText("CityListBackground", 7, i, self.getDangerText(u"%d/%d" % (iAnz, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# PAE 7.22: Staatsreligion in der Stadt: Symbol, sonst rot keine, ohne Staatsreligion grau
 				iStateReligion = gc.getPlayer(iOwner).getStateReligion()
@@ -1508,10 +1593,10 @@ class CvDomesticAdvisor:
 						szText = u"%c" % gc.getReligionInfo(iStateReligion).getChar()
 				else:
 						szText = self.getDangerText(localText.getText("TXT_KEY_NONE", ()), 2)
-				screen.setTableText("CityListBackground", 7, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableText("CityListBackground", 8, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
-				# Fremdkultur in Prozent
-				iValue = 100 - pLoopCity.plot().calculateCulturePercent(iOwner)
+				# Fremdkultur in Prozent, PAE 7.24 ohne Barbarenkultur
+				iValue = 100 - pLoopCity.plot().calculateCulturePercent(iOwner) - pLoopCity.plot().calculateCulturePercent(gc.getBARBARIAN_PLAYER())
 				if iValue >= 50:
 						iState = 2
 				elif iValue >= 20:
@@ -1520,7 +1605,7 @@ class CvDomesticAdvisor:
 						iState = 0
 				else:
 						iState = -1
-				screen.setTableInt("CityListBackground", 8, i, self.getDangerText(u"%d%%" % max(0, iValue), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableInt("CityListBackground", 9, i, self.getDangerText(u"%d%%" % max(0, iValue), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Auswanderung in Prozent
 				szText, iValue = PAE_City.getEmigrationStatus(pLoopCity)
@@ -1530,12 +1615,12 @@ class CvDomesticAdvisor:
 						iState = 1
 				else:
 						iState = 0
-				screen.setTableInt("CityListBackground", 9, i, self.getDangerText(u"%d%%" % iValue, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableInt("CityListBackground", 10, i, self.getDangerText(u"%d%%" % iValue, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Brandgefahr als Stufe
 				iLevel = PAE_City.getCityFireLevel(pLoopCity)
 				iState = [0, -1, 1, 2, 2][iLevel]
-				screen.setTableText("CityListBackground", 10, i, self.getDangerText(PAE_City.getCityFireLevelText(pLoopCity), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableText("CityListBackground", 11, i, self.getDangerText(PAE_City.getCityFireLevelText(pLoopCity), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
 				# Versorgung: Einheiten/versorgbar
 				iMax, iUnits = PAE_City.getSupplyStatus(pLoopCity)
@@ -1543,7 +1628,7 @@ class CvDomesticAdvisor:
 						iState = 2
 				else:
 						iState = -1
-				screen.setTableText("CityListBackground", 11, i, self.getDangerText(u"%d/%d" % (iUnits, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableText("CityListBackground", 12, i, self.getDangerText(u"%d/%d" % (iUnits, iMax), iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Hunger: Runden bis die Stadt schrumpft
 				iDiff = pLoopCity.foodDifference(True)
@@ -1553,12 +1638,22 @@ class CvDomesticAdvisor:
 								iState = 2
 						else:
 								iState = 1
-						screen.setTableInt("CityListBackground", 12, i, self.getDangerText(u"%d" % iTurns, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+						screen.setTableInt("CityListBackground", 13, i, self.getDangerText(u"%d" % iTurns, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 				else:
-						screen.setTableText("CityListBackground", 12, i, self.getDangerText(u"-", 0), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+						screen.setTableText("CityListBackground", 13, i, self.getDangerText(u"-", 0), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+
+				# PAE 7.24 Gegenspionage: Zuschlag auf die Abfangchance, gruen bei eigenem Spion
+				iValue = pLoopCity.getCounterSpyPercent()
+				if pLoopCity.isCounterSpyOnGuard():
+						iState = 3
+				elif iValue == 0:
+						iState = 0
+				else:
+						iState = -1
+				screen.setTableInt("CityListBackground", 14, i, self.getDangerText(u"%d" % iValue, iState), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 				# Wachstum wie Seite 1
-				screen.setTableText("CityListBackground", 13, i, self.getGrowthText(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
+				screen.setTableText("CityListBackground", 15, i, self.getGrowthText(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 		# Gut/Schlecht in eine Zelle
 		def setDangerRatio(self, iCol, i, iGood, iBad):
@@ -1571,6 +1666,146 @@ class CvDomesticAdvisor:
 				szText = self.getDangerText(u"%d/%d" % (iGood, iBad), iState)
 				self.getScreen().setTableText("CityListBackground", iCol, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
+
+		# ################### PAGE 8 ###### Handwerk PAE 7.24 ##############
+
+		# PAE 7.24 Vorteile eines Gebaeudes nur als Symbole, die Werte stehen im Mouseover des Gebaeude-Buttons
+		# Rueckgabe: Symbol der Ressource oder leer, Liste der anderen Symbole
+		def getBuildingBenefits(self, eBuilding):
+				pInfo = gc.getBuildingInfo(eBuilding)
+				szBonus = u""
+				lSymbols = []
+				iHappy = pInfo.getHappiness()
+				iHealth = pInfo.getHealth()
+				# Ressource, die das Gebaeude liefert, samt Zufriedenheit und Gesundheit daraus
+				eBonus = pInfo.getFreeBonus()
+				if eBonus != -1 and pInfo.getNumFreeBonuses() > 0:
+						szBonus = u"%c" % gc.getBonusInfo(eBonus).getChar()
+						iHappy += gc.getBonusInfo(eBonus).getHappiness()
+						iHealth += gc.getBonusInfo(eBonus).getHealth()
+				if iHappy > 0:
+						lSymbols.append(u"%c" % CyGame().getSymbolID(FontSymbols.HAPPY_CHAR))
+				elif iHappy < 0:
+						lSymbols.append(u"%c" % CyGame().getSymbolID(FontSymbols.UNHAPPY_CHAR))
+				if iHealth > 0:
+						lSymbols.append(u"%c" % CyGame().getSymbolID(FontSymbols.HEALTHY_CHAR))
+				elif iHealth < 0:
+						lSymbols.append(u"%c" % CyGame().getSymbolID(FontSymbols.UNHEALTHY_CHAR))
+				# Nahrung, Produktion, Handel: fest, in Prozent oder nur mit Ressource, z.B. Elfenbeinmarkt
+				for i in range(YieldTypes.NUM_YIELD_TYPES):
+						bYield = pInfo.getYieldChange(i) > 0 or pInfo.getYieldModifier(i) > 0
+						if not bYield:
+								for eLoopBonus in range(gc.getNumBonusInfos()):
+										if pInfo.getBonusYieldModifier(eLoopBonus, i) > 0:
+												bYield = True
+												break
+						if bYield:
+								lSymbols.append(u"%c" % gc.getYieldInfo(i).getChar())
+				# Gold, Forschung, Kultur, Spionage
+				for i in range(CommerceTypes.NUM_COMMERCE_TYPES):
+						if pInfo.getCommerceModifier(i) > 0:
+								lSymbols.append(u"%c" % gc.getCommerceInfo(i).getChar())
+				# Handelswege
+				if pInfo.getTradeRoutes() > 0:
+						lSymbols.append(u"%c" % CyGame().getSymbolID(FontSymbols.TRADE_CHAR))
+				return szBonus, lSymbols
+
+		# PAE 7.24 Spaltenkopf mit hoechstens 3 Symbolen, die Tabelle braucht etwas Rand
+		# bei schmaler Spalte kleinere Schrift, danach ohne Ressource, dann weniger Symbole
+		def getBenefitHeader(self, eBuilding, iWidth):
+				szBonus, lSymbols = self.getBuildingBenefits(eBuilding)
+				if szBonus:
+						lSymbols = lSymbols[:2]
+				else:
+						lSymbols = lSymbols[:3]
+				lTexts = [szBonus + u"".join(lSymbols)]
+				for i in range(len(lSymbols), 0, -1):
+						lTexts.append(u"".join(lSymbols[:i]))
+				szText = u""
+				for szSymbols in lTexts:
+						for iFont in [2, 1]:
+								szText = u"<font=%d>" % iFont + szSymbols + u"</font>"
+								if CyInterface().determineWidth(szText) <= iWidth - 12:
+										return szText
+				return szText
+
+		def drawHeaders8(self):
+				screen = self.getScreen()
+				player = gc.getPlayer(CyGame().getActivePlayer())
+				W = self.nTableWidth
+				N = self.nNormalizedTableWidth
+				lLimit, lLocal = PAE_City.getAdvisorBonusBuildings(player)
+				lBuildings = lLimit + lLocal
+
+				ButtonSize = 46
+				iFirst = (20 * W) / N + (120 * W) / N
+				ColWidth = max((W - iFirst - 15) / max(1, len(lBuildings)), ButtonSize)
+
+				screen.setTableColumnHeader("CityListBackground", 0, "", (20 * W) / N)
+				screen.setTableColumnHeader("CityListBackground", 1, "<font=2>" + self.getNameHeader() + "</font>", (120 * W) / N)
+
+				for n in range(len(lBuildings)):
+						eBuilding = lBuildings[n]
+						pInfo = gc.getBuildingInfo(eBuilding)
+						screen.setImageButton(self.getNextWidgetName(), pInfo.getButton(), 78 + iFirst + ColWidth * n + (ColWidth - ButtonSize) / 2, 12, ButtonSize, ButtonSize, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, eBuilding, -1)
+						szText = u""
+						if eBuilding in lLimit:
+								# Reichslimit: gebaut und im Bau / maximal, gruen = noch baubar, rot = mehr als erlaubt
+								iMax, lBonus = PAE_City.getBonusBuildingLimit(player, eBuilding)
+								iAnz = player.getBuildingClassCountPlusMaking(pInfo.getBuildingClassType())
+								if iAnz > iMax:
+										iState = 2
+								elif iAnz < iMax:
+										iState = 3
+								elif iMax == 0:
+										iState = 0
+								else:
+										iState = -1
+								szLimit = self.getDangerText(u"%d/%d" % (iAnz, iMax), iState)
+								szText = u"<font=2>" + szLimit + u"</font>"
+								# untere Zeile: Limit mit den Ressourcen, die es bestimmen
+								szLine = pInfo.getDescription() + u" " + szLimit + u":"
+								for eBonus, iNum in lBonus:
+										szLine += u" %d%c" % (iNum, gc.getBonusInfo(eBonus).getChar())
+								screen.setLabel(self.getNextWidgetName(), "Background", u"<font=2>" + szLine + u"</font>", CvUtil.FONT_LEFT_JUSTIFY,
+										80 + n * W / len(lLimit), self.nScreenHeight - 100, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+						else:
+								szText = self.getBenefitHeader(eBuilding, ColWidth)
+						screen.setTableColumnHeader("CityListBackground", 2 + n, szText, ColWidth)
+
+				screen.setLabel(self.getNextWidgetName(), "Background", u"<font=2>" + localText.getText("TXT_KEY_DOMESTIC_ADVISOR_LEGENDE_CRAFT", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY,
+						80, self.nScreenHeight - 74, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+
+		def updateTable8(self, pLoopCity, i):
+				screen = self.getScreen()
+				iOwner = pLoopCity.getOwner()
+				player = gc.getPlayer(iOwner)
+
+				# City status (button), Name
+				screen.setTableText("CityListBackground", 0, i, "", self.getButtonCityStatus(pLoopCity), WidgetTypes.WIDGET_ZOOM_CITY, iOwner, pLoopCity.getID(), CvUtil.FONT_LEFT_JUSTIFY)
+				screen.setTableText("CityListBackground", 1, i, self.getCityName(pLoopCity), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
+				lLimit, lLocal = PAE_City.getAdvisorBonusBuildings(player)
+				lBuildings = lLimit + lLocal
+				for n in range(len(lBuildings)):
+						eBuilding = lBuildings[n]
+						if pLoopCity.getNumRealBuilding(eBuilding):
+								szText = u"1"
+						elif pLoopCity.getFirstBuildingOrder(eBuilding) != -1:
+								szText = u"%c" % gc.getYieldInfo(YieldTypes.YIELD_PRODUCTION).getChar()
+						elif pLoopCity.canConstruct(eBuilding, False, False, False):
+								szText = self.getDangerText(u"0", 3)
+						else:
+								if eBuilding in lLimit:
+										iMax = PAE_City.getBonusBuildingLimit(player, eBuilding)[0]
+										bPossible = player.getBuildingClassCountPlusMaking(gc.getBuildingInfo(eBuilding).getBuildingClassType()) < iMax
+								else:
+										bPossible = PAE_City.isBuildingBonusNearby(pLoopCity, eBuilding)
+								if bPossible:
+										szText = self.getDangerText(u"0", 2)
+								else:
+										szText = u""
+						screen.setTableText("CityListBackground", 2 + n, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 
 		# ################### END PAGES ###################################
 
@@ -1777,9 +2012,9 @@ class CvDomesticAdvisor:
 
 		# PAE 7.21: Nummer des angeklickten Reiters, 0 wenn kein Reiter
 		def getTabFromWidget(self, szWidgetName):
-				for iTab in range(len(self.lTabWidgets)):
-						if szWidgetName in self.lTabWidgets[iTab]:
-								return iTab + 1
+				for szTabA, szTabB, iTab in self.lTabWidgets:
+						if szWidgetName in (szTabA, szTabB):
+								return iTab
 				return 0
 
 		def updateAppropriateCitySelection(self):
@@ -1802,7 +2037,9 @@ class CvDomesticAdvisor:
 						while loopCity:
 								# if not loopCity.isNone() and loopCity.getOwner() == player.getID(): #only valid cities
 								# PAE 7.21: Seite 7 fehlte, sonst ueberschreibt Seite 1 die Zellen
-								if (self.iActiveTab == 7):
+								if (self.iActiveTab == 8):
+										self.updateTable8(loopCity, i)
+								elif (self.iActiveTab == 7):
 										self.updateTable7(loopCity, i)
 								elif (self.iActiveTab == 6):
 										self.updateTable6(loopCity, i)

@@ -25,6 +25,85 @@ localText = CyTranslator()
 # "originCiv": original owner of the bonus stored in merchant (owner of the city where it was bought)
 
 
+# PAE 7.24 Spion beauftragt Soeldner auf seinem Feld, Kosten in Spionagepunkten zusaetzlich zum Gold
+SPY_COMMISSION_COST = 100
+
+
+# PAE 7.24 Status fuer den Knopf beim Spion
+# -1 kein Knopf, 0 moeglich, 1 Festung oder Stadt zu nah, 2 zu wenig Spionagepunkte, 3 Feld ungeeignet, 4 diese Runde schon beauftragt
+def getSpyCommissionStatus(pUnit):
+		if pUnit is None or pUnit.isNone() or not gc.getUnitInfo(pUnit.getUnitType()).isSpy():
+				return -1
+		pPlot = pUnit.plot()
+		if pPlot is None or pPlot.isNone() or pPlot.isWater():
+				return -1
+		iTarget = pPlot.getOwner()
+		if iTarget == -1 or iTarget == gc.getBARBARIAN_PLAYER():
+				return -1
+		pPlayer = gc.getPlayer(pUnit.getOwner())
+		pTeam = gc.getTeam(pPlayer.getTeam())
+		iTargetTeam = gc.getPlayer(iTarget).getTeam()
+		if iTargetTeam == pPlayer.getTeam() or not pTeam.isHasTech(gc.getInfoTypeForString("TECH_SOELDNERTUM")):
+				return -1
+
+		if CvUtil.getScriptData(pPlayer, ["merc"], 0) != 0:
+				return 4
+
+		# Festung oder Stadt im 1. Ring, Stadt ab 6 auch im 2. Ring
+		lForts = [
+				gc.getInfoTypeForString("IMPROVEMENT_FORT"),
+				gc.getInfoTypeForString("IMPROVEMENT_FORT2"),
+				gc.getInfoTypeForString("IMPROVEMENT_KASTELL"),
+				gc.getInfoTypeForString("IMPROVEMENT_LIMES9"),
+				gc.getInfoTypeForString("IMPROVEMENT_LIMES2_9")
+		]
+		for x2 in range(-2, 3):
+				for y2 in range(-2, 3):
+						loopPlot = plotXY(pPlot.getX(), pPlot.getY(), x2, y2)
+						if loopPlot is None or loopPlot.isNone():
+								continue
+						bRing1 = max(abs(x2), abs(y2)) <= 1
+						if loopPlot.isCity():
+								if bRing1 or loopPlot.getPlotCity().getPopulation() >= 6:
+										return 1
+						elif bRing1 and loopPlot.getImprovementType() in lForts:
+								return 1
+
+		# nur Spione und andere unsichtbare Einheiten duerfen auf dem Feld stehen
+		if pPlot.isPeak() or pPlot.getFeatureType() in [gc.getInfoTypeForString("FEATURE_ICE"), gc.getInfoTypeForString("FEATURE_DARK_ICE")]:
+				return 3
+		for iUnit in range(pPlot.getNumUnits()):
+				if not gc.getUnitInfo(pPlot.getUnit(iUnit).getUnitType()).isInvisible():
+						return 3
+
+		if pTeam.getEspionagePointsAgainstTeam(iTargetTeam) < SPY_COMMISSION_COST:
+				return 2
+		return 0
+
+
+# PAE 7.24 Popups und Netzwerk: iData1 kleiner -1 ist ein Spion statt des Ziels
+def getSpyCommissionData(iUnitID):
+		return -(iUnitID + 2)
+
+
+# PAE 7.24 liefert Spion und Ziel, beim normalen Auftrag None und iData1
+def _getCommissionTarget(iData1, iPlayer):
+		if iData1 >= -1:
+				return None, iData1
+		pSpy = gc.getPlayer(iPlayer).getUnit(-iData1 - 2)
+		if pSpy is None or pSpy.isNone() or pSpy.plot().getOwner() == -1:
+				return None, -1
+		return pSpy, pSpy.plot().getOwner()
+
+
+# PAE 7.24 Grund melden, wenn der Auftrag des Spions nicht mehr geht
+def _isSpyCommissionPossible(pSpy, iPlayer):
+		iStatus = getSpyCommissionStatus(pSpy)
+		if iStatus > 0:
+				CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_HELP_MERCENARIES_SPY_NO_" + str(iStatus), ()), None, 2, None, ColorTypes(7), 0, 0, False, False)
+		return iStatus == 0
+
+
 def onModNetMessage(argsList):
 		# Hire or Commission Mercenary Menu
 		iData0, iData1, iData2, iData3, iData4 = argsList
@@ -139,6 +218,10 @@ def onModNetMessage(argsList):
 				# Werte von 709 weitervererbt
 				iPlayer = iData4
 				pPlayer = gc.getPlayer(iPlayer)
+				# PAE 7.24 Auftrag durch einen Spion
+				pSpy, iTargetPlayer = _getCommissionTarget(iData1, iPlayer)
+				if iTargetPlayer == -1 or pSpy is not None and not _isSpyCommissionPossible(pSpy, iPlayer):
+						return
 
 				popupInfo = CyPopupInfo()
 				popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
@@ -147,7 +230,7 @@ def onModNetMessage(argsList):
 				popupInfo.setData1(iData1)  # iTargetPlayer
 				popupInfo.setData3(iPlayer)  # iPlayer
 
-				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN2_1", ("", )), gc.getCivilizationInfo(gc.getPlayer(iData1).getCivilizationType()).getButton())
+				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN2_1", ("", )), gc.getCivilizationInfo(gc.getPlayer(iTargetPlayer).getCivilizationType()).getButton())
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN2_2", ("", )), gc.getCivilizationInfo(pPlayer.getCivilizationType()).getButton())
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN2_3", ("", )), "Art/Interface/Buttons/Actions/button_action_merc_international.dds")
 				if gc.getTeam(pPlayer.getTeam()).isHasTech(gc.getInfoTypeForString("TECH_BANKWESEN")):
@@ -224,7 +307,9 @@ def onModNetMessage(argsList):
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN4_3", ("", )), ",Art/Interface/Buttons/Promotions/Shock.dds,Art/Interface/Buttons/Promotions_Atlas.dds,4,5")
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN4_4", ("", )),
 																	",Art/Interface/Buttons/Promotions/CityRaider1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,2")
-				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_UNITCOMBAT_NAVAL", ("", )), ",Art/Interface/Buttons/Promotions/Naval_Units.dds,Art/Interface/Buttons/Promotions_Atlas.dds,3,7")
+				# PAE 7.24 Spion steht an Land, keine Schiffe
+				if iData1 >= -1:
+						popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_UNITCOMBAT_NAVAL", ("", )), ",Art/Interface/Buttons/Promotions/Naval_Units.dds,Art/Interface/Buttons/Promotions_Atlas.dds,3,7")
 
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_ACTION_CANCEL", ("", )), "Art/Interface/Buttons/Actions/Cancel.dds")
 				popupInfo.setFlags(popupInfo.getNumPythonButtons()-1)
@@ -290,6 +375,11 @@ def onModNetMessage(argsList):
 				iPlayer = iData4
 				pPlayer = gc.getPlayer(iPlayer)
 
+				# PAE 7.24 Auftrag durch einen Spion
+				pSpy, iTargetPlayer = _getCommissionTarget(iData1, iPlayer)
+				if iTargetPlayer == -1 or pSpy is not None and not _isSpyCommissionPossible(pSpy, iPlayer):
+						return
+
 				# Kosten berechnen
 				sFaktor = str(iData2)
 				iCost = 0
@@ -322,10 +412,12 @@ def onModNetMessage(argsList):
 				if pPlayer.isCivic(gc.getInfoTypeForString("CIVIC_SOELDNERTUM")):
 						iCost -= iCost/4
 						szText = CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN_BONUS", (25,))
+				if pSpy is not None:
+						szText = u" + %d" % (SPY_COMMISSION_COST) + localText.getText("[ICON_ESPIONAGE]", ()) + u" " + szText
 
 				popupInfo = CyPopupInfo()
 				popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
-				popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN6", (gc.getPlayer(iData1).getCivilizationShortDescription(0), iCost, szText)))
+				popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_MERCENARIES_ASSIGN6", (gc.getPlayer(iTargetPlayer).getCivilizationShortDescription(0), iCost, szText)))
 				popupInfo.setOnClickedPythonCallback("popupMercenariesAssign6")  # EntryPoints/CvScreenInterface -> 715
 				popupInfo.setData1(iData1)  # iTargetPlayer
 				popupInfo.setData2(iData2)  # iFaktor
@@ -344,7 +436,11 @@ def onModNetMessage(argsList):
 				# iData1, iData2, iData3, ...
 				# 715, iTargetPlayer, iFaktor, -1, iPlayer
 				# iFaktor: 1111 - 4534
-				doCommissionMercenaries(iData1, iData2, iData4)
+				# PAE 7.24 Auftrag durch einen Spion
+				pSpy, iTargetPlayer = _getCommissionTarget(iData1, iData4)
+				if iTargetPlayer == -1 or pSpy is not None and not _isSpyCommissionPossible(pSpy, iData4):
+						return
+				doCommissionMercenaries(iTargetPlayer, iData2, iData4, pSpy)
 
 		# Mercenaries Torture / Folter
 		elif iData0 == 716:
@@ -522,7 +618,8 @@ def doMercenaryRanking(pUnit, iMinRang, iMaxRang):
 
 def doHireMercenary(iPlayer, eUnit, iMultiplier, bCivicSoeldner, pCity, iTimer, iExtraMultiplier=1):
 		iMinRanking = 1
-		iMaxRanking = 3
+		# PAE 7.24 hoechstens Kampf II = Stufe 3, Stufe 4 schaltet das Heldenepos frei
+		iMaxRanking = 2
 		iPromo = gc.getInfoTypeForString("PROMOTION_MERCENARY")
 
 		pPlayer = gc.getPlayer(iPlayer)
@@ -796,7 +893,24 @@ def doAIPlanAssignMercenaries(iPlayer, iTargetPlayer):
 
 
 # Commission Mercenaries
-def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
+# 7.24 kleinster Abstand zu einer Stadt bis iRange Felder, sonst iRange + 1
+def _getNearestCityDistance(pPlot, iRange):
+		iX = pPlot.getX()
+		iY = pPlot.getY()
+		iBest = iRange + 1
+		for x2 in range(-iRange, iRange + 1):
+				for y2 in range(-iRange, iRange + 1):
+						iDist = max(abs(x2), abs(y2))
+						if iDist == 0 or iDist >= iBest:
+								continue
+						loopPlot = plotXY(iX, iY, x2, y2)
+						if loopPlot is not None and not loopPlot.isNone() and loopPlot.isCity():
+								iBest = iDist
+		return iBest
+
+
+# PAE 7.24 mit pSpy erscheinen die Soeldner genau auf dem Feld des Spions
+def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer, pSpy=None):
 		#  iTargetPlayer, iFaktor, iPlayer
 		# iFaktor: 1111 - 4534
 		# Naval attack: sFaktor[1] = 5
@@ -846,6 +960,9 @@ def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
 				iCost -= iCost/4
 
 		if pPlayer.getGold() < iCost:
+				# PAE 7.24 kein Auftrag erteilt, der Spion darf es noch einmal versuchen
+				if pSpy is not None:
+						CvUtil.removeScriptData(pPlayer, "merc")
 				if gc.getPlayer(iPlayer).isHuman():
 						CyInterface().addMessage(iPlayer, True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_MERCENARIES_NOT_ENOUGH_MONEY", ("",)), None, 2, None, ColorTypes(7), 0, 0, False, False)
 						popupInfo = CyPopupInfo()
@@ -855,6 +972,8 @@ def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
 		else:
 				pPlayer.changeGold(-iCost)
 				gc.getPlayer(gc.getBARBARIAN_PLAYER()).changeGold(iCost)
+				if pSpy is not None:
+						gc.getTeam(pPlayer.getTeam()).changeEspionagePointsAgainstTeam(gc.getPlayer(iTargetPlayer).getTeam(), -SPY_COMMISSION_COST)
 
 				# Siege Units
 				iAnzSiege = 0
@@ -1151,19 +1270,22 @@ def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
 										iUnitAxe = gc.getInfoTypeForString("UNIT_AXEMAN")
 
 								# Schwert
-								if pNeighborTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG5")):
-									if pNeighbor.hasBonus(iBonus2):
+								# PAE 7.24 bestes Schwert je Nachbar, unter allen Nachbarn das staerkste
+								iLoopSword = -1
+								if pNeighbor.hasBonus(iBonus2) and pNeighborTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG5")):
 										if pNeighborTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG6")):
-											iUnitSword = gc.getInfoTypeForString("UNIT_WARBAND")
+												iLoopSword = gc.getInfoTypeForString("UNIT_WARBAND")
 										else:
-											iUnitSword = gc.getInfoTypeForString("UNIT_SWORDSMAN_LATENE")
-								if pNeighborTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG4")):
-										iUnitSword = gc.getInfoTypeForString("UNIT_SCHILDTRAEGER")
-								if iUnitSword == -1:
-										if pNeighborTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG3")):
-												iUnitSword = pPlayerCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_KURZSCHWERT"))
-												if iUnitSword == -1:
-														iUnitSword = gc.getInfoTypeForString("UNIT_KURZSCHWERT")
+												iLoopSword = gc.getInfoTypeForString("UNIT_SWORDSMAN_LATENE")
+								elif pNeighborTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG4")):
+										iLoopSword = gc.getInfoTypeForString("UNIT_SCHILDTRAEGER")
+								elif pNeighborTeam.isHasTech(gc.getInfoTypeForString("TECH_BEWAFFNUNG3")):
+										iLoopSword = pPlayerCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_KURZSCHWERT"))
+										if iLoopSword == -1:
+												iLoopSword = gc.getInfoTypeForString("UNIT_KURZSCHWERT")
+								if iLoopSword != -1:
+										if iUnitSword == -1 or gc.getUnitInfo(iLoopSword).getCombat() > gc.getUnitInfo(iUnitSword).getCombat():
+												iUnitSword = iLoopSword
 
 				# wenns noch keine Schwerter gibt
 				if iUnitSword == -1:
@@ -1238,6 +1360,8 @@ def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
 										CivPlots = NewCivPlots
 
 				# Plot: Nach-Check: Nicht in der Naehe des Auftraggebers
+				# 7.24 neue Liste statt remove in der Schleife, das ueberging Felder
+				NewCivPlots = []
 				for loopPlot in CivPlots:
 						if loopPlot is not None and not loopPlot.isNone():
 								iLX = loopPlot.getX()
@@ -1251,13 +1375,47 @@ def doCommissionMercenaries(iTargetPlayer, iFaktor, iPlayer):
 																iRange = loopPlot2.getNumUnits()
 																for iUnit in range(iRange):
 																		if loopPlot2.getUnit(iUnit).getOwner() == iPlayer:
-																				CivPlots.remove(loopPlot)
 																				bDone = True
 																				break
 												if bDone:
 														break
 										if bDone:
 												break
+								if not bDone:
+										NewCivPlots.append(loopPlot)
+				CivPlots = NewCivPlots
+
+				# 7.24 nie direkt neben einer Stadt, sonst sofort Belagerung, moeglichst 2 Felder Abstand
+				lFarPlots = []
+				lNearPlots = []
+				for loopPlot in CivPlots:
+						iDist = _getNearestCityDistance(loopPlot, 2)
+						if iDist > 2:
+								lFarPlots.append(loopPlot)
+						elif iDist == 2:
+								lNearPlots.append(loopPlot)
+				if lFarPlots:
+						CivPlots = lFarPlots
+				else:
+						CivPlots = lNearPlots
+
+				# PAE 7.24 Feld des Spions, vorher schon geprueft
+				if pSpy is not None:
+						CivPlots = [pSpy.plot()]
+
+				# 7.24 kein passendes Feld: Gold zurueck statt still verloren
+				if not CivPlots:
+						pPlayer.changeGold(iCost)
+						gc.getPlayer(gc.getBARBARIAN_PLAYER()).changeGold(-iCost)
+						if pPlayer.isHuman():
+								szText = CyTranslator().getText("TXT_KEY_MESSAGE_MERCENARIES_NO_PLOT", (gc.getPlayer(iTargetPlayer).getCivilizationDescription(0),))
+								CyInterface().addMessage(iPlayer, True, 10, szText, None, 2, None, ColorTypes(7), 0, 0, False, False)
+								popupInfo = CyPopupInfo()
+								popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
+								popupInfo.setText(szText)
+								popupInfo.addPopup(iPlayer)
+						return
+
 				# set units
 				if CivPlots:
 						iPlot = CvUtil.myRandom(len(CivPlots), "doCommissionMercenaries")

@@ -42,6 +42,10 @@ CvGame::CvGame()
 		/* PBMod: initializer list is valid C-code.*/
 		: m_bUpdaterShown(false)
 		, m_iMainMenuDrawnCounter(0)
+		, m_iCycleWaitTurn(-1)
+		, m_iCycleWaitPlayer(-1)
+		, m_iCycleLastX(-1)
+		, m_iCycleLastY(-1)
 {
 	m_aiRankPlayer = new int[MAX_PLAYERS];	// Ordered by rank...
 	m_aiPlayerRank = new int[MAX_PLAYERS];	// Ordered by player ID...

@@ -9986,6 +9986,7 @@ m_iBarbarianInitialDefenders(0),
 m_iAIDeclareWarProb(0),
 m_iAIWorkRateModifier(0),
 m_iAIGrowthPercent(0),
+m_iAIResearchPercent(100),
 m_iAITrainPercent(0),
 m_iAIWorldTrainPercent(0),
 m_iAIConstructPercent(0),
@@ -10236,6 +10237,12 @@ int CvHandicapInfo::getAIGrowthPercent() const
 	return m_iAIGrowthPercent;
 }
 
+// 7.24 Techkosten der KI in Prozent
+int CvHandicapInfo::getAIResearchPercent() const
+{
+	return m_iAIResearchPercent;
+}
+
 int CvHandicapInfo::getAITrainPercent() const
 {
 	return m_iAITrainPercent;
@@ -10385,6 +10392,7 @@ void CvHandicapInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iAIDeclareWarProb);
 	stream->Read(&m_iAIWorkRateModifier);
 	stream->Read(&m_iAIGrowthPercent);
+	stream->Read(&m_iAIResearchPercent);
 	stream->Read(&m_iAITrainPercent);
 	stream->Read(&m_iAIWorldTrainPercent);
 	stream->Read(&m_iAIConstructPercent);
@@ -10469,6 +10477,7 @@ void CvHandicapInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iAIDeclareWarProb);
 	stream->Write(m_iAIWorkRateModifier);
 	stream->Write(m_iAIGrowthPercent);
+	stream->Write(m_iAIResearchPercent);
 	stream->Write(m_iAITrainPercent);
 	stream->Write(m_iAIWorldTrainPercent);
 	stream->Write(m_iAIConstructPercent);
@@ -10546,6 +10555,7 @@ bool CvHandicapInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iAIDeclareWarProb, "iAIDeclareWarProb");
 	pXML->GetChildXmlValByName(&m_iAIWorkRateModifier, "iAIWorkRateModifier");
 	pXML->GetChildXmlValByName(&m_iAIGrowthPercent, "iAIGrowthPercent");
+	pXML->GetChildXmlValByName(&m_iAIResearchPercent, "iAIResearchPercent", 100);
 	pXML->GetChildXmlValByName(&m_iAITrainPercent, "iAITrainPercent");
 	pXML->GetChildXmlValByName(&m_iAIWorldTrainPercent, "iAIWorldTrainPercent");
 	pXML->GetChildXmlValByName(&m_iAIConstructPercent, "iAIConstructPercent");
@@ -14278,6 +14288,33 @@ int CvLeaderHeadInfo::getFavoriteCivic() const
 	return m_iFavoriteCivic; 
 }
 
+// PAE 7.24 mehrere Lieblings-Staatsformen
+int CvLeaderHeadInfo::getNumFavoriteCivics() const
+{
+	return (int)m_aiFavoriteCivics.size();
+}
+
+int CvLeaderHeadInfo::getFavoriteCivics(int i) const
+{
+	if (i < 0 || i >= (int)m_aiFavoriteCivics.size())
+	{
+		return NO_CIVIC;
+	}
+	return m_aiFavoriteCivics[i];
+}
+
+bool CvLeaderHeadInfo::isFavoriteCivic(int eCivic) const
+{
+	for (int i = 0; i < (int)m_aiFavoriteCivics.size(); i++)
+	{
+		if (m_aiFavoriteCivics[i] == eCivic)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 int CvLeaderHeadInfo::getFavoriteReligion() const
 {
 	return m_iFavoriteReligion; 
@@ -14491,6 +14528,16 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iVassalPowerModifier);
 	stream->Read(&m_iFreedomAppreciation);
 	stream->Read(&m_iFavoriteCivic);
+	// PAE 7.24 mehrere Lieblings-Staatsformen
+	m_aiFavoriteCivics.clear();
+	int iNumFavoriteCivics = 0;
+	stream->Read(&iNumFavoriteCivics);
+	for (int iCivic = 0; iCivic < iNumFavoriteCivics; iCivic++)
+	{
+		int iFavoriteCivic = NO_CIVIC;
+		stream->Read(&iFavoriteCivic);
+		m_aiFavoriteCivics.push_back(iFavoriteCivic);
+	}
 	stream->Read(&m_iFavoriteReligion);
 
 	stream->ReadString(m_szArtDefineTag);
@@ -14636,6 +14683,12 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iVassalPowerModifier);
 	stream->Write(m_iFreedomAppreciation);
 	stream->Write(m_iFavoriteCivic);
+	// PAE 7.24 mehrere Lieblings-Staatsformen
+	stream->Write((int)m_aiFavoriteCivics.size());
+	for (int iCivic = 0; iCivic < (int)m_aiFavoriteCivics.size(); iCivic++)
+	{
+		stream->Write(m_aiFavoriteCivics[iCivic]);
+	}
 	stream->Write(m_iFavoriteReligion);
 
 	stream->WriteString(m_szArtDefineTag);
@@ -14791,6 +14844,40 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->GetChildXmlValByName(szTextVal, "FavoriteCivic");
 	m_iFavoriteCivic = pXML->FindInInfoClass(szTextVal);
+
+	// PAE 7.24 weitere Lieblings-Staatsformen, ohne doppelte
+	m_aiFavoriteCivics.clear();
+	if (m_iFavoriteCivic != NO_CIVIC)
+	{
+		m_aiFavoriteCivics.push_back(m_iFavoriteCivic);
+	}
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FavoriteCivics2"))
+	{
+		if (pXML->SkipToNextVal())
+		{
+			int iNumSibs = gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
+			if (0 < iNumSibs)
+			{
+				if (pXML->GetChildXmlVal(szTextVal))
+				{
+					for (int iSib = 0; iSib < iNumSibs; iSib++)
+					{
+						int iFavoriteCivic = pXML->FindInInfoClass(szTextVal);
+						if (iFavoriteCivic != NO_CIVIC && !isFavoriteCivic(iFavoriteCivic))
+						{
+							m_aiFavoriteCivics.push_back(iFavoriteCivic);
+						}
+						if (!pXML->GetNextXmlVal(szTextVal))
+						{
+							break;
+						}
+					}
+					gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+				}
+			}
+		}
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 
 	pXML->GetChildXmlValByName(szTextVal, "FavoriteReligion");
 	m_iFavoriteReligion = pXML->FindInInfoClass(szTextVal);

@@ -237,5 +237,12 @@
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_PAE_NO_WONDER_RAZING</Type>
+			<Description>TXT_KEY_GAMEOPTION_PAE_NO_WONDER_RAZING</Description>
+			<Help>TXT_KEY_GAMEOPTION_PAE_NO_WONDER_RAZING_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 	</GameOptionInfos>
 </Civ4GameOptionInfos>

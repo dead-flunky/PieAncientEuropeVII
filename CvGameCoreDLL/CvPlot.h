@@ -140,7 +140,7 @@ public:
 	int getUnitPower(PlayerTypes eOwner = NO_PLAYER) const;														// Exposed to Python
 
 	int defenseModifier(TeamTypes eDefender, bool bIgnoreBuilding, bool bHelp = false) const;			// Exposed to Python
-	int movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot) const;									// Exposed to Python
+	int movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot, bool bCombat = false) const;									// Exposed to Python
 
 	int getExtraMovePathCost() const;																					// Exposed to Python
 	void changeExtraMovePathCost(int iChange);																		// Exposed to Python
@@ -336,7 +336,12 @@ public:
 	bool isPAEInterior(PlayerTypes ePlayer, int iRange) const; // 7.23 alle Landfelder im Umkreis gehoeren ePlayer
 	bool isPAENextToCity(PlayerTypes ePlayer) const; // 7.23 grenzt an Stadt von ePlayer
 	bool isPAETowerToReplace(PlayerTypes ePlayer) const; // 7.23 Turm Fort Kastell neben Stadt, Turm auch im Landesinneren ohne Pass
+	static bool isPAEZoneImprovement(ImprovementTypes eImp); // 7.24 Festungen, die Feinde bremsen
+	bool isPAEZoneGarrison(TeamTypes eTeam) const; // 7.24 Festung mit sichtbarer Besatzung im Krieg mit eTeam
+	bool isPAEZoneStep(const CvUnit* pUnit, const CvPlot* pFromPlot) const; // 7.24 Schritt an feindlicher Festung entlang
+	bool isPAEKastellLimit(ImprovementTypes eImp, PlayerTypes ePlayer) const; // 7.24 nur ein Kastell je Stadt
 	static bool isPAESiegeImprovement(ImprovementTypes eImp); // 7.23 Turm, Fort oder Kastell
+	static bool isPAEBonusConnectable(BonusTypes eBonus); // 7.24 ein Bautrupp kann die Ressource anschliessen
 	void setPlotType(PlotTypes eNewValue, bool bRecalculate = true, bool bRebuildGraphics = true);			// Exposed to Python
 
 	DllExport TerrainTypes getTerrainType() const;																			// Exposed to Python

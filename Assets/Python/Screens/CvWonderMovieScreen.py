@@ -160,6 +160,11 @@ class CvWonderMovieScreen:
 						CyInterface().playGeneralSound(gc.getReligionInfo(self.iWonderId).getMovieSound())
 				else:
 						screen.playMovie(self.szMovieFile, self.X_WINDOW + self.X_MOVIE, self.Y_WINDOW + self.Y_MOVIE, self.W_MOVIE, self.H_MOVIE, -2.3)
+						# PAE 7.24: Standbilder haben keine Tonspur, darum Bau-Sound des Gebaeudes abspielen
+						if self.iMovieType == MOVIE_SCREEN_WONDER and self.szMovieFile.lower().endswith(".dds"):
+								szSound = gc.getBuildingInfo(self.iWonderId).getConstructSound()
+								if szSound:
+										CyInterface().playGeneralSound(szSound)
 
 				screen.setButtonGFC("WonderExit" + str(self.iWonderId), localText.getText("TXT_KEY_MAIN_MENU_OK", ()), "", self.X_EXIT, self.Y_EXIT,
 														self.W_EXIT, self.H_EXIT, WidgetTypes.WIDGET_CLOSE_SCREEN, -1, -1, ButtonStyles.BUTTON_STYLE_STANDARD)

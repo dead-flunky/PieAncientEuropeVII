@@ -53,6 +53,7 @@
 			<iAIDeclareWarProb>25</iAIDeclareWarProb>
 			<iAIWorkRateModifier>0</iAIWorkRateModifier>
 			<iAIGrowthPercent>120</iAIGrowthPercent>
+			<iAIResearchPercent>100</iAIResearchPercent>
 			<iAITrainPercent>120</iAITrainPercent>
 			<iAIWorldTrainPercent>120</iAIWorldTrainPercent>
 			<iAIConstructPercent>120</iAIConstructPercent>
@@ -136,6 +137,7 @@
 			<iAIDeclareWarProb>50</iAIDeclareWarProb>
 			<iAIWorkRateModifier>0</iAIWorkRateModifier>
 			<iAIGrowthPercent>110</iAIGrowthPercent>
+			<iAIResearchPercent>100</iAIResearchPercent>
 			<iAITrainPercent>110</iAITrainPercent>
 			<iAIWorldTrainPercent>110</iAIWorldTrainPercent>
 			<iAIConstructPercent>110</iAIConstructPercent>
@@ -220,6 +222,7 @@
 			<iAIDeclareWarProb>75</iAIDeclareWarProb>
 			<iAIWorkRateModifier>0</iAIWorkRateModifier>
 			<iAIGrowthPercent>100</iAIGrowthPercent>
+			<iAIResearchPercent>95</iAIResearchPercent>
 			<iAITrainPercent>100</iAITrainPercent>
 			<iAIWorldTrainPercent>100</iAIWorldTrainPercent>
 			<iAIConstructPercent>100</iAIConstructPercent>
@@ -306,6 +309,7 @@
 			<iAIDeclareWarProb>100</iAIDeclareWarProb>
 			<iAIWorkRateModifier>0</iAIWorkRateModifier>
 			<iAIGrowthPercent>90</iAIGrowthPercent>
+			<iAIResearchPercent>90</iAIResearchPercent>
 			<iAITrainPercent>90</iAITrainPercent>
 			<iAIWorldTrainPercent>90</iAIWorldTrainPercent>
 			<iAIConstructPercent>90</iAIConstructPercent>
@@ -393,6 +397,7 @@
 			<iAIDeclareWarProb>110</iAIDeclareWarProb>
 			<iAIWorkRateModifier>10</iAIWorkRateModifier>
 			<iAIGrowthPercent>80</iAIGrowthPercent>
+			<iAIResearchPercent>85</iAIResearchPercent>
 			<iAITrainPercent>80</iAITrainPercent>
 			<iAIWorldTrainPercent>80</iAIWorldTrainPercent>
 			<iAIConstructPercent>80</iAIConstructPercent>
@@ -483,6 +488,7 @@
 			<iAIDeclareWarProb>120</iAIDeclareWarProb>
 			<iAIWorkRateModifier>20</iAIWorkRateModifier>
 			<iAIGrowthPercent>80</iAIGrowthPercent>
+			<iAIResearchPercent>80</iAIResearchPercent>
 			<iAITrainPercent>80</iAITrainPercent>
 			<iAIWorldTrainPercent>80</iAIWorldTrainPercent>
 			<iAIConstructPercent>80</iAIConstructPercent>
@@ -574,6 +580,7 @@
 			<iAIDeclareWarProb>130</iAIDeclareWarProb>
 			<iAIWorkRateModifier>30</iAIWorkRateModifier>
 			<iAIGrowthPercent>70</iAIGrowthPercent>
+			<iAIResearchPercent>75</iAIResearchPercent>
 			<iAITrainPercent>70</iAITrainPercent>
 			<iAIWorldTrainPercent>70</iAIWorldTrainPercent>
 			<iAIConstructPercent>70</iAIConstructPercent>
@@ -668,6 +675,7 @@
 			<iAIDeclareWarProb>140</iAIDeclareWarProb>
 			<iAIWorkRateModifier>60</iAIWorkRateModifier>
 			<iAIGrowthPercent>60</iAIGrowthPercent>
+			<iAIResearchPercent>75</iAIResearchPercent>
 			<iAITrainPercent>60</iAITrainPercent>
 			<iAIWorldTrainPercent>60</iAIWorldTrainPercent>
 			<iAIConstructPercent>60</iAIConstructPercent>
@@ -759,6 +767,7 @@
 			<iAIDeclareWarProb>150</iAIDeclareWarProb>
 			<iAIWorkRateModifier>50</iAIWorkRateModifier>
 			<iAIGrowthPercent>50</iAIGrowthPercent>
+			<iAIResearchPercent>75</iAIResearchPercent>
 			<iAITrainPercent>50</iAITrainPercent>
 			<iAIWorldTrainPercent>50</iAIWorldTrainPercent>
 			<iAIConstructPercent>50</iAIConstructPercent>

@@ -2247,7 +2247,15 @@ bool CvDLLButtonPopup::launchPythonPopup(CvPopup* pPopup, CvPopupInfo &info)
 	}
 
 	gDLL->getInterfaceIFace()->popupSetPopupType(pPopup, POPUPEVENT_WARNING, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_POPUPBUTTON_WARNING")->getPath());
-	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, POPUPSTATE_IMMEDIATE);
+
+	// PAE 7.24 Option 2: Karte bleibt bedienbar wie beim Produktions-Popup, Handelsrouten
+	// Mit Spieloption Popups minimieren wie bisher, sonst erscheint nur ein Symbol
+	PopupStates eState = POPUPSTATE_IMMEDIATE;
+	if (info.getOption2() && !GET_PLAYER(GC.getGameINLINE().getActivePlayerInternal()).isOption(PLAYEROPTION_MINIMIZE_POP_UPS))
+	{
+		eState = POPUPSTATE_MINIMIZED;
+	}
+	gDLL->getInterfaceIFace()->popupLaunch(pPopup, false, eState);
 
 	return (true);
 }

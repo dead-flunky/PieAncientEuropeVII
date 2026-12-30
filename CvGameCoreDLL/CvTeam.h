@@ -231,6 +231,10 @@ public:
 
 	bool isVassal(TeamTypes eIndex) const;																// Exposed to Python
 	void setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated);
+	// PAE 7.24 Geliehene Techs zwischen Hegemon und Vasall
+	static int getVassalTechBit(TechTypes eTech);
+	bool isVassalTechLoan(TechTypes eTech) const;
+	void updateVassalTechs();
 
 	void assignVassal(TeamTypes eVassal, bool bSurrender) const;																// Exposed to Python
 	void freeVassal(TeamTypes eVassal) const;																// Exposed to Python
@@ -396,6 +400,7 @@ protected:
 
 	bool m_bMapCentering;
 	bool m_bCapitulated;
+	int m_iVassalTechLoans; // PAE 7.24 Bitmaske geliehener Techs
 
 	TeamTypes m_eID;
 

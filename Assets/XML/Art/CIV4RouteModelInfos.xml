@@ -2102,8 +2102,8 @@
 			<Rotations>0 90 180 270</Rotations>
 		</RouteModelInfo>
 		<RouteModelInfo>
-			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_Hill.nif</ModelFile>
-			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_Hill.nif</LateModelFile>
+			<ModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</ModelFile>
+			<LateModelFile>Art/Terrain/Routes/Roman Roads/RomanRoad_NE_SE_SW_NW.nif</LateModelFile>
 			<ModelFileKey>H01</ModelFileKey>
 			<Animated>0</Animated>
 			<RouteType>ROUTE_ROMAN_ROAD</RouteType>

@@ -33,7 +33,8 @@ import PyHelpers
 import PAE_Trade
 import PAE_Cultivation
 import PAE_Unit
-# import PAE_Mercenaries
+import PAE_Sklaven
+import PAE_Mercenaries
 import PAE_City
 import PAE_Lists as L
 import PAE_Vassal
@@ -48,7 +49,6 @@ gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 PyInfo = PyHelpers.PyInfo
-PBMod = False
 
 g_NumEmphasizeInfos = 0
 g_NumCityTabTypes = 0
@@ -233,6 +233,9 @@ class CvMainInterface:
 				self.iField_View_Prev = -1
 				# BUG - field of view slider - end
 
+				# PAE 7.24 Typ der Befoerderung zu Nummer, wird beim ersten Zeichnen gefuellt
+				self.dPromoIndex = {}
+
 				# Ramk - City Widgets
 				self.buildWidges = [
 						WidgetTypes.WIDGET_TRAIN,
@@ -254,7 +257,7 @@ class CvMainInterface:
 				self.bMusicOff = False
 
 				# PBMod
-				if PBMod:
+				if CvUtil.isPBMod():
 						self.diploScreenDirty = True
 						self.diploScreenActive = False
 						self.pauseActive = CyGame().isPaused()
@@ -461,11 +464,7 @@ class CvMainInterface:
 				# screen.setImageButton( "TradeRouteAdvisorButton", "", iBtnX, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_ACTION, -1, 1 )
 				screen.setStyle("TradeRouteAdvisorButton", "Button_HUDAdvisorTradeRoute_Style")
 				screen.hide("TradeRouteAdvisorButton")
-				iBtnX += iBtnAdvance + 3
-				screen.setImageButton("TradeRouteAdvisorButton2", "", iBtnX, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_GENERAL, 10000, 2)
-				# screen.setImageButton( "TradeRouteAdvisorButton2", "", iBtnX, iBtnY, iBtnWidth, iBtnWidth, WidgetTypes.WIDGET_ACTION, -1, 2 )
-				screen.setStyle("TradeRouteAdvisorButton2", "Button_HUDAdvisorTradeRoute2_Style")
-				screen.hide("TradeRouteAdvisorButton2")
+				# PAE 7.24: aeusseres Icon (Handelsrouten) entfernt, Style Button_HUDAdvisorTradeRoute2_Style bleibt vorhanden
 
 				iBtnX = xResolution - 247
 
@@ -1144,7 +1143,7 @@ class CvMainInterface:
 				changes. Otherwise (drawing every frame) the click event
 				does not work.
 				"""
-				if PBMod:
+				if CvUtil.isPBMod():
 					if(CyGame().isDiploScreenUp() != self.diploScreenActive
 						or CyGame().isPaused() != self.pauseActive):
 						self.diploScreenDirty = True
@@ -1371,7 +1370,6 @@ class CvMainInterface:
 						screen.hide(self.szSliderId)
 
 						screen.hide("TradeRouteAdvisorButton")
-						screen.hide("TradeRouteAdvisorButton2")
 
 				elif CyInterface().isCityScreenUp():
 						screen.show("InterfaceLeftBackgroundWidget")
@@ -1400,7 +1398,6 @@ class CvMainInterface:
 						screen.hide(self.szSliderId)
 
 						screen.hide("TradeRouteAdvisorButton")
-						screen.hide("TradeRouteAdvisorButton2")
 
 				elif CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_HIDE:
 						screen.hide("InterfaceLeftBackgroundWidget")
@@ -1442,8 +1439,6 @@ class CvMainInterface:
 
 						screen.show("TradeRouteAdvisorButton")
 						screen.moveToFront("TradeRouteAdvisorButton")
-						screen.show("TradeRouteAdvisorButton2")
-						screen.moveToFront("TradeRouteAdvisorButton2")
 
 				elif CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_ADVANCED_START:
 						screen.hide("InterfaceLeftBackgroundWidget")
@@ -1468,7 +1463,6 @@ class CvMainInterface:
 						screen.hide("InfoAdvisorButton")
 
 						screen.hide("TradeRouteAdvisorButton")
-						screen.hide("TradeRouteAdvisorButton2")
 
 				elif CyEngine().isGlobeviewUp():
 						screen.hide("InterfaceLeftBackgroundWidget")
@@ -1510,8 +1504,6 @@ class CvMainInterface:
 
 						screen.show("TradeRouteAdvisorButton")
 						screen.moveToFront("TradeRouteAdvisorButton")
-						screen.show("TradeRouteAdvisorButton2")
-						screen.moveToFront("TradeRouteAdvisorButton2")
 
 				else:
 						screen.show("InterfaceLeftBackgroundWidget")
@@ -1553,8 +1545,6 @@ class CvMainInterface:
 
 						screen.show("TradeRouteAdvisorButton")
 						screen.moveToFront("TradeRouteAdvisorButton")
-						screen.show("TradeRouteAdvisorButton2")
-						screen.moveToFront("TradeRouteAdvisorButton2")
 
 				screen.updateMinimapVisibility()
 
@@ -1672,7 +1662,16 @@ class CvMainInterface:
 												bRightArrow = True
 
 										if iCount >= 0 and iCount < self.numPlotListButtons() * gc.getMAX_PLOT_LIST_ROWS():
-												if pLoopUnit.getTeam() != gc.getGame().getActiveTeam() or pLoopUnit.isWaiting():
+												# PAE 7.24: eigene Einheit ohne Bewegung rot statt weiss, wenn sie nur haelt oder ein beladener Haendler ist
+												bPAEDone = False
+												if pLoopUnit.getTeam() == gc.getGame().getActiveTeam() and pLoopUnit.isWaiting() and not pLoopUnit.canMove():
+														if pLoopUnit.getGroup().getActivityType() == ActivityTypes.ACTIVITY_HOLD:
+																bPAEDone = True
+														elif pLoopUnit.getUnitType() in L.LTradeUnits and CvUtil.getScriptData(pLoopUnit, ["b"], -1) != -1:
+																bPAEDone = True
+												if bPAEDone:
+														szFileName = ArtFileMgr.getInterfaceArtInfo("OVERLAY_NOMOVE").getPath()
+												elif pLoopUnit.getTeam() != gc.getGame().getActiveTeam() or pLoopUnit.isWaiting():
 														if pLoopUnit.getGroup().getActivityType() == ActivityTypes.ACTIVITY_SENTRY:
 																szFileName = ArtFileMgr.getInterfaceArtInfo("OVERLAY_SENTRY").getPath()
 														else:
@@ -2257,6 +2256,16 @@ class CvMainInterface:
 
 										# isTurnActive wohl wegen PBEM
 										if pUnitOwner.isTurnActive() or CyGame().isNetworkMultiPlayer():
+												# PAE 7.24 Spion im fremden Land beauftragt Soeldner auf seinem Feld
+												iStatus = PAE_Mercenaries.getSpyCommissionStatus(pUnit)
+												if iStatus != -1:
+														szButton = "Art/Interface/Buttons/Actions/button_action_mercenary_assign.dds"
+														screen.appendMultiListButton("BottomButtonContainer", szButton, 0, WidgetTypes.WIDGET_GENERAL, 707, 1000 + iStatus, False)
+														screen.show("BottomButtonContainer")
+														if iStatus > 0:
+																screen.disableMultiListButton("BottomButtonContainer", 0, iCount, szButton)
+														iCount += 1
+
 												bCapital = False
 												bCity = False
 												if pPlot.isCity():
@@ -2292,7 +2301,8 @@ class CvMainInterface:
 
 												# ----------
 												# Inquisitor
-												if bCity and iUnitType in L.LInquisitors:
+												# PAE 7.24 canMove: nur einmal je Runde
+												if bCity and iUnitType in L.LInquisitors and pUnit.canMove():
 														if PAE_City.InquisitionPossible(pCity, pUnit):
 																screen.appendMultiListButton("BottomButtonContainer", ArtFileMgr.getInterfaceArtInfo(
 																		"INTERFACE_GODS_PERSICUTION").getPath(), 0, WidgetTypes.WIDGET_GENERAL, 665, 665, False)
@@ -2368,7 +2378,12 @@ class CvMainInterface:
 														if pPlot.getOwner() == iUnitOwner:
 																# Check plot
 																eBonus = gc.getInfoTypeForString("BONUS_ESEL")
-																if PAE_Cultivation._isBonusCultivationChance(iUnitOwner, pPlot, eBonus, False, None):
+																# PAE 7.24 in der Stadt ein freies Feld im Stadtradius suchen
+																if bCity:
+																		bOK = PAE_Cultivation.getCityCultivationPlot(pCity, eBonus) is not None
+																else:
+																		bOK = PAE_Cultivation._isBonusCultivationChance(iUnitOwner, pPlot, eBonus, False, None)
+																if bOK:
 																		screen.appendMultiListButton(
 																				"BottomButtonContainer", gc.getBonusInfo(eBonus).getButton(), 0, WidgetTypes.WIDGET_GENERAL, 721, 20, False)
 																		screen.show("BottomButtonContainer")
@@ -2381,7 +2396,12 @@ class CvMainInterface:
 														if pPlot.getOwner() == iUnitOwner:
 																# Check plot
 																eBonus = gc.getInfoTypeForString("BONUS_HORSE")
-																if PAE_Cultivation._isBonusCultivationChance(iUnitOwner, pPlot, eBonus, False, None):
+																# PAE 7.24 in der Stadt ein freies Feld im Stadtradius suchen
+																if bCity:
+																		bOK = PAE_Cultivation.getCityCultivationPlot(pCity, eBonus) is not None
+																else:
+																		bOK = PAE_Cultivation._isBonusCultivationChance(iUnitOwner, pPlot, eBonus, False, None)
+																if bOK:
 																		screen.appendMultiListButton("BottomButtonContainer", gc.getBonusInfo(eBonus).getButton(), 0, WidgetTypes.WIDGET_GENERAL, 721, 14, False)
 																		screen.show("BottomButtonContainer")
 																		screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
@@ -2393,7 +2413,12 @@ class CvMainInterface:
 														if pPlot.getOwner() == iUnitOwner:
 																# Check plot
 																eBonus = gc.getInfoTypeForString("BONUS_CAMEL")
-																if PAE_Cultivation._isBonusCultivationChance(iUnitOwner, pPlot, eBonus, False, None):
+																# PAE 7.24 in der Stadt ein freies Feld im Stadtradius suchen
+																if bCity:
+																		bOK = PAE_Cultivation.getCityCultivationPlot(pCity, eBonus) is not None
+																else:
+																		bOK = PAE_Cultivation._isBonusCultivationChance(iUnitOwner, pPlot, eBonus, False, None)
+																if bOK:
 																		screen.appendMultiListButton("BottomButtonContainer", gc.getBonusInfo(eBonus).getButton(), 0, WidgetTypes.WIDGET_GENERAL, 721, 4, False)
 																		screen.show("BottomButtonContainer")
 																		screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
@@ -2417,21 +2442,16 @@ class CvMainInterface:
 																lVeteranUnits = []
 																lRangUnits = []
 
-																# Veterans
-																if pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_COMBAT4")):
+																# 7.20: Legion zu Praetorianer kommt aus der Schleife unten (L.LRankUnits, mit Tech-Pruefung)
+																# Rome: Roman Praetorians ->  Cohors Praetoria | Cohors Urbana | Equites LH gehen über XML
 
-																		# 7.20: Legion zu Praetorianer kommt aus der Schleife unten (L.LRankUnits, mit Tech-Pruefung)
-
-																		# Rome: Roman Praetorians ->  Cohors Praetoria | Cohors Urbana | Equites LH gehen über XML
-
-																		# Allgemein Veteran -> Reservist
-																		if bCity and bRankUnit:  # PAE 7.19.2: wie bisher nicht fuer L.LNoRankUnits
-																				if pCity.getOwner() == pUnit.getOwner():
-																						if pTeam.isHasTech(gc.getInfoTypeForString("TECH_RESERVISTEN")):
-																								screen.appendMultiListButton(
-																										"BottomButtonContainer", ",Art/Interface/MainScreen/CityScreen/Great_Engineer.dds,Art/Interface/Buttons/Warlords_Atlas_2.dds,7,6", 0, WidgetTypes.WIDGET_GENERAL, 724, 724, False)
-																								screen.show("BottomButtonContainer")
-																								iCount += 1
+																# Allgemein Veteran -> Reservist
+																# PAE 7.24: ab Staerke 11 mit Combat 3 oder 4, gleiche Pruefung wie bei der Ausfuehrung
+																if bCity and PAE_Unit.canBecomeReservist(pUnit, pCity):
+																		screen.appendMultiListButton(
+																				"BottomButtonContainer", ",Art/Interface/MainScreen/CityScreen/Great_Engineer.dds,Art/Interface/Buttons/Warlords_Atlas_2.dds,7,6", 0, WidgetTypes.WIDGET_GENERAL, 724, 724, False)
+																		screen.show("BottomButtonContainer")
+																		iCount += 1
 
 																# if Veteran/Routiniert -> Elite / Reservist -----------------------
 
@@ -2509,6 +2529,10 @@ class CvMainInterface:
 																				if pTeam.isHasTech(gc.getInfoTypeForString("TECH_ARISTOKRATIE")):
 																						if pUnitOwner.getUnitClassCountPlusMaking(gc.getInfoTypeForString("UNITCLASS_SPECIAL2")) + pUnitOwner.getUnitClassCountPlusMaking(gc.getInfoTypeForString("UNITCLASS_WAR_CHARIOT")) < 6:
 																								bSearchPlot = True
+																# PAE 7.24: Lanzentraeger der Perser schon ab der Tech des Lanzenreiters
+																elif iUnitType == gc.getInfoTypeForString("UNIT_SPEARMAN_PERSIA"):
+																	if pTeam.isHasTech(gc.getInfoTypeForString("TECH_HORSEBACK_RIDING_2")):
+																		bSearchPlot = True
 																elif pTeam.isHasTech(gc.getInfoTypeForString("TECH_HUFEISEN")):
 																		bSearchPlot = True
 
@@ -2832,11 +2856,7 @@ class CvMainInterface:
 																						 0, WidgetTypes.WIDGET_GENERAL, 757, 0, False)
 																				screen.show("BottomButtonContainer")
 																				iCount += 1
-																		# PAE 7.15: sell buildings of the city
-																		screen.appendMultiListButton("BottomButtonContainer", "Art/Units/Diverses/verwalter/button_unit_statthalter_greco.dds",
-																				 0, WidgetTypes.WIDGET_GENERAL, 770, 0, False)
-																		screen.show("BottomButtonContainer")
-																		iCount += 1
+																		# PAE 7.24: Gebaeude verkaufen ist jetzt ein fester Button in der Stadtansicht
 																elif pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_HERO")) or pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_LEADER")):
 																		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_PROVINZPALAST")) or pCity.canConstruct(gc.getInfoTypeForString("BUILDING_PROVINZPALAST"), False, False, True):
 																				screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Buildings/button_building_statthalter.dds",
@@ -2867,6 +2887,17 @@ class CvMainInterface:
 																				if iCulture < 10:
 																						screen.appendMultiListButton("BottomButtonContainer", ArtFileMgr.getInterfaceArtInfo(
 																								"INTERFACE_SLAVE2LIBRARY").getPath(), 0, WidgetTypes.WIDGET_GENERAL, 729, 729, False)
+																						screen.show("BottomButtonContainer")
+																						screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
+																						iCount += 1
+
+																		# PAE 7.24 Sklaven -> Palastbibliothek
+																		iBuilding1 = gc.getInfoTypeForString("BUILDING_LIBRARY3")
+																		if pCity.isHasBuilding(iBuilding1):
+																				iResearch = pCity.getBuildingCommerceChange(gc.getBuildingInfo(iBuilding1).getBuildingClassType(), CommerceTypes.COMMERCE_RESEARCH)
+																				if iResearch < PAE_Sklaven.iMaxPalaceLibraryResearch:
+																						screen.appendMultiListButton("BottomButtonContainer", ArtFileMgr.getInterfaceArtInfo(
+																								"INTERFACE_SLAVE2PALACELIBRARY").getPath(), 0, WidgetTypes.WIDGET_GENERAL, 795, 795, False)
 																						screen.show("BottomButtonContainer")
 																						screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
 																						iCount += 1
@@ -3042,7 +3073,7 @@ class CvMainInterface:
 																# Auswanderer / Emigrant -> in der eigenen Stadt
 																if iUnitType == gc.getInfoTypeForString("UNIT_EMIGRANT"):
 																		# Stadt aufloesen / disband city
-																		if pUnitOwner.getNumCities() > 1 and pCity.getPopulation() < 4 and not pCity.isCapital():
+																		if pUnitOwner.getNumCities() > 1 and pCity.getPopulation() < 4 and not pCity.isCapital() and not pCity.isWonderRazeProtected():
 																				screen.appendMultiListButton("BottomButtonContainer", ArtFileMgr.getInterfaceArtInfo(
 																						"INTERFACE_DISBAND_CITY").getPath(), 0, WidgetTypes.WIDGET_GENERAL, 673, 673, True)
 																		else:
@@ -3059,7 +3090,7 @@ class CvMainInterface:
 																# Siedler -> in der eigenen Stadt
 																elif iUnitType == gc.getInfoTypeForString("UNIT_SETTLER"):
 																		# Stadt aufloesen / disband city
-																		if pUnitOwner.getNumCities() > 1 and pCity.getPopulation() < 4 and not pCity.isCapital():
+																		if pUnitOwner.getNumCities() > 1 and pCity.getPopulation() < 4 and not pCity.isCapital() and not pCity.isWonderRazeProtected():
 																				screen.appendMultiListButton("BottomButtonContainer", ArtFileMgr.getInterfaceArtInfo(
 																						"INTERFACE_DISBAND_CITY").getPath(), 0, WidgetTypes.WIDGET_GENERAL, 673, 673, True)
 																				iCount += 1
@@ -3208,6 +3239,20 @@ class CvMainInterface:
 																						screen.enableMultiListPulse("BottomButtonContainer", True, 0, iCount)
 																						iCount += 1
 
+														# Kauf eines Magnetkompasses -----------
+														# PAE 7.24: auch Handelsschiffe
+														if pUnit.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_NAVAL") or pUnit.getDomainType() == DomainTypes.DOMAIN_SEA and pUnit.getUnitType() in L.LTradeUnits:
+																if pTeam.isHasTech(gc.getInfoTypeForString("TECH_MAGNETISM")):
+																		iPromo = gc.getInfoTypeForString("PROMOTION_KOMPASS")
+																		if not pUnit.isHasPromotion(iPromo):
+																				bonus1 = gc.getInfoTypeForString("BONUS_MAGNETIT")
+																				if pCity.hasBonus(bonus1):
+																						iCost = 20
+																						if pUnitOwner.getGold() >= iCost:
+																								screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Actions/button_action_kompass.dds",
+																										0, WidgetTypes.WIDGET_GENERAL, 767, iCost, False)
+																								screen.show("BottomButtonContainer")
+																								iCount += 1
 														# Schiffe
 														if pUnit.getUnitCombatType() == gc.getInfoTypeForString("UNITCOMBAT_NAVAL"):
 																# Kauf von Wellen-Oil -----------
@@ -3231,18 +3276,6 @@ class CvMainInterface:
 																								"INTERFACE_PROMO_OIL2").getPath(), 0, WidgetTypes.WIDGET_GENERAL, 701, -1, False)
 																				screen.show("BottomButtonContainer")
 																				iCount += 1
-																# Kauf eines Magnetkompasses -----------
-																if pTeam.isHasTech(gc.getInfoTypeForString("TECH_MAGNETISM")):
-																		iPromo = gc.getInfoTypeForString("PROMOTION_KOMPASS")
-																		if not pUnit.isHasPromotion(iPromo):
-																				bonus1 = gc.getInfoTypeForString("BONUS_MAGNETIT")
-																				if pCity.hasBonus(bonus1):
-																						iCost = 20
-																						if pUnitOwner.getGold() >= iCost:
-																								screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Actions/button_action_kompass.dds",
-																										0, WidgetTypes.WIDGET_GENERAL, 767, iCost, False)
-																								screen.show("BottomButtonContainer")
-																								iCount += 1
 																# Schiff reparieren
 																if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_WERFT")):
 																		iCost = pUnit.getDamage()
@@ -3562,8 +3595,9 @@ class CvMainInterface:
 
 																				if pUnit.getUnitType() not in L.LUnitNoSlaves:
 																						# Fourage
-																						if pTeam.isHasTech(gc.getInfoTypeForString("TECH_BRANDSCHATZEN")):
-																								iFormation = gc.getInfoTypeForString("PROMOTION_FORM_FOURAGE")
+																						# PAE 7.24 nur in feindlichem Gebiet
+																						iFormation = gc.getInfoTypeForString("PROMOTION_FORM_FOURAGE")
+																						if pUnit.isHasPromotion(iFormation) or PAE_Unit.canDoFormation(pUnit, iFormation):
 																								if pUnit.isHasPromotion(iFormation):
 																										screen.appendMultiListButton("BottomButtonContainer", "Art/Interface/Buttons/Formations/button_formation_fourage_gr.dds",
 																																				0, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROMOTION, iFormation, -1, False)
@@ -4697,6 +4731,7 @@ class CvMainInterface:
 				screen.hide("DefenseText")
 				screen.hide("PAE_FireText")
 				screen.hide("PAE_FireIcon")
+				screen.hide("PAE_SellBuildings")
 				screen.hide("CityScrollMinus")
 				screen.hide("CityScrollPlus")
 				screen.hide("CityNameText")
@@ -4999,6 +5034,10 @@ class CvMainInterface:
 								screen.show("BuildingListLabel")
 								screen.show("TradeRouteListLabel")
 								self.updateBuildingSortIcons(screen)
+								# PAE 7.24: Gebaeude verkaufen, rechts in der Titelzeile der Gebaeudeliste
+								if pHeadSelectedCity.getOwner() == gc.getGame().getActivePlayer():
+										screen.setImageButton("PAE_SellBuildings", "Art/Interface/Buttons/Process/ProcessWealth.dds", 226, 274, 34, 34, WidgetTypes.WIDGET_GENERAL, 770, -1)
+										screen.show("PAE_SellBuildings")
 
 								# Bonuspanel BTS
 								for i in range(3):
@@ -5646,6 +5685,11 @@ class CvMainInterface:
 								else:
 										screen.setStackedBarColorsRGB("PAE_SupplyBar", 0, 0, 255, 0, 100)  # green
 										szBuffer = localText.getText("TXT_KEY_MAIN_CITY_SUPPLY", (iCityMaintainUnits, iCityUnits, iCityMaintainUnits))
+
+								# PAE 7.24 so viel Nahrung essen die Truppen, ohne den Teil der Versorger
+								iUnitFood = pCity.getUnitFoodNeed() - pCity.getUnitFoodWagon()
+								if iUnitFood > 0:
+										szBuffer += u" -%d%c" % (iUnitFood, CyGame().getSymbolID(FontSymbols.EATEN_FOOD_CHAR))
 
 								screen.setBarPercentage("PAE_SupplyBar", 0, 1.0)
 								screen.setLabel("PAE_SupplyText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, 125, yResolution - 279, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -6446,33 +6490,10 @@ class CvMainInterface:
 
 												# ---
 
-										# Hidden Promotions: changed by Pie for PAE to avoid info type XY not found errors!
-										lIgnorePromos = [
-												"PROMOTION_COVER4",
-												"PROMOTION_PARADE_SKIRM4",
-												"PROMOTION_PARADE_AXE4",
-												"PROMOTION_PARADE_SWORD4",
-												"PROMOTION_PARADE_SPEAR4",
-												"PROMOTION_FORMATION4",
-												"PROMOTION_SKIRMISH4",
-												"PROMOTION_MEDIC6",
-												"PROMOTION_GUERILLA6",
-												"PROMOTION_WOODSMAN6",
-												"PROMOTION_JUNGLE6",
-												"PROMOTION_SUMPF6",
-												"PROMOTION_CITY_RAIDER6",
-												"PROMOTION_CITY_GARRISON6",
-												"PROMOTION_DRILL5",
-												"PROMOTION_BARRAGE6",
-												"PROMOTION_ACCURACY4",
-												"PROMOTION_FLANKING4",
-												"PROMOTION_OVERRUN4",
-												"PROMOTION_NAVIGATION5",
-												"PROMOTION_PILLAGE6",
-												"PROMOTION_DESERT6",
-												"PROMOTION_FLUCHT4",
-												"PROMOTION_FUROR4"
-										]
+										# PAE 7.24 Nummer je vorhandener Befoerderung, eine Abfrage hoeherer Stufen wie UNSTOPPABLE3 gab Meldungen im xml.log
+										if not self.dPromoIndex:
+												for i in range(iNumPromos):
+														self.dPromoIndex[gc.getPromotionInfo(i).getType()] = i
 
 										iPromotionCount = 0
 										i = 0
@@ -6503,10 +6524,8 @@ class CvMainInterface:
 														sLast = sPromotion[len(sPromotion)-1]
 														if sLast.isdigit():
 																sPromotion = sPromotion[:len(sPromotion)-1] + str(int(sLast)+1)
-																if sPromotion not in lIgnorePromos:
-																		if gc.getInfoTypeForString(sPromotion) > -1:
-																				if pHeadSelectedUnit.isHasPromotion(gc.getInfoTypeForString(sPromotion)):
-																						continue
+																if sPromotion in self.dPromoIndex and pHeadSelectedUnit.isHasPromotion(self.dPromoIndex[sPromotion]):
+																		continue
 														## Hidden Promotions (Platyping) ##
 														szName = "PromotionButton" + str(i)
 														self.setPromotionButtonPosition(szName, iPromotionCount)
@@ -7034,7 +7053,8 @@ class CvMainInterface:
 						iY = yResolution - iGlobeLayerOptionsY_Regular
 
 				# Hide the layer options ... all of them
-				for i in range(20):
+				# PAE 7.24: Religionsebene hat jetzt auch die Kulte
+				for i in range(40):
 						szName = "GlobeLayerOption" + str(i)
 						screen.hide(szName)
 
@@ -7065,12 +7085,16 @@ class CvMainInterface:
 								iNumOptions = kLayer.getNumOptions()
 								iCurOption = kLayer.getCurrentOption()
 								iMaxTextWidth = -1
+								# PAE 7.24: Religionen blau, Kulte weiss, Auswahl gruen
+								bReligionLayer = (kLayer.getName() == "RELIGION")
 								for iTmp in range(iNumOptions):
 										iOption = iTmp  # iNumOptions - iTmp - 1
 										szName = "GlobeLayerOption" + str(iOption)
 										szCaption = kLayer.getOptionName(iOption)
 										if iOption == iCurOption:
 												szBuffer = "  <color=0,255,0>%s</color>  " % (szCaption)
+										elif bReligionLayer and iOption < gc.getNumReligionInfos():
+												szBuffer = "  <color=120,190,255>%s</color>  " % (szCaption)
 										else:
 												szBuffer = "  %s  " % (szCaption)
 										iTextWidth = CyInterface().determineWidth(szBuffer)
@@ -7133,6 +7157,13 @@ class CvMainInterface:
 				for i in range(kGLM.getNumLayers()):
 						szButtonID = "GlobeLayer" + str(i)
 						kGlobeButtons.append(szButtonID)
+				# PAE 7.24 Ressourcen-Ebene an die vorletzte Stelle, ganz rechts bleibt die Ebene der Beschriftungen
+				for i in range(kGLM.getNumLayers()):
+						if kGLM.getLayer(i).getName() == "RESOURCES" and len(kGlobeButtons) > 2:
+								szButtonID = "GlobeLayer" + str(i)
+								kGlobeButtons.remove(szButtonID)
+								kGlobeButtons.insert(len(kGlobeButtons) - 1, szButtonID)
+								break
 
 				if bVisible:
 						if CyEngine().isGlobeviewUp():
@@ -7272,6 +7303,16 @@ class CvMainInterface:
 								CyInterface().setDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT, True)
 								return 1
 
+						# PAE 7.24: Gebaeude verkaufen aus der Stadtansicht
+						if inputClass.getFunctionName().startswith("PAE_SellBuildings"):
+								pSellCity = CyInterface().getHeadSelectedCity()
+								if pSellCity is not None and not pSellCity.isNone() and pSellCity.getOwner() == gc.getGame().getActivePlayer():
+										# Stadtansicht schliessen, sonst verdeckt sie das Popup
+										iSellCity = pSellCity.getID()
+										CyInterface().clearSelectedCities()
+										CyMessageControl().sendModNetMessage(770, iSellCity, gc.getGame().getActivePlayer(), -1, -1)
+								return 1
+
 						if inputClass.getFunctionName().startswith("TaxesBar"):
 								self.bHideTaxes = not self.bHideTaxes
 								self.updateGameDataStrings()
@@ -7323,12 +7364,13 @@ class CvMainInterface:
 
 				# PAE TradeRouteAdvisor Screen
 				if inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 10000 and inputClass.getData2() == 1:
-						import CvTradeRouteAdvisor
-						CvTradeRouteAdvisor.CvTradeRouteAdvisor().interfaceScreen()
+						# PAE 7.24: Handelsberater ist Tab 3 der Handelsrouten
+						import CvScreensInterface
+						CvScreensInterface.showTradeRouteAdvisor([-1])
 						return 1
 				if inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == 10000 and inputClass.getData2() == 2:
-						import CvTradeRouteAdvisor2
-						CvTradeRouteAdvisor2.CvTradeRouteAdvisor2().interfaceScreen()
+						import CvScreensInterface
+						CvScreensInterface.showTradeRouteAdvisor2([-1])
 						return 1
 						
 				if inputClass.getNotifyCode() == WidgetTypes.WIDGET_CONTACT_CIV:
@@ -7506,6 +7548,10 @@ class CvMainInterface:
 										elif iData1 == 707 and iData2 == 707:
 												CyMessageControl().sendModNetMessage(707, pPlot.getPlotCity().getID(), -1, -1, iOwner)
 
+										# PAE 7.24 Spion, 1000 = moeglich, groesser = ausgegraut
+										elif iData1 == 707 and iData2 == 1000:
+												CyMessageControl().sendModNetMessage(710, PAE_Mercenaries.getSpyCommissionData(iUnitID), -1, -1, iOwner)
+
 										# ID 708-715 Hire/Assign Mercenaries
 										# ID 716-717 Mercenary Torture
 
@@ -7583,6 +7629,11 @@ class CvMainInterface:
 										elif iData1 == 729:
 												CyAudioGame().Play2DSound('AS2D_BUILD_UNIVERSITY')
 												CyMessageControl().sendModNetMessage(729, pPlot.getX(), pPlot.getY(), iOwner, iUnitID)
+
+										# PAE 7.24 Sklave -> Palastbibliothek
+										elif iData1 == 795:
+												CyAudioGame().Play2DSound('AS2D_BUILD_UNIVERSITY')
+												CyMessageControl().sendModNetMessage(795, pPlot.getX(), pPlot.getY(), iOwner, iUnitID)
 
 										# Release slaves
 										elif iData1 == 730:
@@ -7815,7 +7866,7 @@ class CvMainInterface:
 														CyAudioGame().Play2DSound("AS2D_UNIT_BUILD_WAR_ELEPHANT")
 														CyMessageControl().sendModNetMessage(iData1, iData2, -1, iOwner, iUnitID)
 
-										# ab 777 ist frei
+										# ab 777 ist frei, 795 ist Palastbibliothek
 
 
 								# ID 718 Unit Formations

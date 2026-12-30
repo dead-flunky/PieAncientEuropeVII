@@ -6,13 +6,15 @@ from CvPythonExtensions import (
 		FontTypes, FontSymbols, CyGame, CyMap, InterfaceDirtyBits,
 		WidgetTypes, PanelStyles, PopupStates, ActivationTypes,
 		CyInterface, NotifyCode, CyMessageControl,
-		CyCamera)
+		CyCamera, MouseFlags, TradeData, TradeableItems,
+		DenialTypes)
 import CvUtil
 if not CvUtil.isPitbossHost():
     	from CvPythonExtensions import CyGInterfaceScreen
 
 # import ScreenInput
 import CvScreenEnums
+import CvTradeRouteAdvisor
 import PAE_Trade
 
 # globals
@@ -44,6 +46,17 @@ class CvTradeRouteAdvisor2:
 				self.iActiveTab = 1
 				self.Tab1 = "TAB1"
 				self.Tab2 = "TAB2"
+				self.Tab3 = "TAB3"
+				# PAE 7.24: Tab 3 Handelsstaedte
+				self.adviser = CvTradeRouteAdvisor.CvTradeRouteAdvisor()
+				# PAE 7.24: Spieler, dessen Handelsstaedte angezeigt werden
+				self.iShownPlayer = -1
+				self.lLeaders = []
+				# PAE 7.24: nach dem Diplofenster wieder oeffnen, siehe checkReopen
+				self.iReopen = 0
+				self.iReopenClosed = 0
+				self.bReopenSeen = False
+				self.bReopenHuman = False
 
 				# for TAB 2
 				self.X_LEADERS = 20
@@ -61,12 +74,74 @@ class CvTradeRouteAdvisor2:
 				self.iShiftKeyDown = 0
 
 				self.iActivePlayer = CyGame().getActivePlayer()
+				# 7.24: geklickte Umschalter bis zur Ankunft der ModNet-Nachricht
+				self.dToggle = {}
+
+		# 7.24: Zustand am Ziel aufwachen bzw. zuerst heilen, lokaler Klick vor ScriptData
+		def getToggleState(self, pUnit, sKey):
+				bState = int(CvUtil.getScriptData(pUnit, [sKey], 0)) != 0
+				tKey = (pUnit.getID(), sKey)
+				if tKey in self.dToggle:
+						if self.dToggle[tKey] == bState:
+								del self.dToggle[tKey]
+						else:
+								bState = self.dToggle[tKey]
+				return bState
 
 		def getScreen(self):
 				return CyGInterfaceScreen(self.SCREEN_NAME, CvScreenEnums.TRADEROUTE_ADVISOR2)
 
+		# PAE 7.24: neu oeffnen mit Tab 1 Haendler, 2 Handelsberater, 3 Handelsstaedte, Anordnung siehe lTabs
+		def openScreen(self, iTab):
+				self.iActiveTab = iTab
+				self.iShownPlayer = -1
+				self.iReopen = 0
+				self.dToggle = {}
+				self.interfaceScreen()
+
+		# PAE 7.24: Civ zeigt das Diplofenster nie ueber einem Berater
+		# Fenster schliessen und nach der Diplomatie an gleicher Stelle wieder oeffnen
+		def contactLeader(self, iPlayer):
+				if not gc.getPlayer(self.iActivePlayer).canContact(iPlayer):
+						return
+				self.hideScreen()
+				self.bReopenSeen = False
+				self.iReopenClosed = 0
+				self.bReopenHuman = gc.getPlayer(iPlayer).isHuman()
+				# Wartezeit in Spieltakten, bis das Diplofenster erscheint
+				self.iReopen = 8
+				if self.bReopenHuman:
+						self.iReopen = 240
+
+		# PAE 7.24: jeden Spieltakt aus CvEventManager.onGameUpdate
+		def checkReopen(self):
+				if self.iReopen <= 0:
+						return
+				if CyGame().getActivePlayer() != self.iActivePlayer:
+						self.iReopen = 0
+						return
+				if CyGame().isDiplomacyScreenUp():
+						self.bReopenSeen = True
+						self.iReopenClosed = 0
+						return
+				if self.bReopenSeen:
+						# kurz warten, falls gleich das naechste Diplofenster folgt
+						self.iReopenClosed += 1
+						if self.iReopenClosed < 2:
+								return
+				else:
+						self.iReopen -= 1
+						if self.iReopen > 0:
+								return
+						# Mitspieler hat nicht geantwortet
+						if self.bReopenHuman:
+								return
+				self.iReopen = 0
+				self.interfaceScreen()
+
 		def interfaceScreen(self):
 
+				self.iActivePlayer = CyGame().getActivePlayer()
 				screen = self.getScreen()
 
 				# Set the background and exit button, and show the screen
@@ -92,15 +167,22 @@ class CvTradeRouteAdvisor2:
 				yTAB = 726
 				TEXT_TAB1 = u"<font=4>" + localText.getText("TXT_KEY_TRADE_ROUTE_ADVISOR2_TAB1", ()).upper() + "</font>"
 				TEXT_TAB1_YELLOW = u"<font=4>" + localText.getColorText("TXT_KEY_TRADE_ROUTE_ADVISOR2_TAB1", (), gc.getInfoTypeForString("COLOR_YELLOW")).upper() + "</font>"
-				TEXT_TAB2 = u"<font=4>" + localText.getText("TXT_KEY_TRADE_ROUTE_ADVISOR2_TAB2", ()).upper() + "</font>"
-				TEXT_TAB2_YELLOW = u"<font=4>" + localText.getColorText("TXT_KEY_TRADE_ROUTE_ADVISOR2_TAB2", (), gc.getInfoTypeForString("COLOR_YELLOW")).upper() + "</font>"
+				TEXT_TAB2 = u"<font=4>" + localText.getText("TXT_KEY_TRADE_ROUTE_ADVISOR_SCREEN", ()).upper() + "</font>"
+				TEXT_TAB2_YELLOW = u"<font=4>" + localText.getColorText("TXT_KEY_TRADE_ROUTE_ADVISOR_SCREEN", (), gc.getInfoTypeForString("COLOR_YELLOW")).upper() + "</font>"
 
-				if (self.iActiveTab == 2):
-						screen.setText(self.Tab1, "", TEXT_TAB1, CvUtil.FONT_LEFT_JUSTIFY, xTAB, yTAB, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.Tab2, "", TEXT_TAB2_YELLOW, CvUtil.FONT_LEFT_JUSTIFY, xTAB+220, yTAB, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-				else:
-						screen.setText(self.Tab1, "", TEXT_TAB1_YELLOW, CvUtil.FONT_LEFT_JUSTIFY, xTAB, yTAB, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-						screen.setText(self.Tab2, "", TEXT_TAB2, CvUtil.FONT_LEFT_JUSTIFY, xTAB+220, yTAB, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				# PAE 7.24: Handelsstaedte = Sonderauftraege und Warenpreise, Handelsberater = alle Laender wie BTS
+				TEXT_TAB3 = u"<font=4>" + localText.getText("TXT_KEY_TRADE_ROUTE_ADVISOR2_TAB2", ()).upper() + "</font>"
+				TEXT_TAB3_YELLOW = u"<font=4>" + localText.getColorText("TXT_KEY_TRADE_ROUTE_ADVISOR2_TAB2", (), gc.getInfoTypeForString("COLOR_YELLOW")).upper() + "</font>"
+
+				lTabs = [
+						(3, self.Tab3, TEXT_TAB3, TEXT_TAB3_YELLOW, xTAB),
+						(1, self.Tab1, TEXT_TAB1, TEXT_TAB1_YELLOW, xTAB+300),
+						(2, self.Tab2, TEXT_TAB2, TEXT_TAB2_YELLOW, xTAB+500)
+				]
+				for (iTab, sTab, szTabText, szTabYellow, iTabX) in lTabs:
+						if iTab == self.iActiveTab:
+								szTabText = szTabYellow
+						screen.setText(sTab, "", szTabText, CvUtil.FONT_LEFT_JUSTIFY, iTabX, yTAB, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 				# draw the contents
 				self.drawContents()
@@ -108,10 +190,21 @@ class CvTradeRouteAdvisor2:
 
 		def drawContents(self):
 
-				if (self.iActiveTab == 2):
+				self.clearContents()
+				if (self.iActiveTab == 3):
+						self.adviser.drawContents()
+				elif (self.iActiveTab == 2):
 						self.drawTAB2()
 				else:
 						self.drawTAB1()
+
+		# PAE 7.24: Inhalt aller Tabs entfernen
+		def clearContents(self):
+				screen = self.getScreen()
+				self.deleteAllWidgets()
+				self.adviser.deleteAllWidgets()
+				for sName in ("LeaderPanel", "ScrollPanelLeaders", "CityPanel", "ScrollPanelCities", "ScrollPanelTrade1"):
+						screen.deleteWidget(sName)
 
 
 		##################### FIRST PAGE ###############################
@@ -161,13 +254,19 @@ class CvTradeRouteAdvisor2:
 				# Sortierte Liste: Zeige zuerst Landeinheiten, danach Schiffe (zuerst mit Auftag, danach ohne)
 				lHandelseinheiten = list1 + list2 + list3 + list4
 
-				iY = 80
+				# 7.24: Zeilen in einer Scrollliste, sonst liegen sie bei vielen Einheiten ueber Tabs und Beenden
+				sPanel = "ScrollPanelTrade1"
+				screen.addScrollPanel(sPanel, u"", 10, 62, 1004, 628, PanelStyles.PANEL_STYLE_EXTERNAL)
+				screen.setActivation(sPanel, ActivationTypes.ACTIVATE_NORMAL)
+				# Spalten wie frueher, nur relativ zur Scrollliste
+				iOffX = -30
+				iY = 0
 				i = 0
 
 				iRange = len(lHandelseinheiten)
 				if iRange == 0:
 						szText = localText.getText("TXT_KEY_TRADE_ADVISOR_INFO2", ())
-						screen.setLabel("Label1_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 100, iY+20, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+						screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 100+iOffX, iY+20, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				else:
 						for j in range(iRange):
 								City1 = None
@@ -176,15 +275,15 @@ class CvTradeRouteAdvisor2:
 								bTradeRouteActive = int(CvUtil.getScriptData(pUnit, ["autA"], 0))
 
 								# 7.22: breiter fuer Knopf am Ziel aufwachen
-								screen.addPanel("PanelBG_"+str(i), u"", u"", True, False, 40, iY, 975, 51, PanelStyles.PANEL_STYLE_MAIN_BLACK25)
+								screen.attachPanelAt(sPanel, self.getNextWidgetName(), u"", u"", True, False, PanelStyles.PANEL_STYLE_MAIN_BLACK25, 40+iOffX, iY, 975, 51, WidgetTypes.WIDGET_GENERAL, -1, -1)
 								iY += 4
 
 								# Button unit
-								screen.setImageButton("L1_"+str(i), pUnit.getButton(), 50, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, 1, pUnit.getID())
+								screen.setImageButtonAt(self.getNextWidgetName(), sPanel, pUnit.getButton(), 50+iOffX, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, 1, pUnit.getID())
 
 								# Unit name
 								szText = pUnit.getName()
-								screen.setLabel("L2_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 100, iY+5, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, 1, pUnit.getID())
+								screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 100+iOffX, iY+5, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, 1, pUnit.getID())
 
 								# Unit load
 								szText = localText.getText("TXT_UNIT_INFO_BAR_5", ()) + u" "
@@ -196,7 +295,7 @@ class CvTradeRouteAdvisor2:
 								else:
 										szText += localText.getText("TXT_KEY_NO_BONUS_STORED", ())
 
-								screen.setLabel("L3_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 100, iY+24, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+								screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 100+iOffX, iY+24, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 								# City 1
 								if bTradeRouteActive:
@@ -207,26 +306,22 @@ class CvTradeRouteAdvisor2:
 												City1 = tmpPlot.getPlotCity()
 												szText = City1.getName()
 												if tmpPlot.getOwner() == CyGame().getActivePlayer():
-														iTmpX = 490
+														iTmpX = 520
 												else:
 														iTmpX = 520
-												screen.setLabel("L4_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, iTmpX, iY+5, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+												screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, iTmpX+iOffX, iY+5, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 										if tmpPlot.getOwner() != -1:
 												iCiv = gc.getPlayer(tmpPlot.getOwner()).getCivilizationType()
-												# Flagge
-												if tmpPlot.getOwner() == CyGame().getActivePlayer():
-														screen.addFlagWidgetGFC("L5_"+str(i), 500, iY, 24, 54, tmpPlot.getOwner(), WidgetTypes.WIDGET_FLAG, tmpPlot.getOwner(), -1)
-												# Civ-Button
-												else:
-														screen.setImageButton("L5_"+str(i), gc.getCivilizationInfo(iCiv).getButton(), 496, iY+24, 24, 24, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
+												# Civ-Button, 7.24 auch eigene Stadt statt Flagge
+												screen.setImageButtonAt(self.getNextWidgetName(), sPanel, gc.getCivilizationInfo(iCiv).getButton(), 496+iOffX, iY+24, 24, 24, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
 												szText = gc.getPlayer(tmpPlot.getOwner()).getCivilizationDescription(0)
-												screen.setLabel("L6_"+str(i), "Background", u"<font=2>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY,
-																				490, iY+28, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
+												screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=2>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY,
+																				490+iOffX, iY+28, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
 
 										# Button Bonus 1
 										iBonus1 = CvUtil.getScriptData(pUnit, ["autB1"], -1)
 										if iBonus1 != -1:
-												screen.setImageButton("L7_"+str(i), gc.getBonusInfo(iBonus1).getButton(), 530, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iBonus1, -1)
+												screen.setImageButtonAt(self.getNextWidgetName(), sPanel, gc.getBonusInfo(iBonus1).getButton(), 526+iOffX, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iBonus1, -1)
 
 
 								szArrowLeft = "Art/Interface/Buttons/button_arrow_left4.dds"
@@ -241,15 +336,15 @@ class CvTradeRouteAdvisor2:
 										szArrowLeft = "Art/Interface/Buttons/button_arrow_left3.dds"
 
 								# Buttons Arrow to left
-								screen.setImageButton("L8_"+str(i), szArrowLeft, 600, iY+9, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1)
+								screen.setImageButtonAt(self.getNextWidgetName(), sPanel, szArrowLeft, 580+iOffX, iY+9, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 								# Promotion Escort / Begleitschutz
 								iPromo = gc.getInfoTypeForString("PROMOTION_SCHUTZ")
 								if pUnit.isHasPromotion(iPromo):
-										screen.setImageButton("L14_"+str(i), gc.getPromotionInfo(iPromo).getButton(), 635, iY+9, 32, 32, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROMOTION, iPromo, -1)
+										screen.setImageButtonAt(self.getNextWidgetName(), sPanel, gc.getPromotionInfo(iPromo).getButton(), 613+iOffX, iY+9, 32, 32, WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROMOTION, iPromo, -1)
 
 								# Button Arrow to right
-								screen.setImageButton("L9_"+str(i), szArrowRight, 670, iY+9, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1)
+								screen.setImageButtonAt(self.getNextWidgetName(), sPanel, szArrowRight, 646+iOffX, iY+9, 32, 32, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 
 								# City 2
@@ -260,52 +355,55 @@ class CvTradeRouteAdvisor2:
 										# Button Bonus 2
 										iBonus2 = CvUtil.getScriptData(pUnit, ["autB2"], -1)
 										if iBonus2 != -1:
-												screen.setImageButton("L10_"+str(i), gc.getBonusInfo(iBonus2).getButton(), 720, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iBonus2, -1)
+												screen.setImageButtonAt(self.getNextWidgetName(), sPanel, gc.getBonusInfo(iBonus2).getButton(), 684+iOffX, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, iBonus2, -1)
 
 										tmpPlot = CyMap().plot(iCityX, iCityY)
 										if tmpPlot and not tmpPlot.isNone() and tmpPlot.isCity():
 												City2 = tmpPlot.getPlotCity()
 												szText = City2.getName()
 												if tmpPlot.getOwner() == CyGame().getActivePlayer():
-														iTmpX = 810
+														iTmpX = 740
 												else:
-														iTmpX = 780
-												screen.setLabel("L11_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iTmpX, iY+5, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+														iTmpX = 740
+												screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iTmpX+iOffX, iY+5, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 										if tmpPlot.getOwner() != -1:
 												iCiv = gc.getPlayer(tmpPlot.getOwner()).getCivilizationType()
-												# Flagge
-												if tmpPlot.getOwner() == CyGame().getActivePlayer():
-														screen.addFlagWidgetGFC("L12_"+str(i), 776, iY, 24, 54, tmpPlot.getOwner(), WidgetTypes.WIDGET_FLAG, tmpPlot.getOwner(), -1)
-												# Civ-Button
-												else:
-														screen.setImageButton("L12_"+str(i), gc.getCivilizationInfo(iCiv).getButton(), 780, iY+24, 24, 24, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
+												# Civ-Button, 7.24 auch eigene Stadt statt Flagge
+												screen.setImageButtonAt(self.getNextWidgetName(), sPanel, gc.getCivilizationInfo(iCiv).getButton(), 740+iOffX, iY+24, 24, 24, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
 												szText = gc.getPlayer(tmpPlot.getOwner()).getCivilizationDescription(0)
-												screen.setLabel("L13_"+str(i), "Background", u"<font=2>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY,
-																				810, iY+28, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
+												screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=2>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY,
+																				770+iOffX, iY+28, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIV, iCiv, -1)
 
 										# Profit ausrechnen
-										iProfit1 = PAE_Trade.calcBonusProfit(City1, City2, iBonus1, pUnit) # Bonus 1
-										iProfit2 = PAE_Trade.calcBonusProfit(City2, City1, iBonus2, pUnit) # möglicher Bonus hier
-										iProfit = iProfit1 + iProfit2
-										szText = localText.getText("TXT_KEY_TRADE_ADVISOR_INFO4", (iProfit,))
-										screen.setLabel("L16_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, 350, iY+24, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+										# PAE 7.24: Basisprofit und Praemie getrennt, gruen = Praemie gibt es derzeit fuer alle Waren, gelb = nur fuer eine
+										if City1 and City2:
+												(iProfit, iPremium, iState) = PAE_Trade.calcRouteProfit(City1, City2, iBonus1, iBonus2, pUnit)
+												szText = localText.getText("TXT_KEY_TRADE_ADVISOR_INFO4", (iProfit,))
+												screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, 350+iOffX, iY+5, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, 781, -1)
+												szText = PAE_Trade.getPremiumText(iPremium)
+												if szText:
+														if iState == 2:
+																szText = localText.getText("TXT_KEY_COLOR_POSITIVE", ()) + szText + localText.getText("TXT_KEY_COLOR_REVERT", ())
+														elif iState == 1:
+																szText = localText.getText("[COLOR_YELLOW]", ()) + szText + localText.getText("TXT_KEY_COLOR_REVERT", ())
+														screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, 350+iOffX, iY+24, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, 781, -1)
 
 								if bTradeRouteActive:
+										# PAE 7.24: Abbrechen, Heilen, Aufwachen nebeneinander, so gross wie der Begleitschutz
 										# Cancel Button
-										screen.setImageButton("L15_"+str(i), ArtFileMgr.getInterfaceArtInfo("INTERFACE_TRADE_AUTO_STOP").getPath(),
-																					920, iY, BUTTON_SIZE, BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, 748, pUnit.getID())
+										screen.setImageButtonAt(self.getNextWidgetName(), sPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_TRADE_AUTO_STOP").getPath(),
+																					904+iOffX, iY+9, 32, 32, WidgetTypes.WIDGET_GENERAL, 748, pUnit.getID())
 										# 7.22: Umschalter am Ziel aufwachen 779 und zuerst heilen 780, Haekchen wenn aktiv
 										sHeal = gc.getMissionInfo(gc.getInfoTypeForString("MISSION_HEAL")).getButton()
-										lToggles = [("L17_", "L18_", "Art/Interface/Buttons/Actions/Wake.dds", "autW", 779, -2), ("L19_", "L20_", sHeal, "autH", 780, 23)]
-										for (sBtn, sChk, sArt, sKey, iWidget, iOffY) in lToggles:
-												screen.setImageButton(sBtn+str(i), sArt, 976, iY+iOffY, 24, 24, WidgetTypes.WIDGET_GENERAL, iWidget, pUnit.getID())
-												screen.deleteWidget(sChk+str(i))
-												if int(CvUtil.getScriptData(pUnit, [sKey], 0)):
-														screen.addDDSGFC(sChk+str(i), ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CHECK").getPath(),
-																				988, iY+iOffY+10, 14, 14, WidgetTypes.WIDGET_GENERAL, iWidget, pUnit.getID())
+										lToggles = [("Art/Interface/Buttons/Actions/Wake.dds", "autW", 779, 976), (sHeal, "autH", 780, 940)]
+										for (sArt, sKey, iWidget, iX) in lToggles:
+												screen.setImageButtonAt(self.getNextWidgetName(), sPanel, sArt, iX+iOffX, iY+9, 32, 32, WidgetTypes.WIDGET_GENERAL, iWidget, pUnit.getID())
+												if self.getToggleState(pUnit, sKey):
+														screen.addDDSGFCAt(self.getNextWidgetName(), sPanel, ArtFileMgr.getInterfaceArtInfo("INTERFACE_BUTTONS_CHECK").getPath(),
+																				iX+14+iOffX, iY+25, 20, 20, WidgetTypes.WIDGET_GENERAL, iWidget, pUnit.getID(), False)
 								else:
 										szText = localText.getText("TXT_KEY_TRADE_ADVISOR_INFO3", ())
-										screen.setLabel("L6_"+str(i), "Background", u"<font=3>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, 920+BUTTON_SIZE, iY+14, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+										screen.setLabelAt(self.getNextWidgetName(), sPanel, u"<font=3>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, 920+BUTTON_SIZE+iOffX, iY+14, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 								# ----
 								i += 1
@@ -334,7 +432,31 @@ class CvTradeRouteAdvisor2:
 				self.drawLeaders()
 
 				# Cities Tab
-				self.drawCities(self.iActivePlayer)
+				if self.iShownPlayer < 0 or not gc.getPlayer(self.iShownPlayer).isAlive():
+						self.iShownPlayer = self.iActivePlayer
+				self.drawCities(self.iShownPlayer)
+
+		# PAE 7.24: Farbe der Umrandung: gruen = Offene Grenzen, weiss = waere dazu bereit, rot = nicht bereit
+		def getBorderColor(self, iPlayer):
+				pPlayer = gc.getPlayer(iPlayer)
+				iTeam = pPlayer.getTeam()
+				iActiveTeam = gc.getPlayer(self.iActivePlayer).getTeam()
+				if iTeam == iActiveTeam or gc.getTeam(iTeam).isOpenBorders(iActiveTeam):
+						return "green"
+				tradeData = TradeData()
+				tradeData.ItemType = TradeableItems.TRADE_OPEN_BORDERS
+				if pPlayer.canTradeItem(self.iActivePlayer, tradeData, False) and pPlayer.getTradeDenial(self.iActivePlayer, tradeData) == DenialTypes.NO_DENIAL:
+						return "white"
+				return "red"
+
+		# PAE 7.24: ausgewaehlten Herrscher gelb umranden
+		def markLeader(self, iPlayer):
+				screen = self.getScreen()
+				for iLoopPlayer in self.lLeaders:
+						if iLoopPlayer == iPlayer:
+								screen.show("LeaderSelected"+str(iLoopPlayer))
+						else:
+								screen.hide("LeaderSelected"+str(iLoopPlayer))
 
 		def drawLeaders(self):
 
@@ -346,17 +468,27 @@ class CvTradeRouteAdvisor2:
 						if (player.isAlive() and (gc.getTeam(player.getTeam()).isHasMet(gc.getPlayer(self.iActivePlayer).getTeam()) or gc.getGame().isDebugMode())):
 								listLeaders.append(iLoopPlayer)
 
+				self.lLeaders = listLeaders
 				# loop through all players and display leaderheads
+				# PAE 7.24: Data2 -2 = Mouseover mit Reich, ohne Eigenschaften
 				iIndex = -1
 				for iLoopPlayer in listLeaders:
 						iIndex += 1
 						x = self.X_LEADERS + iIndex * (self.LEADER_BUTTON_SIZE + self.LEADER_MARGIN)
+						# PAE 7.24: Umrandungen liegen hinter dem Bild, aussen gelb = ausgewaehlt, innen Offene Grenzen
+						for (sName, sColor, iSize) in (("LeaderSelected", "yellow", 6), ("LeaderBorder", self.getBorderColor(iLoopPlayer), 3)):
+								# eigener Herrscher ohne Farbe fuer Offene Grenzen
+								if sName == "LeaderBorder" and iLoopPlayer == self.iActivePlayer:
+										continue
+								screen.addDDSGFCAt(sName+str(iLoopPlayer), "ScrollPanelLeaders", "Art/Interface/Buttons/Trade/leader_%s.dds" % sColor,
+								x-iSize, 15-iSize, self.LEADER_BUTTON_SIZE+2*iSize, self.LEADER_BUTTON_SIZE+2*iSize, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, -2, False)
 						screen.addCheckBoxGFCAt("ScrollPanelLeaders", "Leader"+str(iLoopPlayer), gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType()).getButton(), "",
-						x, 20, self.LEADER_BUTTON_SIZE, self.LEADER_BUTTON_SIZE, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, -1, ButtonStyles.BUTTON_STYLE_LABEL, False)
+						x, 15, self.LEADER_BUTTON_SIZE, self.LEADER_BUTTON_SIZE, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, -2, ButtonStyles.BUTTON_STYLE_LABEL, False)
 
 		def drawCities(self, iPlayer):
 
 				self.deleteAllWidgets()
+				self.markLeader(iPlayer)
 				screen = self.getScreen()
 
 				player = gc.getPlayer(iPlayer)
@@ -401,7 +533,7 @@ class CvTradeRouteAdvisor2:
 						CvUtil.FONT_LEFT_JUSTIFY, iX+2, iY+4, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 					# Hafenstadt (Icons)
-					if loopCity.isCoastal(4):
+					if PAE_Trade.isShipPlot(loopCity.plot()):
 						screen.addDDSGFCAt(self.getNextWidgetName(), "ScrollPanelCities", ArtFileMgr.getInterfaceArtInfo("INTERFACE_TRADE_ICON_ANKER").getPath(),
 						iX, iY+20, 22, 22, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
 
@@ -535,6 +667,9 @@ class CvTradeRouteAdvisor2:
 								elif (szWidgetName == self.Tab2):
 										self.iActiveTab = 2
 										self.interfaceScreen()
+								elif (szWidgetName == self.Tab3):
+										self.iActiveTab = 3
+										self.interfaceScreen()
 
 								elif self.iActiveTab == 1 and inputClass.getData2() != -1:
 										pPlayer = gc.getPlayer(CyGame().getActivePlayer())
@@ -555,6 +690,12 @@ class CvTradeRouteAdvisor2:
 												iAction = 0
 												if inputClass.getData1() == 780:
 														iAction = 2
+												# 7.24: ModNet kommt erst spaeter an, Haekchen gleich lokal umschalten
+												sKey = "autW"
+												if iAction == 2:
+														sKey = "autH"
+												tKey = (inputClass.getData2(), sKey)
+												self.dToggle[tKey] = not self.getToggleState(pUnit, sKey)
 												CyMessageControl().sendModNetMessage(779, iAction, -1, CyGame().getActivePlayer(), inputClass.getData2())
 												self.interfaceScreen()
 												return
@@ -568,7 +709,16 @@ class CvTradeRouteAdvisor2:
 
 						elif inputClass.getButtonType() == WidgetTypes. WIDGET_LEADERHEAD:
 								if self.iActiveTab == 2:
-										self.drawCities(inputClass.getData1())
+										iPlayer = inputClass.getData1()
+										# PAE 7.24: Rechtsklick oeffnet das Diplofenster, mit Shift oder Alt Nachricht bzw. Krieg
+										if (inputClass.getFlags() & MouseFlags.MOUSE_RBUTTONUP) and iPlayer != self.iActivePlayer:
+												if inputClass.isShiftKeyDown() or inputClass.isAltKeyDown():
+														self.hideScreen()
+												else:
+														self.contactLeader(iPlayer)
+												return
+										self.iShownPlayer = iPlayer
+										self.drawCities(iPlayer)
 										return
 
 #				elif (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CHARACTER):

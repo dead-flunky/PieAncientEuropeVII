@@ -2309,6 +2309,39 @@
 		<Attribute Class="Scalar">fPriorityBoost:-10000</Attribute>
 		<!-- this makes sure that we expore this node ABSOLUTELY LAST -->
 	</LNode>
+	<!-- PAE 7.24 Circus Maximus und Marstempel am Stadtrand: vier Plaetze rundum, jeder einzeln auf Wasser geprueft -->
+	<!-- Der Platz muss mindestens so gross sein wie das Blatt, sonst ueberspringt ihn das Spiel. Groesser als 7x2 zaehlt bei Inselstaedten zu viel Wasser -->
+	<LNode Name="Leaf_Circus">
+		<Width>7</Width>
+		<Height>2</Height>
+		<ArtRef Name="building:LSYSTEM_CIRCUS_OUTSIDE">
+			<Scale>1.0</Scale>
+		</ArtRef>
+	</LNode>
+	<LNode Name="Leaf_Marstempel">
+		<Width>7</Width>
+		<Height>2</Height>
+		<ArtRef Name="building:LSYSTEM_MARSTEMPEL_OUTSIDE">
+			<Scale>1.0</Scale>
+		</ArtRef>
+	</LNode>
+	<LNode Name="City_Outside_Site">
+		<Width>7</Width>
+		<Height>2</Height>
+		<Attribute Class="Scalar">fPriorityBoost:-10000</Attribute>
+	</LNode>
+	<!-- PAE 7.24 Forum Romanum in der Stadtmitte, Haeuser rundum -->
+	<LNode Name="Leaf_Forum">
+		<Width>8</Width>
+		<Height>8</Height>
+		<ArtRef Name="building:LSYSTEM_FORUM">
+			<Scale>1.0</Scale>
+		</ArtRef>
+	</LNode>
+	<LNode Name="Node_City_Center">
+		<Width>8</Width>
+		<Height>8</Height>
+	</LNode>
 	<LNode Name="EONode">
 		<Width>4</Width>
 		<Height>4</Height>
@@ -2602,6 +2635,22 @@
 			<Translate>0,-9</Translate>
 			<Rotate>0</Rotate>
 		</To>
+		<To Name="City_Outside_Site">
+			<Translate>0,-9</Translate>
+			<Rotate>0</Rotate>
+		</To>
+		<To Name="City_Outside_Site">
+			<Translate>9,0</Translate>
+			<Rotate>90</Rotate>
+		</To>
+		<To Name="City_Outside_Site">
+			<Translate>-9,0</Translate>
+			<Rotate>90</Rotate>
+		</To>
+		<To Name="City_Outside_Site">
+			<Translate>0,9</Translate>
+			<Rotate>0</Rotate>
+		</To>
 		<To Name="Emergency_Overflow"/>
 	</LProduction>
 	<LProduction From="Node_8x2">
@@ -2613,6 +2662,129 @@
 		</To>
 	</LProduction>
 	<!-- Emergency overflow ***************************** -->
+	<!-- PAE 7.24 Stadt mit Forum: Mitte 8x8, rundum zwoelf 4x4 -->
+	<LProduction From="Node_16x16">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Node_City_Center">
+			<Translate>0,0</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>-6,6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>-2,6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>2,6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>6,6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>6,2</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>6,-2</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>6,-6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>2,-6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>-2,-6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>-6,-6</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>-6,-2</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>-6,2</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="Node_City_Center">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Forum"/>
+	</LProduction>
+	<LProduction From="Node_City_Center">
+		<To Name="Node_4x4">
+			<Translate>-2,-2</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>-2,2</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>2,-2</Translate>
+		</To>
+		<To Name="Node_4x4">
+			<Translate>2,2</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="Node_4x4">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Node_3x3">
+			<Translate>-0.5,-0.5</Translate>
+		</To>
+		<To Name="Node_3x1">
+			<Translate>1.5,-0.5</Translate>
+			<Rotate>90</Rotate>
+		</To>
+		<To Name="Node_4x1">
+			<Translate>0,1.5</Translate>
+		</To>
+	</LProduction>
+	<!-- PAE 7.24 Ausweichstellen entlang der Seite, falls Fluss oder Meer im Weg ist -->
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Circus">
+			<Translate>0,0</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Circus">
+			<Translate>-1.5,0</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Circus">
+			<Translate>1.5,0</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Marstempel">
+			<Translate>0,0</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Marstempel">
+			<Translate>-2.5,0</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Marstempel">
+			<Translate>2.5,0</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Marstempel">
+			<Translate>-5,0</Translate>
+		</To>
+	</LProduction>
+	<LProduction From="City_Outside_Site">
+		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
+		<To Name="Leaf_Marstempel">
+			<Translate>5,0</Translate>
+		</To>
+	</LProduction>
 	<LProduction From="Emergency_Overflow">
 		<Attribute Class="Scalar">bGoalOnly:1</Attribute>
 		<To Name="EONode">

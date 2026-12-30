@@ -551,6 +551,7 @@ Type_substitutions = {
 		"GameOptionTypes.GAMEOPTION_PAE_APOCALYPSE": [GameOptionTypes.GAMEOPTION_PAE_APOCALYPSE],
 		"GameOptionTypes.GAMEOPTION_PAE_PANDORA": [GameOptionTypes.GAMEOPTION_PAE_PANDORA],
 		"GameOptionTypes.GAMEOPTION_PAE_SETH": [GameOptionTypes.GAMEOPTION_PAE_SETH],
+		"GameOptionTypes.GAMEOPTION_PAE_NO_WONDER_RAZING": [GameOptionTypes.GAMEOPTION_PAE_NO_WONDER_RAZING],
 		"GameOptionTypes.NUM_GAMEOPTION_TYPES": [GameOptionTypes.NUM_GAMEOPTION_TYPES],
 		"MultiplayerOptionTypes.NO_MPOPTION": [MultiplayerOptionTypes.NO_MPOPTION],
 		"MultiplayerOptionTypes.MPOPTION_SIMULTANEOUS_TURNS": [MultiplayerOptionTypes.MPOPTION_SIMULTANEOUS_TURNS],

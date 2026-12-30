@@ -230,6 +230,7 @@ protected:
 
 	bool AI_poach();
 	void AI_treasureMove(); // 7.23 Goldkarren zur naechsten Hauptstadt oder Provinzhauptstadt
+	bool AI_isBaitPlot(const CvPlot* pPlot) const; // 7.24 wehrlose Beute ohne Restbewegung nicht holen
 	bool AI_grabLoot(int iRange); // PAE 7.23 Strandgut und andere schutzlose Beute einsammeln
 	bool AI_pillageBorder(int iRange); // PAE 7.23 Verbesserung im Feindesland an der eigenen Grenze pluendern
 	bool AI_escortSettler(); // 7.23 Begleitschutz fuer wartende Siedler
@@ -243,6 +244,7 @@ protected:
 	void AI_barbWorkerMove(); // 7.23 Bautrupp der Barbaren arbeitet nur im Umkreis seiner Stadt
 	bool AI_barbStorm(); // 7.23 Barbaren stuermen eine Stadt, Nachahmer in derselben Runde
 	bool AI_hunterBuildCamp(); // 7.23 Jaeger baut Lager
+	bool AI_legionBuildKastell(); // 7.24 Legion baut Kastell in ruhiger Stadt
 	CvPlot* AI_bestCampPlot(CvCity*& pBestCity) const; // 7.23 bestes Feld fuer das naechste Lager
 	bool AI_isPreyTrap(const CvPlot* pTarget, const CvUnit* pVictim, int iRange) const; // PAE 7.23
 	bool AI_choke(int iRange = 1);

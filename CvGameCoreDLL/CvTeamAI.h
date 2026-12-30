@@ -68,6 +68,7 @@ public:
 	int AI_endWarVal(TeamTypes eTeam) const;
 	bool AI_isHegemonThreat(TeamTypes eTeam) const; // 7.22 uebermaechtiges Reich
 	bool AI_isAnyMemberOverstretched() const; // 7.22
+	int AI_getWarBurdenPercent(TeamTypes eTeam, CvString* pszReason) const; // 7.24 Aufschlag auf den Friedenswunsch
 	bool AI_isVassalWantsFreedom(TeamTypes eMaster) const; // 7.22 KI-Vasall will abfallen
 	int AI_getVassalFreedomScore(TeamTypes eMaster) const; // 7.23 Punkte dafuer, ab 4 Abfall
 	bool AI_isVassalRevolt(TeamTypes eMaster) const; // 7.22 Abfall mit Kriegserklaerung
@@ -88,7 +89,8 @@ public:
 	DenialTypes AI_makePeaceTrade(TeamTypes ePeaceTeam, TeamTypes eTeam) const;
 
 	int AI_declareWarTradeVal(TeamTypes eWarTeam, TeamTypes eTeam) const;
-	DenialTypes AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bool bConsiderPower = true) const;
+	DenialTypes AI_declareWarTrade(TeamTypes eWarTeam, TeamTypes eTeam, bool bConsiderPower = true, bool bIgnoreWarCount = false) const; // 7.24 bIgnoreWarCount
+	int AI_getOtherWarCount(TeamTypes eWarTeam) const; // 7.24
 
 	int AI_openBordersTradeVal(TeamTypes eTeam) const;
 	DenialTypes AI_openBordersTrade(TeamTypes eTeam) const;

@@ -245,6 +245,7 @@ void CyGamePythonInterface()
 
 		.def("GetWorldBuilderMode", &CyGame::GetWorldBuilderMode, "bool ()")
 		.def("isPitbossHost", &CyGame::isPitbossHost, "bool ()")
+		.def("isDiplomacyScreenUp", &CyGame::isDiplomacyScreenUp, "bool ()")
 		.def("getCurrentLanguage", &CyGame::getCurrentLanguage, "int ()")
 		.def("setCurrentLanguage", &CyGame::setCurrentLanguage, "void (int iNewLanguage)")
 

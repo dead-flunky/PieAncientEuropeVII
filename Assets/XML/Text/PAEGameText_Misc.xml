@@ -514,11 +514,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_HENOTHEISM_HELP</Tag>
-		<English>[ICON_BULLET]No civil war in cities due to a lack of state religion</English>
-		<French>[ICON_BULLET]Pas de guerre civile provoqu&#233;e par l'absence de religion d'&#201;tat dans les villes</French>
-		<German>[ICON_BULLET]Kein B&#252;rgerkrieg in St&#228;dten durch fehlende Staatsreligion</German>
-		<Italian>[ICON_BULLET]Nessuna guerra civile nelle citt&#224; a causa della mancanza di religione di stato</Italian>
-		<Spanish>[ICON_BULLET]No hay guerra civil en las ciudades debido a la falta de religi&#243;n estatal</Spanish>
+		<English>[ICON_BULLET]No civil war in cities due to a lack of state religion[NEWLINE][ICON_BULLET]No emigration due to a lack of state religion</English>
+		<French>[ICON_BULLET]Pas de guerre civile provoqu&#233;e par l'absence de religion d'&#201;tat dans les villes[NEWLINE][ICON_BULLET]Pas d'&#233;migration due &#224; l'absence de religion d'&#201;tat</French>
+		<German>[ICON_BULLET]Kein B&#252;rgerkrieg in St&#228;dten durch fehlende Staatsreligion[NEWLINE][ICON_BULLET]Keine Auswanderung durch fehlende Staatsreligion</German>
+		<Italian>[ICON_BULLET]Nessuna guerra civile nelle citt&#224; a causa della mancanza di religione di stato[NEWLINE][ICON_BULLET]Nessuna emigrazione a causa della mancanza di religione di stato</Italian>
+		<Spanish>[ICON_BULLET]No hay guerra civil en las ciudades debido a la falta de religi&#243;n estatal[NEWLINE][ICON_BULLET]No hay emigraci&#243;n debido a la falta de religi&#243;n estatal</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MILITARY_SUPPORT_COSTS</Tag>
@@ -1649,6 +1649,54 @@
 		<Spanish>[ICON_PRODUCTION] Estrat&#233;gico</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_CULTIVATABLE</Tag>
+		<English>[ICON_TRADE] Cultivatable</English>
+		<French>[ICON_TRADE] Cultivables</French>
+		<German>[ICON_TRADE] Verbreitbar</German>
+		<Italian>[ICON_TRADE] Coltivabili</Italian>
+		<Spanish>[ICON_TRADE] Cultivables</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_GRAIN</Tag>
+		<English>[ICON_FOOD] Grain</English>
+		<French>[ICON_FOOD] C&#233;r&#233;ales</French>
+		<German>[ICON_FOOD] Getreide</German>
+		<Italian>[ICON_FOOD] Cereali</Italian>
+		<Spanish>[ICON_FOOD] Cereales</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_LIVESTOCK</Tag>
+		<English>Livestock</English>
+		<French>B&#233;tail</French>
+		<German>Vieh</German>
+		<Italian>Bestiame</Italian>
+		<Spanish>Ganado</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_PLANTATION</Tag>
+		<English>Plantations</English>
+		<French>Plantations</French>
+		<German>Plantagen</German>
+		<Italian>Piantagioni</Italian>
+		<Spanish>Plantaciones</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_MISC</Tag>
+		<English>Sea and Hunting</English>
+		<French>Mer et chasse</French>
+		<German>Meer und Jagd</German>
+		<Italian>Mare e caccia</Italian>
+		<Spanish>Mar y caza</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GLOBELAYER_RESOURCES_MERCENARY</Tag>
+		<English>[ICON_STRENGTH] Mercenaries</English>
+		<French>[ICON_STRENGTH] Mercenaires</French>
+		<German>[ICON_STRENGTH] S&#246;ldner</German>
+		<Italian>[ICON_STRENGTH] Mercenari</Italian>
+		<Spanish>[ICON_STRENGTH] Mercenarios</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GOODY_EMIGRANT</Tag>
 		<English>The residents have decided to join you!</English>
 		<French>Les villageois ont d&#233;cid&#233; de vous rejoindre !</French>
@@ -1740,7 +1788,7 @@
 		<Tag>TXT_KEY_LABEL_BUILDING_PROMO</Tag>
 		<English>Training Centers</English>
 		<French>Camps d'entr.</French>
-		<German>Ausbildungsst.</German>
+		<German>Ausbildung</German>
 		<Italian>Centri di add.</Italian>
 		<Spanish>Centros de entre.</Spanish>
 	</TEXT>
@@ -1954,19 +2002,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_DYING_GENERAL_NEGATIVE</Tag>
-		<English>[NEWLINE][ICON_BULLET] Temporarily +1[ICON_UNHAPPY]</English>
-		<French>[NEWLINE][ICON_BULLET] Temporairement +1[ICON_UNHAPPY]</French>
-		<German>[NEWLINE][ICON_BULLET] Vor&#252;bergehend +1[ICON_UNHAPPY]</German>
-		<Italian>[NEWLINE][ICON_BULLET] Temporaneamente +1[ICON_UNHAPPY]</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET] Temporalmente +1[ICON_UNHAPPY]</Spanish>
+		<English>[NEWLINE][ICON_BULLET] Mourning for a general: loyalty -50% in each city, recovering by 2% per turn</English>
+		<French>[NEWLINE][ICON_BULLET] Deuil d'un g&#233;n&#233;ral : loyaut&#233; -50% dans chaque ville, se r&#233;sorbe de 2% par tour</French>
+		<German>[NEWLINE][ICON_BULLET] Trauer um General: Loyalit&#228;t -50% in jeder Stadt, klingt um 2% je Runde ab</German>
+		<Italian>[NEWLINE][ICON_BULLET] Lutto per un generale: lealt&#224; -50% in ogni citt&#224;, cala del 2% per turno</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET] Luto por un general: lealtad -50% en cada ciudad, baja un 2% por turno</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_DYING_GENERAL_POSITIVE</Tag>
-		<English>[NEWLINE][ICON_BULLET] Temporarily +1[ICON_HAPPY] in each city (city status)</English>
-		<French>[NEWLINE][ICON_BULLET] Temporairement +1[ICON_HAPPY] dans chaque ville (statut de ville)</French>
-		<German>[NEWLINE][ICON_BULLET] Vor&#252;bergehend +1[ICON_HAPPY] in jeder Stadt (Stadtstatus)</German>
-		<Italian>[NEWLINE][ICON_BULLET] Temporaneamente +1[ICON_HAPPY] in ogni citt&#224; (stato di citt&#224;)</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET] Temporalmente +1[ICON_HAPPY] en cada ciudad (estado de ciudad)</Spanish>
+		<English>[NEWLINE][ICON_BULLET] Mourning for own generals reduced by 10% in each city</English>
+		<French>[NEWLINE][ICON_BULLET] Deuil des propres g&#233;n&#233;raux r&#233;duit de 10% dans chaque ville</French>
+		<German>[NEWLINE][ICON_BULLET] Trauer um eigene Gener&#228;le in jeder Stadt um 10% gesenkt</German>
+		<Italian>[NEWLINE][ICON_BULLET] Lutto per i propri generali ridotto del 10% in ogni citt&#224;</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET] Luto por los generales propios reducido un 10% en cada ciudad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_DYING_GENERAL_TITLE</Tag>
@@ -2442,11 +2490,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PAE_VERSION</Tag>
-		<English>Pie's Ancient Europe VII (7.23)</English>
-		<French>Pie's Ancient Europe VII (7.23)</French>
-		<German>Pie's Ancient Europe VII (7.23)</German>
-		<Italian>Pie's Ancient Europe VII (7.23)</Italian>
-		<Spanish>Pie's Ancient Europe VII (7.23)</Spanish>
+		<English>Pie's Ancient Europe VII (7.24)</English>
+		<French>Pie's Ancient Europe VII (7.24)</French>
+		<German>Pie's Ancient Europe VII (7.24)</German>
+		<Italian>Pie's Ancient Europe VII (7.24)</Italian>
+		<Spanish>Pie's Ancient Europe VII (7.24)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_PROGRESS_TOWARDS_TECH</Tag>
@@ -3238,7 +3286,7 @@
 		<French>Epistates (2&#232;me ligne de la phalange)</French>
 		<German>Epistates (2. Linie in der Phalanx)</German>
 		<Italian>Epistates (2a linea nella falange)</Italian>
-		<Spanish>Epistates (2&#170; l&#237;nea en la falange)</Spanish>
+		<Spanish>Epistates (segunda l&#237;nea en la falange)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_RANG_GREEK_4</Tag>
@@ -4688,11 +4736,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SUPPLY_WAGON_HELP</Tag>
-		<English>[ICON_BULLET]Can transport ships over land[NEWLINE][ICON_BULLET]Can transport monuments[NEWLINE][ICON_BULLET]Supplies large stacks of units</English>
-		<French>[ICON_BULLET]Peut transporter des navires par voie terrestre[NEWLINE][ICON_BULLET]Peut transporter des monuments[NEWLINE][ICON_BULLET]Ravitaille de grandes piles d'unit&#233;s</French>
-		<German>[ICON_BULLET]Kann Schiffe &#252;ber Land transportieren[NEWLINE][ICON_BULLET]Kann Monumente transportieren[NEWLINE][ICON_BULLET]Versorgt gro&#223;e Einheiten-Stacks</German>
-		<Italian>[ICON_BULLET]Pu&#242; trasportare navi via terra[NEWLINE][ICON_BULLET]Pu&#242; trasportare monumenti[NEWLINE][ICON_BULLET]Fornisce grandi pile di unit&#224;</Italian>
-		<Spanish>[ICON_BULLET]Puede transportar barcos por tierra[NEWLINE][ICON_BULLET]Puede transportar monumentos[NEWLINE][ICON_BULLET]Suministra grandes pilas de unidades</Spanish>
+		<English>[ICON_BULLET]Can transport ships over land[NEWLINE][ICON_BULLET]Can transport monuments[NEWLINE][ICON_BULLET]Supplies large stacks of units[NEWLINE][ICON_BULLET]Pays for the food of the units in a city</English>
+		<French>[ICON_BULLET]Peut transporter des navires par voie terrestre[NEWLINE][ICON_BULLET]Peut transporter des monuments[NEWLINE][ICON_BULLET]Ravitaille de grandes piles d'unit&#233;s[NEWLINE][ICON_BULLET]Paie la nourriture des unit&#233;s dans une ville</French>
+		<German>[ICON_BULLET]Kann Schiffe &#252;ber Land transportieren[NEWLINE][ICON_BULLET]Kann Monumente transportieren[NEWLINE][ICON_BULLET]Versorgt gro&#223;e Einheiten-Stacks[NEWLINE][ICON_BULLET]Bezahlt in St&#228;dten die Nahrung der Einheiten</German>
+		<Italian>[ICON_BULLET]Pu&#242; trasportare navi via terra[NEWLINE][ICON_BULLET]Pu&#242; trasportare monumenti[NEWLINE][ICON_BULLET]Fornisce grandi pile di unit&#224;[NEWLINE][ICON_BULLET]Paga il cibo delle unit&#224; in una citt&#224;</Italian>
+		<Spanish>[ICON_BULLET]Puede transportar barcos por tierra[NEWLINE][ICON_BULLET]Puede transportar monumentos[NEWLINE][ICON_BULLET]Suministra grandes pilas de unidades[NEWLINE][ICON_BULLET]Paga la comida de las unidades en una ciudad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WB_RIVER_AUTOMATIC</Tag>
@@ -4821,5 +4869,13 @@
 		<German>Transportiert</German>
 		<Italian>Trasportato</Italian>
 		<Spanish>Transporte</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_INFO_GRAPH_LEGEND_HINT</Tag>
+		<English>Click a name: show/hide</English>
+		<French>Clic sur un nom : voir/cacher</French>
+		<German>Klick auf Namen: ein/aus</German>
+		<Italian>Clic sul nome: mostra/nascondi</Italian>
+		<Spanish>Clic en el nombre: ver/ocultar</Spanish>
 	</TEXT>
 </Civ4GameText>

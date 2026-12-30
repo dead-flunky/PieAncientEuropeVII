@@ -145,6 +145,9 @@ public:
 	int badHealth(bool bNoAngry);
 	int healthRate(bool bNoAngry, int iExtra);															 
 	int foodConsumption(bool bNoAngry, int iExtra);												 
+	int getUnitFoodNeed(); // PAE 7.24
+	int getUnitFoodWagon(); // PAE 7.24
+	int getUnitFoodWagonUsed(); // PAE 7.24
 	int foodDifference(bool bBottom);
 	int growthThreshold();
 	int productionLeft();
@@ -194,6 +197,7 @@ public:
 	int getGreatPeopleProgress();
 	void changeGreatPeopleProgress(int iChange);
 	int getNumWorldWonders();
+	bool isWonderRazeProtected(); // PAE 7.24
 	int getNumTeamWonders();
 	int getNumNationalWonders();
 	int getNumBuildings();
@@ -436,6 +440,8 @@ public:
 	bool isFreePromotion(int /*PromotionTypes*/ eIndex);
 	int getSpecialistFreeExperience() const;	
 	int getEspionageDefenseModifier() const;	
+	int getCounterSpyPercent() const;
+	bool isCounterSpyOnGuard() const;
 
 	bool isWorkingPlotByIndex(int iIndex);
 	bool isWorkingPlot(CyPlot* pPlot);

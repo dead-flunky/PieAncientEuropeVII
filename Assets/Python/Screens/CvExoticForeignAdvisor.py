@@ -9,7 +9,7 @@ from CvPythonExtensions import (CyGlobalContext, CyArtFileMgr, CyTranslator,
 																TradeData, TradeableItems, PopupStates,
 																CyGame, CommerceTypes, MouseFlags, TableStyles,
 																ButtonStyles, GenericButtonSizes, DenialTypes,
-																GameOptionTypes, InterfaceDirtyBits, CyInterface)
+																GameOptionTypes, InterfaceDirtyBits, CyInterface, ActivationTypes)
 import CvUtil
 # import ScreenInput
 # import CvScreenEnums
@@ -154,6 +154,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 						"ACTIVE_TRADE": 3,
 						"INFO": 4,
 						"GLANCE": 5,
+						"WAR": 6,  # PAE 7.24
 				}
 
 				self.REV_SCREEN_DICT = {}
@@ -168,6 +169,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 						"ACTIVE_TRADE": self.drawActive,
 						"INFO": self.drawInfo,
 						"GLANCE": self.drawGlance,
+						"WAR": self.drawWarDeals,
 				}
 
 				self.TXT_KEY_DICT = {
@@ -177,6 +179,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 						"ACTIVE_TRADE": "TXT_KEY_FOREIGN_ADVISOR_ACTIVE",
 						"INFO": "TXT_KEY_FOREIGN_ADVISOR_INFO",
 						"GLANCE": "TXT_KEY_FOREIGN_ADVISOR_GLANCE",
+						"WAR": "TXT_KEY_CONCEPT_WAR",
 				}
 
 				self.ORDER_LIST = ["RELATIONS",
@@ -184,7 +187,8 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 													 "ACTIVE_TRADE",
 													 "BONUS",
 													 "INFO",
-													 "TECH"]
+													 "TECH",
+													 "WAR"]
 
 				self.iDefaultScreen = self.SCREEN_DICT["RELATIONS"]
 
@@ -229,7 +233,7 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 				#self.W_SCREEN = screen.getXResolution()
 				#self.H_SCREEN = screen.getYResolution()
 				self.X_EXIT = self.W_SCREEN - 10
-				self.DX_LINK = (self.X_EXIT - self.X_LINK) / (len(self.SCREEN_DICT) + 1)
+				self.W_LINKS = self.W_SCREEN - 144
 
 				self.Y_EXIT = self.H_SCREEN - 42
 				self.Y_LINK = self.H_SCREEN - 42
@@ -283,18 +287,29 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 						return
 
 				# Link to other Foreign advisor screens
-				xLink = self.DX_LINK / 2
+				# PAE 7.24 kleinere Titel, Platz je nach Textbreite bis vor Beenden
+				lTitles = []
+				lWidths = []
+				for szScreen in self.ORDER_LIST:
+						szText = localText.getText(self.TXT_KEY_DICT[szScreen], ()).upper()
+						lTitles.append(szText)
+						lWidths.append(max(1, CyInterface().determineWidth(szText)))
+				iGap = max(1, sum(lWidths) / (2 * len(lWidths)))
+				iTotal = sum(lWidths) + iGap * len(lWidths)
+				iUsed = 0
 
 				for i in range(len(self.ORDER_LIST)):
 						szTextId = self.getNextWidgetName()
 						szScreen = self.ORDER_LIST[i]
-						if (self.iScreen != self.SCREEN_DICT[szScreen]):
-								screen.setText(szTextId, "", u"<font=4>" + localText.getText(self.TXT_KEY_DICT[szScreen], ()).upper() + u"</font>", CvUtil.FONT_CENTER_JUSTIFY,
-															 xLink, self.Y_LINK, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_FOREIGN_ADVISOR, self.SCREEN_DICT[szScreen], -1)
-						else:
-								screen.setText(szTextId, "", u"<font=4>" + localText.getColorText(self.TXT_KEY_DICT[szScreen], (), gc.getInfoTypeForString("COLOR_YELLOW")).upper(
-								) + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, xLink, self.Y_LINK, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_FOREIGN_ADVISOR, -1, -1)
-						xLink += self.DX_LINK
+						iSlot = lWidths[i] + iGap
+						xLink = 5 + self.W_LINKS * (2 * iUsed + iSlot) / (2 * iTotal)
+						iUsed += iSlot
+						szText = lTitles[i]
+						iData = self.SCREEN_DICT[szScreen]
+						if self.iScreen == iData:
+								szText = localText.getColorText(self.TXT_KEY_DICT[szScreen], (), gc.getInfoTypeForString("COLOR_YELLOW")).upper()
+								iData = -1
+						screen.setText(szTextId, "", u"<font=3>" + szText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, xLink, self.Y_LINK + 3, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_FOREIGN_ADVISOR, iData, -1)
 
 		def drawActive(self, bInitial):
 				CvForeignAdvisor.CvForeignAdvisor.drawActive(self)
@@ -304,65 +319,73 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 
 				screen = self.getScreen()
 
-				# Get the Players
-				# playerActive = gc.getPlayer(self.iActiveLeader)
-
-				# Put everything inside a main panel, so we get vertical scrolling
+				# PAE 7.24 Zeilen mit festen Plaetzen, bevorzugte Staatsformen in eigenem Feld rechts
 				mainPanelName = self.getNextWidgetName()
-				screen.addPanel(mainPanelName, "", "", True, True, 50, 100, self.W_SCREEN - 100, self.H_SCREEN - 200, PanelStyles.PANEL_STYLE_EMPTY)
+				screen.addScrollPanel(mainPanelName, u"", 10, 62, 1004, 628, PanelStyles.PANEL_STYLE_EXTERNAL)
+				screen.setActivation(mainPanelName, ActivationTypes.ACTIVATE_NORMAL)
 
-				ltCivicOptions = range(gc.getNumCivicOptionInfos())
+				iNumOptions = gc.getNumCivicOptionInfos()
+				bShowFavorite = not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_RANDOM_PERSONALITIES)
+				iActiveTeam = gc.getPlayer(self.iActiveLeader).getTeam()
+				iFavX = 765
+				iFavW = 220
+				iMainW = 745
+				iIconX = 290
+				iIconDX = min(64, (iMainW - iIconX) / max(1, iNumOptions))
+				iY = 0
 
-				# loop through all players and display leaderheads
-				# Their leaderheads
 				for iLoopPlayer in range(gc.getMAX_PLAYERS()):
 						# PB Mod
 						if self.bReduceOnSelectedLeaders and not iLoopPlayer in self.listSelectedLeaders:
 								continue
 
-						if (gc.getPlayer(iLoopPlayer).isAlive() and iLoopPlayer != self.iActiveLeader and (gc.getTeam(gc.getPlayer(iLoopPlayer).getTeam()).isHasMet(gc.getPlayer(self.iActiveLeader).getTeam()) or gc.getGame().isDebugMode()) and not gc.getPlayer(iLoopPlayer).isBarbarian() and not gc.getPlayer(iLoopPlayer).isMinorCiv()):
+						pLoopPlayer = gc.getPlayer(iLoopPlayer)
+						if not pLoopPlayer.isAlive() or iLoopPlayer == self.iActiveLeader or pLoopPlayer.isBarbarian() or pLoopPlayer.isMinorCiv():
+								continue
+						if not gc.getTeam(pLoopPlayer.getTeam()).isHasMet(iActiveTeam) and not gc.getGame().isDebugMode():
+								continue
 
-								nPlayerReligion = gc.getPlayer(iLoopPlayer).getStateReligion()
+						objLeaderHead = gc.getLeaderHeadInfo(pLoopPlayer.getLeaderType())
+
+						# Name und Feld
+						screen.setLabelAt(self.getNextWidgetName(), mainPanelName, u"<font=3>" + pLoopPlayer.getName() + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 12, iY + 2, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+						screen.attachPanelAt(mainPanelName, self.getNextWidgetName(), u"", u"", True, False, PanelStyles.PANEL_STYLE_MAIN_BLACK25, 10, iY + 22, iMainW, 66, WidgetTypes.WIDGET_GENERAL, -1, -1)
+						screen.setImageButtonAt(self.getNextWidgetName(), mainPanelName, objLeaderHead.getButton(), 20, iY + 32, 46, 46, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, -1)
+
+						# Religion
+						nPlayerReligion = pLoopPlayer.getStateReligion()
+						if nPlayerReligion != -1:
 								objReligion = gc.getReligionInfo(nPlayerReligion)
+								if pLoopPlayer.hasHolyCity(nPlayerReligion):
+										szPlayerReligion = u"%c" % objReligion.getHolyCityChar()
+								else:
+										szPlayerReligion = u"%c" % objReligion.getChar()
+								screen.setLabelAt(self.getNextWidgetName(), mainPanelName, u"<font=3>" + szPlayerReligion + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, 95, iY + 46, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-								objLeaderHead = gc.getLeaderHeadInfo(gc.getPlayer(iLoopPlayer).getLeaderType())
+						# Handel
+						szText = localText.getText("TXT_KEY_FOREIGN_ADVISOR_TRADE", (self.calculateTrade(self.iActiveLeader, iLoopPlayer), ))
+						screen.setLabelAt(self.getNextWidgetName(), mainPanelName, u"<font=3>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, 120, iY + 46, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-								# Player panel
-								playerPanelName = self.getNextWidgetName()
-								screen.attachPanel(mainPanelName, playerPanelName, gc.getPlayer(iLoopPlayer).getName(), "", False, True, PanelStyles.PANEL_STYLE_MAIN_BLACK25)
+						# Staatsformen
+						szText = localText.getText("TXT_KEY_CIVICS_SCREEN_TITLE", ()) + u":"
+						screen.setLabelAt(self.getNextWidgetName(), mainPanelName, u"<font=3>" + szText + u"</font>", CvUtil.FONT_RIGHT_JUSTIFY, iIconX - 10, iY + 46, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+						for nCivicOption in range(iNumOptions):
+								nCivic = pLoopPlayer.getCivics(nCivicOption)
+								screen.setImageButtonAt(self.getNextWidgetName(), mainPanelName, gc.getCivicInfo(nCivic).getButton(), iIconX + nCivicOption * iIconDX, iY + 32, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nCivic, 1)
 
-								screen.attachImageButton(playerPanelName, "", objLeaderHead.getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer, -1, False)
+						# Titel oben, Symbole mittig darunter
+						iNumFavorites = objLeaderHead.getNumFavoriteCivics()
+						if iNumFavorites > 0 and bShowFavorite:
+								iCenter = iFavX + iFavW / 2
+								szText = localText.getText("TXT_KEY_PEDIA_FAV_CIVIC", ())
+								screen.setLabelAt(self.getNextWidgetName(), mainPanelName, u"<font=3>" + szText + u"</font>", CvUtil.FONT_CENTER_JUSTIFY, iCenter, iY + 2, 0.0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+								screen.attachPanelAt(mainPanelName, self.getNextWidgetName(), u"", u"", True, False, PanelStyles.PANEL_STYLE_MAIN_BLACK25, iFavX, iY + 22, iFavW, 66, WidgetTypes.WIDGET_GENERAL, -1, -1)
+								iX = iCenter - (iNumFavorites * 64 - 18) / 2
+								for i in range(iNumFavorites):
+										nFavoriteCivic = objLeaderHead.getFavoriteCivics(i)
+										screen.setImageButtonAt(self.getNextWidgetName(), mainPanelName, gc.getCivicInfo(nFavoriteCivic).getButton(), iX + i * 64, iY + 32, 46, 46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nFavoriteCivic, 1)
 
-								infoPanelName = self.getNextWidgetName()
-								screen.attachPanel(playerPanelName, infoPanelName, "", "", False, False, PanelStyles.PANEL_STYLE_EMPTY)
-
-								religionName = self.getNextWidgetName()  # noqa
-								szPlayerReligion = ""
-
-								if (nPlayerReligion != -1):
-
-										if (gc.getPlayer(iLoopPlayer).hasHolyCity(nPlayerReligion)):
-												szPlayerReligion = u"%c" % (objReligion.getHolyCityChar())
-										elif objReligion:
-												szPlayerReligion = u"%c" % (objReligion.getChar())
-
-								screen.attachTextGFC(infoPanelName, "", szPlayerReligion, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-
-								screen.attachTextGFC(infoPanelName, "", localText.getText("TXT_KEY_FOREIGN_ADVISOR_TRADE", (self.calculateTrade(
-										self.iActiveLeader, iLoopPlayer), )), FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-
-								screen.attachTextGFC(infoPanelName, "", localText.getText("TXT_KEY_CIVICS_SCREEN_TITLE", ()) + ":", FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-
-								for nCivicOption in ltCivicOptions:
-										nCivic = gc.getPlayer(iLoopPlayer).getCivics(nCivicOption)
-										screen.attachImageButton(infoPanelName, "", gc.getCivicInfo(nCivic).getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nCivic, 1, False)
-
-								nFavoriteCivic = objLeaderHead.getFavoriteCivic()
-								if (nFavoriteCivic != -1) and (not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_RANDOM_PERSONALITIES)):
-										screen.attachTextGFC(infoPanelName, "", localText.getText("TXT_KEY_PEDIA_FAV_CIVIC", ()) + ":", FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
-										objCivicInfo = gc.getCivicInfo(nFavoriteCivic)
-										screen.attachImageButton(infoPanelName, "", objCivicInfo.getButton(), GenericButtonSizes.BUTTON_SIZE_46, WidgetTypes.WIDGET_PEDIA_JUMP_TO_CIVIC, nFavoriteCivic, 1, False)
-										#screen.attachTextGFC(infoPanelName, "", "(" + gc.getCivicOptionInfo (objCivicInfo.getCivicOptionType()).getDescription() + ")", FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+						iY += 96
 
 		def calculateTrade(self, nPlayer, nTradePartner):
 				# Trade status...
@@ -816,12 +839,16 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 						self.resIconGrid.scrollUp()
 				elif (self.iScreen == self.SCREEN_DICT["TECH"]):
 						self.techIconGrid.scrollUp()
+				elif (self.iScreen == self.SCREEN_DICT["WAR"]):
+						self.warIconGrid.scrollUp()
 
 		def scrollTradeTableDown(self):
 				if (self.iScreen == self.SCREEN_DICT["BONUS"]):
 						self.resIconGrid.scrollDown()
 				elif (self.iScreen == self.SCREEN_DICT["TECH"]):
 						self.techIconGrid.scrollDown()
+				elif (self.iScreen == self.SCREEN_DICT["WAR"]):
+						self.warIconGrid.scrollDown()
 
 		def drawTechDeals(self, bInitial):
 				screen = self.getScreen()
@@ -883,6 +910,101 @@ class CvExoticForeignAdvisor (CvForeignAdvisor.CvForeignAdvisor):
 
 								currentRow += 1
 				self.techIconGrid.refresh()
+
+		# PAE 7.24 wer gegen wen in den Krieg ziehen wuerde
+		def drawWarDeals(self, bInitial):
+				screen = self.getScreen()
+				activePlayer = gc.getPlayer(self.iActiveLeader)
+				iActiveTeam = activePlayer.getTeam()
+				self.initWarTable()
+
+				self.tradePanel = self.getNextWidgetName()
+				screen.addPanel(self.tradePanel, "", "", True, True, self.WAR_LEFT_RIGHT_SPACE, self.WAR_TOP_BOTTOM_SPACE,
+						self.W_SCREEN - 2 * self.WAR_LEFT_RIGHT_SPACE, self.H_SCREEN - 2 * self.WAR_TOP_BOTTOM_SPACE, PanelStyles.PANEL_STYLE_MAIN_BLACK25)
+
+				self.warIconGrid.createGrid()
+				self.warIconGrid.clearData()
+
+				# bekannte Voelker, je Team nur der erste Anfuehrer als Ziel
+				lPlayers = []
+				lTargets = []
+				lTeams = []
+				for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+						pLoopPlayer = gc.getPlayer(iLoopPlayer)
+						if not pLoopPlayer.isAlive() or pLoopPlayer.isBarbarian() or pLoopPlayer.isMinorCiv():
+								continue
+						iLoopTeam = pLoopPlayer.getTeam()
+						if iLoopTeam != iActiveTeam and not gc.getTeam(iLoopTeam).isHasMet(iActiveTeam):
+								continue
+						lPlayers.append(iLoopPlayer)
+						if iLoopTeam not in lTeams:
+								lTeams.append(iLoopTeam)
+								lTargets.append((iLoopPlayer, iLoopTeam))
+
+				tradeData = TradeData()
+				tradeData.ItemType = TradeableItems.TRADE_WAR
+				currentRow = 0
+
+				for iLoopPlayer in lPlayers:
+						pLoopPlayer = gc.getPlayer(iLoopPlayer)
+						iLoopTeam = pLoopPlayer.getTeam()
+						pLoopTeam = gc.getTeam(iLoopTeam)
+						# Menschen und Vasallen lassen sich nicht anstiften
+						if iLoopTeam == iActiveTeam or pLoopTeam.isHuman() or pLoopTeam.isAVassal():
+								continue
+						if self.bReduceOnSelectedLeaders and not iLoopPlayer in self.listSelectedLeaders:
+								continue
+
+						message = ""
+						bAsk = not pLoopTeam.isAtWar(iActiveTeam)
+						if not pLoopPlayer.AI_isWillingToTalk(self.iActiveLeader):
+								message = localText.getText("TXT_KEY_MISC_REFUSES_TO_TALK", ())
+								bAsk = False
+
+						self.warIconGrid.appendRow(pLoopPlayer.getName(), message)
+						self.warIconGrid.addIcon(currentRow, 0, gc.getLeaderHeadInfo(pLoopPlayer.getLeaderType()).getButton(), WidgetTypes.WIDGET_LEADERHEAD, iLoopPlayer)
+
+						for (iTarget, iTargetTeam) in lTargets:
+								if iTargetTeam == iLoopTeam:
+										continue
+								szButton = gc.getLeaderHeadInfo(gc.getPlayer(iTarget).getLeaderType()).getButton()
+								if pLoopTeam.isAtWar(iTargetTeam):
+										self.warIconGrid.addIcon(currentRow, 3, szButton, WidgetTypes.WIDGET_LEADERHEAD, iTarget)
+								elif bAsk and iTargetTeam != iActiveTeam:
+										tradeData.iData = iTargetTeam
+										if pLoopPlayer.canTradeItem(self.iActiveLeader, tradeData, False):
+												if pLoopPlayer.getTradeDenial(self.iActiveLeader, tradeData) == DenialTypes.NO_DENIAL:
+														iColumn = 1
+												else:
+														iColumn = 2
+												# Mouseover in CvGameUtils, Angreifer und Ziel in einer Zahl
+												self.warIconGrid.addIcon(currentRow, iColumn, szButton, WidgetTypes.WIDGET_GENERAL, 500000 + iLoopPlayer * 1000 + iTarget)
+						currentRow += 1
+				self.warIconGrid.refresh()
+
+		def initWarTable(self):
+				screen = self.getScreen()
+
+				# wenig Rand, volle Breite
+				self.WAR_LEFT_RIGHT_SPACE = 8
+				self.WAR_TOP_BOTTOM_SPACE = 60
+				gridX = self.WAR_LEFT_RIGHT_SPACE + 10
+				gridY = self.WAR_TOP_BOTTOM_SPACE + 10
+				gridWidth = self.W_SCREEN - 2 * gridX
+				gridHeight = self.H_SCREEN - 2 * gridY
+
+				columns = (IconGrid.GRID_ICON_COLUMN, IconGrid.GRID_MULTI_LIST_COLUMN, IconGrid.GRID_MULTI_LIST_COLUMN, IconGrid.GRID_MULTI_LIST_COLUMN)
+				self.warIconGridName = self.getNextWidgetName()
+				self.warIconGrid = IconGrid.IconGrid(self.warIconGridName, screen, gridX, gridY, gridWidth, gridHeight, columns, True, self.SHOW_LEADER_NAMES, self.SHOW_ROW_BORDERS)
+
+				self.warIconGrid.setGroupBorder(self.GROUP_BORDER)
+				self.warIconGrid.setGroupLabelOffset(self.GROUP_LABEL_OFFSET)
+				self.warIconGrid.setMinColumnSpace(self.MIN_COLUMN_SPACE)
+				self.warIconGrid.setMinRowSpace(self.MIN_ROW_SPACE)
+
+				self.warIconGrid.setHeader(1, localText.getText("TXT_KEY_FOREIGN_ADVISOR_WAR_JOIN", ()))
+				self.warIconGrid.setHeader(2, localText.getText("TXT_KEY_FOREIGN_ADVISOR_WAR_REFUSE", ()))
+				self.warIconGrid.setHeader(3, localText.getText("TXT_KEY_FOREIGN_ADVISOR_WAR_CURRENT", ()))
 
 		def initTechTable(self):
 				screen = self.getScreen()

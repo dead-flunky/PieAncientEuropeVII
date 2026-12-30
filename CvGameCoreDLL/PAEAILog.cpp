@@ -144,6 +144,7 @@ const char* PAEAILogDenial(DenialTypes eDenial)
 	case DENIAL_WAR_NOT_POSSIBLE_US: return "Krieg gegen Feind des Hegemons nicht moeglich";
 	case DENIAL_PEACE_NOT_POSSIBLE_US: return "Frieden mit unserem Feind nicht moeglich";
 	case DENIAL_TOO_FAR: return "zu weit weg";
+	case DENIAL_RECENT_CANCEL: return "Frieden oder Kuendigung erst kurz her";
 	default: return "sonstiges";
 	}
 }

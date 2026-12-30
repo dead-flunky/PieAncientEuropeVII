@@ -156,11 +156,13 @@ class CvMilitaryAdvisor:
 
 				self.unitsList = [(0, 0, [], 0)] * gc.getNumUnitInfos()
 				self.selectedUnitList = []
-				self.selectedPlayerList.append(self.iActivePlayer)
+				# PAE 7.24 beim Oeffnen immer nur die eigene Civ
+				self.selectedPlayerList = [self.iActivePlayer]
 
 				self.drawCombatExperience()
 
 				self.refresh(True)
+				self.drawWarWeariness()
 
 		def drawCombatExperience(self):
 
@@ -178,6 +180,41 @@ class CvMilitaryAdvisor:
 						screen.setBarPercentage(self.GREAT_GENERAL_BAR_ID, InfoBarTypes.INFOBAR_STORED, float(iExperience) / float(gc.getPlayer(self.iActivePlayer).greatPeopleThreshold(True)))
 						screen.setLabel(self.GREAT_GENERAL_LABEL_ID, "", localText.getText("TXT_KEY_MISC_COMBAT_EXPERIENCE", ()), CvUtil.FONT_CENTER_JUSTIFY, self.X_GREAT_GENERAL_BAR +
 														self.W_GREAT_GENERAL_BAR/2, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1)
+
+		# PAE 7.24 Kriegsmuedigkeit gesamt und je Gegner, Zeile zwischen Anfuehrern und Karte
+		def drawWarWeariness(self):
+				screen = self.getScreen()
+				player = gc.getPlayer(self.iActivePlayer)
+				szText = localText.getText("TXT_KEY_MILITARY_ADVISOR_WAR_WEARINESS", (self.getPerMilleText(player.getWarWearinessAgainst(-1)),))
+
+				lEnemies = []
+				for iTeam in range(gc.getMAX_CIV_TEAMS()):
+						if iTeam != player.getTeam():
+								iValue = player.getWarWearinessAgainst(iTeam)
+								if iValue > 0:
+										lEnemies.append((iValue, iTeam))
+				lEnemies.sort()
+				lEnemies.reverse()
+
+				# nur so viele Gegner, wie in die Zeile passen
+				szEnemies = u""
+				for iValue, iTeam in lEnemies:
+						szNew = szEnemies
+						if szNew:
+								szNew += u", "
+						szNew += gc.getTeam(iTeam).getName() + u" " + self.getPerMilleText(iValue)
+						if CyInterface().determineWidth(u"<font=2>" + szText + u" (" + szNew + u", ...)</font>") > self.W_LEADERS:
+								szEnemies += u", ..."
+								break
+						szEnemies = szNew
+				if szEnemies:
+						szText += u" (" + szEnemies + u")"
+
+				screen.setLabel("MilitaryAdvisorWarWeariness", "Background", u"<font=2>" + szText + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.X_LEADERS, self.Y_LEADERS + self.H_LEADERS + 1, self.Z_CONTROLS, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+
+		# Promille als Prozent mit einer Stelle
+		def getPerMilleText(self, iValue):
+				return u"%d.%d%%" % (iValue / 10, iValue % 10)
 
 		# returns a unique ID for a widget in this screen
 

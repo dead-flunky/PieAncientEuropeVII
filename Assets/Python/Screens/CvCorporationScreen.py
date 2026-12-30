@@ -4,7 +4,7 @@ from CvPythonExtensions import (CyGlobalContext, CyArtFileMgr, CyTranslator,
 										PopupStates, FontTypes,
 										WidgetTypes, CyGame, PanelStyles, ButtonStyles,
 										ActivationTypes, NotifyCode, CyGameTextMgr,
-										FontSymbols)
+										FontSymbols, YieldTypes, CommerceTypes, CyMap)
 import PyHelpers
 import CvUtil
 if not CvUtil.isPitbossHost():
@@ -96,18 +96,20 @@ class CvCorporationScreen:
 		self.Y_BONUSES = 90
 		self.Y_FOUNDED = 118
 		self.Y_HEADQUARTERS = 142
+		# PAE 7.24 maximaler Ertrag je Stadt
+		self.Y_MAX_YIELD = 174
 		self.Y_CORPORATION_NAME = 58
 
 		self.X_CORPORATION_AREA = 0
 		self.Y_CORPORATION_AREA = 0
 		self.W_CORPORATION_AREA = 1008 + self.BUTTON_SIZE
-		self.H_CORPORATION_AREA = 180
+		self.H_CORPORATION_AREA = 200
 
 		self.X_CITY1_AREA = 45
 		self.X_CITY2_AREA = 522
-		self.Y_CITY_AREA = 250
+		self.Y_CITY_AREA = 268
 		self.W_CITY_AREA = 457
-		self.H_CITY_AREA = 460
+		self.H_CITY_AREA = 442
 
 		self.X_CITY = 10
 		self.DY_CITY = 38
@@ -301,6 +303,30 @@ class CvCorporationScreen:
 					screen.setLabelAt("", "CivicList", "(%s)" % gc.getPlayer(pHeadquarters.getOwner()).getCivilizationAdjective(
 					0), CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HEADQUARTERS+8, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 					screen.setLabelAt("", "CivicList", szFounded, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_HEADQUARTERS-8, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+				xLoop += self.DX_CORPORATION
+
+		# PAE 7.24 maximaler Ertrag je Stadt wie in der DLL
+		screen.setLabelAt("", "CivicList", localText.getText("TXT_KEY_CORPORATION_SCREEN_MAX_YIELD", ()), CvUtil.FONT_LEFT_JUSTIFY,
+				self.LEFT_EDGE_TEXT, self.Y_MAX_YIELD, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		iMaxBonus = gc.getDefineINT("CORPORATION_MAX_BONUS")
+		iPercent = gc.getWorldInfo(CyMap().getWorldSize()).getCorporationMaintenancePercent()
+		xLoop = self.X_CORPORATION_START
+		for i in range(gc.getNumCorporationInfos()):
+			if gc.getGame().getCorporationGameTurnFounded(i) >= 0:
+				pInfo = gc.getCorporationInfo(i)
+				lMax = []
+				for iJ in range(YieldTypes.NUM_YIELD_TYPES):
+					iValue = (pInfo.getYieldProduced(iJ) * iMaxBonus * iPercent / 100 + 99) / 100
+					if iValue > 0:
+						lMax.append(u"+%d%c" % (iValue, gc.getYieldInfo(iJ).getChar()))
+				for iJ in range(CommerceTypes.NUM_COMMERCE_TYPES):
+					iValue = (pInfo.getCommerceProduced(iJ) * iMaxBonus * iPercent / 100 + 99) / 100
+					if iValue > 0:
+						lMax.append(u"+%d%c" % (iValue, gc.getCommerceInfo(iJ).getChar()))
+				szMax = u", ".join(lMax)
+				if not szMax:
+					szMax = u"-"
+				screen.setLabelAt("", "CivicList", szMax, CvUtil.FONT_CENTER_JUSTIFY, xLoop, self.Y_MAX_YIELD, self.DZ, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 				xLoop += self.DX_CORPORATION
 
 		self.iCorporationSelected = -1

@@ -259,6 +259,8 @@ public:
 	int calculateOptionsChecksum();
 	bool GetWorldBuilderMode() const;				// remove once CvApp is exposed
 	bool isPitbossHost() const;				// remove once CvApp is exposed
+	// PAE 7.24 Diplofenster offen, fuer Handelsrouten-Screen
+	bool isDiplomacyScreenUp() const;
 	int getCurrentLanguage() const;				// remove once CvApp is exposed
 	void setCurrentLanguage(int iNewLanguage);				// remove once CvApp is exposed
 

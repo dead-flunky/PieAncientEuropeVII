@@ -306,5 +306,20 @@
 			<Description>TXT_KEY_CONCEPT_ROADS</Description>
 			<Civilopedia>TXT_KEY_CONCEPT_ROADS_PEDIA</Civilopedia>
 		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_TIMELINE_JUDAISM</Type>
+			<Description>TXT_KEY_CONCEPT_TIMELINE_JUDAISM</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_TIMELINE_JUDAISM_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_TIMELINE_CHRISTIANITY</Type>
+			<Description>TXT_KEY_CONCEPT_TIMELINE_CHRISTIANITY</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_TIMELINE_CHRISTIANITY_PEDIA</Civilopedia>
+		</ConceptInfo>
+		<ConceptInfo>
+			<Type>CONCEPT_TIMELINE_ISLAM</Type>
+			<Description>TXT_KEY_CONCEPT_TIMELINE_ISLAM</Description>
+			<Civilopedia>TXT_KEY_CONCEPT_TIMELINE_ISLAM_PEDIA</Civilopedia>
+		</ConceptInfo>
 	</ConceptInfos>
 </Civ4BasicInfos>

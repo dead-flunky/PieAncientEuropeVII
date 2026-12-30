@@ -1040,6 +1040,13 @@ void CvPlayer::changeLeader( LeaderHeadTypes eNewLeader )
 
 	GC.getInitCore().setLeader( getID(), eNewLeader );
 
+	// PAE 7.24 Traits des neuen Leaders eintragen, extra vergebene Traits bleiben
+	for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); iTrait++)
+	{
+		bool bExtra = m_dynTraits[iTrait] && (eOldLeader == NO_LEADER || !GC.getLeaderHeadInfo(eOldLeader).hasTrait((TraitTypes)iTrait));
+		m_dynTraits[iTrait] = bExtra || GC.getLeaderHeadInfo(eNewLeader).hasTrait((TraitTypes)iTrait);
+	}
+
 	// Add new traits
 	addTraitBonuses();
 
@@ -2337,7 +2344,13 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	}
 	else if (!bTrade)
 	{
-		if (isHuman())
+		// PAE 7.24 Stadt mit Weltwunder: keine Frage nach dem Aufloesen
+		if (isHuman() && pNewCity->isWonderRazeProtected())
+		{
+			pNewCity->chooseProduction();
+			CvEventReporter::getInstance().cityAcquiredAndKept(getID(), pNewCity);
+		}
+		else if (isHuman())
 		{
 			CvPopupInfo* pInfo = new CvPopupInfo(BUTTONPOPUP_DISBANDCITY);
 			pInfo->setData1(pNewCity->getID());
@@ -4533,6 +4546,17 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	case DIPLOEVENT_NO_JOIN_WAR:
 		AI_changeMemoryCount(ePlayer, MEMORY_DENIED_JOIN_WAR, 1);
+		// 7.24 Kriegsgegner merkt sich die Absage positiv, Python liefert das Zielteam
+		if (iData1 >= 0 && iData1 < MAX_CIV_TEAMS && atWar(getTeam(), (TeamTypes)iData1) && !atWar(GET_PLAYER(ePlayer).getTeam(), (TeamTypes)iData1))
+		{
+			for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
+			{
+				if (GET_PLAYER((PlayerTypes)iI).isAlive() && !GET_PLAYER((PlayerTypes)iI).isHuman() && GET_PLAYER((PlayerTypes)iI).getTeam() == ((TeamTypes)iData1))
+				{
+					GET_PLAYER((PlayerTypes)iI).AI_changeMemoryCount(ePlayer, MEMORY_EVENT_GOOD_TO_US, 1);
+				}
+			}
+		}
 		break;
 
 	case DIPLOEVENT_STOP_TRADING:
@@ -5030,6 +5054,16 @@ DenialTypes CvPlayer::getTradeDenial(PlayerTypes eWhoTo, TradeData item) const
 		break;
 
 	case TRADE_WAR:
+		// 7.24 kein Kriegsbeitritt auf Bitte kurz nach Frieden mit demselben Gegner
+		// Zaehler laeuft ab Spielstart mit, ohne Krieg ist er so gross wie die Rundenzahl
+		if (!GET_TEAM(getTeam()).isHuman())
+		{
+			int iPeaceTurns = GET_TEAM(getTeam()).AI_getAtPeaceCounter((TeamTypes)(item.m_iData));
+			if (iPeaceTurns < PAE_REQUEST_PEACE_TURNS && iPeaceTurns + 1 < GC.getGameINLINE().getElapsedGameTurns())
+			{
+				return DENIAL_RECENT_CANCEL;
+			}
+		}
 		return GET_TEAM(getTeam()).AI_declareWarTrade(((TeamTypes)(item.m_iData)), GET_PLAYER(eWhoTo).getTeam());
 		break;
 
@@ -5361,6 +5395,12 @@ bool CvPlayer::canRaze(CvCity* pCity) const
 			return false;
 		}
 
+		// PAE 7.24
+		if (pCity->isWonderRazeProtected())
+		{
+			return false;
+		}
+
 		if (pCity->getOwnerINLINE() != getID())
 		{
 			return false;
@@ -5481,7 +5521,8 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 
 	if (GC.getGoodyInfo(eGoody).getExperience() > 0)
 	{
-		if ((pUnit == NULL) || !(pUnit->canAcquirePromotionAny()) || (GC.getGameINLINE().getElapsedGameTurns() < 10))
+		// PAE 7.24 XP auch ohne sofort waehlbare Befoerderung
+		if ((pUnit == NULL) || (pUnit->getUnitCombatType() == NO_UNITCOMBAT) || (GC.getGameINLINE().getElapsedGameTurns() < 10))
 		{
 			return false;
 		}
@@ -9859,6 +9900,24 @@ int CvPlayer::getModifiedWarWearinessPercentAnger(int iWarWearinessPercentAnger)
 }
 
 
+// PAE 7.24 Kriegsmuedigkeit in Promille der Buerger durch einen Gegner, NO_TEAM alle zusammen, ohne Gebaeude der Stadt
+int CvPlayer::getWarWearinessAgainst(TeamTypes eTeam) const
+{
+	int iAnger = 0;
+
+	if (eTeam == NO_TEAM)
+	{
+		iAnger = getWarWearinessPercentAnger();
+	}
+	else if (GET_TEAM(eTeam).isAlive() && !GET_TEAM(eTeam).isMinorCiv() && GET_TEAM(eTeam).isAtWar(getTeam()))
+	{
+		iAnger = (GET_TEAM(getTeam()).getWarWeariness(eTeam) * std::max(0, 100 + GET_TEAM(eTeam).getEnemyWarWearinessModifier())) / 10000;
+		iAnger = getModifiedWarWearinessPercentAnger(iAnger);
+	}
+
+	return (iAnger * std::max(0, 100 + getWarWearinessModifier())) / 100;
+}
+
 int CvPlayer::getWarWearinessModifier() const			
 {
 	return m_iWarWearinessModifier;
@@ -11283,7 +11342,8 @@ void CvPlayer::setCurrentEra(EraTypes eNewValue)
 			gDLL->getInterfaceIFace()->setDirty(Soundtrack_DIRTY_BIT, true);
 		}
 
-		if (isHuman() && (getCurrentEra() != GC.getGameINLINE().getStartEra()) && !GC.getGameINLINE().isNetworkMultiPlayer())
+		// 7.24 Zeitalter-Popup auch im Netzwerkspiel
+		if (isHuman() && (getCurrentEra() != GC.getGameINLINE().getStartEra()))
 		{
 			if (GC.getGameINLINE().isFinalInitialized() && !(gDLL->GetWorldBuilderMode()))
 			{
@@ -20758,6 +20818,12 @@ bool CvPlayer::splitEmpire(int iAreaId)
 		CvTeam& kNewTeam = GET_TEAM(GET_PLAYER(eNewPlayer).getTeam());
 		for (int i = 0; i < GC.getNumTechInfos(); ++i)
 		{
+			// PAE 7.24 Gesperrte Techs nicht dauerhaft an Kolonien geben
+			if (CvTeam::getVassalTechBit((TechTypes)i) != 0 && (GET_TEAM(getTeam()).isVassalTechLoan((TechTypes)i) || GC.getCivilizationInfo(eBestCiv).isCivilizationDisableTechs(i)))
+			{
+				continue;
+			}
+
 			if (GET_TEAM(getTeam()).isHasTech((TechTypes)i))
 			{
 				kNewTeam.setHasTech((TechTypes)i, true, eNewPlayer, false, false);
@@ -22804,6 +22870,27 @@ void CvPlayer::getUnitLayerColors(GlobeLayerUnitOptionTypes eOption, std::vector
 	}
 }
 
+// PAE 7.24 verbreitbar wie in PAE_Lists: Getreide, Vieh, Plantagen, Esel, Kamel, Pferd, Hunde
+// Krabbe und Muschel erst mit Aquakultur
+static bool isPAECultivatableBonus(BonusTypes eBonus, TeamTypes eTeam)
+{
+	int eClass = GC.getBonusInfo(eBonus).getBonusClassType();
+	if (eClass == PAE_INFO_TYPE("BONUSCLASS_GRAIN") || eClass == PAE_INFO_TYPE("BONUSCLASS_LIVESTOCK") || eClass == PAE_INFO_TYPE("BONUSCLASS_PLANTATION"))
+	{
+		return true;
+	}
+	if (eBonus == PAE_INFO_TYPE("BONUS_ESEL") || eBonus == PAE_INFO_TYPE("BONUS_CAMEL") || eBonus == PAE_INFO_TYPE("BONUS_HORSE") || eBonus == PAE_INFO_TYPE("BONUS_HUNDE"))
+	{
+		return true;
+	}
+	if (eBonus == PAE_INFO_TYPE("BONUS_CRAB") || eBonus == PAE_INFO_TYPE("BONUS_CLAM"))
+	{
+		TechTypes eAqua = (TechTypes)PAE_INFO_TYPE("TECH_AQUA");
+		return (eAqua != NO_TECH && eTeam != NO_TEAM && GET_TEAM(eTeam).isHasTech(eAqua));
+	}
+	return false;
+}
+
 void CvPlayer::getResourceLayerColors(GlobeLayerResourceOptionTypes eOption, std::vector<NiColorA>& aColors, std::vector<CvPlotIndicatorData>& aIndicators) const
 {
 	aColors.clear();
@@ -22824,22 +22911,38 @@ void CvPlayer::getResourceLayerColors(GlobeLayerResourceOptionTypes eOption, std
 			{
 				CvBonusInfo& kBonusInfo = GC.getBonusInfo(eCurType);
 
+				// PAE 7.24 Filter nach Bonusklasse aus der BonusInfos
+				int eClass = kBonusInfo.getBonusClassType();
 				bool bOfInterest = false;
 				switch (eOption)
 				{
 				case SHOW_ALL_RESOURCES:
 					bOfInterest = true;
 					break;
+				case SHOW_CULTIVATABLE_RESOURCES:
+					bOfInterest = isPAECultivatableBonus(eCurType, getTeam());
+					break;
 				case SHOW_STRATEGIC_RESOURCES:
-					bOfInterest = (kBonusInfo.getHappiness() == 0) && (kBonusInfo.getHealth() == 0);
+					bOfInterest = (eClass == PAE_INFO_TYPE("BONUSCLASS_GENERAL") || eClass == PAE_INFO_TYPE("BONUSCLASS_WONDER"));
 					break;
 				case SHOW_HAPPY_RESOURCES:
-					bOfInterest = (kBonusInfo.getHappiness() != 0 ) && (kBonusInfo.getHealth() == 0);
+					bOfInterest = (eClass == PAE_INFO_TYPE("BONUSCLASS_LUXURY") || eClass == PAE_INFO_TYPE("BONUSCLASS_RARITY"));
 					break;
-				case SHOW_HEALTH_RESOURCES:
-					bOfInterest = (kBonusInfo.getHappiness() == 0) && (kBonusInfo.getHealth() != 0);
+				case SHOW_GRAIN_RESOURCES:
+					bOfInterest = (eClass == PAE_INFO_TYPE("BONUSCLASS_GRAIN"));
 					break;
-
+				case SHOW_LIVESTOCK_RESOURCES:
+					bOfInterest = (eClass == PAE_INFO_TYPE("BONUSCLASS_LIVESTOCK"));
+					break;
+				case SHOW_PLANTATION_RESOURCES:
+					bOfInterest = (eClass == PAE_INFO_TYPE("BONUSCLASS_PLANTATION"));
+					break;
+				case SHOW_MISC_RESOURCES:
+					bOfInterest = (eClass == PAE_INFO_TYPE("BONUSCLASS_MISC"));
+					break;
+				case SHOW_MERCENARY_RESOURCES:
+					bOfInterest = (eClass == PAE_INFO_TYPE("BONUSCLASS_MERCENARY"));
+					break;
 				}
 
 				if (bOfInterest)
@@ -22888,6 +22991,13 @@ void CvPlayer::getReligionLayerColors(ReligionTypes eSelectedReligion, std::vect
 	kRandom.init(42 * eSelectedReligion);
 	const NiColorA kBaseColor(kRandom.getFloat(), kRandom.getFloat(), kRandom.getFloat(), 1.0f);
 
+	// PAE 7.24: Optionen nach den Religionen sind Kulte, Hauptsitz wie heilige Stadt
+	CorporationTypes eSelectedCorp = NO_CORPORATION;
+	if ((int)eSelectedReligion >= GC.getNumReligionInfos())
+	{
+		eSelectedCorp = (CorporationTypes)(eSelectedReligion - GC.getNumReligionInfos());
+	}
+
 	for (int iI = 0; iI  < MAX_PLAYERS; iI ++)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())
@@ -22897,10 +23007,12 @@ void CvPlayer::getReligionLayerColors(ReligionTypes eSelectedReligion, std::vect
 			{
 				if (pLoopCity->isRevealed(getTeam(), true))
 				{
-					if (pLoopCity->isHasReligion(eSelectedReligion))
+					bool bHas = (eSelectedCorp != NO_CORPORATION) ? pLoopCity->isHasCorporation(eSelectedCorp) : pLoopCity->isHasReligion(eSelectedReligion);
+					if (bHas)
 					{
 						float fAlpha = 0.8f;
-						if (!pLoopCity->isHolyCity(eSelectedReligion))
+						bool bCenter = (eSelectedCorp != NO_CORPORATION) ? pLoopCity->isHeadquarters(eSelectedCorp) : pLoopCity->isHolyCity(eSelectedReligion);
+						if (!bCenter)
 						{
 							fAlpha *= 0.5f;
 						}

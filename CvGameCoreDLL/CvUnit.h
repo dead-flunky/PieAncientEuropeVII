@@ -363,6 +363,7 @@ public:
 	bool isAutomated() const;																						// Exposed to Python
 	DllExport bool isWaiting() const;																			// Exposed to Python 
 	bool isFortifyable() const;																					// Exposed to Python
+	int marchModifier() const; // 7.24
 	int fortifyModifier() const;																					// Exposed to Python
 
 	int experienceNeeded() const;																					// Exposed to Python
@@ -812,6 +813,8 @@ protected:
 	int m_iCombatFirstStrikes;
 	int m_iCombatDamage;
 	int m_iFortifyTurns;
+	int m_iMarchSteps; // 7.24 Marschmalus, Schritte seit der letzten Rast
+	bool m_bMarchNoRest; // Schritt oder Angriff in dieser Runde
 	int m_iBlitzCount;
 	int m_iAmphibCount;
 	int m_iRiverCount;

@@ -1015,6 +1015,13 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			szString.append(gDLL->getText("TXT_KEY_PROMOTION_STRENGTH_TEXT", pUnit->getExtraCombatPercent()));
 		}
 
+		// 7.24 Marschmalus
+		if (pUnit->marchModifier() != 0)
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_UNIT_MARCH_FATIGUE", pUnit->marchModifier()));
+		}
+
 		if (pUnit->cityAttackModifier() == pUnit->cityDefenseModifier())
 		{
 			if (pUnit->cityAttackModifier() != 0)
@@ -2258,6 +2265,15 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_EXTRA_STRENGTH", iModifier));
 			}
 
+			// 7.24 Marschmalus
+			iModifier = pAttacker->marchModifier();
+
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_UNIT_MARCH_FATIGUE", iModifier));
+			}
+
 			iModifier = pAttacker->unitClassAttackModifier(pDefender->getUnitClassType());
 
 			if (iModifier != 0)
@@ -2442,6 +2458,15 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			{
 				szString.append(NEWLINE);
 				szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_EXTRA_STRENGTH", iModifier));
+			}
+
+			// 7.24 Marschmalus
+			iModifier = pDefender->marchModifier();
+
+			if (iModifier != 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_UNIT_MARCH_FATIGUE", iModifier));
 			}
 
 			iModifier = pDefender->unitClassDefenseModifier(pAttacker->getUnitClassType());
@@ -3735,6 +3760,29 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				szString.append(CvWString::format(ENDCOLR));
 			}
 
+			// 7.24 Festung bremst: rot = bremst mich, gruen = eigene Besatzung, grau = allgemein
+			if (CvPlot::isPAEZoneImprovement(eImprovement))
+			{
+				TeamTypes eActiveTeam = GC.getGameINLINE().getActiveTeam();
+				bool bEnemyZone = pPlot->isPAEZoneGarrison(eActiveTeam);
+				szString.append(NEWLINE);
+				if (bEnemyZone)
+				{
+					szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_NEGATIVE_TEXT")));
+				}
+				else if (pPlot->plotCheck(PUF_canDefend, -1, -1, NO_PLAYER, eActiveTeam) != NULL)
+				{
+					szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT")));
+				}
+				else
+				{
+					szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_GREY")));
+				}
+				szString.append(gDLL->getText("[ICON_MOVES]").c_str());
+				szString.append(gDLL->getText(bEnemyZone ? "TXT_KEY_PLOT_FORT_ZONE_ENEMY" : "TXT_KEY_PLOT_FORT_ZONE"));
+				szString.append(CvWString::format(ENDCOLR));
+			}
+
 			// PAE: Brachland-Hinweis (nur eigene Felder, siehe CvPlot::isFallowDecayPossible)
 			if (pPlot->getTeam() == GC.getGameINLINE().getActiveTeam() && pPlot->isFallowDecayPossible())
 			{
@@ -4028,6 +4076,18 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 	{
 		szTempBuffer.Format(L"\n%c: %d/%d (%d%%)", gDLL->getSymbolID(DEFENSE_CHAR), pCity->getDefenseModifier(false), pCity->getTotalDefense(false), ((GC.getMAX_CITY_DEFENSE_DAMAGE() - pCity->getDefenseDamage()) * 100) / GC.getMAX_CITY_DEFENSE_DAMAGE());
 		szString.append(szTempBuffer);
+	}
+
+	// PAE 7.24 Spionageabwehr: Aufschlag auf Missionskosten und Abfangchance
+	if (pCity->getTeam() == GC.getGameINLINE().getActiveTeam())
+	{
+		int iSpyDefense = pCity->getEspionageDefenseModifier();
+		int iSpyIntercept = pCity->getCounterSpyPercent();
+		if (iSpyDefense != 0 || iSpyIntercept != 0)
+		{
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_CITY_BAR_ESPIONAGE_DEFENSE", iSpyDefense, iSpyIntercept));
+		}
 	}
 
 	int iNumUnits = pCity->plot()->countNumAirUnits(GC.getGameINLINE().getActiveTeam());
@@ -11371,6 +11431,13 @@ void CvGameTextMgr::setImprovementHelp(CvWStringBuffer &szBuffer, ImprovementTyp
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_DEFENSE_MODIFIER_EXTRA"));
 	}
 
+	// 7.24 Festung bremst vorbeiziehende Feinde
+	if (CvPlot::isPAEZoneImprovement(eImprovement))
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_FORT_ZONE"));
+	}
+
 	if (info.getFeatureGrowthProbability() > 0)
 	{
 		szBuffer.append(NEWLINE);
@@ -12375,6 +12442,13 @@ void CvGameTextMgr::parseLeaderHeadHelp(CvWStringBuffer &szBuffer, PlayerTypes e
 
 	szBuffer.append(CvWString::format(L"%s", GET_PLAYER(eThisPlayer).getName()));
 
+	// PAE 7.24 Handelsstaedte uebergeben -2, dort Reich statt Eigenschaften
+	if (eOtherPlayer == (PlayerTypes)-2)
+	{
+		szBuffer.append(CvWString::format(L" (%s)", GET_PLAYER(eThisPlayer).getCivilizationShortDescription()));
+		return;
+	}
+
 	parsePlayerTraits(szBuffer, eThisPlayer);
 
 	szBuffer.append(L"\n");
@@ -13192,6 +13266,12 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 
 	if (pCity->getTeam() == GC.getGameINLINE().getActiveTeam())
 	{
+		// PAE 7.24 eigener Spion in der Stadt
+		if (pCity->isCounterSpyOnGuard())
+		{
+			szBuffer.append(CvWString::format(L"%c", GC.getCommerceInfo(COMMERCE_ESPIONAGE).getChar()));
+		}
+
 		if (pCity->isPower())
 		{
 			szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(POWER_CHAR)));
@@ -14823,18 +14903,37 @@ void CvGameTextMgr::getGlobeLayerName(GlobeLayerTypes eType, int iOption, CvWStr
 		case SHOW_HAPPY_RESOURCES:
 			strName = gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_LUXURIES");
 			break;
-		case SHOW_HEALTH_RESOURCES:
-			strName = gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_HEALTH"); // PAE: FOOD -> HEALTH
+		// PAE 7.24 Filter nach Bonusklasse, Symbol eines typischen Gutes davor
+		case SHOW_CULTIVATABLE_RESOURCES:
+			strName = gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_CULTIVATABLE");
 			break;
-		// PAE ---
-		case SHOW_FOOD_RESOURCES:
-			strName = gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_FOOD");
+		case SHOW_GRAIN_RESOURCES:
+			strName = gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_GRAIN");
 			break;
-		// -------
+		case SHOW_LIVESTOCK_RESOURCES:
+			strName = CvWString::format(L"%c ", GC.getBonusInfo((BonusTypes)PAE_INFO_TYPE("BONUS_COW")).getChar()) + gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_LIVESTOCK");
+			break;
+		case SHOW_PLANTATION_RESOURCES:
+			strName = CvWString::format(L"%c ", GC.getBonusInfo((BonusTypes)PAE_INFO_TYPE("BONUS_GRAPES")).getChar()) + gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_PLANTATION");
+			break;
+		case SHOW_MISC_RESOURCES:
+			strName = CvWString::format(L"%c ", GC.getBonusInfo((BonusTypes)PAE_INFO_TYPE("BONUS_FISH")).getChar()) + gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_MISC");
+			break;
+		case SHOW_MERCENARY_RESOURCES:
+			strName = gDLL->getText("TXT_KEY_GLOBELAYER_RESOURCES_MERCENARY");
+			break;
 		}
 		break;
 	case GLOBE_LAYER_RELIGION:
-		strName = GC.getReligionInfo((ReligionTypes) iOption).getDescription();
+		// PAE 7.24: Optionen nach den Religionen sind Kulte
+		if (iOption >= GC.getNumReligionInfos())
+		{
+			strName = GC.getCorporationInfo((CorporationTypes)(iOption - GC.getNumReligionInfos())).getDescription();
+		}
+		else
+		{
+			strName = GC.getReligionInfo((ReligionTypes) iOption).getDescription();
+		}
 		break;
 	case GLOBE_LAYER_CULTURE:
 	case GLOBE_LAYER_TRADE:

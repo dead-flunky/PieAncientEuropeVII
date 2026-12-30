@@ -123,9 +123,12 @@ public:
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 
+	const CvString& AI_getTrainReason() const { return m_szTrainReason; } // 7.24
+
 protected:
 
 	CvString m_szBauGrund; // 7.23 Grund der letzten Bauwahl fuer das BAU-Log, nicht gespeichert
+	CvString m_szTrainReason; // 7.24 Grund der letzten Einheiten-Bauwahl, nicht gespeichert
 
 
 	int m_iEmphasizeAvoidGrowthCount;
@@ -176,6 +179,7 @@ public:
 	bool AI_isBarbConquestNear() const; // 7.23 Barbarenstadt in der Naehe, die erobert werden muss
 	int AI_campPlotValue(const CvPlot* pPlot) const; // 7.23 Wert eines Feldes fuer ein Jaegerlager, 0 ungeeignet
 	int AI_countOpenCamps() const; // 7.23 Lagerplaetze, die der Jaeger noch bauen soll
+	bool AI_isKastellPlot(const CvPlot* pPlot) const; // 7.24 Kastell fuer dieses Feld vormerken
 	int AI_campRoom() const; // 7.23 Einwohner minus Modernisierungen im Stadtradius
 	UnitTypes AI_campHunter() const; // 7.23 baubarer Jaeger mit Lagerbau
 	BuildingTypes AI_barbFortification() const; // 7.23 Zaun oder Palisade, die sofort gebaut werden soll

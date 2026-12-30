@@ -16,11 +16,6 @@
 		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
-		<!-- PAE AI tech bonus in %-->
-		<DefineName>PAE_AI_TECH_BONUS</DefineName>
-		<iDefineIntVal>25</iDefineIntVal>
-	</Define>
-	<Define>
 		<!-- PAE chance of removing unworked improvements 1:x (CvPlot.cpp), 7.19.2 von 33 auf 50 -->
 		<DefineName>PAE_UNWORKED_PLOT_REMOVE_CHANCE</DefineName>
 		<iDefineIntVal>50</iDefineIntVal>
@@ -94,5 +89,35 @@
 		<!-- 7.23 So viel Prozent der Bauauftraege einer verteidigten Barbarenstadt sind Angreifer oder Schiffe, der Rest Gebaeude, Forschung, Wohlstand. Mit Wuetenden Barbaren 10 mehr -->
 		<DefineName>PAE_BARB_UNIT_PERCENT</DefineName>
 		<iDefineIntVal>25</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- PAE 7.24 Pitboss-Mod: 0 aus, 1 an. Nur fuer Pitboss-Spiele, Server und alle Mitspieler brauchen denselben Wert -->
+		<DefineName>PAE_PBMOD</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.24 Marschmalus: so viel Prozent Staerke weniger, wenn eine Landeinheit ohne Rast mehr als PAE_MARCH_FREE_STEPS Schritte zieht. 0 aus -->
+		<DefineName>PAE_MARCH_MALUS</DefineName>
+		<iDefineIntVal>10</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- 7.24 Marschmalus: Schritte ohne Malus -->
+		<DefineName>PAE_MARCH_FREE_STEPS</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- PAE 7.24 Truppen in Staedten: Nahrung je Militaereinheit ueber dem Freibetrag. 0 aus -->
+		<DefineName>PAE_CITY_UNIT_FOOD</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- PAE 7.24 Truppen in Staedten: so viele Einheiten sind mindestens frei -->
+		<DefineName>PAE_CITY_UNIT_FOOD_FREE</DefineName>
+		<iDefineIntVal>3</iDefineIntVal>
+	</Define>
+	<Define>
+		<!-- PAE 7.24 Truppen in Staedten: je so viel Bevoelkerung ist eine Einheit frei, es gilt der hoehere Wert. 0 aus -->
+		<DefineName>PAE_CITY_UNIT_FOOD_POP_PER_FREE</DefineName>
+		<iDefineIntVal>2</iDefineIntVal>
 	</Define>
 </Civ4Defines>

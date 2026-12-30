@@ -88,6 +88,9 @@
 	<ElementType name="iVassalPowerModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iFreedomAppreciation" content="textOnly" dt:type="int"/>
 	<ElementType name="FavoriteCivic" content="textOnly"/>
+	<ElementType name="FavoriteCivics2" content="eltOnly">
+		<element type="FavoriteCivic" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="FavoriteReligion" content="textOnly"/>
 	<ElementType name="TraitType" content="textOnly"/>
 	<ElementType name="bTrait" content="textOnly" dt:type="boolean"/>
@@ -274,6 +277,7 @@
 		<element type="iVassalPowerModifier"/>
 		<element type="iFreedomAppreciation"/>
 		<element type="FavoriteCivic"/>
+		<element type="FavoriteCivics2" minOccurs="0"/>
 		<element type="FavoriteReligion"/>
 		<element type="Traits"/>
 		<element type="Flavors"/>

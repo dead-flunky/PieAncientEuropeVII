@@ -170,11 +170,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FEUERWEHR_HELP</Tag>
-		<English>[ICON_BULLET] Fire stations protect cities 100% from fires.</English>
-		<French>[ICON_BULLET] Les services d'incendie prot&#232;gent les villes &#224; 100 % contre les incendies.</French>
-		<German>[ICON_BULLET] Feuerwehren sch&#252;tzen St&#228;dte zu 100% vor Br&#228;nden.</German>
-		<Italian>[ICON_BULLET] I vigili del fuoco proteggono le citt&#224; al 100% dagli incendi.</Italian>
-		<Spanish>[ICON_BULLET] Los departamentos de bomberos protegen las ciudades al 100% de los incendios.</Spanish>
+		<English>[ICON_BULLET] Fire stations protect cities 100% from fires.[NEWLINE][ICON_BULLET] Can accommodate up to 3 slaves</English>
+		<French>[ICON_BULLET] Les services d'incendie prot&#232;gent les villes &#224; 100 % contre les incendies.[NEWLINE][ICON_BULLET] Peut accueillir jusqu'&#224; 3 esclaves</French>
+		<German>[ICON_BULLET] Feuerwehren sch&#252;tzen St&#228;dte zu 100% vor Br&#228;nden.[NEWLINE][ICON_BULLET] Kann bis zu 3 Sklaven unterbringen</German>
+		<Italian>[ICON_BULLET] I vigili del fuoco proteggono le citt&#224; al 100% dagli incendi.[NEWLINE][ICON_BULLET] Pu&#242; ospitare fino a 3 schiavi</Italian>
+		<Spanish>[ICON_BULLET] Los departamentos de bomberos protegen las ciudades al 100% de los incendios.[NEWLINE][ICON_BULLET] Puede alojar hasta 3 esclavos</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FIRE</Tag>
@@ -318,7 +318,7 @@
 		<French>[H1]"Laissez partir mon peuple !"[\H1][NEWLINE]Le Livre de l'Exode, &#233;galement connu sous le nom de 2e Livre de Mo&#239;se, est une partie fondamentale de l'Ancien Testament et raconte l'histoire &#233;mouvante de l'Exode des Isra&#233;lites d'&#201;gypte. Le nom "Exodus" est d&#233;riv&#233; du mot grec signifiant "exode" et d&#233;crit parfaitement le coeur de l'histoire. Le livre de l'Exode commence l&#224; o&#249; le livre de la Gen&#232;se se termine et d&#233;crit la situation des Isra&#233;lites vivant en exil en &#201;gypte et contraints au travail non r&#233;mun&#233;r&#233; sous le r&#232;gne de Pharaon. L'histoire est divis&#233;e en trois parties principales : la lib&#233;ration de l'&#201;gypte, le d&#233;but du voyage dans le d&#233;sert jusqu'au Sina&#239; et Isra&#235;l au Sina&#239; (alliance et loi). Un &#233;v&#233;nement central du livre de l'Exode est l'apparition de Dieu &#224; Mo&#239;se dans un buisson ardent. Ici, Mo&#239;se re&#231;oit la mission divine de lib&#233;rer les Isra&#233;lites de l'esclavage et de les conduire vers la "terre promise de Canaan". L'histoire de l'Exode ne s'arr&#234;te pas avec la sortie d'&#201;gypte. Il d&#233;crit &#233;galement le voyage de 40 ans &#224; travers le d&#233;sert au cours duquel seuls deux des adultes originels atteignent la terre promise de Canaan. Ce long voyage symbolise les &#233;preuves et les d&#233;fis que le peuple d'Isra&#235;l a d&#251; surmonter sur son chemin vers la libert&#233; et l'alliance avec Dieu.</French>
 		<German>[H1]"Lass mein Volk ziehen!"[\H1][NEWLINE]Das Buch Exodus, auch bekannt als das 2. Buch Moses, ist ein fundamentaler Teil des Alten Testaments und erz&#228;hlt die bewegende Geschichte des Auszugs der Israeliten aus &#196;gypten. Der Name "Exodus" leitet sich vom griechischen Wort f&#252;r "Auszug" ab und beschreibt treffend den Kern der Erz&#228;hlung. Das Buch Exodus setzt dort an, wo das Buch Genesis endet, und beschreibt die Situation der Israeliten, die in &#196;gypten im Exil leben und unter der Herrschaft des Pharaos zu unbezahlter Arbeit gezwungen werden. Die Erz&#228;hlung gliedert sich in drei Hauptteile: Die Befreiung aus &#196;gypten, der Beginn des W&#252;stenzuges zum Sinai und Israel am Sinai (Bund und Gesetz). Ein zentrales Ereignis im Buch Exodus ist die Erscheinung Gottes vor Mose in einem brennenden Dornbusch. Hier erh&#228;lt Mose den g&#246;ttlichen Auftrag, die Israeliten aus der Sklaverei zu befreien und sie in das "gelobte Land Kanaan" zu f&#252;hren. Die Exodus Geschichte endet nicht mit dem Verlassen &#196;gyptens. Sie beschreibt auch die 40-j&#228;hrige Wanderung durch die W&#252;ste, w&#228;hrend der nur zwei der urspr&#252;nglichen Erwachsenen das verhei&#223;ene Land Kanaan erreichen. Diese lange Reise symbolisiert die Pr&#252;fungen und Herausforderungen, die das Volk Israel auf seinem Weg zur Freiheit und zum Bund mit Gott bew&#228;ltigen musste.</German>
 		<Italian>[H1]"Lascia andare il mio popolo!"[\H1][NEWLINE]Il Libro dell'Esodo, noto anche come Secondo Libro di Mos&#232;, &#232; una parte fondamentale dell'Antico Testamento e racconta la commovente storia dell'Esodo degli Israeliti dall'Egitto. Il nome "Exodus" deriva dalla parola greca che significa "esodo" e descrive adeguatamente il nocciolo della storia. Il libro dell'Esodo inizia dove finisce il libro della Genesi e descrive la situazione degli Israeliti che vivevano in esilio in Egitto e costretti a svolgere lavori non retribuiti sotto il dominio del Faraone. La storia &#232; divisa in tre parti principali: la liberazione dall'Egitto, l'inizio del viaggio nel deserto verso il Sinai e Israele al Sinai (alleanza e legge). Un evento centrale nel libro dell'Esodo &#232; l'apparizione di Dio a Mos&#232; in un roveto ardente. Qui Mos&#232; riceve la missione divina di liberare gli Israeliti dalla schiavit&#249; e di condurli alla "terra promessa di Canaan". La storia dell'Esodo non finisce con la partenza dall'Egitto. Descrive anche il viaggio lungo 40 anni attraverso il deserto, durante il quale solo due degli adulti originari raggiungono la terra promessa di Canaan. Questo lungo viaggio simboleggia le prove e le sfide che il popolo d'Israele dovette superare nel suo cammino verso la libert&#224; e l'alleanza con Dio.</Italian>
-		<Spanish>[H1]"&#161;Deja ir a mi pueblo!"[\H1][NEWLINE]El Libro del &#201;xodo, tambi&#233;n conocido como el 2º Libro de Mois&#233;s, es parte fundamental del Antiguo Testamento y cuenta la conmovedora historia del &#201;xodo de los israelitas de Egipto. El nombre "&#201;xodo" se deriva de la palabra griega para "&#233;xodo" y describe acertadamente el n&#250;cleo de la historia. El libro del &#201;xodo comienza donde termina el libro de G&#233;nesis y describe la situaci&#243;n de los israelitas que viv&#237;an en el exilio en Egipto y eran obligados a realizar trabajos no remunerados bajo el gobierno del Fara&#243;n. La historia se divide en tres partes principales: la liberaci&#243;n de Egipto, el comienzo del viaje por el desierto hacia el Sina&#237; e Israel en el Sina&#237; (alianza y ley). Un acontecimiento central en el libro de &#201;xodo es la aparici&#243;n de Dios a Mois&#233;s en una zarza ardiente. Aqu&#237; Mois&#233;s recibe la misi&#243;n divina de liberar a los israelitas de la esclavitud y conducirlos a la "tierra prometida de Cana&#225;n". La historia del &#201;xodo no termina con la salida de Egipto. Tambi&#233;n describe el viaje de 40 a&#241;os a trav&#233;s del desierto durante el cual s&#243;lo dos de los adultos originales llegan a la tierra prometida de Cana&#225;n. Este largo viaje simboliza las pruebas y desaf&#237;os que el pueblo de Israel tuvo que superar en su camino hacia la libertad y la alianza con Dios.</Spanish>
+		<Spanish>[H1]"&#161;Deja ir a mi pueblo!"[\H1][NEWLINE]El Libro del &#201;xodo, tambi&#233;n conocido como el segundo Libro de Mois&#233;s, es parte fundamental del Antiguo Testamento y cuenta la conmovedora historia del &#201;xodo de los israelitas de Egipto. El nombre "&#201;xodo" se deriva de la palabra griega para "&#233;xodo" y describe acertadamente el n&#250;cleo de la historia. El libro del &#201;xodo comienza donde termina el libro de G&#233;nesis y describe la situaci&#243;n de los israelitas que viv&#237;an en el exilio en Egipto y eran obligados a realizar trabajos no remunerados bajo el gobierno del Fara&#243;n. La historia se divide en tres partes principales: la liberaci&#243;n de Egipto, el comienzo del viaje por el desierto hacia el Sina&#237; e Israel en el Sina&#237; (alianza y ley). Un acontecimiento central en el libro de &#201;xodo es la aparici&#243;n de Dios a Mois&#233;s en una zarza ardiente. Aqu&#237; Mois&#233;s recibe la misi&#243;n divina de liberar a los israelitas de la esclavitud y conducirlos a la "tierra prometida de Cana&#225;n". La historia del &#201;xodo no termina con la salida de Egipto. Tambi&#233;n describe el viaje de 40 a&#241;os a trav&#233;s del desierto durante el cual s&#243;lo dos de los adultos originales llegan a la tierra prometida de Cana&#225;n. Este largo viaje simboliza las pruebas y desaf&#237;os que el pueblo de Israel tuvo que superar en su camino hacia la libertad y la alianza con Dios.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_NEEDS_RELIGION</Tag>
@@ -825,6 +825,22 @@ Scuola di retorica
 		<Spanish>Peligros</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_ADVISOR_TAB_CRAFT</Tag>
+		<English>Crafts</English>
+		<French>Artisanat</French>
+		<German>Handwerk</German>
+		<Italian>Artigianato</Italian>
+		<Spanish>Artesan&#237;a</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_DOMESTIC_ADVISOR_LEGENDE_CRAFT</Tag>
+		<English>1: [COLOR_BUILDING_TEXT]built[COLOR_REVERT]   [ICON_PRODUCTION]: [COLOR_BUILDING_TEXT]in production[COLOR_REVERT]   [COLOR_POSITIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]can be built[COLOR_REVERT]   [COLOR_NEGATIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]resource available, requirement missing[COLOR_REVERT]   [COLOR_BUILDING_TEXT]Empty: no resource or limit reached[COLOR_REVERT]</English>
+		<French>1: [COLOR_BUILDING_TEXT]construit[COLOR_REVERT]   [ICON_PRODUCTION]: [COLOR_BUILDING_TEXT]en production[COLOR_REVERT]   [COLOR_POSITIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]constructible[COLOR_REVERT]   [COLOR_NEGATIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]ressource pr&#233;sente, condition manquante[COLOR_REVERT]   [COLOR_BUILDING_TEXT]Vide : pas de ressource ou limite atteinte[COLOR_REVERT]</French>
+		<German>1: [COLOR_BUILDING_TEXT]gebaut[COLOR_REVERT]   [ICON_PRODUCTION]: [COLOR_BUILDING_TEXT]im Bau[COLOR_REVERT]   [COLOR_POSITIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]baubar[COLOR_REVERT]   [COLOR_NEGATIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]Ressource vorhanden, Voraussetzung fehlt[COLOR_REVERT]   [COLOR_BUILDING_TEXT]Leer: keine Ressource oder Limit erreicht[COLOR_REVERT]</German>
+		<Italian>1: [COLOR_BUILDING_TEXT]costruito[COLOR_REVERT]   [ICON_PRODUCTION]: [COLOR_BUILDING_TEXT]in produzione[COLOR_REVERT]   [COLOR_POSITIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]costruibile[COLOR_REVERT]   [COLOR_NEGATIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]risorsa presente, requisito mancante[COLOR_REVERT]   [COLOR_BUILDING_TEXT]Vuoto: nessuna risorsa o limite raggiunto[COLOR_REVERT]</Italian>
+		<Spanish>1: [COLOR_BUILDING_TEXT]construido[COLOR_REVERT]   [ICON_PRODUCTION]: [COLOR_BUILDING_TEXT]en producci&#243;n[COLOR_REVERT]   [COLOR_POSITIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]se puede construir[COLOR_REVERT]   [COLOR_NEGATIVE_TEXT]0[COLOR_REVERT]: [COLOR_BUILDING_TEXT]recurso disponible, falta un requisito[COLOR_REVERT]   [COLOR_BUILDING_TEXT]Vac&#237;o: sin recurso o l&#237;mite alcanzado[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_CITY_BUILDING_DESTROYED</Tag>
 		<English>Your %s1_building has been destroyed.</English>
 		<French>Votre b&#226;timent %s1_building a &#233;t&#233; d&#233;truit.</French>
@@ -977,20 +993,36 @@ Scuola di retorica
 		<Spanish>Pandora: Las ciudades insalubres tienen un 50% de probabilidades de sucumbir a la plaga en cada turno.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_PAE_NO_WONDER_RAZING</Tag>
+		<English>Cities with a World Wonder cannot be razed</English>
+		<French>Les villes poss&#233;dant une merveille mondiale ne peuvent pas &#234;tre ras&#233;es</French>
+		<German>St&#228;dte mit Weltwunder nicht abreissbar</German>
+		<Italian>Le citt&#224; con una meraviglia mondiale non possono essere distrutte</Italian>
+		<Spanish>Las ciudades con una maravilla mundial no se pueden arrasar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_PAE_NO_WONDER_RAZING_HELP</Tag>
+		<English>Cities containing at least one World Wonder cannot be razed or disbanded, neither by players nor by the AI. Natural disasters can still destroy them.</English>
+		<French>Les villes abritant au moins une merveille mondiale ne peuvent &#234;tre ni ras&#233;es ni dissoutes, que ce soit par les joueurs ou par l'IA. Les catastrophes naturelles peuvent toujours les d&#233;truire.</French>
+		<German>St&#228;dte mit mindestens einem Weltwunder k&#246;nnen weder abgerissen noch aufgel&#246;st werden, weder von Spielern noch von der KI. Naturkatastrophen k&#246;nnen sie weiterhin zerst&#246;ren.</German>
+		<Italian>Le citt&#224; con almeno una meraviglia mondiale non possono essere distrutte n&#233; abbandonate, n&#233; dai giocatori n&#233; dall'IA. Le catastrofi naturali possono comunque distruggerle.</Italian>
+		<Spanish>Las ciudades con al menos una maravilla mundial no pueden ser arrasadas ni abandonadas, ni por los jugadores ni por la IA. Las cat&#225;strofes naturales todav&#237;a pueden destruirlas.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_PAE_SETH</Tag>
-		<English>Seth: Discontented cities fall into civil war</English>
-		<French>Seth : Les villes m&#233;contentes sombrent dans la guerre civile</French>
-		<German>Seth: Unzufriedene St&#228;dte fallen in B&#252;rgerkrieg</German>
-		<Italian>Seth: Le citt&#224; scontenti precipitano nella guerra civile</Italian>
-		<Spanish>Seth: Las ciudades descontentas caen en guerra civil.</Spanish>
+		<English>Seth: Discontent weighs more heavily on loyalty</English>
+		<French>Seth : Le m&#233;contentement p&#232;se davantage sur la loyaut&#233;</French>
+		<German>Seth: Unzufriedenheit kostet mehr Loyalit&#228;t</German>
+		<Italian>Seth: L'insoddisfazione pesa di pi&#249; sulla lealt&#224;</Italian>
+		<Spanish>Seth: El descontento pesa m&#225;s sobre la lealtad</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_PAE_SETH_HELP</Tag>
-		<English>Seth: Dissatisfied cities have a 50% chance of falling into civil war.</English>
-		<French>Seth : Les villes m&#233;contentes ont 50 % de chances de sombrer dans la guerre civile.</French>
-		<German>Seth: Unzufriedene St&#228;dte haben eine Chance von 50%, in B&#252;rgerkrieg zu fallen.</German>
-		<Italian>Seth: Le citt&#224; insoddisfatte hanno il 50% di probabilit&#224; di precipitare in una guerra civile.</Italian>
-		<Spanish>Seth: Las ciudades insatisfechas tienen un 50% de probabilidades de caer en una guerra civil.</Spanish>
+		<English>Seth: Each unhappy citizen costs 15% loyalty instead of 10%, each point of unhealthiness 10% instead of 5%. After the death of a general, usurpers appear twice as often.</English>
+		<French>Seth : Chaque citoyen m&#233;content co&#251;te 15% de loyaut&#233; au lieu de 10%, chaque point d'insalubrit&#233; 10% au lieu de 5%. Apr&#232;s la mort d'un g&#233;n&#233;ral, les usurpateurs apparaissent deux fois plus souvent.</French>
+		<German>Seth: Jeder Unzufriedene kostet 15% statt 10% Loyalit&#228;t, jeder Punkt Ungesundheit 10% statt 5%. Nach dem Tod eines Generals treten Usurpatoren doppelt so oft auf.</German>
+		<Italian>Seth: Ogni cittadino insoddisfatto costa il 15% di lealt&#224; invece del 10%, ogni punto di insalubrit&#224; il 10% invece del 5%. Dopo la morte di un generale gli usurpatori compaiono il doppio delle volte.</Italian>
+		<Spanish>Seth: Cada ciudadano descontento cuesta un 15% de lealtad en lugar de un 10%, cada punto de insalubridad un 10% en lugar de un 5%. Tras la muerte de un general, los usurpadores aparecen el doble de veces.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GRAPHICOPTION_HIRES_TERRAIN</Tag>
@@ -1425,6 +1457,14 @@ Scuola di retorica
 		<Spanish>Capital: %s1%%</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_ONLY_CITY</Tag>
+		<English>Only/Last city: %s1%%</English>
+		<French>Seule/Derni&#232;re ville : %s1%%</French>
+		<German>Einzige/Letzte Stadt: %s1%%</German>
+		<Italian>Unica/Ultima citt&#224;: %s1%%</Italian>
+		<Spanish>&#218;nica/&#218;ltima ciudad: %s1%%</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_LOYALTY_CHANCE</Tag>
 		<English>Defection or capitulation: %d1%% (per fallen defender or per turn with enemies before the city)</English>
 		<French>D&#233;fection ou capitulation : %d1%% (par d&#233;fenseur tomb&#233; ou par tour avec des ennemis devant la ville)</French>
@@ -1479,6 +1519,30 @@ Scuola di retorica
 		<German>Stadtbrand (%s1%%)</German>
 		<Italian>Incendio (%s1%%)</Italian>
 		<Spanish>Incendio (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_GIFT</Tag>
+		<English>Gift after revolt (%s1%%)</English>
+		<French>Largesses apr&#232;s r&#233;volte (%s1%%)</French>
+		<German>Zuwendung nach Aufstand (%s1%%)</German>
+		<Italian>Donativo dopo la rivolta (%s1%%)</Italian>
+		<Spanish>D&#225;divas tras la sublevaci&#243;n (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LOYALTY_UNREST</Tag>
+		<English>Mourning for a general (%s1%%)</English>
+		<French>Deuil d'un g&#233;n&#233;ral (%s1%%)</French>
+		<German>Trauer um General (%s1%%)</German>
+		<Italian>Lutto per un generale (%s1%%)</Italian>
+		<Spanish>Luto por un general (%s1%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_REVOLT_LOYALTY</Tag>
+		<English>The citizens of %s1 no longer trust your rule (loyalty %d2%%) and threaten to revolt!</English>
+		<French>Les citoyens de %s1 ne font plus confiance &#224; votre r&#232;gne (loyaut&#233; %d2%%) et menacent de se r&#233;volter !</French>
+		<German>Die B&#252;rger von %s1 trauen Eurer Herrschaft nicht mehr (Loyalit&#228;t %d2%%) und drohen mit einem Aufstand!</German>
+		<Italian>I cittadini di %s1 non si fidano pi&#249; del vostro governo (lealt&#224; %d2%%) e minacciano la rivolta!</Italian>
+		<Spanish>&#161;Los ciudadanos de %s1 ya no conf&#237;an en vuestro gobierno (lealtad %d2%%) y amenazan con sublevarse!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LOYALTY_FOOD</Tag>
@@ -1777,6 +1841,86 @@ Scuola di retorica
 		<Spanish>%F1 &#161;Demasiadas religiones!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_OWNER_1</Tag>
+		<English>The citizens of %s1 look with concern at the enemy army before the city (chance of capitulation: %d2%%).</English>
+		<French>Les citoyens de %s1 observent avec inqui&#233;tude l'arm&#233;e ennemie devant la ville (risque de capitulation : %d2%%).</French>
+		<German>Die B&#252;rger von %s1 blicken besorgt auf das feindliche Heer vor der Stadt (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>I cittadini di %s1 guardano con preoccupazione l'esercito nemico davanti alla citt&#224; (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>Los ciudadanos de %s1 miran con preocupaci&#243;n al ej&#233;rcito enemigo ante la ciudad (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_OWNER_2</Tag>
+		<English>The citizens of %s1 are very worried and are hoarding supplies (chance of capitulation: %d2%%).</English>
+		<French>Les citoyens de %s1 sont tr&#232;s inquiets et amassent des provisions (risque de capitulation : %d2%%).</French>
+		<German>Die B&#252;rger von %s1 sind sehr beunruhigt und horten Vorr&#228;te (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>I cittadini di %s1 sono molto inquieti e accumulano provviste (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>Los ciudadanos de %s1 est&#225;n muy inquietos y acaparan provisiones (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_OWNER_3</Tag>
+		<English>Voices are being raised in %s1 demanding negotiations with the enemy (chance of capitulation: %d2%%).</English>
+		<French>&#192; %s1, des voix s'&#233;l&#232;vent pour exiger des n&#233;gociations avec l'ennemi (risque de capitulation : %d2%%).</French>
+		<German>In %s1 werden Stimmen laut, die Verhandlungen mit dem Feind fordern (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>A %s1 si levano voci che chiedono di trattare con il nemico (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>En %s1 se alzan voces que exigen negociar con el enemigo (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_OWNER_4</Tag>
+		<English>Riots break out in %s1! The garrison is struggling to maintain order (chance of capitulation: %d2%%).</English>
+		<French>Des &#233;meutes &#233;clatent &#224; %s1 ! La garnison peine &#224; maintenir l'ordre (risque de capitulation : %d2%%).</French>
+		<German>In %s1 kommt es zu Ausschreitungen! Die Garnison hat M&#252;he, die Ordnung zu halten (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>A %s1 scoppiano tumulti! La guarnigione fatica a mantenere l'ordine (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>&#161;En %s1 estallan disturbios! La guarnici&#243;n apenas logra mantener el orden (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_OWNER_5</Tag>
+		<English>%s1 is lost unless help arrives at once! The citizens want to open the gates (chance of capitulation: %d2%%).</English>
+		<French>%s1 est perdue si les secours n'arrivent pas imm&#233;diatement ! Les citoyens veulent ouvrir les portes (risque de capitulation : %d2%%).</French>
+		<German>%s1 ist verloren, wenn nicht sofort Hilfe kommt! Die B&#252;rger wollen die Tore &#246;ffnen (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>%s1 &#232; perduta se non arrivano subito aiuti! I cittadini vogliono aprire le porte (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>&#161;%s1 est&#225; perdida si no llega ayuda de inmediato! Los ciudadanos quieren abrir las puertas (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_ENEMY_1</Tag>
+		<English>Your scouts report: The citizens of %s1 look with concern at your army before the city (chance of capitulation: %d2%%).</English>
+		<French>Vos &#233;claireurs rapportent : les citoyens de %s1 observent avec inqui&#233;tude votre arm&#233;e devant la ville (chance de capitulation : %d2%%).</French>
+		<German>Eure Sp&#228;her berichten: Die B&#252;rger von %s1 blicken besorgt auf Euer Heer vor der Stadt (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>I vostri esploratori riferiscono: i cittadini di %s1 guardano con preoccupazione il vostro esercito davanti alla citt&#224; (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>Vuestros exploradores informan: los ciudadanos de %s1 miran con preocupaci&#243;n a vuestro ej&#233;rcito ante la ciudad (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_ENEMY_2</Tag>
+		<English>Your scouts report: The citizens of %s1 are very worried and are hoarding supplies (chance of capitulation: %d2%%).</English>
+		<French>Vos &#233;claireurs rapportent : les citoyens de %s1 sont tr&#232;s inquiets et amassent des provisions (chance de capitulation : %d2%%).</French>
+		<German>Eure Sp&#228;her berichten: Die B&#252;rger von %s1 sind sehr beunruhigt und horten Vorr&#228;te (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>I vostri esploratori riferiscono: i cittadini di %s1 sono molto inquieti e accumulano provviste (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>Vuestros exploradores informan: los ciudadanos de %s1 est&#225;n muy inquietos y acaparan provisiones (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_ENEMY_3</Tag>
+		<English>Voices are being raised in %s1 demanding negotiations with you (chance of capitulation: %d2%%).</English>
+		<French>&#192; %s1, des voix s'&#233;l&#232;vent pour exiger des n&#233;gociations avec vous (chance de capitulation : %d2%%).</French>
+		<German>In %s1 werden Stimmen laut, die Verhandlungen mit Euch fordern (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>A %s1 si levano voci che chiedono di trattare con voi (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>En %s1 se alzan voces que exigen negociar con vos (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_ENEMY_4</Tag>
+		<English>Defectors report riots in %s1! The enemy garrison is struggling to maintain order (chance of capitulation: %d2%%).</English>
+		<French>Des transfuges signalent des &#233;meutes &#224; %s1 ! La garnison ennemie peine &#224; maintenir l'ordre (chance de capitulation : %d2%%).</French>
+		<German>&#220;berl&#228;ufer berichten von Ausschreitungen in %s1! Die feindliche Garnison hat M&#252;he, die Ordnung zu halten (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>Alcuni disertori riferiscono di tumulti a %s1! La guarnigione nemica fatica a mantenere l'ordine (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>&#161;Unos desertores informan de disturbios en %s1! La guarnici&#243;n enemiga apenas logra mantener el orden (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_UNREST_ENEMY_5</Tag>
+		<English>%s1 is about to fall! The citizens want to open the gates to you (chance of capitulation: %d2%%).</English>
+		<French>%s1 est sur le point de tomber ! Les citoyens veulent vous ouvrir les portes (chance de capitulation : %d2%%).</French>
+		<German>%s1 steht kurz vor dem Fall! Die B&#252;rger wollen Euch die Tore &#246;ffnen (Chance zur Kapitulation: %d2%%).</German>
+		<Italian>%s1 sta per cadere! I cittadini vogliono aprirvi le porte (probabilit&#224; di capitolazione: %d2%%).</Italian>
+		<Spanish>&#161;%s1 est&#225; a punto de caer! Los ciudadanos quieren abriros las puertas (probabilidad de capitulaci&#243;n: %d2%%).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_CAPITULATION_1</Tag>
 		<English>The besieged city of %s1 has capitulated and opens its gates to you!</English>
 		<French>La ville assi&#233;g&#233;e de %s1 a capitul&#233; et vous ouvre ses portes !</French>
@@ -1815,6 +1959,166 @@ Scuola di retorica
 		<German>Eine Hungersnot rafft die Bev&#246;lkerung in %s1_city nieder.</German>
 		<Italian>Una carestia sta decimando la popolazione di %s1_city.</Italian>
 		<Spanish>Una hambruna est&#225; diezmando a la poblaci&#243;n de %s1_city.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_1</Tag>
+		<English>A healer in %s1 swears: the plague can be cured by rubbing the body with a live chicken.</English>
+		<French>Un gu&#233;risseur de %s1 le jure : la peste se gu&#233;rit en frottant le corps avec un poulet vivant.</French>
+		<German>Ein Heiler in %s1 schw&#246;rt: Die Pest kann geheilt werden, wenn man den K&#246;rper mit einem lebendigen Huhn einreibt.</German>
+		<Italian>Un guaritore di %s1 lo giura: la peste si cura strofinando il corpo con un pollo vivo.</Italian>
+		<Spanish>Un curandero de %s1 lo jura: la peste se cura frotando el cuerpo con un pollo vivo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_2</Tag>
+		<English>In %s1 people drink the urine of young boys, for it is said to drive out the plague.</English>
+		<French>&#192; %s1, on boit l'urine de jeunes gar&#231;ons, car elle chasserait la peste.</French>
+		<German>In %s1 trinkt man den Urin von Knaben, denn er soll die Pest vertreiben.</German>
+		<Italian>A %s1 si beve l'urina dei fanciulli, perch&#233; si dice che scacci la peste.</Italian>
+		<Spanish>En %s1 se bebe la orina de los ni&#241;os, pues dicen que ahuyenta la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_3</Tag>
+		<English>The citizens of %s1 stuff fragrant herbs into their noses and ears to keep the foul air out.</English>
+		<French>Les habitants de %s1 se bouchent le nez et les oreilles avec des herbes parfum&#233;es pour emp&#234;cher l'air vici&#233; d'entrer.</French>
+		<German>Die B&#252;rger von %s1 stopfen sich Duftkr&#228;uter in Nase und Ohren, damit die verdorbene Luft nicht eindringt.</German>
+		<Italian>I cittadini di %s1 si riempiono naso e orecchie di erbe profumate per non far entrare l'aria corrotta.</Italian>
+		<Spanish>Los ciudadanos de %s1 se meten hierbas arom&#225;ticas en la nariz y los o&#237;dos para que no entre el aire corrompido.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_4</Tag>
+		<English>Great fires are burning in the streets of %s1. They are supposed to cleanse the air of the plague.</English>
+		<French>De grands feux br&#251;lent dans les rues de %s1. Ils sont cens&#233;s purifier l'air de la peste.</French>
+		<German>In %s1 brennen gro&#223;e Feuer auf den Stra&#223;en. Sie sollen die Luft von der Pest reinigen.</German>
+		<Italian>Grandi fuochi ardono nelle strade di %s1. Dovrebbero purificare l'aria dalla peste.</Italian>
+		<Spanish>Grandes hogueras arden en las calles de %s1. Se supone que limpian el aire de la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_5</Tag>
+		<English>Many citizens of %s1 wear pious sayings around their necks so that the plague will pass them by.</English>
+		<French>Beaucoup d'habitants de %s1 portent des formules pieuses autour du cou pour que la peste les &#233;pargne.</French>
+		<German>Viele B&#252;rger von %s1 tragen fromme Spr&#252;che um den Hals, damit die Pest an ihnen vor&#252;bergeht.</German>
+		<Italian>Molti cittadini di %s1 portano al collo frasi devote affinch&#233; la peste li risparmi.</Italian>
+		<Spanish>Muchos ciudadanos de %s1 llevan frases piadosas al cuello para que la peste pase de largo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_6</Tag>
+		<English>Those who rest in the shade of laurel trees will be spared by the plague, or so they say in %s1.</English>
+		<French>Qui se repose &#224; l'ombre des lauriers sera &#233;pargn&#233; par la peste, raconte-t-on &#224; %s1.</French>
+		<German>Wer im Schatten von Lorbeerb&#228;umen ruht, bleibt von der Pest verschont, erz&#228;hlt man in %s1.</German>
+		<Italian>Chi riposa all'ombra degli allori viene risparmiato dalla peste, si racconta a %s1.</Italian>
+		<Spanish>Quien descansa a la sombra de los laureles se libra de la peste, cuentan en %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_7</Tag>
+		<English>The scholars of %s1 agree: the unfavourable position of the planets is to blame for the plague.</English>
+		<French>Les savants de %s1 sont d'accord : la peste est due &#224; la position d&#233;favorable des plan&#232;tes.</French>
+		<German>Gelehrte in %s1 sind sich einig: Schuld an der Pest ist die ung&#252;nstige Stellung der Planeten.</German>
+		<Italian>I dotti di %s1 sono concordi: la colpa della peste &#232; della posizione sfavorevole dei pianeti.</Italian>
+		<Spanish>Los eruditos de %s1 est&#225;n de acuerdo: la culpa de la peste es de la posici&#243;n desfavorable de los planetas.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_8</Tag>
+		<English>Merchants in %s1 are selling Armenian earth as a sure remedy for the plague. Demand is high.</English>
+		<French>Des marchands de %s1 vendent de la terre d'Arm&#233;nie comme rem&#232;de infaillible contre la peste. La demande est forte.</French>
+		<German>H&#228;ndler in %s1 verkaufen armenische Erde als sicheres Mittel gegen die Pest. Die Nachfrage ist gro&#223;.</German>
+		<Italian>I mercanti di %s1 vendono terra d'Armenia come rimedio sicuro contro la peste. La richiesta &#232; grande.</Italian>
+		<Spanish>Los mercaderes de %s1 venden tierra de Armenia como remedio seguro contra la peste. La demanda es grande.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_9</Tag>
+		<English>The rich of %s1 drink crushed emeralds in wine. Whoever can afford it believes himself safe from the plague.</English>
+		<French>Les riches de %s1 boivent des &#233;meraudes broy&#233;es dans du vin. Qui peut se l'offrir se croit &#224; l'abri de la peste.</French>
+		<German>Die Reichen von %s1 trinken zersto&#223;ene Smaragde in Wein. Wer es sich leisten kann, glaubt sich vor der Pest sicher.</German>
+		<Italian>I ricchi di %s1 bevono smeraldi tritati nel vino. Chi pu&#242; permetterselo si crede al sicuro dalla peste.</Italian>
+		<Spanish>Los ricos de %s1 beben esmeraldas molidas en vino. Quien puede pagarlo se cree a salvo de la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_10</Tag>
+		<English>In %s1 people wear dried toads around their necks. The toad is said to draw the poison of the plague out of the body.</English>
+		<French>&#192; %s1, on porte des crapauds s&#233;ch&#233;s autour du cou. Le crapaud extrairait du corps le poison de la peste.</French>
+		<German>In %s1 tr&#228;gt man getrocknete Kr&#246;ten um den Hals. Die Kr&#246;te soll das Gift der Pest aus dem K&#246;rper ziehen.</German>
+		<Italian>A %s1 si portano al collo rospi essiccati. Si dice che il rospo estragga dal corpo il veleno della peste.</Italian>
+		<Spanish>En %s1 se llevan sapos secos al cuello. Dicen que el sapo extrae del cuerpo el veneno de la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_11</Tag>
+		<English>The healers of %s1 rub plague boils with sliced onions. The onion is said to absorb the disease.</English>
+		<French>Les gu&#233;risseurs de %s1 frottent les bubons avec des oignons coup&#233;s. L'oignon absorberait la maladie.</French>
+		<German>Die Heiler von %s1 reiben Pestbeulen mit aufgeschnittenen Zwiebeln ein. Die Zwiebel soll die Krankheit aufsaugen.</German>
+		<Italian>I guaritori di %s1 strofinano i bubboni con cipolle tagliate. Si dice che la cipolla assorba la malattia.</Italian>
+		<Spanish>Los curanderos de %s1 frotan los bubones con cebollas cortadas. Dicen que la cebolla absorbe la enfermedad.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_12</Tag>
+		<English>Foul air drives out foul air: the citizens of %s1 crowd around the latrines to escape the plague.</English>
+		<French>Le mauvais air chasse le mauvais air : les habitants de %s1 se pressent autour des latrines pour &#233;chapper &#224; la peste.</French>
+		<German>Gestank vertreibt Gestank: Die B&#252;rger von %s1 dr&#228;ngen sich um die Latrinen, um der Pest zu entgehen.</German>
+		<Italian>Il fetore scaccia il fetore: i cittadini di %s1 si accalcano attorno alle latrine per sfuggire alla peste.</Italian>
+		<Spanish>El hedor ahuyenta al hedor: los ciudadanos de %s1 se agolpan junto a las letrinas para escapar de la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_13</Tag>
+		<English>Physicians in %s1 warn against bathing: water opens the pores and lets the plague into the body.</English>
+		<French>Les m&#233;decins de %s1 d&#233;conseillent les bains : l'eau ouvre les pores et laisse entrer la peste dans le corps.</French>
+		<German>&#196;rzte in %s1 warnen vor dem Baden: Das Wasser &#246;ffne die Poren und lasse die Pest in den K&#246;rper.</German>
+		<Italian>I medici di %s1 sconsigliano i bagni: l'acqua apre i pori e lascia entrare la peste nel corpo.</Italian>
+		<Spanish>Los m&#233;dicos de %s1 advierten contra el ba&#241;o: el agua abre los poros y deja entrar la peste en el cuerpo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_14</Tag>
+		<English>In %s1 nobody looks the sick in the eye any more. A single glance is said to pass on the plague.</English>
+		<French>&#192; %s1, plus personne ne regarde les malades dans les yeux. Un seul regard transmettrait la peste.</French>
+		<German>In %s1 sieht niemand mehr den Kranken in die Augen. Schon ein Blick soll die Pest &#252;bertragen.</German>
+		<Italian>A %s1 nessuno guarda pi&#249; i malati negli occhi. Basterebbe uno sguardo per trasmettere la peste.</Italian>
+		<Spanish>En %s1 ya nadie mira a los enfermos a los ojos. Dicen que una sola mirada contagia la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_15</Tag>
+		<English>In %s1 all windows facing south are being walled up, for the south wind is said to bring the plague.</English>
+		<French>&#192; %s1, on mure toutes les fen&#234;tres donnant au sud, car le vent du sud apporterait la peste.</French>
+		<German>In %s1 werden alle Fenster nach S&#252;den zugemauert, denn der S&#252;dwind soll die Pest bringen.</German>
+		<Italian>A %s1 si murano tutte le finestre rivolte a sud, perch&#233; si dice che il vento del sud porti la peste.</Italian>
+		<Spanish>En %s1 se tapian todas las ventanas que dan al sur, pues dicen que el viento del sur trae la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_16</Tag>
+		<English>Physicians in %s1 declare that anyone who eats olive oil during the plague is doomed to die.</English>
+		<French>Les m&#233;decins de %s1 d&#233;clarent que quiconque mange de l'huile d'olive pendant la peste est vou&#233; &#224; la mort.</French>
+		<German>&#196;rzte in %s1 erkl&#228;ren: Wer w&#228;hrend der Pest Oliven&#246;l isst, ist des Todes.</German>
+		<Italian>I medici di %s1 dichiarano che chi mangia olio d'oliva durante la peste &#232; destinato a morire.</Italian>
+		<Spanish>Los m&#233;dicos de %s1 declaran que quien come aceite de oliva durante la peste est&#225; condenado a morir.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_17</Tag>
+		<English>Those who are sad or sleep during the day attract the plague. The citizens of %s1 force themselves to be cheerful.</English>
+		<French>Qui est triste ou dort le jour attire la peste. Les habitants de %s1 se forcent &#224; &#234;tre gais.</French>
+		<German>Wer traurig ist oder am Tag schl&#228;ft, zieht die Pest an. Die B&#252;rger von %s1 zwingen sich zur Fr&#246;hlichkeit.</German>
+		<Italian>Chi &#232; triste o dorme di giorno attira la peste. I cittadini di %s1 si sforzano di essere allegri.</Italian>
+		<Spanish>Quien est&#225; triste o duerme de d&#237;a atrae la peste. Los ciudadanos de %s1 se obligan a estar alegres.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_18</Tag>
+		<English>Like attracts like: in %s1 healers place cut-up snakes on plague boils to draw out the poison.</English>
+		<French>Le semblable attire le semblable : &#224; %s1, les gu&#233;risseurs posent des serpents d&#233;coup&#233;s sur les bubons pour en extraire le poison.</French>
+		<German>Gleiches zieht Gleiches an: In %s1 legen Heiler zerschnittene Schlangen auf die Pestbeulen, um das Gift herauszuziehen.</German>
+		<Italian>Il simile attrae il simile: a %s1 i guaritori posano serpenti tagliati sui bubboni per estrarne il veleno.</Italian>
+		<Spanish>Lo semejante atrae a lo semejante: en %s1 los curanderos ponen serpientes troceadas sobre los bubones para extraer el veneno.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_19</Tag>
+		<English>ABRACADABRA! The citizens of %s1 write this magic word on slips of paper and wear them as a charm against the plague.</English>
+		<French>ABRACADABRA ! Les habitants de %s1 &#233;crivent ce mot magique sur des billets qu'ils portent comme amulette contre la peste.</French>
+		<German>ABRACADABRA! Die B&#252;rger von %s1 schreiben dieses Zauberwort auf Zettel und tragen sie als Amulett gegen die Pest.</German>
+		<Italian>ABRACADABRA! I cittadini di %s1 scrivono questa parola magica su biglietti e li portano come amuleto contro la peste.</Italian>
+		<Spanish>&#161;ABRACADABRA! Los ciudadanos de %s1 escriben esta palabra m&#225;gica en papeles y los llevan como amuleto contra la peste.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CITY_PEST_IRRGLAUBE_20</Tag>
+		<English>In %s1 a merchant is selling powdered unicorn horn as a remedy for the plague. Nobody asks where he got the unicorn.</English>
+		<French>&#192; %s1, un marchand vend de la poudre de corne de licorne contre la peste. Personne ne demande d'o&#249; vient la licorne.</French>
+		<German>In %s1 verkauft ein H&#228;ndler Pulver vom Horn des Einhorns gegen die Pest. Niemand fragt, woher er das Einhorn hat.</German>
+		<Italian>A %s1 un mercante vende polvere di corno di unicorno contro la peste. Nessuno chiede dove abbia preso l'unicorno.</Italian>
+		<Spanish>En %s1 un mercader vende polvo de cuerno de unicornio contra la peste. Nadie pregunta de d&#243;nde sac&#243; el unicornio.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_CITY_PEST_VIEH</Tag>
@@ -2393,6 +2697,22 @@ Scuola di retorica
 		<Spanish>&#161;El hielo se ha derretido y vuestra unidad %s1 se ha ahogado!</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_GENERAL_ESCAPE</Tag>
+		<English>Our general has escaped: %s1 got away from the unit %s2!</English>
+		<French>Notre g&#233;n&#233;ral a pris la fuite : %s1 a &#233;chapp&#233; &#224; l'unit&#233; %s2 !</French>
+		<German>Unser General konnte fliehen: %s1 ist der Einheit %s2 entkommen!</German>
+		<Italian>Il nostro generale &#232; fuggito: %s1 &#232; sfuggito all'unit&#224; %s2!</Italian>
+		<Spanish>&#161;Nuestro general ha huido: %s1 ha escapado de la unidad %s2!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_GENERAL_ESCAPE_2</Tag>
+		<English>The enemy general has escaped: %s1 got away from our unit %s2!</English>
+		<French>Le g&#233;n&#233;ral ennemi a pris la fuite : %s1 a &#233;chapp&#233; &#224; notre unit&#233; %s2 !</French>
+		<German>Der gegnerische General konnte fliehen: %s1 ist unserer Einheit %s2 entkommen!</German>
+		<Italian>Il generale nemico &#232; fuggito: %s1 &#232; sfuggito alla nostra unit&#224; %s2!</Italian>
+		<Spanish>&#161;El general enemigo ha huido: %s1 ha escapado de nuestra unidad %s2!</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MESSAGE_UNIT_ESCAPE</Tag>
 		<English>Our %s1 barely escaped from combat with a %s2!</English>
 		<French>Notre unit&#233; (%s1) a pu s'&#233;chapper de justesse (contre %s2)!</French>
@@ -2850,11 +3170,11 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_ENSLAVE_INFO</Tag>
-		<English>(POP %d1 -> %d2, +%d3 slaves, +%d3 treasure)</English>
-		<French>(POP %d1 -> %d2, +%d3 esclaves, +%d3 tr&#233;sor)</French>
-		<German>(POP %d1 -> %d2, +%d3 Sklaven, +%d3 Beutegold)</German>
-		<Italian>(POP %d1 -> %d2, +%d3 schiavi, +%d3 tesoro)</Italian>
-		<Spanish>(POB %d1 -> %d2, +%d3 esclavos, +%d3 tesoro)</Spanish>
+		<English>(POP %d1 -> %d2, +%d3 slaves, +%d4 treasure)</English>
+		<French>(POP %d1 -> %d2, +%d3 esclaves, +%d4 tr&#233;sor)</French>
+		<German>(POP %d1 -> %d2, +%d3 Sklaven, +%d4 Beutegold)</German>
+		<Italian>(POP %d1 -> %d2, +%d3 schiavi, +%d4 tesoro)</Italian>
+		<Spanish>(POB %d1 -> %d2, +%d3 esclavos, +%d4 tesoro)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_KEEP_INFO</Tag>
@@ -2866,11 +3186,203 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_RENEGADE_CITY_RAZE_INFO</Tag>
-		<English>(city is destroyed, +%d1 slaves, +%d1 treasure)</English>
-		<French>(la ville est d&#233;truite, +%d1 esclaves, +%d1 tr&#233;sor)</French>
-		<German>(Stadt wird zerst&#246;rt, +%d1 Sklaven, +%d1 Beutegold)</German>
-		<Italian>(la citt&#224; viene distrutta, +%d1 schiavi, +%d1 tesoro)</Italian>
-		<Spanish>(la ciudad es destruida, +%d1 esclavos, +%d1 tesoro)</Spanish>
+		<English>(city is destroyed, +%d1 slaves, +%d2 treasure)</English>
+		<French>(la ville est d&#233;truite, +%d1 esclaves, +%d2 tr&#233;sor)</French>
+		<German>(Stadt wird zerst&#246;rt, +%d1 Sklaven, +%d2 Beutegold)</German>
+		<Italian>(la citt&#224; viene distrutta, +%d1 schiavi, +%d2 tesoro)</Italian>
+		<Spanish>(la ciudad es destruida, +%d1 esclavos, +%d2 tesoro)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUTTON_CONTACT_STATTHALTER_BISCHOF</Tag>
+		<English>Contact the [COLOR_HIGHLIGHT_TEXT]Bishop[COLOR_REVERT][NEWLINE]</English>
+		<French>Contacter l'[COLOR_HIGHLIGHT_TEXT]&#233;v&#234;que[COLOR_REVERT][NEWLINE]</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Bischof[COLOR_REVERT] kontaktieren[NEWLINE]</German>
+		<Italian>Contatta il [COLOR_HIGHLIGHT_TEXT]Vescovo[COLOR_REVERT][NEWLINE]</Italian>
+		<Spanish>Contacta con el [COLOR_HIGHLIGHT_TEXT]Obispo[COLOR_REVERT][NEWLINE]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_STATTHALTER_HALTUNG_BISCHOF</Tag>
+		<English>Attitude of the Bishop</English>
+		<French>Attitude de l'&#233;v&#234;que</French>
+		<German>Haltung des Bischofs</German>
+		<Italian>Atteggiamento del Vescovo</Italian>
+		<Spanish>Actitud del Obispo</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_ANSWER_2_BISCHOF</Tag>
+		<English>This is too much to ask! The bishop should be satisfied with half! (-%d1 gold, +0 [ICON_HAPPY])</English>
+		<French>Il demande trop ! Cet &#233;v&#234;que devrait se satisfaire de la moiti&#233; ! (-%d1 [ICON_GOLD], +0 [ICON_HAPPY])</French>
+		<German>Das ist zu viel verlangt! Der Bischof soll sich mit der H&#228;lfte zufrieden geben! (-%d1 Gold, +0 [ICON_HAPPY])</German>
+		<Italian>&#200; chiedere troppo! Il vescovo dovrebbe accontentarsi della met&#224;! (-%d1 oro, +0 [ICON_HAPPY])</Italian>
+		<Spanish>&#161;Esto es demasiado pedir! &#161;El obispo debe conformarse con la mitad! (-%d1 de Oro, +0 [ICON_HAPPY])</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_ANSWER_3_2_BISCHOF</Tag>
+		<English>Rather, I will gild the latrine of the palace before I send any gold to this bishop! (-0 gold, +2 [ICON_UNHAPPY])</English>
+		<French>J'aurais fait plaquer d'or les latrines du palais avant de lui envoyer la moindre pi&#232;ce ! (-0 [ICON_GOLD], +2 [ICON_UNHAPPY])</French>
+		<German>Eher lasse ich die Palastlatrine vergolden, bevor ich diesem Bischof Gold zukommen lasse! (-0 Gold, +2 [ICON_UNHAPPY])</German>
+		<Italian>Preferirei che la latrina del palazzo fosse dorata prima di dare l'oro a questo vescovo! (-0 Oro, +2 [ICON_UNHAPPY])</Italian>
+		<Spanish>En vez de eso, &#161;Dorar&#233; la letrina de palacio antes de enviar cualquier dinero a ese obispo! (-0 de Oro, +2 [ICON_UNHAPPY])</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_ANSWER_3_3_BISCHOF</Tag>
+		<English>I rather spend gold into my Amber room, as sending gold to this bishop! (-0 gold, +2 [ICON_UNHAPPY])</English>
+		<French>Je pr&#233;f&#232;re d&#233;penser pour la d&#233;coration de la salle du tr&#244;ne que de verser la moindre pi&#232;ce &#224; cet &#233;v&#234;que de pacotille ! (-0 [ICON_GOLD], +2 [ICON_UNHAPPY])</French>
+		<German>Ich finanziere lieber in mein Bernsteinzimmer, als dass ich diesem Bischof Gold zukommen lasse! (-0 Gold, +2 [ICON_UNHAPPY])</German>
+		<Italian>Preferirei finanziare la mia stanza d'ambra piuttosto che dare oro a questo vescovo! (-0 Oro, +2 [ICON_UNHAPPY])</Italian>
+		<Spanish>&#161;Prefirir&#237;a gastar oro en mi habitaci&#243;n de &#225;mbar, que env&#237;ar oro a ese obispo! (-0 de Oro, +2 [ICON_UNHAPPY])</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_ANSWER_3_7_BISCHOF</Tag>
+		<English>I rather go to a brothel with that gold than relinquishing it to this bishop! (-0 gold, +2 [ICON_UNHAPPY])</English>
+		<French>Je pr&#233;f&#232;re me payer du bon temps au bordel avec cet or que de le donner &#224; cet &#233;v&#234;que ! (-0 [ICON_GOLD], +2 [ICON_UNHAPPY])</French>
+		<German>Da geh ich mit diesem Gold lieber ins Freudenhaus, als dass ich es diesem Bischof &#252;berlasse! (-0 Gold, +2 [ICON_UNHAPPY])</German>
+		<Italian>Preferisco andare in un bordello con quell'oro piuttosto che cederlo a questo vescovo! (-0 oro, +2 [ICON_UNHAPPY])</Italian>
+		<Spanish>&#161;Preferir&#237;a ir a un burdel con ese oro que cederlo a este obispo! (-0 de Oro, +2 [ICON_UNHAPPY])</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_0_BISCHOF</Tag>
+		<English>The bishop of %s1 requires %d2 gold tribute to his loyalty! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 r&#233;clame un tribut de %d2 [ICON_GOLD] pour conserver de sa loyaut&#233;. Comment allez-vous r&#233;agir ?</French>
+		<German>Der Bischof von %s1 verlangt %d2 Gold Tribut f&#252;r seine Loyalit&#228;t! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 richiede %d2 tributi d'oro per la sua lealt&#224;! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 pide un tributo de %d2 de Oro por su lealtad! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_1_BISCHOF</Tag>
+		<English>The bishop of %s1 wants to build a small palace for his new wife and hopes on %d2 gold support! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 veut faire construire un petit palais pour sa nouvelle &#233;pouse et esp&#232;re un soutien de %d2 [ICON_GOLD] de votre part. Comment allez-vous r&#233;agir ?</French>
+		<German>Der Bischof von %s1 m&#246;chte seiner neuen Frau einen kleinen Palast bauen und verlangt %d2 Gold Unterst&#252;tzung! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 vuole costruire un piccolo palazzo per la sua nuova moglie e spera nel supporto di %d2 gold! Come vorresti esaudire i suoi desideri?</Italian>
+		<Spanish>&#161;El obispo de %s1 quiere construir un peque&#241;o palacio para su nueva esposa y espera una ayuda de %d2 de Oro! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_2_BISCHOF</Tag>
+		<English>The bishop of %s1 would like to have %d2 gold in order to buy fashionable golden sandals! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 vous r&#233;clame %d2 [ICON_GOLD] afin de pouvoir s'acheter les derni&#232;res sandales plaqu&#233;es or &#224; la mode. Allez-vous c&#233;der &#224; ses revendications ?</French>
+		<German>Der Bischof von %s1 h&#228;tte gerne %d2 Gold, um sich modische goldene Sandalen zu kaufen! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 vorrebbe %d2 oro per acquistare sandali dorati alla moda! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 le gustar&#237;a tener %d2 de Oro para comprar sandalias doradas de moda! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_3_BISCHOF</Tag>
+		<English>The bishop of %s1 would like to have %d2 gold to finance the murder of an opponent by hitmen! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 souhaiterait une aide de %d2 [ICON_GOLD] pour financer l'assassinat d'un opposant. Comment allez-vous r&#233;agir ?</French>
+		<German>Der Bischof von %s1 h&#228;tte gerne %d2 Gold, um den Mord eines Gegenspielers mittels Auftragsm&#246;rdern zu finanzieren! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 vorrebbe %d2 oro per finanziare l'omicidio di un avversario tramite sicari a contratto! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 le gustar&#237;a tener %d2 de Oro para financiar el asesinato de un oponente con sicarios! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_4_BISCHOF</Tag>
+		<English>The bishop of %s1 wishes %d2 gold compensation that he controls this province, even though his home village with his Mama is located at the other end of the empire! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 souhaite une compensation de %d2 [ICON_GOLD] pour avoir diriger cette province aussi longtemps loin de sa m&#232;re qui habite &#224; l'autre bout de l'empire. Allez-vous c&#233;der &#224; ses revendications ?</French>
+		<German>Der Bischof von %s1 w&#252;nscht %d2 Gold Entsch&#228;digung daf&#252;r, dass er diese Provinz leitet, wo doch sein Heimatdorf mit seiner Mama am anderen Ende des Reichs liegt! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 desidera %d2 oro di risarcimento perch&#233; amministra questa provincia, mentre il suo villaggio natale con la sua mamma si trova all'altro capo dell'impero! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 desea una compensaci&#243;n de %d2 de Oro por controlar esta provincia, a pesar de que su pueblo natal con su mam&#225; se encuentra en el otro extremo del imperio!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_5_BISCHOF</Tag>
+		<English>The bishop of %s1 needs only %d2 gold, to finish his in ivory ornaments decorated latrine! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 a besoin d'&#224; peine %d2 [ICON_GOLD] pour finir les d&#233;corations en ivoire de ses latrines. Allez-vous c&#233;der &#224; ses revendications ?</French>
+		<German>Dem Bischof von %s1 fehlt nur noch %d2 Gold, um seine mit Elfenbein verzierte Latrine fertigstellen zu k&#246;nnen! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 ha bisogno solo di %d2 oro per completare la sua latrina decorata in avorio! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 solo necesita %d2 de Oro, para finalizar su letrina decorada con adornos de marfil! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_6_BISCHOF</Tag>
+		<English>The recently appointed bishop of %s1 has had enough and will remain faithful with %d2 gold only! How you'd like to meet his wishes?</English>
+		<French>Le nouvel &#233;v&#234;que de %s1 en a assez mais il accepte de continuer &#224; supporter le lourd poids des responsabilit&#233;s moyennant %d2 [ICON_GOLD]. Allez-vous c&#233;der &#224; ses revendications ?</French>
+		<German>Der k&#252;rzlich neu ernannte Bischof von %s1 hat die Nase voll und bleibt Euch nur mit %d2 Gold treu! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 recentemente nominato ne ha avuto abbastanza e ti rimarr&#224; fedele solo con %d2 oro! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El reci&#233;n nombrado obispo de %s1 ha tenido suficiente y se mantendr&#225; fiel con s&#243;lo %d2 de Oro! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_7_BISCHOF</Tag>
+		<English>The bishop of %s1 needs %d2 gold dressing his palace garden back to life after a chariot race! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 a besoin de %d2 [ICON_GOLD] pour refleurir le jardin dans lequel il a organis&#233; une course de chars. Comment allez-vous r&#233;agir ?</French>
+		<German>Der Bischof von %s1 ben&#246;tigt %d2 Gold um seinen Palastgarten nach dem Streitwagenrennen wieder herrichten zu lassen! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 ha bisogno di %d2 oro per far risistemare il giardino del suo palazzo dopo una corsa di carri! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 necesita %d2 de Oro para devolver a la vida su jard&#237;n de palacio despu&#233;s de una carrera de carros! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_8_BISCHOF</Tag>
+		<English>The bishop of %s1 demands %d2 gold compensation for that he must grapple with disaffected province farmers daily! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 demande %d2 [ICON_GOLD] pour l'aider &#224; supporter les dol&#233;ances quotidiennes du peuple. Allez-vous c&#233;der &#224; ses revendications ?</French>
+		<German>Der Bischof von %s1 verlangt %d2 Gold Entsch&#228;digung daf&#252;r, dass er sich t&#228;glich mit unzufriedenen Provinzbauern herumschlagen muss! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 richiede un risarcimento in oro di %d2 per aver a che fare quotidianamente con gli agricoltori provinciali insoddisfatti! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 demanda una compensaci&#243;n de %d2 de Oro para que pueda lidiar con los agricultores de la provincia descontentos diariamente! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_9_BISCHOF</Tag>
+		<English>The bishop of %s1 requires %d2 gold for a national execution campaign! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 requiert %d2 [ICON_GOLD] pour organiser une grande campagne d'ex&#233;cutions publiques ? Comment allez-vous r&#233;agir ?</French>
+		<German>Der Bischof von %s1 ben&#246;tigt %d2 Gold f&#252;r eine landesweite Hinrichtungskampagne! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 ha bisogno di %d2 oro per una campagna di esecuzioni a livello nazionale! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 pide %d2 de Oro para una campa&#241;a de ejecuci&#243;n nacional! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_DEMAND_10_BISCHOF</Tag>
+		<English>The bishop of %s1 requires %d2 gold to properly rebuild his on his command burnt down city! How you'd like to meet his wishes?</English>
+		<French>L'&#233;v&#234;que de %s1 requiert %d2 [ICON_GOLD] pour reconstruire un village incendi&#233; sur son ordre. Allez-vous c&#233;der &#224; ses revendications ?</French>
+		<German>Der Bischof von %s1 ben&#246;tigt %d2 Gold, um die auf seinem Befehl hin niedergebrannte Stadt wieder ordentlich aufzubauen! Wie m&#246;chtet Ihr seinem Wunsch entgegenkommen?</German>
+		<Italian>Il vescovo di %s1 ha bisogno di %d2 oro per ricostruire adeguatamente la citt&#224; che &#232; stata bruciata per suo ordine! Come vorresti esaudire il suo desiderio?</Italian>
+		<Spanish>&#161;El obispo de %s1 pide %d2 de Oro para reconstruir correctamente su centro de comando quemado en la ciudad! &#191;C&#243;mo deseas satisfacer sus deseos?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_REACTION_POS_BISCHOF</Tag>
+		<English>The bishop of your province's capital %s1 gives thanks to you.</English>
+		<French>L'&#233;v&#234;que de %s1 vous envoie ses remerciements.</French>
+		<German>Der Bischof Eurer Provinzhauptstadt %s1 l&#228;sst seinen Dank ausrichten.</German>
+		<Italian>Il vescovo del capoluogo della tua provincia %s1 ti ringrazia.</Italian>
+		<Spanish>El obispo de la capital de la provincia %s1 te da las gracias.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_THX_6_BISCHOF</Tag>
+		<English>"On that your love and affection for your single loyal bishop never has an end."</English>
+		<French>"Puisse votre affection pour votre plus loyal &#233;v&#234;que ne jamais faiblir."</French>
+		<German>"Auf dass Eure Liebe und Zuneigung zu Eurem einzig treuen Bischof niemals ein Ende hat."</German>
+		<Italian>"Possa il tuo amore e affetto per il tuo unico fedele vescovo non finire mai."</Italian>
+		<Spanish>"Que su amor y cari&#241;o por su &#250;nico leal obispo nunca tenga un fin."</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_THX_8_BISCHOF</Tag>
+		<English>"On that you often reach in your pocket for your poor, on the ground crawling bishop."</English>
+		<French>"Puissiez-vous toujours vous montrer aussi prodigue envers votre humble et d&#233;vou&#233; &#233;v&#234;que."</French>
+		<German>"Auf dass Ihr &#246;fters mal f&#252;r Euren armen, Euch zu Boden kriechenden Bischof in die Tasche greift."</German>
+		<Italian>"Cos&#236; che spesso frughi nelle tue tasche per cercare il tuo povero vescovo che striscia a terra."</Italian>
+		<Spanish>"Que tenga a menudo algo que dar a los pobres, con el obispo arrastr&#225;ndose sobre el suelo."</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_THX_MAIN_BISCHOF</Tag>
+		<English>The bishop of your province's capital %s1 gives thanks to you and lets deliver following message:[NEWLINE][NEWLINE]</English>
+		<French>L'&#233;v&#234;que de votre capitale provinciale %s1 vous remercie et vous fait porter le message suivant :[NEWLINE][NEWLINE]</French>
+		<German>Der Bischof Eurer Provinzhauptstadt %s1 bedankt sich und l&#228;sst folgendes ausrichten:[NEWLINE][NEWLINE]</German>
+		<Italian>Il vescovo del tuo capoluogo di provincia %s1 ti ringrazia e ti invia il seguente messaggio:[NEWLINE][NEWLINE]</Italian>
+		<Spanish>El obispo de la capital de la provincia %s1 te da las gracias y pronuncia el siguiente mensaje:[NEWLINE][NEWLINE]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_PROVINZHAUPTSTADT_THX_MAIN2_BISCHOF</Tag>
+		<English>As a thank-you you receive from the bishop the unit: %s1_unit</English>
+		<French>Pour vous remercier, l'&#233;v&#234;que a mis &#224; votre disposition [NUM1:un:une:des:des] %s1_unit</French>
+		<German>Als Dankesch&#246;n erh&#228;lt Ihr vom Bischof die Einheit: %s1_unit</German>
+		<Italian>Come ringraziamento riceverai l'unit&#224; dal vescovo: %s1_unit</Italian>
+		<Spanish>Como agradecimiento, recibes de tu obispo la unidad: %s1_unit</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_STATTHALTER_3_BISCHOF</Tag>
+		<English>Remove the provincial palace (bishop)</English>
+		<French>Supprimer le palais provincial (&#233;v&#234;que)</French>
+		<German>Provinzpalast entfernen (Bischof verliert die Provinzverwaltung)</German>
+		<Italian>Rimuovi il palazzo provinciale (vescovo)</Italian>
+		<Spanish>Retirar el palacio provincial (obispo)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_STATTHALTER_4_BISCHOF</Tag>
+		<English>Should the provincial palace really be removed? The bishop will no longer administer the province.</English>
+		<French>Le palais provincial doit-il vraiment &#234;tre supprim&#233; ? L'&#233;v&#234;que n'administrera plus la province.</French>
+		<German>Soll der Provinzpalast wirklich entfernt werden? Der Bischof verliert damit die Verwaltung der Provinz.</German>
+		<Italian>Il palazzo provinciale deve davvero essere rimosso? Il vescovo non amministrer&#224; pi&#249; la provincia.</Italian>
+		<Spanish>&#191;Debe eliminarse realmente el palacio provincial? El obispo dejar&#225; de administrar la provincia.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_POPUP_STATTHALTER_SELL_0</Tag>
@@ -3370,11 +3882,11 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_GREEK_INFO</Tag>
-		<English>This technology is exclusive to all Greek civilizations. It allows these civilizations to research specific technologies, create units, or establish military formations. Some technologies and their properties are even conquerable.</English>
-		<French>Cette technologie est r&#233;serv&#233;e &#224; toutes les civilisations grecques. Cela permet &#224; ces civilisations de rechercher des technologies sp&#233;cifiques, de cr&#233;er des unit&#233;s ou d'&#233;tablir des formations militaires. Certaines technologies et leurs propri&#233;t&#233;s peuvent m&#234;me &#234;tre conquises.</French>
-		<German>Diese Technologie ist allen griechischen Zivilisationen vorbehalten. Damit k&#246;nnen diese Zivilisationen ganz bestimmte Technologien erforschen, Einheiten erstellen oder milit&#228;rische Formationen durchf&#252;hren. Manche Technologien und deren Eigenschaften sind sogar eroberbar.</German>
-		<Italian>Questa tecnologia &#232; riservata a tutte le civilt&#224; greche. Ci&#242; consente a queste civilt&#224; di ricercare tecnologie specifiche, creare unit&#224; o istituire formazioni militari. Alcune tecnologie e le loro propriet&#224; possono addirittura essere conquistate.</Italian>
-		<Spanish>Esta tecnolog&#237;a est&#225; reservada a todas las civilizaciones griegas. Esto permite a estas civilizaciones investigar tecnolog&#237;as espec&#237;ficas, crear unidades o establecer formaciones militares. Algunas tecnolog&#237;as y sus propiedades pueden incluso ser conquistadas.</Spanish>
+		<English>This technology is exclusive to all Greek civilizations. It allows these civilizations to research specific technologies, create units, or establish military formations. Some technologies and their properties are even conquerable. Vassals and masters of these civilizations also have access to it for as long as the bond lasts.</English>
+		<French>Cette technologie est r&#233;serv&#233;e &#224; toutes les civilisations grecques. Cela permet &#224; ces civilisations de rechercher des technologies sp&#233;cifiques, de cr&#233;er des unit&#233;s ou d'&#233;tablir des formations militaires. Certaines technologies et leurs propri&#233;t&#233;s peuvent m&#234;me &#234;tre conquises. Les vassaux et suzerains de ces civilisations y ont &#233;galement acc&#232;s tant que ce lien existe.</French>
+		<German>Diese Technologie ist allen griechischen Zivilisationen vorbehalten. Damit k&#246;nnen diese Zivilisationen ganz bestimmte Technologien erforschen, Einheiten erstellen oder milit&#228;rische Formationen durchf&#252;hren. Manche Technologien und deren Eigenschaften sind sogar eroberbar. Auch Vasallen und Hegemonen dieser Zivilisationen verf&#252;gen dar&#252;ber, solange die Verbindung besteht.</German>
+		<Italian>Questa tecnologia &#232; riservata a tutte le civilt&#224; greche. Ci&#242; consente a queste civilt&#224; di ricercare tecnologie specifiche, creare unit&#224; o istituire formazioni militari. Alcune tecnologie e le loro propriet&#224; possono addirittura essere conquistate. Anche i vassalli e gli egemoni di queste civilt&#224; ne dispongono finch&#233; dura il legame.</Italian>
+		<Spanish>Esta tecnolog&#237;a est&#225; reservada a todas las civilizaciones griegas. Esto permite a estas civilizaciones investigar tecnolog&#237;as espec&#237;ficas, crear unidades o establecer formaciones militares. Algunas tecnolog&#237;as y sus propiedades pueden incluso ser conquistadas. Los vasallos y hegemones de estas civilizaciones tambi&#233;n disponen de ella mientras dure el v&#237;nculo.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ISLAMISIERUNG</Tag>
@@ -3530,11 +4042,27 @@ Scuola di retorica
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_ROMAN_INFO</Tag>
-		<English>This technology is reserved for the Romans and Etruscans. It allows these civilizations to research specific technologies, create units, or establish military formations. Some technologies and their properties are even conquerable.</English>
-		<French>Cette technologie est r&#233;serv&#233;e aux Romains et aux &#201;trusques. Cela permet &#224; ces civilisations de rechercher des technologies sp&#233;cifiques, de cr&#233;er des unit&#233;s ou d'&#233;tablir des formations militaires. Certaines technologies et leurs propri&#233;t&#233;s peuvent m&#234;me &#234;tre conquises.</French>
-		<German>Diese Technologie ist R&#246;mern und Etruskern vorbehalten. Damit k&#246;nnen diese Zivilisationen ganz bestimmte Technologien erforschen, Einheiten erstellen oder milit&#228;rische Formationen durchf&#252;hren. Manche Technologien und deren Eigenschaften sind sogar eroberbar.</German>
-		<Italian>Questa tecnologia &#232; riservata ai Romani e agli Etruschi. Ci&#242; consente a queste civilt&#224; di ricercare tecnologie specifiche, creare unit&#224; o istituire formazioni militari. Alcune tecnologie e le loro propriet&#224; possono addirittura essere conquistate.</Italian>
-		<Spanish>Esta tecnolog&#237;a est&#225; reservada a los romanos y etruscos. Esto permite a estas civilizaciones investigar tecnolog&#237;as espec&#237;ficas, crear unidades o establecer formaciones militares. Algunas tecnolog&#237;as y sus propiedades pueden incluso ser conquistadas.</Spanish>
+		<English>This technology is reserved for the Romans and Etruscans. It allows these civilizations to research specific technologies, create units, or establish military formations. Some technologies and their properties are even conquerable. Vassals and masters of these civilizations also have access to it for as long as the bond lasts.</English>
+		<French>Cette technologie est r&#233;serv&#233;e aux Romains et aux &#201;trusques. Cela permet &#224; ces civilisations de rechercher des technologies sp&#233;cifiques, de cr&#233;er des unit&#233;s ou d'&#233;tablir des formations militaires. Certaines technologies et leurs propri&#233;t&#233;s peuvent m&#234;me &#234;tre conquises. Les vassaux et suzerains de ces civilisations y ont &#233;galement acc&#232;s tant que ce lien existe.</French>
+		<German>Diese Technologie ist R&#246;mern und Etruskern vorbehalten. Damit k&#246;nnen diese Zivilisationen ganz bestimmte Technologien erforschen, Einheiten erstellen oder milit&#228;rische Formationen durchf&#252;hren. Manche Technologien und deren Eigenschaften sind sogar eroberbar. Auch Vasallen und Hegemonen dieser Zivilisationen verf&#252;gen dar&#252;ber, solange die Verbindung besteht.</German>
+		<Italian>Questa tecnologia &#232; riservata ai Romani e agli Etruschi. Ci&#242; consente a queste civilt&#224; di ricercare tecnologie specifiche, creare unit&#224; o istituire formazioni militari. Alcune tecnologie e le loro propriet&#224; possono addirittura essere conquistate. Anche i vassalli e gli egemoni di queste civilt&#224; ne dispongono finch&#233; dura il legame.</Italian>
+		<Spanish>Esta tecnolog&#237;a est&#225; reservada a los romanos y etruscos. Esto permite a estas civilizaciones investigar tecnolog&#237;as espec&#237;ficas, crear unidades o establecer formaciones militares. Algunas tecnolog&#237;as y sus propiedades pueden incluso ser conquistadas. Los vasallos y hegemones de estas civilizaciones tambi&#233;n disponen de ella mientras dure el v&#237;nculo.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_VASSAL_TECH_GAINED</Tag>
+		<English>Available through the vassal bond: %s1</English>
+		<French>Disponible gr&#226;ce au lien de vassalit&#233; : %s1</French>
+		<German>Durch die Vasallenverbindung verf&#252;gbar: %s1</German>
+		<Italian>Disponibile grazie al vassallaggio: %s1</Italian>
+		<Spanish>Disponible gracias al vasallaje: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_VASSAL_TECH_LOST</Tag>
+		<English>No longer available without the vassal bond: %s1</English>
+		<French>Plus disponible sans le lien de vassalit&#233; : %s1</French>
+		<German>Ohne Vasallenverbindung nicht mehr verf&#252;gbar: %s1</German>
+		<Italian>Non pi&#249; disponibile senza il vassallaggio: %s1</Italian>
+		<Spanish>Ya no disponible sin el vasallaje: %s1</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_SKLAVENMARKT</Tag>
@@ -3615,6 +4143,22 @@ Scuola di retorica
 		<German>Handelsst&#228;dte</German>
 		<Italian>Citt&#224; commerciali</Italian>
 		<Spanish>Ciudades comerciales</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ADVISOR_PREMIUM</Tag>
+		<English>Premium: +%d1 [ICON_GOLD]</English>
+		<French>Prime : +%d1 [ICON_GOLD]</French>
+		<German>Pr&#228;mie: +%d1 [ICON_GOLD]</German>
+		<Italian>Premio: +%d1 [ICON_GOLD]</Italian>
+		<Spanish>Prima: +%d1 [ICON_GOLD]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ADVISOR_PREMIUM_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Profit and premium[COLOR_REVERT][NEWLINE]The profit is what you earn if the destination city already has the goods. It can be negative. The premium is paid in addition if the city does not have the goods on delivery.[NEWLINE]Green: at present for all goods of the route. Yellow: for only one of the goods. White: for none.</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]B&#233;n&#233;fice et prime[COLOR_REVERT][NEWLINE]Le b&#233;n&#233;fice est ce que vous gagnez si la ville de destination poss&#232;de d&#233;j&#224; la marchandise. Il peut &#234;tre n&#233;gatif. La prime est vers&#233;e en plus si la ville n'a pas la marchandise &#224; la livraison.[NEWLINE]Vert : actuellement pour toutes les marchandises de la route. Jaune : pour une seule. Blanc : pour aucune.</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Profit und Pr&#228;mie[COLOR_REVERT][NEWLINE]Den Profit gibt es, wenn die Zielstadt die Ware schon hat. Er kann auch negativ sein. Die Pr&#228;mie kommt dazu, wenn die Stadt die Ware bei der Lieferung nicht hat.[NEWLINE]Gr&#252;n: derzeit f&#252;r alle Waren der Route. Gelb: nur f&#252;r eine der Waren. Wei&#223;: f&#252;r keine.</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Profitto e premio[COLOR_REVERT][NEWLINE]Il profitto &#232; ci&#242; che guadagni se la citt&#224; di destinazione ha gi&#224; la merce. Pu&#242; essere negativo. Il premio si aggiunge se la citt&#224; non ha la merce alla consegna.[NEWLINE]Verde: al momento per tutte le merci della rotta. Giallo: solo per una delle merci. Bianco: per nessuna.</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Beneficio y prima[COLOR_REVERT][NEWLINE]El beneficio es lo que ganas si la ciudad de destino ya tiene la mercanc&#237;a. Puede ser negativo. La prima se a&#241;ade si la ciudad no tiene la mercanc&#237;a en el momento de la entrega.[NEWLINE]Verde: actualmente para todas las mercanc&#237;as de la ruta. Amarillo: solo para una. Blanco: para ninguna.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRADE_ROUTE_HEAL_HELP</Tag>
@@ -3967,5 +4511,245 @@ Scuola di retorica
 		<German>nach</German>
 		<Italian>a</Italian>
 		<Spanish>a</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MISSIONARY_INQUISITION_HELP</Tag>
+		<English>[ICON_BULLET]Can expel a religion from your own cities and from cities of your vassals, if your state religion is present there[NEWLINE][ICON_BULLET]Cannot be expelled: the state religion, the High Priest's own religion, a religion whose Holy City it is[NEWLINE][ICON_BULLET]Chance of success 80%, +5% for each further expellable religion[NEWLINE][ICON_BULLET]The High Priest is sacrificed, the city loses a sixth of its population (at least 1); each lost citizen becomes a slave and a gold cart, believers emigrate[NEWLINE][ICON_BULLET]10% chance of unrest; expelling a monotheistic religion angers states that follow it</English>
+		<French>[ICON_BULLET]Peut chasser une religion de vos propres villes et des villes de vos vassaux, si votre religion d'&#201;tat y est pr&#233;sente[NEWLINE][ICON_BULLET]Ne peuvent pas &#234;tre chass&#233;es : la religion d'&#201;tat, la religion du grand pr&#234;tre lui-m&#234;me, une religion dont c'est la ville sainte[NEWLINE][ICON_BULLET]Chance de r&#233;ussite 80 %, +5 % pour chaque autre religion pouvant &#234;tre chass&#233;e[NEWLINE][ICON_BULLET]Le grand pr&#234;tre est sacrifi&#233;, la ville perd un sixi&#232;me de sa population (au moins 1) ; chaque habitant perdu devient un esclave et un chariot d'or, les croyants &#233;migrent[NEWLINE][ICON_BULLET]10 % de risque de r&#233;volte ; chasser une religion monoth&#233;iste f&#226;che les &#201;tats qui la suivent</French>
+		<German>[ICON_BULLET]Kann aus eigenen St&#228;dten und St&#228;dten von Vasallen eine Religion austreiben, wenn Eure Staatsreligion dort vertreten ist[NEWLINE][ICON_BULLET]Nicht austreibbar: Staatsreligion, eigene Religion des Hohepriesters, Religion, deren Heilige Stadt es ist[NEWLINE][ICON_BULLET]Erfolgschance 80 %, +5 % je weitere austreibbare Religion[NEWLINE][ICON_BULLET]Der Hohepriester wird geopfert, die Stadt verliert ein Sechstel der Bev&#246;lkerung (mindestens 1); jeder verlorene Einwohner wird zu Sklave und Goldkarren, Gl&#228;ubige wandern aus[NEWLINE][ICON_BULLET]10 % Aufstandsgefahr; das Austreiben einer monotheistischen Religion ver&#228;rgert Staaten, die ihr folgen</German>
+		<Italian>[ICON_BULLET]Pu&#242; scacciare una religione dalle tue citt&#224; e dalle citt&#224; dei tuoi vassalli, se la tua religione di stato vi &#232; presente[NEWLINE][ICON_BULLET]Non possono essere scacciate: la religione di stato, la religione del sommo sacerdote stesso, una religione di cui &#232; la citt&#224; santa[NEWLINE][ICON_BULLET]Probabilit&#224; di successo 80%, +5% per ogni altra religione scacciabile[NEWLINE][ICON_BULLET]Il sommo sacerdote viene sacrificato, la citt&#224; perde un sesto della popolazione (almeno 1); ogni abitante perso diventa uno schiavo e un carro d'oro, i fedeli emigrano[NEWLINE][ICON_BULLET]10% di rischio di rivolta; scacciare una religione monoteista irrita gli stati che la seguono</Italian>
+		<Spanish>[ICON_BULLET]Puede expulsar una religi&#243;n de tus propias ciudades y de las ciudades de tus vasallos, si tu religi&#243;n oficial est&#225; presente all&#237;[NEWLINE][ICON_BULLET]No se pueden expulsar: la religi&#243;n oficial, la religi&#243;n del propio sumo sacerdote, una religi&#243;n cuya ciudad santa sea[NEWLINE][ICON_BULLET]Probabilidad de &#233;xito 80%, +5% por cada otra religi&#243;n expulsable[NEWLINE][ICON_BULLET]El sumo sacerdote es sacrificado, la ciudad pierde un sexto de su poblaci&#243;n (al menos 1); cada habitante perdido se convierte en un esclavo y un carro de oro, los creyentes emigran[NEWLINE][ICON_BULLET]10% de probabilidad de revuelta; expulsar una religi&#243;n monote&#237;sta enfada a los estados que la siguen</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FORT_ZONE</Tag>
+		<English>[ICON_BULLET]If garrisoned, slows enemies at war: moving from one adjacent tile to the next costs all remaining movement points (attacking and retreating are not affected)</English>
+		<French>[ICON_BULLET]Avec une garnison, ralentit les ennemis en guerre : passer d'une case adjacente &#224; la suivante co&#251;te tous les points de mouvement restants (l'attaque et la retraite ne sont pas concern&#233;es)</French>
+		<German>[ICON_BULLET]Bremst mit Besatzung Feinde im Krieg: Der Schritt von einem Nachbarfeld zum n&#228;chsten kostet alle restlichen Bewegungspunkte (Angriff und R&#252;ckzug sind nicht betroffen)</German>
+		<Italian>[ICON_BULLET]Con una guarnigione rallenta i nemici in guerra: passare da una casella adiacente alla successiva costa tutti i punti movimento rimanenti (attacco e ritirata non sono interessati)</Italian>
+		<Spanish>[ICON_BULLET]Con guarnici&#243;n frena a los enemigos en guerra: pasar de una casilla adyacente a la siguiente cuesta todos los puntos de movimiento restantes (el ataque y la retirada no se ven afectados)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_FORT_ZONE</Tag>
+		<English>Slows passing enemies if garrisoned</English>
+		<French>Ralentit les ennemis de passage si une garnison est pr&#233;sente</French>
+		<German>Bremst mit Besatzung vorbeiziehende Feinde</German>
+		<Italian>Con una guarnigione rallenta i nemici di passaggio</Italian>
+		<Spanish>Con guarnici&#243;n frena a los enemigos que pasan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PLOT_FORT_ZONE_ENEMY</Tag>
+		<English>Enemy garrison: marching past costs all movement points</English>
+		<French>Garnison ennemie : passer devant co&#251;te tous les points de mouvement</French>
+		<German>Feindliche Besatzung: Vorbeiziehen kostet alle Bewegungspunkte</German>
+		<Italian>Guarnigione nemica: passare accanto costa tutti i punti movimento</Italian>
+		<Spanish>Guarnici&#243;n enemiga: pasar de largo cuesta todos los puntos de movimiento</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MARCH_FATIGUE</Tag>
+		<English>[ICON_BULLET]%D1%% Strength (weary from marching)</English>
+		<French>[ICON_BULLET]%D1%% de force (fatigue de marche)</French>
+		<German>[ICON_BULLET]%D1%% St&#228;rke (Marschm&#252;digkeit)</German>
+		<Italian>[ICON_BULLET]%D1%% di forza (stanchezza da marcia)</Italian>
+		<Spanish>[ICON_BULLET]%D1%% a la fuerza (fatiga de marcha)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVES_MAX5_HELP</Tag>
+		<English>[ICON_BULLET]Can accommodate up to 5 slaves</English>
+		<French>[ICON_BULLET]Peut accueillir jusqu'&#224; 5 esclaves</French>
+		<German>[ICON_BULLET]Kann bis zu 5 Sklaven unterbringen</German>
+		<Italian>[ICON_BULLET]Pu&#242; ospitare fino a 5 schiavi</Italian>
+		<Spanish>[ICON_BULLET]Puede alojar hasta 5 esclavos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVES_MAX3_HELP</Tag>
+		<English>[ICON_BULLET]Can accommodate up to 3 slaves</English>
+		<French>[ICON_BULLET]Peut accueillir jusqu'&#224; 3 esclaves</French>
+		<German>[ICON_BULLET]Kann bis zu 3 Sklaven unterbringen</German>
+		<Italian>[ICON_BULLET]Pu&#242; ospitare fino a 3 schiavi</Italian>
+		<Spanish>[ICON_BULLET]Puede alojar hasta 3 esclavos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVES_EDUCATED_MAX5_HELP</Tag>
+		<English>[ICON_BULLET]Can accommodate up to 5 educated slaves</English>
+		<French>[ICON_BULLET]Peut accueillir jusqu'&#224; 5 esclaves instruits</French>
+		<German>[ICON_BULLET]Kann bis zu 5 gebildete Sklaven unterbringen</German>
+		<Italian>[ICON_BULLET]Pu&#242; ospitare fino a 5 schiavi istruiti</Italian>
+		<Spanish>[ICON_BULLET]Puede alojar hasta 5 esclavos educados</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SLAVES_UNLIMITED_HELP</Tag>
+		<English>[ICON_BULLET]Can accommodate any number of slaves</English>
+		<French>[ICON_BULLET]Peut accueillir un nombre illimit&#233; d'esclaves</French>
+		<German>[ICON_BULLET]Kann beliebig viele Sklaven unterbringen</German>
+		<Italian>[ICON_BULLET]Pu&#242; ospitare un numero illimitato di schiavi</Italian>
+		<Spanish>[ICON_BULLET]Puede alojar un n&#250;mero ilimitado de esclavos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THEATER_HELP</Tag>
+		<English>[ICON_BULLET]+3% loyalty[NEWLINE][ICON_BULLET]Can accommodate up to 5 slaves</English>
+		<French>[ICON_BULLET]+3% de loyaut&#233;[NEWLINE][ICON_BULLET]Peut accueillir jusqu'&#224; 5 esclaves</French>
+		<German>[ICON_BULLET]+3% Loyalit&#228;t[NEWLINE][ICON_BULLET]Kann bis zu 5 Sklaven unterbringen</German>
+		<Italian>[ICON_BULLET]+3% di lealt&#224;[NEWLINE][ICON_BULLET]Pu&#242; ospitare fino a 5 schiavi</Italian>
+		<Spanish>[ICON_BULLET]+3% de lealtad[NEWLINE][ICON_BULLET]Puede alojar hasta 5 esclavos</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INQUISITOR1</Tag>
+		<English>Inquisitor I</English>
+		<French>Inquisiteur I</French>
+		<German>Inquisitor I</German>
+		<Italian>Inquisitore I</Italian>
+		<Spanish>Inquisidor I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INQUISITOR1_HELP</Tag>
+		<English>[ICON_BULLET]Chance to expel a religion: 70%[NEWLINE][ICON_BULLET]Awarded automatically after a successful expulsion, cannot be chosen</English>
+		<French>[ICON_BULLET]Chance de chasser une religion : 70%[NEWLINE][ICON_BULLET]Obtenue automatiquement apr&#232;s une expulsion r&#233;ussie, ne peut pas &#234;tre choisie</French>
+		<German>[ICON_BULLET]Chance, eine Religion auszutreiben: 70%[NEWLINE][ICON_BULLET]Kommt automatisch nach einer gegl&#252;ckten Austreibung, nicht w&#228;hlbar</German>
+		<Italian>[ICON_BULLET]Probabilit&#224; di scacciare una religione: 70%[NEWLINE][ICON_BULLET]Ottenuta automaticamente dopo un'espulsione riuscita, non selezionabile</Italian>
+		<Spanish>[ICON_BULLET]Probabilidad de expulsar una religi&#243;n: 70%[NEWLINE][ICON_BULLET]Se obtiene autom&#225;ticamente tras una expulsi&#243;n lograda, no se puede elegir</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INQUISITOR2</Tag>
+		<English>Inquisitor II</English>
+		<French>Inquisiteur II</French>
+		<German>Inquisitor II</German>
+		<Italian>Inquisitore II</Italian>
+		<Spanish>Inquisidor II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INQUISITOR2_HELP</Tag>
+		<English>[ICON_BULLET]Chance to expel a religion: 80%[NEWLINE][ICON_BULLET]Awarded automatically after a successful expulsion, cannot be chosen</English>
+		<French>[ICON_BULLET]Chance de chasser une religion : 80%[NEWLINE][ICON_BULLET]Obtenue automatiquement apr&#232;s une expulsion r&#233;ussie, ne peut pas &#234;tre choisie</French>
+		<German>[ICON_BULLET]Chance, eine Religion auszutreiben: 80%[NEWLINE][ICON_BULLET]Kommt automatisch nach einer gegl&#252;ckten Austreibung, nicht w&#228;hlbar</German>
+		<Italian>[ICON_BULLET]Probabilit&#224; di scacciare una religione: 80%[NEWLINE][ICON_BULLET]Ottenuta automaticamente dopo un'espulsione riuscita, non selezionabile</Italian>
+		<Spanish>[ICON_BULLET]Probabilidad de expulsar una religi&#243;n: 80%[NEWLINE][ICON_BULLET]Se obtiene autom&#225;ticamente tras una expulsi&#243;n lograda, no se puede elegir</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INQUISITOR3</Tag>
+		<English>Inquisitor III</English>
+		<French>Inquisiteur III</French>
+		<German>Inquisitor III</German>
+		<Italian>Inquisitore III</Italian>
+		<Spanish>Inquisidor III</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INQUISITOR3_HELP</Tag>
+		<English>[ICON_BULLET]Chance to expel a religion: 90%[NEWLINE][ICON_BULLET]Awarded automatically after a successful expulsion, cannot be chosen</English>
+		<French>[ICON_BULLET]Chance de chasser une religion : 90%[NEWLINE][ICON_BULLET]Obtenue automatiquement apr&#232;s une expulsion r&#233;ussie, ne peut pas &#234;tre choisie</French>
+		<German>[ICON_BULLET]Chance, eine Religion auszutreiben: 90%[NEWLINE][ICON_BULLET]Kommt automatisch nach einer gegl&#252;ckten Austreibung, nicht w&#228;hlbar</German>
+		<Italian>[ICON_BULLET]Probabilit&#224; di scacciare una religione: 90%[NEWLINE][ICON_BULLET]Ottenuta automaticamente dopo un'espulsione riuscita, non selezionabile</Italian>
+		<Spanish>[ICON_BULLET]Probabilidad de expulsar una religi&#243;n: 90%[NEWLINE][ICON_BULLET]Se obtiene autom&#225;ticamente tras una expulsi&#243;n lograda, no se puede elegir</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_INQUISITOR_HELP</Tag>
+		<English>[ICON_BULLET]Can expel a religion from your own cities and from cities of your vassals, if your state religion is present there[NEWLINE][ICON_BULLET]Chance of success 60%, with Inquisitor I 70%, II 80%, III 90%[NEWLINE][ICON_BULLET]If successful, the unit survives and automatically gains the next Inquisitor promotion; if it fails, it is lost[NEWLINE][ICON_BULLET]Once per turn; no risk of unrest</English>
+		<French>[ICON_BULLET]Peut chasser une religion de vos propres villes et des villes de vos vassaux, si votre religion d'&#201;tat y est pr&#233;sente[NEWLINE][ICON_BULLET]Chance de r&#233;ussite 60%, avec Inquisiteur I 70%, II 80%, III 90%[NEWLINE][ICON_BULLET]En cas de r&#233;ussite, l'unit&#233; survit et re&#231;oit automatiquement la promotion Inquisiteur suivante ; en cas d'&#233;chec, elle est perdue[NEWLINE][ICON_BULLET]Une fois par tour ; aucun risque de r&#233;volte</French>
+		<German>[ICON_BULLET]Kann aus eigenen St&#228;dten und St&#228;dten von Vasallen eine Religion austreiben, wenn Eure Staatsreligion dort vertreten ist[NEWLINE][ICON_BULLET]Erfolgschance 60%, mit Inquisitor I 70%, II 80%, III 90%[NEWLINE][ICON_BULLET]Gl&#252;ckt es, bleibt die Einheit erhalten und bekommt automatisch die n&#228;chste Stufe Inquisitor; scheitert es, geht sie verloren[NEWLINE][ICON_BULLET]Einmal je Runde; keine Aufstandsgefahr</German>
+		<Italian>[ICON_BULLET]Pu&#242; scacciare una religione dalle tue citt&#224; e dalle citt&#224; dei tuoi vassalli, se la tua religione di stato vi &#232; presente[NEWLINE][ICON_BULLET]Probabilit&#224; di successo 60%, con Inquisitore I 70%, II 80%, III 90%[NEWLINE][ICON_BULLET]In caso di successo l'unit&#224; sopravvive e ottiene automaticamente la promozione Inquisitore successiva; se fallisce, va perduta[NEWLINE][ICON_BULLET]Una volta per turno; nessun rischio di rivolta</Italian>
+		<Spanish>[ICON_BULLET]Puede expulsar una religi&#243;n de tus propias ciudades y de las ciudades de tus vasallos, si tu religi&#243;n oficial est&#225; presente all&#237;[NEWLINE][ICON_BULLET]Probabilidad de &#233;xito 60%, con Inquisidor I 70%, II 80%, III 90%[NEWLINE][ICON_BULLET]Si tiene &#233;xito, la unidad sobrevive y obtiene autom&#225;ticamente el siguiente ascenso de Inquisidor; si fracasa, se pierde[NEWLINE][ICON_BULLET]Una vez por turno; sin riesgo de revuelta</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TERRAIN_ICE_SIEGE</Tag>
+		<English>Your troops have broken through the ice! A siege weapon was lost (%s1).</English>
+		<French>Vos troupes sont pass&#233;es &#224; travers la glace ! Une arme de si&#232;ge a &#233;t&#233; perdue (%s1).</French>
+		<German>Eure Truppe ist ins Eis eingebrochen! Eine Belagerungswaffe ging dabei verloren (%s1).</German>
+		<Italian>Le tue truppe sono sprofondate nel ghiaccio! Un'arma d'assedio &#232; andata perduta (%s1).</Italian>
+		<Spanish>&#161;El hielo ha cedido bajo tus tropas! Se ha perdido un arma de asedio (%s1).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TERRAIN_ICE</Tag>
+		<English>The icy cold has taken a heavy toll on your troops (-%d1%% health).</English>
+		<French>Le froid glacial a durement &#233;prouv&#233; vos troupes (-%d1%% de sant&#233;).</French>
+		<German>Die eisige K&#228;lte setzte Euren Truppen stark zu (-%d1%% Lebenspunkte).</German>
+		<Italian>Il freddo glaciale ha messo a dura prova le tue truppe (-%d1%% di salute).</Italian>
+		<Spanish>El fr&#237;o glacial ha castigado duramente a tus tropas (-%d1%% de salud).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TERRAIN_TUNDRA</Tag>
+		<English>The freezing nights are taking a heavy toll on your troops (-%d1%% health).</English>
+		<French>Les nuits glaciales &#233;prouvent durement vos troupes (-%d1%% de sant&#233;).</French>
+		<German>Die eisigen N&#228;chte setzen Euren Truppen stark zu (-%d1%% Lebenspunkte).</German>
+		<Italian>Le notti gelide mettono a dura prova le tue truppe (-%d1%% di salute).</Italian>
+		<Spanish>Las noches heladas castigan duramente a tus tropas (-%d1%% de salud).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TERRAIN_DESERT</Tag>
+		<English>The scorching heat is sapping the strength of your troops (up to -%d1%% health).</English>
+		<French>La chaleur accablante &#233;puise les forces de vos troupes (jusqu'&#224; -%d1%% de sant&#233;).</French>
+		<German>Die sengende Hitze zehrt an den Kr&#228;ften Eurer Truppen (bis zu -%d1%% Lebenspunkte).</German>
+		<Italian>Il caldo torrido logora le forze delle tue truppe (fino a -%d1%% di salute).</Italian>
+		<Spanish>El calor abrasador mina las fuerzas de tus tropas (hasta -%d1%% de salud).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_TERRAIN_DESERT_EXHAUSTED</Tag>
+		<English>The unbearable heat has brought some of your soldiers to the brink of exhaustion (up to -%d1%% health).</English>
+		<French>La chaleur insupportable a men&#233; certains de vos soldats au bord de l'&#233;puisement (jusqu'&#224; -%d1%% de sant&#233;).</French>
+		<German>Durch die unertr&#228;gliche Hitze stehen einige Eurer Soldaten knapp vor der Ersch&#246;pfung (bis zu -%d1%% Lebenspunkte).</German>
+		<Italian>Il caldo insopportabile ha portato alcuni dei tuoi soldati sull'orlo dello sfinimento (fino a -%d1%% di salute).</Italian>
+		<Spanish>El calor insoportable ha llevado a algunos de tus soldados al borde del agotamiento (hasta -%d1%% de salud).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FOREIGN_ADVISOR_WAR_JOIN</Tag>
+		<English>Would attack</English>
+		<French>Attaquerait</French>
+		<German>W&#252;rde angreifen</German>
+		<Italian>Attaccherebbe</Italian>
+		<Spanish>Atacar&#237;a</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FOREIGN_ADVISOR_WAR_REFUSE</Tag>
+		<English>Refuses</English>
+		<French>Refuse</French>
+		<German>Lehnt ab</German>
+		<Italian>Rifiuta</Italian>
+		<Spanish>Se niega</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FOREIGN_ADVISOR_WAR_CURRENT</Tag>
+		<English>At war with</English>
+		<French>En guerre contre</French>
+		<German>Im Krieg mit</German>
+		<Italian>In guerra con</Italian>
+		<Spanish>En guerra con</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FOREIGN_ADVISOR_WAR_JOIN_HELP</Tag>
+		<English>%s1 would go to war against %s2 for a price.</English>
+		<French>%s1 entrerait en guerre contre %s2, moyennant un prix.</French>
+		<German>%s1 w&#252;rde f&#252;r einen Preis gegen %s2 in den Krieg ziehen.</German>
+		<Italian>%s1 entrerebbe in guerra contro %s2, a un certo prezzo.</Italian>
+		<Spanish>%s1 ir&#237;a a la guerra contra %s2 a cambio de un precio.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FOREIGN_ADVISOR_WAR_REFUSE_HELP</Tag>
+		<English>%s1 refuses to go to war against %s2:</English>
+		<French>%s1 refuse d'entrer en guerre contre %s2 :</French>
+		<German>%s1 lehnt einen Krieg gegen %s2 ab:</German>
+		<Italian>%s1 rifiuta di entrare in guerra contro %s2:</Italian>
+		<Spanish>%s1 se niega a ir a la guerra contra %s2:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_CAPITAL_LOST_MAPS</Tag>
+		<English>With the fall of our capital %s1, all our maps have been lost! The known world lies in darkness again.</English>
+		<French>Avec la chute de notre capitale %s1, toutes nos cartes ont &#233;t&#233; perdues ! Le monde connu est de nouveau plong&#233; dans l'obscurit&#233;.</French>
+		<German>Mit dem Fall unserer Hauptstadt %s1 sind alle unsere Karten verloren gegangen! Die bekannte Welt liegt wieder im Dunkeln.</German>
+		<Italian>Con la caduta della nostra capitale %s1, tutte le nostre mappe sono andate perdute! Il mondo conosciuto &#232; di nuovo avvolto nell'oscurit&#224;.</Italian>
+		<Spanish>&#161;Con la ca&#237;da de nuestra capital %s1 se han perdido todos nuestros mapas! El mundo conocido vuelve a quedar en la oscuridad.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_BAR_ESPIONAGE_DEFENSE</Tag>
+		<English>[ICON_ESPIONAGE] Counterespionage: mission costs %D1%%, chance of interception +%d2%%</English>
+		<French>[ICON_ESPIONAGE] Contre-espionnage : co&#251;t des missions %D1%%, chance d'interception +%d2%%</French>
+		<German>[ICON_ESPIONAGE] Gegenspionage: Missionskosten %D1%%, Abfangchance +%d2%%</German>
+		<Italian>[ICON_ESPIONAGE] Controspionaggio: costo delle missioni %D1%%, probabilit&#224; di intercettazione +%d2%%</Italian>
+		<Spanish>[ICON_ESPIONAGE] Contraespionaje: coste de las misiones %D1%%, probabilidad de interceptaci&#243;n +%d2%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MILITARY_ADVISOR_WAR_WEARINESS</Tag>
+		<English>[ICON_UNHAPPY] War weariness: %s1 of the citizens in each city</English>
+		<French>[ICON_UNHAPPY] Lassitude de la guerre : %s1 des citoyens de chaque ville</French>
+		<German>[ICON_UNHAPPY] Kriegsm&#252;digkeit: %s1 der B&#252;rger jeder Stadt</German>
+		<Italian>[ICON_UNHAPPY] Stanchezza della guerra: %s1 dei cittadini di ogni citt&#224;</Italian>
+		<Spanish>[ICON_UNHAPPY] Hast&#237;o b&#233;lico: %s1 de los ciudadanos de cada ciudad</Spanish>
 	</TEXT>
 </Civ4GameText>

@@ -12,6 +12,7 @@ import CvUtil
 import PyHelpers
 
 import PAE_City
+import PAE_Christen
 import PAE_Unit
 import PAE_Popup
 import PAE_Lists as L
@@ -539,6 +540,8 @@ def doTornado():
 												# City, Wahrscheinlichkeit in %
 												doDestroyCityBuildings(pCity, 25)
 												doKillUnits(pPlot, 10)
+												# PAE 7.24 Christenstadt: Buergerkrieg
+												PAE_Christen.doDisasterCivilWar(pCity, "Tornado")
 												PAE_City.doCheckCityState(pCity)
 
 								# rundherum Sturm kreieren
@@ -659,6 +662,8 @@ def doErdbeben(iX, iY):
 																						CyInterface().addMessage(iPlayer, True, 12, CyTranslator().getText("TXT_KEY_MESSAGE_DISASTER_CITY_SHRINKS_TO", (pCity.getName(), iPopAlt, iPopNeu)),
 																																		 None, 2, gc.getFeatureInfo(feat_erdbeben).getButton(), ColorTypes(7), loopPlot.getX(), loopPlot.getY(), True, True)
 
+																# PAE 7.24 Christenstadt: Buergerkrieg
+																PAE_Christen.doDisasterCivilWar(pCity, "Erdbeben")
 																PAE_City.doCheckCityState(pCity)
 
 														# Modernisierungen zerstoeren
@@ -743,6 +748,8 @@ def doErdbeben(iX, iY):
 																				CyInterface().addMessage(iPlayer, True, 12, CyTranslator().getText("TXT_KEY_MESSAGE_DISASTER_CITY_SHRINKS_TO", (pCity.getName(), iPopAlt, iPopNeu)),
 																																 None, 2, gc.getFeatureInfo(feat_erdbeben).getButton(), ColorTypes(7), loopPlot.getX(), loopPlot.getY(), True, True)
 
+																# PAE 7.24 Christenstadt: Buergerkrieg
+																PAE_Christen.doDisasterCivilWar(pCity, "Erdbeben")
 																PAE_City.doCheckCityState(pCity)
 
 														# Modernisierungen zerstoeren
@@ -835,6 +842,8 @@ def doErdbeben(iX, iY):
 
 																if not bCityIsGone and not pCity.isNone():
 																		pCity.setFood(0)
+																		# PAE 7.24 Christenstadt: Buergerkrieg
+																		PAE_Christen.doDisasterCivilWar(pCity, "Erdbeben")
 																		PAE_City.doCheckCityState(pCity)
 																		if iPlayer != -1 and gc.getPlayer(iPlayer).isHuman():
 																				# Message: Die Bevoelkerung der Stadt %s sank von %alt auf %neu!
@@ -1059,6 +1068,8 @@ def doVulkan(iX, iY, iSkala):
 																CyInterface().addMessage(iPlayer, True, 20, CyTranslator().getText("TXT_KEY_MESSAGE_DISASTER_CITY_SHRINKS_TO", (pCity.getName(), iPopAlt, iPopNeu)),
 																												 None, 2, gc.getFeatureInfo(feat_vulkan).getButton(), ColorTypes(7), loopPlot.getX(), loopPlot.getY(), True, True)
 
+														# PAE 7.24 Christenstadt: Buergerkrieg
+														PAE_Christen.doDisasterCivilWar(pCity, "Vulkan")
 														PAE_City.doCheckCityState(pCity)
 
 												# Modernisierungen zerstoeren
@@ -1150,6 +1161,8 @@ def doVulkan(iX, iY, iSkala):
 																CyInterface().addMessage(iPlayer, True, 20, CyTranslator().getText("TXT_KEY_MESSAGE_DISASTER_CITY_SHRINKS_TO", (pCity.getName(), iPopAlt, iPopNeu)),
 																												 None, 2, gc.getFeatureInfo(feat_vulkan).getButton(), ColorTypes(7), loopPlot.getX(), loopPlot.getY(), True, True)
 
+														# PAE 7.24 Christenstadt: Buergerkrieg
+														PAE_Christen.doDisasterCivilWar(pCity, "Vulkan")
 														PAE_City.doCheckCityState(pCity)
 
 												# Modernisierungen zerstoeren
@@ -1468,6 +1481,8 @@ def doTsunami(iX, iY):
 																CyInterface().addMessage(iPlayer, True, 20, CyTranslator().getText("TXT_KEY_MESSAGE_DISASTER_CITY_SHRINKS_TO", (pCity.getName(), iPopAlt, iPopNeu)),
 																												 None, 2, gc.getFeatureInfo(feat_tsunami).getButton(), ColorTypes(7), loopPlot.getX(), loopPlot.getY(), True, True)
 
+												# PAE 7.24 Christenstadt: Buergerkrieg
+												PAE_Christen.doDisasterCivilWar(pCity, "Tsunami")
 												PAE_City.doCheckCityState(pCity)
 
 										# Land
@@ -1577,6 +1592,8 @@ def doMeteorites():
 								doDestroyCityBuildings(pCity, 33)
 								# Stadtmauern zerstoeren
 								doDestroyWalls(pCity)
+								# PAE 7.24 Christenstadt: Buergerkrieg
+								PAE_Christen.doDisasterCivilWar(pCity, "Meteoriten")
 								PAE_City.doCheckCityState(pCity)
 
 
@@ -1782,6 +1799,8 @@ def doComet():
 												# Stadtmauern zerstoeren
 												if loopPlot.isCity():
 														doDestroyWalls(loopPlot.getPlotCity())
+														# PAE 7.24 Christenstadt: Buergerkrieg
+														PAE_Christen.doDisasterCivilWar(loopPlot.getPlotCity(), "Komet")
 
 												# Verbreitbare Resi vernichten (nur Radius 2)
 												if i > 0 and i < 6 and j > 1 and j < 6:
@@ -2154,6 +2173,9 @@ def doGlobalDisaster():
 							iChance = iPop * (iPop - 3)
 							if iChance > CvUtil.myRandom(100, "Global disaster city"):
 								PAE_City.doSpawnPestToCity(loopCity)
+
+						# PAE 7.24 Christenstadt: Buergerkrieg
+						PAE_Christen.doDisasterCivilWar(loopCity, "Globale Katastrophe")
 
 					(loopCity, pIter) = pPlayer.nextCity(pIter, False)
 

@@ -2829,6 +2829,61 @@ int PAECitySupplyUnits(const CvCity* pCity)
 	return pCity->plot()->plotCount(PUF_isMilitaryHappiness, -1, -1, pCity->getOwnerINLINE());
 }
 
+// PAE 7.24 Vorrat eines Versorgers aus den ScriptData, Schluessel s, wie PAE_Unit.getSupply. Ohne Eintrag voll
+static int PAEWagonSupply(const CvUnit* pUnit)
+{
+	int iMax = 100;
+	if (pUnit->isHasPromotion((PromotionTypes)PAE_INFO_TYPE("PROMOTION_MEDIC2"))) iMax += 100;
+	if (pUnit->isHasPromotion((PromotionTypes)PAE_INFO_TYPE("PROMOTION_MEDIC3"))) iMax += 100;
+	if (pUnit->isHasPromotion((PromotionTypes)PAE_INFO_TYPE("PROMOTION_MEDIC4"))) iMax += 100;
+	if (pUnit->isHasPromotion((PromotionTypes)PAE_INFO_TYPE("PROMOTION_MEDIC5"))) iMax += 100;
+
+	const std::string szData = pUnit->getScriptData();
+	std::string::size_type iPos = szData.find("\"s\":");
+	if (iPos == std::string::npos)
+	{
+		return iMax;
+	}
+	return range(atoi(szData.c_str() + iPos + 4), 0, iMax);
+}
+
+int PAECityWagonSupply(const CvCity* pCity)
+{
+	int iSupply = 0;
+	UnitTypes eWagon = (UnitTypes)PAE_INFO_TYPE("UNIT_SUPPLY_WAGON");
+	CvPlot* pPlot = pCity->plot();
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getUnitType() == eWagon && pLoopUnit->getOwnerINLINE() == pCity->getOwnerINLINE())
+		{
+			iSupply += PAEWagonSupply(pLoopUnit);
+		}
+	}
+	return iSupply;
+}
+
+// PAE 7.24 freie Einheiten plus der halbe Ueberschuss ohne Truppen, die andere Haelfte bleibt fuers Wachstum
+int PAECityFoodLimit(const CvCity* pCity)
+{
+	int iLimit = PAECitySupplyLimit(pCity);
+	int iFoodPerUnit = GC.getDefineINT("PAE_CITY_UNIT_FOOD");
+	if (iFoodPerUnit <= 0 || pCity->isBarbarian())
+	{
+		return iLimit;
+	}
+	int iFree = GC.getDefineINT("PAE_CITY_UNIT_FOOD_FREE");
+	int iPopPerFreeUnit = GC.getDefineINT("PAE_CITY_UNIT_FOOD_POP_PER_FREE");
+	if (iPopPerFreeUnit > 0)
+	{
+		iFree = std::max(iFree, pCity->getPopulation() / iPopPerFreeUnit);
+	}
+	int iSurplus = pCity->getYieldRate(YIELD_FOOD) - pCity->foodConsumption() + pCity->getUnitFoodNeed() - pCity->getUnitFoodWagon();
+	return std::min(iLimit, iFree + (std::max(0, iSurplus) + 1) / 2 / iFoodPerUnit);
+}
+
 // 7.23 KI prueft die Versorgung einer Stadt nur jede 3. Runde, je Stadt versetzt. Dazwischen achtet sie nicht
 // auf das Limit, die Stadt darf voller werden (Schaden, Seuche wie beim Menschen); Pierre: nicht so berechnend
 bool PAECitySupplyCheckTurn(const CvCity* pCity)

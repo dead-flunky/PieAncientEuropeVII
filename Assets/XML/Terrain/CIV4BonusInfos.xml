@@ -1536,6 +1536,11 @@
 					<TerrainType>TERRAIN_GRASS</TerrainType>
 					<bTerrain>1</bTerrain>
 				</TerrainBoolean>
+				<!-- PAE 7.24: Tundra fuer kaeltefeste Rassen -->
+				<TerrainBoolean>
+					<TerrainType>TERRAIN_TUNDRA</TerrainType>
+					<bTerrain>1</bTerrain>
+				</TerrainBoolean>
 			</TerrainBooleans>
 			<FeatureBooleans>
 				<FeatureBoolean>
@@ -2232,6 +2237,11 @@
 					<TerrainType>TERRAIN_PLAINS</TerrainType>
 					<bTerrain>1</bTerrain>
 				</TerrainBoolean>
+				<!-- PAE 7.24: Tundra fuer kaeltefeste Rassen -->
+				<TerrainBoolean>
+					<TerrainType>TERRAIN_TUNDRA</TerrainType>
+					<bTerrain>1</bTerrain>
+				</TerrainBoolean>
 			</TerrainBooleans>
 			<FeatureBooleans>
 				<FeatureBoolean>
@@ -2376,6 +2386,11 @@
 				</TerrainBoolean>
 				<TerrainBoolean>
 					<TerrainType>TERRAIN_PLAINS</TerrainType>
+					<bTerrain>1</bTerrain>
+				</TerrainBoolean>
+				<!-- PAE 7.24: Tundra fuer kaeltefeste Rassen -->
+				<TerrainBoolean>
+					<TerrainType>TERRAIN_TUNDRA</TerrainType>
 					<bTerrain>1</bTerrain>
 				</TerrainBoolean>
 			</TerrainBooleans>

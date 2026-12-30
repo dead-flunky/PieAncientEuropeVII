@@ -586,6 +586,22 @@ int CyCity::foodConsumption(bool bNoAngry, int iExtra)
 	return m_pCity ? m_pCity->foodConsumption(bNoAngry, iExtra) : -1;
 }
 
+// PAE 7.24 Truppen essen Nahrung der Stadt
+int CyCity::getUnitFoodNeed()
+{
+	return m_pCity ? m_pCity->getUnitFoodNeed() : 0;
+}
+
+int CyCity::getUnitFoodWagon()
+{
+	return m_pCity ? m_pCity->getUnitFoodWagon() : 0;
+}
+
+int CyCity::getUnitFoodWagonUsed()
+{
+	return m_pCity ? m_pCity->getUnitFoodWagonUsed() : 0;
+}
+
 int CyCity::foodDifference(bool bBottom)
 {
 	return m_pCity ? m_pCity->foodDifference(bBottom) : -1;
@@ -820,6 +836,12 @@ void CyCity::changeGreatPeopleProgress(int iChange)
 {
 	if (m_pCity)
 		m_pCity->changeGreatPeopleProgress(iChange);
+}
+
+// PAE 7.24
+bool CyCity::isWonderRazeProtected()
+{
+	return m_pCity ? m_pCity->isWonderRazeProtected() : false;
 }
 
 int CyCity::getNumWorldWonders()
@@ -2010,6 +2032,16 @@ bool CyCity::isFreePromotion(int /*PromotionTypes*/ eIndex)
 int CyCity::getSpecialistFreeExperience() const
 {
 	return m_pCity ? m_pCity->getSpecialistFreeExperience() : -1;
+}
+
+int CyCity::getCounterSpyPercent() const
+{
+	return m_pCity ? m_pCity->getCounterSpyPercent() : 0;
+}
+
+bool CyCity::isCounterSpyOnGuard() const
+{
+	return m_pCity ? m_pCity->isCounterSpyOnGuard() : false;
 }
 
 int CyCity::getEspionageDefenseModifier() const

@@ -273,6 +273,8 @@ bool PAEisRoundCombat();
 // 7.23 Stadtversorgung wie PAE_City.doUnitSupply: Grenze max 5 oder Nahrung, Militaereinheiten auf dem Stadtfeld
 int PAECitySupplyLimit(const CvCity* pCity);
 int PAECitySupplyUnits(const CvCity* pCity);
+int PAECityWagonSupply(const CvCity* pCity); // PAE 7.24 Tickets aller Versorger in der Stadt
+int PAECityFoodLimit(const CvCity* pCity); // PAE 7.24 so viele Einheiten ernaehrt die Stadt, ohne dass sie hungert
 bool PAECitySupplyCheckTurn(const CvCity* pCity); // 7.23 KI prueft die Versorgung nur jede 3. Runde
 // 7.23 Barbaren: Heimatstadt eines Bautrupps und der Bautrupp einer Stadt, hoechstens einer arbeitet je Stadt
 CvCity* PAEBarbHomeCity(const CvUnit* pUnit);

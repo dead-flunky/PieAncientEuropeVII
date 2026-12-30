@@ -787,9 +787,16 @@ void CvPlayerAI::AI_doPeace()
 											}
 										}
 
+										// 7.24 mit Kriegslast oefter an Frieden denken, Wurf 1 zu Grundwert * 100 / 100 + Kriegslast
+										int iPeaceRand = GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_PEACE_TREATY);
+										if (iPeaceRand > 0)
+										{
+											iPeaceRand = std::max(1, (iPeaceRand * 100) / (100 + GET_TEAM(getTeam()).AI_getWarBurdenPercent(GET_PLAYER((PlayerTypes)iI).getTeam(), NULL)));
+										}
+
 										if (!bOffered)
 										{
-											if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_PEACE_TREATY), "AI Diplo Peace Treaty") == 0)
+											if (GC.getGameINLINE().getSorenRandNum(iPeaceRand, "AI Diplo Peace Treaty") == 0)
 											{
 												setTradeItem(&item, TRADE_PEACE_TREATY);
 
@@ -942,7 +949,25 @@ void CvPlayerAI::AI_doPeace()
 														}
 													}
 
-													if ((GET_PLAYER((PlayerTypes)iI).isHuman()) ? (iOurValue >= iTheirValue) : ((iOurValue > ((iTheirValue * 3) / 5)) && (iTheirValue > ((iOurValue * 3) / 5))))
+													bool bPeaceDeal = (GET_PLAYER((PlayerTypes)iI).isHuman()) ? (iOurValue >= iTheirValue) : ((iOurValue > ((iTheirValue * 3) / 5)) && (iTheirValue > ((iOurValue * 3) / 5)));
+
+													// 7.24 KI-Log: Friedensangebot mit Grund, Forderung und Gabe
+													if (PAE_AI_LOG_ON(bPeaceDeal ? 1 : 2))
+													{
+														TeamTypes eOtherTeam = GET_PLAYER((PlayerTypes)iI).getTeam();
+														CvString szBurden;
+														GET_TEAM(getTeam()).AI_getWarBurdenPercent(eOtherTeam, &szBurden);
+														PAEAILog("%s FRIEDENSANGEBOT an %s%s: Wunsch nach Ausgleich %d zu %d, Kriegsrunden %d, Kriegserfolg %d zu %d, Kriegslast %s, Wurf 1:%d, fordert Tech %s Gold %d Stadt %s, gibt Tech %s Gold %d Stadt %s -> %s",
+															PAEAILogPlayer(getID()).c_str(), PAEAILogPlayer((PlayerTypes)iI).c_str(), GET_PLAYER((PlayerTypes)iI).isHuman() ? " MENSCH" : "",
+															iOurValue, iTheirValue, GET_TEAM(getTeam()).AI_getAtWarCounter(eOtherTeam),
+															GET_TEAM(getTeam()).AI_getWarSuccess(eOtherTeam), GET_TEAM(eOtherTeam).AI_getWarSuccess(getTeam()),
+															szBurden.c_str(), iPeaceRand,
+															(eBestReceiveTech != NO_TECH) ? GC.getTechInfo(eBestReceiveTech).getType() : "-", iReceiveGold, (pBestReceiveCity != NULL) ? PAEAILogName(pBestReceiveCity->getName().GetCString()).c_str() : "-",
+															(eBestGiveTech != NO_TECH) ? GC.getTechInfo(eBestGiveTech).getType() : "-", iGiveGold, (pBestGiveCity != NULL) ? PAEAILogName(pBestGiveCity->getName().GetCString()).c_str() : "-",
+															bPeaceDeal ? "angeboten" : "Preis passt nicht");
+													}
+
+													if (bPeaceDeal)
 													{
 														ourList.clear();
 														theirList.clear();
@@ -1868,6 +1893,223 @@ static bool PAEisCityRadius(const CvPlot* pPlot)
 	return (iCount > 0);
 }
 
+// 7.24 Nutzen eines Feldes fuer eine neue Stadt in halben Punkten
+// Berg, Wueste, Eis und Tiefsee 0, Tundra, Sumpf und Hochsee 1, alles andere und jedes sichtbare Bonusgut 2
+static int PAENewTileHalf(const CvPlot* pPlot, TeamTypes eTeam)
+{
+	if (pPlot == NULL || pPlot->isImpassable())
+	{
+		return 0;
+	}
+	if (pPlot->getBonusType(eTeam) != NO_BONUS)
+	{
+		return 2;
+	}
+	const int iTotal = pPlot->calculateTotalBestNatureYield(eTeam);
+	if (iTotal <= 0)
+	{
+		return 0;
+	}
+	if (iTotal == 1 || (pPlot->isWater() && pPlot->calculateBestNatureYield(YIELD_FOOD, eTeam) <= 1))
+	{
+		return 1;
+	}
+	return 2;
+}
+
+// 7.24 Metall, dessen Giesserei das Bonusgut nur im Stadtradius braucht, auch wenn es sich zwei Staedte teilen
+static bool PAEisFoundryBonus(BonusTypes eBonus)
+{
+	static const char* aszFoundry[] = { "BUILDING_GUSS_BLEI", "BUILDING_GUSS_COPPER", "BUILDING_GUSS_ZINN", "BUILDING_GUSS_ZINK" };
+	if (eBonus == NO_BONUS)
+	{
+		return false;
+	}
+	for (int iI = 0; iI < 4; iI++)
+	{
+		const int iBuilding = GC.getInfoTypeForString(aszFoundry[iI], true);
+		if (iBuilding != -1 && GC.getBuildingInfo((BuildingTypes)iBuilding).getPrereqAndBonus() == eBonus)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// 7.24 Resteland: brauchbare Felder neben dem Stadtplatz, die heute noch eine Stadt nutzen koennte, nach der Gruendung aber keine mehr
+// Ergebnis in halben Feldern, ein Bonusgut zaehlt dreifach. Geplante Stadtplaetze gelten wie Staedte.
+// Unerforschte Felder gelten als gutes Land, die KI weiss es nicht besser
+static int PAEFoundLeftover(const CvPlayerAI& kPlayer, const CvPlot* pSite)
+{
+	const int iGrid = 8;     // Raster um den Platz
+	const int iCityRange = 6; // so weit weg kann eine Stadt ein Restfeld noch nutzen
+	const int iRestRange = 4;
+	const int iSize = 2 * iGrid + 1;
+	const int iMinNewHalf = 20; // wie AI_foundValue, 10 brauchbare Felder
+	const TeamTypes eTeam = kPlayer.getTeam();
+	const int iX = pSite->getX_INLINE();
+	const int iY = pSite->getY_INLINE();
+
+	int aiFree[iSize][iSize];
+	bool abFound[iSize][iSize];
+	bool abCity[iSize][iSize];
+	int iDX, iDY, iI, iJ;
+
+	for (iDX = -iGrid; iDX <= iGrid; iDX++)
+	{
+		for (iDY = -iGrid; iDY <= iGrid; iDY++)
+		{
+			int& iFree = aiFree[iDX + iGrid][iDY + iGrid];
+			bool& bFound = abFound[iDX + iGrid][iDY + iGrid];
+			bool& bCity = abCity[iDX + iGrid][iDY + iGrid];
+			iFree = 0;
+			bFound = false;
+			bCity = false;
+
+			CvPlot* pLoopPlot = plotXY(iX, iY, iDX, iDY);
+			if (pLoopPlot == NULL)
+			{
+				continue;
+			}
+			if (!pLoopPlot->isRevealed(eTeam, false))
+			{
+				iFree = 2;
+				bFound = true;
+				continue;
+			}
+			const bool bSameArea = (pLoopPlot->area() == pSite->area());
+			bCity = (bSameArea && pLoopPlot->isCity());
+
+			if (pLoopPlot->isOwned() && pLoopPlot->getOwnerINLINE() != kPlayer.getID())
+			{
+				continue;
+			}
+			if (!pLoopPlot->isCityRadius())
+			{
+				iFree = PAENewTileHalf(pLoopPlot, eTeam);
+			}
+			if (bSameArea && !pLoopPlot->isWater() && !pLoopPlot->isImpassable()
+				&& (pLoopPlot->getFeatureType() == NO_FEATURE || !GC.getFeatureInfo(pLoopPlot->getFeatureType()).isNoCity()))
+			{
+				CvTerrainInfo& kTerrain = GC.getTerrainInfo(pLoopPlot->getTerrainType());
+				bFound = (kTerrain.isFound() || (kTerrain.isFoundCoast() && pLoopPlot->isCoastalLand()) || (kTerrain.isFoundFreshWater() && pLoopPlot->isFreshWater()));
+			}
+		}
+	}
+
+	// geplante Stadtplaetze belegen ihre Felder
+	for (iI = 0; iI < kPlayer.AI_getNumCitySites(); iI++)
+	{
+		CvPlot* pPlanned = kPlayer.AI_getCitySite(iI);
+		if (pPlanned == NULL || pPlanned == pSite || stepDistance(iX, iY, pPlanned->getX_INLINE(), pPlanned->getY_INLINE()) > iGrid + CITY_PLOTS_RADIUS)
+		{
+			continue;
+		}
+		for (iDX = -iGrid; iDX <= iGrid; iDX++)
+		{
+			for (iDY = -iGrid; iDY <= iGrid; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXY(iX, iY, iDX, iDY);
+				if (pLoopPlot == NULL)
+				{
+					continue;
+				}
+				if (pLoopPlot == pPlanned)
+				{
+					abCity[iDX + iGrid][iDY + iGrid] = (pPlanned->area() == pSite->area());
+				}
+				if (plotDistance(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), pPlanned->getX_INLINE(), pPlanned->getY_INLINE()) <= CITY_PLOTS_RADIUS)
+				{
+					aiFree[iDX + iGrid][iDY + iGrid] = 0;
+				}
+			}
+		}
+	}
+
+	// Mindestabstand 3 zu jeder Stadt
+	for (iDX = -iGrid; iDX <= iGrid; iDX++)
+	{
+		for (iDY = -iGrid; iDY <= iGrid; iDY++)
+		{
+			if (abCity[iDX + iGrid][iDY + iGrid])
+			{
+				for (iI = std::max(-iGrid, iDX - 2); iI <= std::min(iGrid, iDX + 2); iI++)
+				{
+					for (iJ = std::max(-iGrid, iDY - 2); iJ <= std::min(iGrid, iDY + 2); iJ++)
+					{
+						abFound[iI + iGrid][iJ + iGrid] = false;
+					}
+				}
+			}
+		}
+	}
+
+	// Durchgang 0 ohne die neue Stadt, Durchgang 1 mit ihr
+	bool abCovered[2][iSize][iSize];
+	for (int iPass = 0; iPass < 2; iPass++)
+	{
+		for (iI = 0; iI < iSize; iI++)
+		{
+			for (iJ = 0; iJ < iSize; iJ++)
+			{
+				abCovered[iPass][iI][iJ] = false;
+			}
+		}
+		for (iDX = -iCityRange; iDX <= iCityRange; iDX++)
+		{
+			for (iDY = -iCityRange; iDY <= iCityRange; iDY++)
+			{
+				if (!abFound[iDX + iGrid][iDY + iGrid] || (iPass == 1 && std::max(abs(iDX), abs(iDY)) < 3))
+				{
+					continue;
+				}
+				int iNew = 0;
+				for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
+				{
+					const int iPX = iDX + GC.getCityPlotX()[iI];
+					const int iPY = iDY + GC.getCityPlotY()[iI];
+					if (iI != CITY_HOME_PLOT && (iPass == 0 || plotDistance(0, 0, iPX, iPY) > CITY_PLOTS_RADIUS))
+					{
+						iNew += aiFree[iPX + iGrid][iPY + iGrid];
+					}
+				}
+				if (iNew >= iMinNewHalf)
+				{
+					for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
+					{
+						abCovered[iPass][iDX + GC.getCityPlotX()[iI] + iGrid][iDY + GC.getCityPlotY()[iI] + iGrid] = true;
+					}
+				}
+			}
+		}
+	}
+
+	int iLeftover = 0;
+	for (iDX = -iRestRange; iDX <= iRestRange; iDX++)
+	{
+		for (iDY = -iRestRange; iDY <= iRestRange; iDY++)
+		{
+			const int iFree = aiFree[iDX + iGrid][iDY + iGrid];
+			if (iFree == 0 || plotDistance(0, 0, iDX, iDY) <= CITY_PLOTS_RADIUS
+				|| !abCovered[0][iDX + iGrid][iDY + iGrid] || abCovered[1][iDX + iGrid][iDY + iGrid])
+			{
+				continue;
+			}
+			CvPlot* pLoopPlot = plotXY(iX, iY, iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isRevealed(eTeam, false))
+			{
+				continue;
+			}
+			const bool bBonus = (pLoopPlot->getBonusType(eTeam) != NO_BONUS);
+			if (pLoopPlot->area() == pSite->area() || (bBonus && pLoopPlot->isWater()))
+			{
+				iLeftover += bBonus ? 3 * iFree : iFree;
+			}
+		}
+	}
+	return iLeftover;
+}
+
 // 7.23 Ertrag der Felder rund um einen Stadtplatz, Berge zaehlen nichts, Felder im Radius anderer Staedte halb
 static int PAESiteYieldValue(int iX, int iY, TeamTypes eTeam)
 {
@@ -1898,7 +2140,7 @@ static int PAESiteYieldValue(int iX, int iY, TeamTypes eTeam)
 // canRaze prueft der Aufrufer bei Eroberung, nach Kapitulation hat die Stadt schon eigene Kultur
 CvPlot* CvPlayerAI::AI_getRazeSite(CvCity* pCity, bool bPlan, bool bLog) const
 {
-	if (pCity == NULL || isHuman() || isBarbarian() || GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING))
+	if (pCity == NULL || isHuman() || isBarbarian() || GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING) || pCity->isWonderRazeProtected())
 	{
 		return NULL;
 	}
@@ -2217,6 +2459,23 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 		return 0;
 	}
 
+	// 7.24 KI-Stadtplatz mindestens 3 Felder von jeder Stadt, MIN_CITY_RANGE bleibt 1 fuer Menschen
+	if (!bStartingLoc)
+	{
+		for (iDX = -2; iDX <= 2; iDX++)
+		{
+			for (iDY = -2; iDY <= 2; iDY++)
+			{
+				pLoopPlot = plotXY(iX, iY, iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isCity() && pLoopPlot->getPlotCity() != g_pPAEFoundIgnoreCity
+					&& pLoopPlot->area() == pPlot->area())
+				{
+					return 0;
+				}
+			}
+		}
+	}
+
 /* PAE freshWater */
 	bIsFreshWater = pPlot->isFreshWater();
 /*++++++++++++++++*/
@@ -2418,6 +2677,11 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 
 	iTakenTiles = 0;
 	iTeammateTakenTiles = 0;
+	// 7.24 brauchbare Felder in halben Punkten, siehe PAENewTileHalf
+	int iSharedHalf = 0; // im Radius anderer Staedte
+	int iNewHalf = 0;    // neu fuer das Reich
+	bool bMissingBonus = false; // wichtiges Bonusgut, das noch fehlt
+	std::vector<BonusTypes> aeSharedMetal;
 	iHealth = 0;
 	iValue = 1000;
 
@@ -2467,11 +2731,31 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 		}
 		else if (PAEisCityRadius(pLoopPlot) || abCitySiteRadius[iI])
 		{
-			iTakenTiles++;
+			// 7.24 geteilte Berge, Wuesten und Eisfelder zaehlen nicht, Tundra halb
+			const int iTileHalf = bStartingLoc ? 2 : PAENewTileHalf(pLoopPlot, getTeam());
 
 			if (abCitySiteRadius[iI])
 			{
-				iTeammateTakenTiles++;
+				if (iTileHalf > 0)
+				{
+					if (bStartingLoc || iI == CITY_HOME_PLOT || !PAEisCityRadius(pLoopPlot))
+					{
+						iTakenTiles++;
+					}
+					iTeammateTakenTiles++;
+				}
+			}
+			else if (bStartingLoc || iI == CITY_HOME_PLOT)
+			{
+				iTakenTiles++;
+			}
+			if (!bStartingLoc && iI != CITY_HOME_PLOT && PAEisCityRadius(pLoopPlot))
+			{
+				iSharedHalf += iTileHalf;
+				if (pLoopPlot->getOwnerINLINE() == getID() && PAEisFoundryBonus(pLoopPlot->getBonusType(getTeam())))
+				{
+					aeSharedMetal.push_back(pLoopPlot->getBonusType(getTeam()));
+				}
 			}
 		}
 		else
@@ -2500,6 +2784,12 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
                 //50% means the hostile culture is fairly firmly entrenched.
             }
             
+			// 7.24 Felder unter fremder Kultur zaehlen nicht als neu
+			if (!bStartingLoc && iI != CITY_HOME_PLOT && iCultureMultiplier >= 50)
+			{
+				iNewHalf += PAENewTileHalf(pLoopPlot, getTeam());
+			}
+
             if (iCultureMultiplier < ((iNumAreaCities > 0) ? 25 : 50))
             {
                 //discourage hopeless cases, especially on other continents.
@@ -2661,6 +2951,13 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
                     paiBonusCount[eBonus]++;
                     FAssert(paiBonusCount[eBonus] > 0);
 
+					// 7.24 wichtig wie bHasGoodBonus, Abbautechnik muss bekannt sein
+					if (!bStartingLoc && !bMissingBonus && getNumTradeableBonuses(eBonus) == 0 && AI_bonusVal(eBonus) > 10
+						&& (GC.getBonusInfo(eBonus).getTechCityTrade() == NO_TECH || GET_TEAM(getTeam()).isHasTech((TechTypes)GC.getBonusInfo(eBonus).getTechCityTrade())))
+					{
+						bMissingBonus = true;
+					}
+
                     iTempValue = (AI_bonusVal(eBonus) * ((!bStartingLoc && (getNumTradeableBonuses(eBonus) == 0) && (paiBonusCount[eBonus] == 1)) ? 80 : 20));
                     iTempValue *= ((bStartingLoc) ? 100 : iGreed);
                     iTempValue /= 100;
@@ -2741,12 +3038,29 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 
 	iValue += std::max(0, iResourceValue);
 
+	// 7.24 geteiltes Metall bringt eine weitere Giesserei, halber Wert eines doppelten Bonusguts, je Metall einmal
+	for (iI = 0; iI < (int)aeSharedMetal.size(); iI++)
+	{
+		if (paiBonusCount[aeSharedMetal[iI]] == 0 && std::find(aeSharedMetal.begin(), aeSharedMetal.begin() + iI, aeSharedMetal[iI]) == aeSharedMetal.begin() + iI)
+		{
+			iValue += AI_bonusVal(aeSharedMetal[iI]) * 10;
+		}
+	}
+
+	iTakenTiles += (iSharedHalf + 1) / 2;
+
 	if (iTakenTiles > (NUM_CITY_PLOTS / 3) && iResourceValue < 250)
 	{
 		return 0;
 	}
 
 	if (iTeammateTakenTiles > 1)
+	{
+		return 0;
+	}
+
+	// 7.24 bei mehr als 2 geteilten Feldern mindestens 10 brauchbare neue Felder, mit fehlendem wichtigen Bonusgut 8
+	if (!bStartingLoc && iSharedHalf > 4 && iNewHalf < (bMissingBonus ? 16 : 20))
 	{
 		return 0;
 	}
@@ -3016,7 +3330,29 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 			iValue -= std::min(500 * iDistance, (8000 * iDistance) / GC.getMapINLINE().maxPlotDistance());
 		}
 	}
-	
+
+	// 7.24 Abstand unter 4 auch zu fremden und Barbarenstaedten bestrafen
+	if (!bStartingLoc && !isBarbarian())
+	{
+		int iMinForeignDist = MAX_INT;
+		for (iDX = -3; iDX <= 3; iDX++)
+		{
+			for (iDY = -3; iDY <= 3; iDY++)
+			{
+				pLoopPlot = plotXY(iX, iY, iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isCity() && pLoopPlot->getOwnerINLINE() != getID()
+					&& pLoopPlot->getPlotCity() != g_pPAEFoundIgnoreCity && pLoopPlot->area() == pPlot->area())
+				{
+					iMinForeignDist = std::min(iMinForeignDist, plotDistance(iX, iY, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()));
+				}
+			}
+		}
+		if (iMinForeignDist < 4)
+		{
+			iValue -= (4 - iMinForeignDist) * 2000;
+		}
+	}
+
 	if (iValue <= 0)
 	{
 		return 1;
@@ -3186,6 +3522,8 @@ short CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarti
 		{
 			iPrioPercent += (iPrioPercent * 50 * std::min(2, iFoodBonusCount - 1)) / 100;
 		}
+		// 7.24 Prio-Aufschlag sinkt je brauchbarem geteilten Feld um 10 Prozent, bei 6 Feldern bleiben 40 Prozent
+		iPrioPercent = 100 + ((iPrioPercent - 100) * std::max(0, 10 - (iSharedHalf + 1) / 2)) / 10;
 		// 7.19.2: durch 400 statt 100 teilen (Prio 1 = x1): sonst stiessen gute Plaetze an die short-Grenze 32767,
 		// waren alle gleich und es gewann das zuerst gepruefte Feld
 		iValue *= iPrioPercent;
@@ -6490,7 +6828,8 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 												iValue += std::min(2400, (2400 * (iNewCivicValue - iCurrentCivicValue)) / std::max(1, iCurrentCivicValue));
 											}
 											
-											if (eCivic == GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic())
+											// PAE 7.24 Tech muss eine Lieblings-Staatsform freischalten, bisher zaehlte die schon laufende
+											if (GC.getLeaderHeadInfo(getPersonalityType()).isFavoriteCivic(iJ))
 											{
 												iValue += 600;
 											}
@@ -7339,26 +7678,43 @@ int CvPlayerAI::AI_getShareWarAttitude(PlayerTypes ePlayer) const
 }
 
 
+// PAE 7.24 Anzahl eigener Lieblings-Staatsformen, die beide Spieler haben
+int CvPlayerAI::AI_countSharedFavoriteCivics(PlayerTypes ePlayer) const
+{
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(getPersonalityType());
+	int iCount = 0;
+	for (int iI = 0; iI < kLeader.getNumFavoriteCivics(); iI++)
+	{
+		CivicTypes eCivic = (CivicTypes)kLeader.getFavoriteCivics(iI);
+		if (isCivic(eCivic) && GET_PLAYER(ePlayer).isCivic(eCivic))
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+
 int CvPlayerAI::AI_getFavoriteCivicAttitude(PlayerTypes ePlayer) const
 {
-	int iAttitudeChange;
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(getPersonalityType());
+	int iAttitude = 0;
 
-	int iAttitude;
-
-	iAttitude = 0;
-
-	if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic() != NO_CIVIC)
+	// PAE 7.24 je gemeinsamer Lieblings-Staatsform, der Zeitbonus zaehlt nur einmal
+	int iSharedCivics = AI_countSharedFavoriteCivics(ePlayer);
+	if (iSharedCivics > 0)
 	{
-		if (isCivic((CivicTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic())) && GET_PLAYER(ePlayer).isCivic((CivicTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic())))
-		{
-			iAttitude += GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivicAttitudeChange();
+		iAttitude += iSharedCivics * kLeader.getFavoriteCivicAttitudeChange();
 
-			if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivicAttitudeDivisor() != 0)
-			{
-				iAttitudeChange = (AI_getFavoriteCivicCounter(ePlayer) / GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivicAttitudeDivisor());
-				iAttitude += range(iAttitudeChange, -(abs(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivicAttitudeChangeLimit())), abs(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivicAttitudeChangeLimit()));
-			}
+		if (kLeader.getFavoriteCivicAttitudeDivisor() != 0)
+		{
+			int iAttitudeChange = AI_getFavoriteCivicCounter(ePlayer) / kLeader.getFavoriteCivicAttitudeDivisor();
+			int iLimit = abs(kLeader.getFavoriteCivicAttitudeChangeLimit());
+			iAttitude += range(iAttitudeChange, -iLimit, iLimit);
 		}
+
+		// PAE 7.24 insgesamt hoechstens +3
+		iAttitude = std::min(iAttitude, 3);
 	}
 
 	return iAttitude;
@@ -10703,6 +11059,18 @@ int CvPlayerAI::AI_neededWorkers(CvArea* pArea) const
 }
 
 
+// 7.24 hoechstens 3 Bautrupps je 2 Staedte im Gebiet, ueber dieser Zahl loest AI_workerMove auf
+int CvPlayerAI::AI_maxWorkers(CvArea* pArea) const
+{
+	int iCities = pArea->getCitiesPerPlayer(getID());
+	if (iCities == 0)
+	{
+		return 0;
+	}
+	return (3 * iCities + 1) / 2;
+}
+
+
 int CvPlayerAI::AI_neededMissionaries(CvArea* pArea, ReligionTypes eReligion) const
 {
     PROFILE_FUNC();
@@ -11793,7 +12161,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 		iValue += (iTempValue / 2); 
 	} 
 
-	if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic() == eCivic)
+	if (GC.getLeaderHeadInfo(getPersonalityType()).isFavoriteCivic(eCivic)) // PAE 7.24
 	{
 		if (!kCivic.isStateReligion() || iHighestReligionCount > 0)
 		{
@@ -12879,10 +13247,9 @@ void CvPlayerAI::AI_doCounter()
 						}
 					}
 
-					if (GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic() != NO_CIVIC)
+					if (GC.getLeaderHeadInfo(getPersonalityType()).getNumFavoriteCivics() > 0) // PAE 7.24
 					{
-						if (isCivic((CivicTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic())) &&
-							  GET_PLAYER((PlayerTypes)iI).isCivic((CivicTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic())))
+						if (AI_countSharedFavoriteCivics((PlayerTypes)iI) > 0)
 						{
 							AI_changeFavoriteCivicCounter(((PlayerTypes)iI), 1);
 						}
@@ -13136,19 +13503,12 @@ void CvPlayerAI::AI_doCommerce()
 				setCommercePercent(COMMERCE_RESEARCH, GC.getDefineINT("COMMERCE_PERCENT_CHANGE_INCREMENTS"));
 			}
 
-			// 7.23 Steuergrenze wie PAE_City.getTaxesLimit: je 10 Prozent Gold ueber der Grenze eine Zufriedenheit mehr, die Mehrheit der Staedte soll das tragen
+			// 7.23 Steuergrenze wie PAE_City.getTaxesLimit
+			// PAE 7.24 jedes Prozent ueber der Grenze kostet in jeder Stadt 1 Loyalitaet, die KI bleibt an der Grenze, ausser die Kasse liefe leer
 			if (getNumCities() > 0 && !isBarbarian())
 			{
 				int iTaxLimit = (isCivic((CivicTypes)PAE_INFO_TYPE("CIVIC_DEMOCRACY")) || isCivic((CivicTypes)PAE_INFO_TYPE("CIVIC_ARISTOKRATIE")) || isCivic((CivicTypes)PAE_INFO_TYPE("CIVIC_IMPERATOR"))) ? 50 : 75;
-				std::vector<int> aiMaxGold;
-				for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-				{
-					// unzufriedene Stadt: jede Steuer ueber der Grenze ist gefaehrlich
-					int iSurplus = pLoopCity->happyLevel() - pLoopCity->unhappyLevel(0);
-					aiMaxGold.push_back((iSurplus < 0) ? iTaxLimit : (iTaxLimit + 10 * iSurplus + 9));
-				}
-				std::sort(aiMaxGold.begin(), aiMaxGold.end());
-				int iMaxGold = aiMaxGold[(aiMaxGold.size() - 1) / 2];
+				int iMaxGold = iTaxLimit;
 				int iRaise = getCommercePercent(COMMERCE_GOLD) - iMaxGold;
 				if (iRaise > 0)
 				{
@@ -13170,7 +13530,7 @@ void CvPlayerAI::AI_doCommerce()
 					}
 					else if (PAE_AI_LOG_ON(2))
 					{
-						PAEAILog("%s FORSCHUNG Steuergrenze %d%%: Gold %d%% -> %d%%, Mehrheit der Staedte vertraegt %d%%", PAEAILogPlayer(getID()).c_str(), iTaxLimit, iOldGold, getCommercePercent(COMMERCE_GOLD), iMaxGold);
+						PAEAILog("%s FORSCHUNG Steuergrenze %d%%: Gold %d%% -> %d%%, Grund: jedes Prozent darueber kostet Loyalitaet", PAEAILogPlayer(getID()).c_str(), iTaxLimit, iOldGold, getCommercePercent(COMMERCE_GOLD));
 					}
 				}
 			}
@@ -13344,6 +13704,57 @@ void CvPlayerAI::AI_doReligion()
 		convert(eBestReligion);
 		AI_setReligionTimer((getMaxAnarchyTurns() == 0) ? (GC.getDefineINT("MIN_CONVERSION_TURNS") * 2) : RELIGION_CHANGE_DELAY);
 	}
+}
+
+// 7.24 Buendnisanfrage: kleinster Abstand zwischen Staedten zweier Teams, MAX_INT ohne Staedte
+#define PAE_JOIN_WAR_MAX_DISTANCE 10
+static int PAEMinTeamCityDistance(TeamTypes eTeamA, TeamTypes eTeamB)
+{
+	int iBest = MAX_INT;
+	for (int iA = 0; iA < MAX_CIV_PLAYERS; iA++)
+	{
+		CvPlayer& kA = GET_PLAYER((PlayerTypes)iA);
+		if (!kA.isAlive() || kA.getTeam() != eTeamA)
+			continue;
+		for (int iB = 0; iB < MAX_CIV_PLAYERS; iB++)
+		{
+			CvPlayer& kB = GET_PLAYER((PlayerTypes)iB);
+			if (!kB.isAlive() || kB.getTeam() != eTeamB)
+				continue;
+			int iLoopA;
+			for (CvCity* pA = kA.firstCity(&iLoopA); pA != NULL; pA = kA.nextCity(&iLoopA))
+			{
+				int iLoopB;
+				for (CvCity* pB = kB.firstCity(&iLoopB); pB != NULL; pB = kB.nextCity(&iLoopB))
+				{
+					iBest = std::min(iBest, stepDistance(pA->getX_INLINE(), pA->getY_INLINE(), pB->getX_INLINE(), pB->getY_INLINE()));
+				}
+			}
+		}
+	}
+	return iBest;
+}
+
+// 7.24 KI braucht Hilfe, wenn der Gegner mindestens gleich stark ist oder im Krieg vorne liegt
+static bool PAENeedsWarHelp(TeamTypes eTeam, TeamTypes eEnemy)
+{
+	if (GET_TEAM(eEnemy).getPower(true) >= GET_TEAM(eTeam).getPower(true))
+		return true;
+	return GET_TEAM(eEnemy).AI_getWarSuccess(eTeam) > GET_TEAM(eTeam).AI_getWarSuccess(eEnemy);
+}
+
+// 7.24 Wurf fuer normale Angebote in AI_doDiplo
+// KI zu KI nur jede 3. Runde, je fragender KI versetzt, dafuer dreifache Chance
+// Haeufigkeit bleibt so wie iContactRand im XML, Menschen werden wie bisher gefragt
+static bool PAEContactRoll(PlayerTypes eAsker, PlayerTypes eAsked, int iRand, const char* szLog)
+{
+	if (!GET_PLAYER(eAsked).isHuman())
+	{
+		if (GC.getGameINLINE().getGameTurn() % 3 != eAsker % 3)
+			return false;
+		iRand = (iRand + 1) / 3;
+	}
+	return GC.getGameINLINE().getSorenRandNum(std::max(1, iRand), szLog) == 0;
 }
 
 void CvPlayerAI::AI_doDiplo()
@@ -13758,6 +14169,30 @@ void CvPlayerAI::AI_doDiplo()
 
 								if (!(GET_TEAM(getTeam()).isAtWar(GET_PLAYER((PlayerTypes)iI).getTeam())))
 								{
+									// 7.24 keine Anfragen von fremden KI-Vasallen, der Hegemon fragt; keine Anfragen kurz nach Frieden
+									bool bPAENoRequest = false;
+									if (GET_PLAYER((PlayerTypes)iI).isHuman())
+									{
+										TeamTypes eHumanTeam = GET_PLAYER((PlayerTypes)iI).getTeam();
+										int iPeaceTurns = GET_TEAM(getTeam()).AI_getAtPeaceCounter(eHumanTeam);
+										if (GET_TEAM(getTeam()).isAVassal() && !GET_TEAM(getTeam()).isVassal(eHumanTeam))
+										{
+											bPAENoRequest = true;
+											if (PAE_AI_LOG_ON(1) && (GC.getGameINLINE().getGameTurn() % 10) == (getID() % 10))
+											{
+												PAEAILog("%s KEINE ANFRAGE an %s: ist Vasall, Anfragen nur vom Hegemon", PAEAILogPlayer(getID()).GetCString(), PAEAILogPlayer((PlayerTypes)iI).GetCString());
+											}
+										}
+										else if (iPeaceTurns < PAE_REQUEST_PEACE_TURNS)
+										{
+											bPAENoRequest = true;
+											if (PAE_AI_LOG_ON(1) && iPeaceTurns == 1)
+											{
+												PAEAILog("%s KEINE ANFRAGE an %s: Frieden erst seit %d Runden, Ruhezeit %d", PAEAILogPlayer(getID()).GetCString(), PAEAILogPlayer((PlayerTypes)iI).GetCString(), iPeaceTurns, PAE_REQUEST_PEACE_TURNS);
+											}
+										}
+									}
+
 									if (AI_getAttitude((PlayerTypes)iI) >= ATTITUDE_CAUTIOUS)
 									{
 										for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
@@ -13823,7 +14258,7 @@ void CvPlayerAI::AI_doDiplo()
 										if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_PERMANENT_ALLIANCE) == 0)
 										{
 											bool bOffered = false;
-											if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_PERMANENT_ALLIANCE), "AI Diplo Alliance") == 0)
+											if (PAEContactRoll(getID(), (PlayerTypes)iI, GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_PERMANENT_ALLIANCE), "AI Diplo Alliance"))
 											{
 												setTradeItem(&item, TRADE_PERMANENT_ALLIANCE);
 
@@ -13915,7 +14350,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()) && !bPAENoRequest)
 									{
 										if (getStateReligion() != NO_RELIGION)
 										{
@@ -13941,7 +14376,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()) && !bPAENoRequest)
 									{
 										eFavoriteCivic = ((CivicTypes)(GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic()));
 
@@ -13975,16 +14410,20 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !bPAENoRequest)
 									{
 										if ((AI_getMemoryCount(((PlayerTypes)iI), MEMORY_DECLARED_WAR) == 0) && (AI_getMemoryCount(((PlayerTypes)iI), MEMORY_HIRED_WAR_ALLY) == 0))
 										{
 											if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_JOIN_WAR) == 0)
 											{
-												if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_JOIN_WAR), "AI Diplo Join War") == 0)
+												// 7.24 Buendnisanfrage nur, wenn der Mensch keinen eigenen Krieg hat
+												if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_JOIN_WAR), "AI Diplo Join War") == 0
+													&& GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).getAtWarCount(true) == 0)
 												{
-													iBestValue = 0;
+													// 7.24 naechster Gegner statt Zufall, nur in Reichweite des Menschen und nur wenn die KI Hilfe braucht
+													iBestValue = MAX_INT;
 													eBestTeam = NO_TEAM;
+													int iBestDistance = -1;
 
 													for (iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
 													{
@@ -13996,17 +14435,30 @@ void CvPlayerAI::AI_doDiplo()
 																{
 																	if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).canDeclareWar((TeamTypes)iJ))
 																	{
-																		iValue = (1 + GC.getGameINLINE().getSorenRandNum(10000, "AI Joining War"));
-
-																		if (iValue > iBestValue)
+																		int iDistance = PAEMinTeamCityDistance(GET_PLAYER((PlayerTypes)iI).getTeam(), (TeamTypes)iJ);
+																		if (iDistance <= PAE_JOIN_WAR_MAX_DISTANCE && PAENeedsWarHelp(getTeam(), (TeamTypes)iJ))
 																		{
-																			iBestValue = iValue;
-																			eBestTeam = ((TeamTypes)iJ);
+																			iValue = iDistance * 100 + GC.getGameINLINE().getSorenRandNum(100, "AI Joining War");
+
+																			if (iValue < iBestValue)
+																			{
+																				iBestValue = iValue;
+																				eBestTeam = ((TeamTypes)iJ);
+																				iBestDistance = iDistance;
+																			}
 																		}
 																	}
 																}
 															}
 														}
+													}
+
+													if (eBestTeam != NO_TEAM && PAE_AI_LOG_ON(1))
+													{
+														PAEAILog("%s BUENDNISANFRAGE an %s gegen %s: Abstand %d Felder, Staerke %d zu %d, Kriegserfolg %d zu %d",
+															PAEAILogPlayer(getID()).GetCString(), PAEAILogPlayer((PlayerTypes)iI).GetCString(), PAEAILogTeam(eBestTeam).GetCString(), iBestDistance,
+															GET_TEAM(getTeam()).getPower(true), GET_TEAM(eBestTeam).getPower(true),
+															GET_TEAM(getTeam()).AI_getWarSuccess(eBestTeam), GET_TEAM(eBestTeam).AI_getWarSuccess(getTeam()));
 													}
 
 													if (eBestTeam != NO_TEAM)
@@ -14028,7 +14480,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !GET_TEAM(getTeam()).isVassal(GET_PLAYER((PlayerTypes)iI).getTeam()) && !bPAENoRequest)
 									{
 										if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_STOP_TRADING) == 0)
 										{
@@ -14116,7 +14568,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !bPAENoRequest)
 									{
 										if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).getAssets() > (GET_TEAM(getTeam()).getAssets() / 2))
 										{
@@ -14167,7 +14619,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !bPAENoRequest)
 									{
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       05/06/09                                jdog5000      */
@@ -14222,7 +14674,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !bPAENoRequest)
 									{
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       05/06/09                                jdog5000      */
@@ -14273,7 +14725,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !bPAENoRequest)
 									{
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       05/06/09                                jdog5000      */
@@ -14346,7 +14798,7 @@ void CvPlayerAI::AI_doDiplo()
 										}
 									}
 
-									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()))
+									if (GET_PLAYER((PlayerTypes)iI).isHuman() && (GET_TEAM(getTeam()).getLeaderID() == getID()) && !bPAENoRequest)
 									{
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                       05/06/09                                jdog5000      */
@@ -14426,7 +14878,7 @@ void CvPlayerAI::AI_doDiplo()
 									{
 										if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_OPEN_BORDERS) == 0)
 										{
-											if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_OPEN_BORDERS), "AI Diplo Open Borders") == 0)
+											if (PAEContactRoll(getID(), (PlayerTypes)iI, GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_OPEN_BORDERS), "AI Diplo Open Borders"))
 											{
 												setTradeItem(&item, TRADE_OPEN_BORDERS);
 
@@ -14466,7 +14918,7 @@ void CvPlayerAI::AI_doDiplo()
 									{
 										if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_DEFENSIVE_PACT) == 0)
 										{
-											if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_DEFENSIVE_PACT), "AI Diplo Defensive Pact") == 0)
+											if (PAEContactRoll(getID(), (PlayerTypes)iI, GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_DEFENSIVE_PACT), "AI Diplo Defensive Pact"))
 											{
 												setTradeItem(&item, TRADE_DEFENSIVE_PACT);
 
@@ -14506,7 +14958,7 @@ void CvPlayerAI::AI_doDiplo()
 									{
 										if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_TRADE_TECH) == 0)
 										{
-											if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_TRADE_TECH), "AI Diplo Trade Tech") == 0)
+											if (PAEContactRoll(getID(), (PlayerTypes)iI, GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_TRADE_TECH), "AI Diplo Trade Tech"))
 											{
 												iBestValue = 0;
 												eBestReceiveTech = NO_TECH;
@@ -14657,7 +15109,7 @@ void CvPlayerAI::AI_doDiplo()
 
 									if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_TRADE_BONUS) == 0)
 									{
-										if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_TRADE_BONUS), "AI Diplo Trade Bonus") == 0)
+										if (PAEContactRoll(getID(), (PlayerTypes)iI, GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_TRADE_BONUS), "AI Diplo Trade Bonus"))
 										{
 											iBestValue = 0;
 											eBestReceiveBonus = NO_BONUS;
@@ -14757,7 +15209,7 @@ void CvPlayerAI::AI_doDiplo()
 
 									if (AI_getContactTimer(((PlayerTypes)iI), CONTACT_TRADE_MAP) == 0)
 									{
-										if (GC.getGameINLINE().getSorenRandNum(GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_TRADE_MAP), "AI Diplo Trade Map") == 0)
+										if (PAEContactRoll(getID(), (PlayerTypes)iI, GC.getLeaderHeadInfo(getPersonalityType()).getContactRand(CONTACT_TRADE_MAP), "AI Diplo Trade Map"))
 										{
 											setTradeItem(&item, TRADE_MAPS);
 
@@ -14803,12 +15255,17 @@ void CvPlayerAI::AI_doDiplo()
 
 										int iDeclareWarTradeRand = GC.getLeaderHeadInfo(getPersonalityType()).getDeclareWarTradeRand();
 										int iMinAtWarCounter = MAX_INT;
+										int iPAEWars = 0; // 7.24 eigene Kriege, Hegemon samt Vasallen zaehlt als einer
 										for (iJ = 0; iJ < MAX_CIV_TEAMS; iJ++)
 										{
 											if (GET_TEAM((TeamTypes)iJ).isAlive())
 											{
 												if (atWar(((TeamTypes)iJ), getTeam()))
 												{
+													if (!GET_TEAM((TeamTypes)iJ).isMinorCiv() && !GET_TEAM((TeamTypes)iJ).isAVassal())
+													{
+														iPAEWars++;
+													}
 													int iAtWarCounter = GET_TEAM(getTeam()).AI_getAtWarCounter((TeamTypes)iJ);
 													if (GET_TEAM(getTeam()).AI_getWarPlan((TeamTypes)iJ) == WARPLAN_DOGPILE)
 													{
@@ -14833,6 +15290,12 @@ void CvPlayerAI::AI_doDiplo()
 											iDeclareWarTradeRand ++;
 										}
 
+										// 7.24 bei hoechstens einem Krieg jede 3. Runde sicher nach einem Kriegsbuendnis fragen
+										// je KI versetzt wegen der Rundenzeit, dazwischen gilt der Zufallswert des Leaders
+										if (iPAEWars <= 1 && GC.getGameINLINE().getGameTurn() % 3 == getID() % 3)
+										{
+											iDeclareWarTradeRand = 1;
+										}
 
 										if (GC.getGameINLINE().getSorenRandNum(iDeclareWarTradeRand, "AI Diplo Declare War Trade") == 0)
 										{
@@ -14849,8 +15312,27 @@ void CvPlayerAI::AI_doDiplo()
 														{
 															setTradeItem(&item, TRADE_WAR, iJ);
 
+															// 7.24 gefragte KI mit laufenden Kriegen sagt seltener zu
+															// 1 Krieg 25, 2 Kriege 11, 3 Kriege 6, 4 Kriege 4 Prozent je Anfrage
+															bool bWarTrade = GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true);
+															if (!bWarTrade && !GET_PLAYER((PlayerTypes)iI).isHuman() && GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item))
+															{
+																const CvTeamAI& kAskedTeam = GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam());
+																if (GET_PLAYER((PlayerTypes)iI).getTradeDenial(getID(), item) == DENIAL_TOO_MANY_WARS
+																	&& kAskedTeam.AI_declareWarTrade((TeamTypes)iJ, getTeam(), true, true) == NO_DENIAL)
+																{
+																	int iOtherWars = kAskedTeam.AI_getOtherWarCount((TeamTypes)iJ);
+																	int iWarChance = 100 / ((iOtherWars + 1) * (iOtherWars + 1));
+																	bWarTrade = (GC.getGameINLINE().getSorenRandNum(100, "PAE AI Join Second War") < iWarChance);
+																	if (bWarTrade && PAE_AI_LOG_ON(2))
+																	{
+																		PAEAILog("%s KRIEGSBUENDNIS gegen %s: %s waere trotz %d anderer Kriege bereit, Chance %d Prozent", PAEAILogPlayer(getID()).c_str(), PAEAILogTeam((TeamTypes)iJ).c_str(), PAEAILogPlayer((PlayerTypes)iI).c_str(), iOtherWars, iWarChance);
+																	}
+																}
+															}
+
 															// 7.23 KI-Log: Absage des gefragten Volks
-															if (PAE_AI_LOG_ON(2) && !GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true))
+															if (PAE_AI_LOG_ON(2) && !bWarTrade)
 															{
 																DenialTypes ePAEDenial = GET_PLAYER((PlayerTypes)iI).getTradeDenial(getID(), item);
 																if (PAEAILogAllianceChanged(getID(), (PlayerTypes)iI, (TeamTypes)iJ, ePAEDenial))
@@ -14858,7 +15340,7 @@ void CvPlayerAI::AI_doDiplo()
 																	PAEAILog("%s KRIEGSBUENDNIS gegen %s: %s lehnt ab, %s", PAEAILogPlayer(getID()).c_str(), PAEAILogTeam((TeamTypes)iJ).c_str(), PAEAILogPlayer((PlayerTypes)iI).c_str(), PAEAILogDenial(ePAEDenial));
 																}
 															}
-															if (GET_PLAYER((PlayerTypes)iI).canTradeItem(getID(), item, true))
+															if (bWarTrade)
 															{
 																iValue = (1 + GC.getGameINLINE().getSorenRandNum(1000, "AI Declare War Trading"));
 																
@@ -17276,10 +17758,14 @@ int CvPlayerAI::AI_getStrategyHash() const
                 iMissionary += AI_getFlavorValue(AI_FLAVOR_CULTURE) * 4; // up to 40
                 iMissionary += AI_getFlavorValue(AI_FLAVOR_RELIGION) * 6; // up to 60
                 
-                CivicTypes eCivic = (CivicTypes)GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivic();
-                if ((eCivic != NO_CIVIC) && (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread()))
+                // PAE 7.24 alle Lieblings-Staatsformen
+                for (iI = 0; iI < GC.getLeaderHeadInfo(getPersonalityType()).getNumFavoriteCivics(); iI++)
                 {
-                	iMissionary += 20;
+                	if (GC.getCivicInfo((CivicTypes)GC.getLeaderHeadInfo(getPersonalityType()).getFavoriteCivics(iI)).isNoNonStateReligionSpread())
+                	{
+                		iMissionary += 20;
+                		break;
+                	}
                 }
                 
                 iMissionary += (iHolyCityCount - 1) * 5;
@@ -19600,6 +20086,7 @@ void CvPlayerAI::AI_updateCitySites(int iMinFoundValueThreshold, int iMaxSites) 
 		//Add a city to the list.
 		int iBestFoundValue = 0;
 		CvPlot* pBestFoundPlot = NULL;
+		std::vector<std::pair<int, int> > aCandidates; // 7.24 Wert negativ und Feldnummer, bester zuerst
 
 		for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 		{
@@ -19614,13 +20101,47 @@ void CvPlayerAI::AI_updateCitySites(int iMinFoundValueThreshold, int iMaxSites) 
 					{
 						iValue *= std::min(NUM_CITY_PLOTS * 2, pLoopPlot->area()->getNumUnownedTiles());
 
-						if (iValue > iBestFoundValue)
+						if (iValue > 0)
 						{
-							iBestFoundValue = iValue;
-							pBestFoundPlot = pLoopPlot;
+							aCandidates.push_back(std::make_pair(-iValue, iI));
 						}
 					}
 				}
+			}
+		}
+
+		// 7.24 Abzug fuer Resteland: 4 Prozent je Feld, das danach keine Stadt mehr nutzen kann, hoechstens 50 Prozent
+		// Der Abzug aendert nur die Reihenfolge, der Siedlungswert des Feldes bleibt. Hoechstens 30 Pruefungen je Platz wegen Rundenzeit
+		std::sort(aCandidates.begin(), aCandidates.end());
+		int iBestLeftover = 0;
+		int iFirstLeftover = 0;
+		for (iI = 0; iI < std::min(30, (int)aCandidates.size()); iI++)
+		{
+			if (-aCandidates[iI].first <= iBestFoundValue)
+			{
+				break;
+			}
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(aCandidates[iI].second);
+			const int iLeftover = PAEFoundLeftover(*this, pLoopPlot);
+			if (iI == 0)
+			{
+				iFirstLeftover = iLeftover;
+			}
+			iValue = (-aCandidates[iI].first / 100) * (100 - std::min(50, 2 * iLeftover));
+			if (iValue > iBestFoundValue)
+			{
+				iBestFoundValue = iValue;
+				pBestFoundPlot = pLoopPlot;
+				iBestLeftover = iLeftover;
+			}
+		}
+		if (PAE_AI_LOG_ON(2) && !isHuman() && iPass == 0 && pBestFoundPlot != NULL)
+		{
+			CvPlot* pFirst = GC.getMapINLINE().plotByIndexINLINE(aCandidates[0].second);
+			if (pFirst != pBestFoundPlot)
+			{
+				PAEAILog("%s STADTPLATZ %d,%d statt %d,%d, Grund: weniger Resteland, %d gegen %d halbe Felder", PAEAILogPlayer(getID()).c_str(),
+					pBestFoundPlot->getX_INLINE(), pBestFoundPlot->getY_INLINE(), pFirst->getX_INLINE(), pFirst->getY_INLINE(), iBestLeftover, iFirstLeftover);
 			}
 		}
 		if (pBestFoundPlot != NULL)

@@ -529,6 +529,11 @@ bool CvUnitAI::AI_update()
 	{
 		return false;
 	}
+	// 7.24 Legion baut Kastell, vor der Ausbildung in Python
+	if (bCallPython && AI_legionBuildKastell())
+	{
+		return false;
+	}
 	if (bCallPython)
 	{
 		CyUnit* pyUnit = new CyUnit(this);
@@ -1111,6 +1116,122 @@ CvPlot* CvUnitAI::AI_bestCampPlot(CvCity*& pBestCity) const
 		}
 	}
 	return pBestPlot;
+}
+
+// 7.24 einzelne Legion der KI baut in einer ruhigen Stadt ein Kastell, begonnenes Kastell zuerst
+bool CvUnitAI::AI_legionBuildKastell()
+{
+	static BuildTypes eKastell = (BuildTypes)PAE_INFO_TYPE("BUILD_KASTELL");
+	if (eKastell == NO_BUILD || !m_pUnitInfo->getBuilds(eKastell) || isHuman() || isBarbarian() || AI_getUnitAIType() == UNITAI_WORKER)
+	{
+		return false;
+	}
+	CvSelectionGroup* pGroup = getGroup();
+	if (pGroup->isAutomated() || pGroup->getNumUnits() != 1 || getTransportUnit() != NULL || !canFight() || getDamage() >= 50)
+	{
+		return false;
+	}
+	CvCity* pCity = plot()->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != getOwnerINLINE() || pCity->isOccupation())
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	TechTypes eTech = (TechTypes)GC.getBuildInfo(eKastell).getTechPrereq();
+	if ((eTech != NO_TECH && !GET_TEAM(getTeam()).isHasTech(eTech)) || kOwner.AI_isFinancialTrouble())
+	{
+		return false;
+	}
+
+	// Angreifer nur im Frieden, Verteidiger auch bei einem Krieg der nicht hier stattfindet
+	AreaAITypes eAreaAI = area()->getAreaAIType(getTeam());
+	bool bAttacker = (AI_getUnitAIType() == UNITAI_ATTACK || AI_getUnitAIType() == UNITAI_ATTACK_CITY || AI_getUnitAIType() == UNITAI_ATTACK_CITY_LEMMING);
+	if (eAreaAI == AREAAI_DEFENSIVE || (bAttacker && eAreaAI != AREAAI_NEUTRAL))
+	{
+		return false;
+	}
+
+	// Stadt nicht entbloessen
+	CvCityAI* pCityAI = static_cast<CvCityAI*>(pCity);
+	if (plot()->getNumDefenders(getOwnerINLINE()) - 1 < pCityAI->AI_minDefenders() || kOwner.AI_getAnyPlotDanger(plot(), 3))
+	{
+		return false;
+	}
+
+	CvPlot* pBestPlot = NULL;
+	int iBestValue = 0;
+	int iI;
+	for (iI = 0; iI < NUM_CITY_PLOTS; iI++)
+	{
+		CvPlot* pLoopPlot = pCity->getCityIndexPlot(iI);
+		if (iI == CITY_HOME_PLOT || pLoopPlot == NULL || pLoopPlot->getWorkingCity() != pCity || !pLoopPlot->isBeingWorked())
+		{
+			continue;
+		}
+		// direkt neben der Stadt waere es ein Belagerungsfeld
+		if (pLoopPlot->getBonusType(getTeam()) != NO_BONUS || pLoopPlot->isPAENextToCity(getOwnerINLINE()) || !canBuild(pLoopPlot, eKastell))
+		{
+			continue;
+		}
+		if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pLoopPlot->getImprovementType()).isActsAsCity())
+		{
+			continue;
+		}
+		// Felder mit mehr Nahrung nicht ersetzen
+		int iFood = pLoopPlot->getYieldWithBuild(eKastell, YIELD_FOOD, false) - pLoopPlot->getYield(YIELD_FOOD);
+		if (iFood < 0)
+		{
+			continue;
+		}
+		int iValue = iFood * 10;
+		iValue += (pLoopPlot->getYieldWithBuild(eKastell, YIELD_PRODUCTION, false) - pLoopPlot->getYield(YIELD_PRODUCTION)) * 6;
+		iValue += (pLoopPlot->getYieldWithBuild(eKastell, YIELD_COMMERCE, false) - pLoopPlot->getYield(YIELD_COMMERCE)) * 4;
+		if (iValue <= 0)
+		{
+			continue;
+		}
+		if (pLoopPlot->getBuildProgress(eKastell) > 0)
+		{
+			iValue += 1000;
+		}
+		if (iValue <= iBestValue || pLoopPlot->isVisibleEnemyUnit(this) || kOwner.AI_plotTargetMissionAIs(pLoopPlot, MISSIONAI_BUILD, pGroup) > 0 || kOwner.AI_getAnyPlotDanger(pLoopPlot, 3))
+		{
+			continue;
+		}
+		int iPathTurns;
+		if (!generatePath(pLoopPlot, 0, true, &iPathTurns) || iPathTurns > 3)
+		{
+			continue;
+		}
+		iBestValue = iValue;
+		pBestPlot = pLoopPlot;
+	}
+	if (pBestPlot == NULL)
+	{
+		return false;
+	}
+
+	// nur eine Legion je Stadt
+	int iLoop;
+	for (CvUnit* pLoopUnit = kOwner.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kOwner.nextUnit(&iLoop))
+	{
+		if (pLoopUnit != this && pLoopUnit->getUnitInfo().getBuilds(eKastell) && pLoopUnit->getGroup()->AI_getMissionAIType() == MISSIONAI_BUILD)
+		{
+			CvPlot* pMissionPlot = pLoopUnit->getGroup()->AI_getMissionAIPlot();
+			if (pMissionPlot != NULL && pMissionPlot->getWorkingCity() == pCity)
+			{
+				return false;
+			}
+		}
+	}
+
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILog("%s KASTELL %s: %s baut auf %d/%d, Grund: ruhige Stadt, %d Verteidiger bleiben, Feldgewinn %d", PAEAILogPlayer(getOwnerINLINE()).c_str(), PAEAILogName(pCity->getName().GetCString()).c_str(), m_pUnitInfo->getType(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), plot()->getNumDefenders(getOwnerINLINE()) - 1, iBestValue);
+	}
+	pGroup->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), 0, false, false, MISSIONAI_BUILD, pBestPlot);
+	pGroup->pushMission(MISSION_BUILD, eKastell, -1, 0, (pGroup->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
+	return true;
 }
 
 // 7.23 Jaeger der KI baut Lager im Stadtradius, begonnene Lager zuerst
@@ -2067,8 +2188,26 @@ static int PAESettlerFieldEnemies(const CvUnit* pUnit, int iRange)
 	return iCount;
 }
 
+// 7.24 Siedler, die in einer Stadt auf Begleitschutz warten: Siedler -> letzte Runde, nicht gespeichert
+static std::map<int, int> s_mapPAESettlerNeedsEscort;
+
+bool PAESettlerNeedsEscort(const CvUnit* pUnit)
+{
+	if (pUnit == NULL || pUnit->isHuman() || pUnit->AI_getUnitAIType() != UNITAI_SETTLE || pUnit->getGroup()->canDefend() || !pUnit->plot()->isCity())
+	{
+		return false;
+	}
+	std::map<int, int>::const_iterator it = s_mapPAESettlerNeedsEscort.find(pUnit->getOwnerINLINE() * 1000000 + pUnit->getID());
+	return it != s_mapPAESettlerNeedsEscort.end() && GC.getGameINLINE().getGameTurn() - it->second <= 1;
+}
+
 static void PAELogSettlerWait(const CvUnit* pUnit, const char* szReason)
 {
+	// 7.24 Wartegrund Begleitschutz merken, die Stadt baut dann zuerst eine Begleiteinheit
+	if (!pUnit->isHuman() && pUnit->plot()->isCity() && !pUnit->getGroup()->canDefend() && strstr(szReason, "Begleitschutz") != NULL)
+	{
+		s_mapPAESettlerNeedsEscort[pUnit->getOwnerINLINE() * 1000000 + pUnit->getID()] = GC.getGameINLINE().getGameTurn();
+	}
 	if (PAE_AI_LOG_ON(1) && !pUnit->isHuman() && pUnit->plot()->isCity() && (GC.getGameINLINE().getGameTurn() - pUnit->getGameTurnCreated()) % 3 == 0)
 	{
 		PAEAILog("%s SIEDLER wartet in %s seit %d Runden, Grund: %s", PAEAILogPlayer(pUnit->getOwnerINLINE()).c_str(),
@@ -2897,10 +3036,24 @@ void CvUnitAI::AI_workerMove()
 	{
 		if (GC.getGameINLINE().getElapsedGameTurns() > 10)
 		{
-			if (GET_PLAYER(getOwnerINLINE()).AI_totalUnitAIs(UNITAI_WORKER) > GET_PLAYER(getOwnerINLINE()).getNumCities())
+			// 7.24 gleiche Grenze wie beim Bauen, vorher baute die Stadt jede Runde nach
+			CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+			int iWorkers = kOwner.AI_totalAreaUnitAIs(area(), UNITAI_WORKER);
+			int iMaxWorkers = kOwner.AI_maxWorkers(area());
+			if (area()->getCitiesPerPlayer(getOwnerINLINE()) == 0)
 			{
-				if (GET_PLAYER(getOwnerINLINE()).calculateUnitCost() > 0)
+				iWorkers = kOwner.AI_totalUnitAIs(UNITAI_WORKER);
+				iMaxWorkers = kOwner.getNumCities();
+			}
+			if (iWorkers > iMaxWorkers)
+			{
+				if (kOwner.calculateUnitCost() > 0)
 				{
+					if (PAE_AI_LOG_ON(1))
+					{
+						PAEAILog("%s BAUTRUPP %s bei %d,%d aufgeloest, Grund: ohne Arbeit, %d Bautrupps, hoechstens %d", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+							GC.getUnitInfo(getUnitType()).getType(), getX_INLINE(), getY_INLINE(), iWorkers, iMaxWorkers);
+					}
 					scrap();
 					return;
 				}
@@ -3071,7 +3224,13 @@ void CvUnitAI::AI_attackMove()
 				return;
 			}
 		}
-		
+
+		// 7.24 Angriffsstapel reagieren auch auf bedrohte eigene Staedte und teilen sich dafuer
+		if (getGroup()->getNumUnits() >= 2 && AI_reactToThreat())
+		{
+			return;
+		}
+
 		AreaAITypes eAreaAIType = area()->getAreaAIType(getTeam());
 		if (plot()->isCity())
 		{
@@ -3086,7 +3245,7 @@ void CvUnitAI::AI_attackMove()
 				}
 			}
 		}
-		
+
 		if (bDanger)
 		{
 			if (AI_cityAttack(1, 55))
@@ -12106,7 +12265,7 @@ bool CvUnitAI::AI_protect(int iOddsThreshold)
 			{
 				if (pLoopPlot->isVisibleEnemyUnit(this))
 				{
-					if (!atPlot(pLoopPlot) && generatePath(pLoopPlot, 0, true))
+					if (!atPlot(pLoopPlot) && generatePath(pLoopPlot, 0, true) && !AI_isBaitPlot(pLoopPlot)) // 7.24 kein Koeder
 					{
 						iValue = getGroup()->AI_attackOdds(pLoopPlot, true);
 
@@ -13998,6 +14157,26 @@ static void PAESiegeGoHome(CvSelectionGroup* pGroup, CvPlot* pHome, const CvStri
 // Erst bombardieren, dann Fernangriff von Belagerung und Fernkaempfern, Sturm ab PAE_AI_CITY_ATTACK
 // Darunter und nichts mehr zu tun: Rueckzug in die naechste befreundete Stadt
 // 7.23 Schwelle sinkt mit Ueberzahl, Aufweichen, Stapelangriff, Barbarenzug-Ziel ohne Rueckzug, Log BELAGERUNG
+// 7.24 Marschmalus: mindestens die Haelfte der Angreifer muede, dann lohnt eine Runde Rast
+static bool PAEGroupMarchTired(CvSelectionGroup* pGroup)
+{
+	int iTired = 0;
+	int iAttackers = 0;
+	for (CLLNode<IDInfo>* pNode = pGroup->headUnitNode(); pNode != NULL; pNode = pGroup->nextUnitNode(pNode))
+	{
+		CvUnit* pLoopUnit = ::getUnit(pNode->m_data);
+		if (pLoopUnit != NULL && pLoopUnit->canAttack())
+		{
+			iAttackers++;
+			if (pLoopUnit->marchModifier() < 0)
+			{
+				iTired++;
+			}
+		}
+	}
+	return (iTired > 0 && iTired * 2 >= iAttackers);
+}
+
 bool CvUnitAI::AI_siegeCity()
 {
 	CvPlot* pCityPlot = NULL;
@@ -14478,6 +14657,17 @@ bool CvUnitAI::AI_siegeCity()
 		bStorm = (iBestOdds >= iThreshold);
 	}
 
+	// 7.24 muede vom Marsch und Sturm nicht sicher: erst eine Runde rasten
+	if (bStorm && !bAllIn && !isHuman() && (bPAECombat ? (iMaxDeath >= 20) : (iBestOdds < iThreshold + 15)) && PAEGroupMarchTired(pGroup))
+	{
+		if (PAE_AI_LOG_ON(1))
+		{
+			PAEAILog("%s BELAGERUNG %s: Sturm verschoben, Grund: Stapel rastet nach dem Marsch, Angreifer %d, Verteidiger %d, Todesrisiko bis %d, beste Chance %d", PAEAILogPlayer(getOwnerINLINE()).c_str(), szCity.c_str(), iAttackers, iDefenders, iMaxDeath, iBestOdds);
+		}
+		pGroup->pushMission(MISSION_SKIP);
+		return true;
+	}
+
 	// Sturm, Reihenfolge regelt AI_getBestGroupAttacker
 	if (bStorm)
 	{
@@ -14783,12 +14973,15 @@ bool CvUnitAI::AI_reactToThreat()
 	const int iMaxTurns = 4;
 	const int iMaxDist = 8;
 	const int iLostTurns = 10;
+	const int iFarTurns = 15; // 7.24 grosser Stapel schickt einen Teil auch weit heim
 	CvSelectionGroup* pGroup = getGroup();
 	int iOurStr = pGroup->AI_sumStrength(NULL, DOMAIN_LAND);
 	if (iOurStr <= 0)
 	{
 		return false;
 	}
+	const bool bBigStack = (pGroup->getNumUnits() >= 6);
+	bool bBestFar = false;
 
 	// Belagerte Nachbarstadt, Sturm steht bevor: dabei bleiben
 	CvPlot* pSiegePlot = NULL;
@@ -14874,7 +15067,9 @@ bool CvUnitAI::AI_reactToThreat()
 		{
 			continue;
 		}
-		if (plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) > iMaxDist)
+		// 7.24 weiter weg nur grosse Stapel, die dann nur einen Teil schicken
+		bool bFar = (plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) > iMaxDist);
+		if (bFar && !bBigStack)
 		{
 			continue;
 		}
@@ -14910,23 +15105,33 @@ bool CvUnitAI::AI_reactToThreat()
 				continue;
 			}
 		}
-		if (!bHere && (!generatePath(pCityPlot, 0, true, &iPathTurns) || iPathTurns > iMaxTurns))
+		if (!bHere && (!generatePath(pCityPlot, 0, true, &iPathTurns) || iPathTurns > (bBigStack ? iFarTurns : iMaxTurns)))
 		{
 			continue;
 		}
 		if (bHere)
 		{
 			iPathTurns = 0;
+			bFar = false;
+		}
+		else if (iPathTurns > iMaxTurns)
+		{
+			bFar = true;
 		}
 		int iValue = ((pLoopCity->getPopulation() + 5) * 100) / (iPathTurns + 1);
 		if (pLoopCity->isCapital())
 		{
 			iValue *= 2;
 		}
+		if (bFar)
+		{
+			iValue /= 2; // 7.24 nahe Staedte zuerst
+		}
 		if (iValue > iBestValue)
 		{
 			iBestValue = iValue;
 			pBestThreat = pLoopCity;
+			bBestFar = bFar;
 			pBestLost = NULL;
 			iBestNeeded = (iEnemy * 130) / 100 - iDef;
 		}
@@ -14962,8 +15167,78 @@ bool CvUnitAI::AI_reactToThreat()
 		return true;
 	}
 
-	// Teil abstellen, wenn der Stapel deutlich mehr hat als fehlt
 	int iNumUnits = pGroup->getNumUnits();
+
+	// 7.24 Stapel aufteilen statt ganz oder gar nicht: Heimat weit weg bedroht oder Stapel steht in der Stadt
+	// eines Verbuendeten bzw. Vasallen. Dort bleibt, was die Stadt braucht, der Rest zieht heim
+	// Fall Libyer: 38 Einheiten bewachten die Gotenhauptstadt, das eigene Kernland fiel
+	int iLocalNeed = 0;
+	const bool bFriendCity = (plot()->isCity() && plot()->getOwnerINLINE() != getOwnerINLINE());
+	if (bFriendCity)
+	{
+		int iLocalEnemy = kOwner.AI_getEnemyPlotStrength(plot(), 2, false, false);
+		int iLocalDef = plot()->AI_sumStrength(plot()->getOwnerINLINE(), NO_PLAYER, DOMAIN_LAND, true, false, false);
+		iLocalNeed = std::max(0, (iLocalEnemy * 130) / 100 - iLocalDef);
+	}
+	if (bBestFar || iLocalNeed > 0)
+	{
+		// weit weg mindestens die Haelfte behalten, ausser in der befreundeten Stadt
+		int iKeep = bFriendCity ? iLocalNeed : std::max(iLocalNeed, iOurStr / 2);
+		std::vector<CvUnit*> aHome;
+		int iSent = 0;
+		CLLNode<IDInfo>* pHomeNode = pGroup->headUnitNode();
+		while (pHomeNode != NULL && iSent < iBestNeeded)
+		{
+			CvUnit* pLoopUnit = ::getUnit(pHomeNode->m_data);
+			pHomeNode = pGroup->nextUnitNode(pHomeNode);
+			// Rammboecke und Heiler bleiben beim Stapel
+			if (pLoopUnit == NULL || pLoopUnit == this || !pLoopUnit->canDefend() || !pLoopUnit->canMove()
+				|| pLoopUnit->getDomainType() != DOMAIN_LAND || !pLoopUnit->isMilitaryHappiness())
+			{
+				continue;
+			}
+			int iStr = pLoopUnit->currEffectiveStr(NULL, NULL);
+			if (iOurStr - iSent - iStr < iKeep)
+			{
+				continue;
+			}
+			aHome.push_back(pLoopUnit);
+			iSent += iStr;
+		}
+		// Einzelne Einheiten nur, wenn sie reichen, sonst sterben sie unterwegs
+		if (!aHome.empty() && (iSent >= iBestNeeded || aHome.size() >= 3) && (int)aHome.size() < iNumUnits)
+		{
+			CvUnit* pHomeHead = aHome[0];
+			pHomeHead->joinGroup(NULL);
+			for (uint i = 1; i < aHome.size(); i++)
+			{
+				aHome[i]->joinGroup(pHomeHead->getGroup());
+			}
+			int iHomeTurns = 0;
+			pHomeHead->generatePath(pTargetPlot, 0, true, &iHomeTurns);
+			pHomeHead->getGroup()->pushMission(MISSION_MOVE_TO, pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), 0, false, false, MISSIONAI_GUARD_CITY, pTargetPlot);
+			if (PAE_AI_LOG_ON(1))
+			{
+				PAEAILog("%s STAPEL %d Einheiten bei %d,%d: TEILUNG %d Einheiten zur bedrohten Stadt %s bei %d,%d, %d Runden, Grund: %s, Staerke geschickt %d von noetig %d, bleiben %d mit Staerke %d, behalten mindestens %d", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+					iNumUnits, getX_INLINE(), getY_INLINE(), (int)aHome.size(), PAEAILogName(pBestThreat->getName().GetCString()).c_str(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), iHomeTurns,
+					bFriendCity ? "steht in Stadt eines Verbuendeten" : "eigene Stadt weit weg bedroht", iSent, iBestNeeded, iNumUnits - (int)aHome.size(), iOurStr - iSent, iKeep);
+			}
+			// Rest macht normal weiter
+			return false;
+		}
+		// weit weg zieht nie der ganze Stapel
+		if (bBestFar)
+		{
+			if (PAE_AI_LOG_ON(2))
+			{
+				PAEAILog("%s STAPEL %d Einheiten bei %d,%d: keine TEILUNG fuer bedrohte Stadt %s bei %d,%d, noetig %d, Staerke %d, behalten mindestens %d", PAEAILogPlayer(getOwnerINLINE()).c_str(),
+					iNumUnits, getX_INLINE(), getY_INLINE(), PAEAILogName(pBestThreat->getName().GetCString()).c_str(), pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), iBestNeeded, iOurStr, iKeep);
+			}
+			return false;
+		}
+	}
+
+	// Teil abstellen, wenn der Stapel deutlich mehr hat als fehlt
 	if (iNumUnits >= 4 && iBestNeeded * 3 < iOurStr * 2)
 	{
 		std::vector<CvUnit*> aDetach;
@@ -15124,7 +15399,7 @@ bool CvUnitAI::AI_anyAttack(int iRange, int iOddsThreshold, int iMinStack, bool 
 					{
 						if (!atPlot(pLoopPlot) && ((bFollow) ? canMoveInto(pLoopPlot, true) : (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange))))
 						{
-							if (pLoopPlot->getNumVisibleEnemyDefenders(this) >= iMinStack)
+							if (pLoopPlot->getNumVisibleEnemyDefenders(this) >= iMinStack && !AI_isBaitPlot(pLoopPlot)) // 7.24 kein Koeder
 							{
 								iValue = getGroup()->AI_attackOdds(pLoopPlot, true);
 
@@ -15263,7 +15538,7 @@ bool CvUnitAI::AI_leaveAttack(int iRange, int iOddsThreshold, int iStrengthThres
 					{
 						if (!atPlot(pLoopPlot) && (generatePath(pLoopPlot, 0, true, &iPathTurns) && (iPathTurns <= iRange)))
 						{
-							if (pLoopPlot->getNumVisibleEnemyDefenders(this) > 0)
+							if (pLoopPlot->getNumVisibleEnemyDefenders(this) > 0 && !AI_isBaitPlot(pLoopPlot)) // 7.24 kein Koeder
 							{
 								iValue = getGroup()->AI_attackOdds(pLoopPlot, true);
 
@@ -17724,6 +17999,9 @@ bool CvUnitAI::AI_irrigateTerritory()
 									iBestTempBuildValue = MAX_INT;
 									eBestTempBuild = NO_BUILD;
 
+									// 7.24 auf anschliessbarer Ressource nur Bewaesserer bauen, die sie anschliessen
+									bool bOnlyBonusImprovement = CvPlot::isPAEBonusConnectable(eNonObsoleteBonus);
+
 									for (iJ = 0; iJ < GC.getNumBuildInfos(); iJ++)
 									{
 										eBuild = ((BuildTypes)iJ);
@@ -17731,6 +18009,10 @@ bool CvUnitAI::AI_irrigateTerritory()
 
 										if (GC.getBuildInfo(eBuild).getImprovement() != NO_IMPROVEMENT)
 										{
+											if (bOnlyBonusImprovement && !GC.getImprovementInfo((ImprovementTypes)(GC.getBuildInfo(eBuild).getImprovement())).isImprovementBonusTrade(eNonObsoleteBonus))
+											{
+												continue;
+											}
 											if (GC.getImprovementInfo((ImprovementTypes)(GC.getBuildInfo(eBuild).getImprovement())).isCarriesIrrigation())
 											{
 												if (canBuild(pLoopPlot, eBuild))
@@ -17930,6 +18212,26 @@ bool CvUnitAI::AI_fortTerritory(bool bCanal, bool bAirbase)
 }
 
 // Returns true if a mission was pushed...
+// 7.24 Ressource im eigenen Stadtradius, die nur wegen Grenzgefahr gesperrt ist
+// kein sichtbarer Feind im Umkreis 3 um Ziel und Bautrupp, Ressource fehlt dem Spieler noch
+static bool PAEBonusBorderDangerOnly(const CvUnit* pUnit, CvPlot* pPlot, BonusTypes eBonus)
+{
+	if (pUnit->getDomainType() != DOMAIN_LAND || pPlot->getWorkingCity() == NULL)
+	{
+		return false;
+	}
+	CvPlayerAI& kOwner = GET_PLAYER(pUnit->getOwnerINLINE());
+	if (kOwner.getNumTradeableBonuses(eBonus) > 0)
+	{
+		return false;
+	}
+	if (kOwner.AI_isPlotThreatened(pPlot, 3, false) || kOwner.AI_isPlotThreatened(pUnit->plot(), 3, false))
+	{
+		return false;
+	}
+	return true;
+}
+
 bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* peBestBuild, int* piBestValue)
 {
 	PROFILE_FUNC();
@@ -17948,6 +18250,7 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 	int iBestResourceValue;
 	int iI, iJ;
 	bool bBestBuildIsRoute = false;
+	bool bBestBorderOnly = false; // 7.24
 
 	bool bCanRoute;
 	bool bIsConnected;
@@ -18051,7 +18354,15 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
                         if ((eBestTempBuild != NO_BUILD) || (bCanRoute && !bIsConnected))
                         {
                         	// 7.23 Arbeitsboote nur durch eigenes oder neutrales Gebiet, in fremdem Wasser sinken sie (PAE_Unit)
-                        	if (generatePath(pLoopPlot, (getDomainType() == DOMAIN_SEA) ? MOVE_SAFE_TERRITORY : 0, true, &iPathTurns))
+                        	bool bPath = generatePath(pLoopPlot, (getDomainType() == DOMAIN_SEA) ? MOVE_SAFE_TERRITORY : 0, true, &iPathTurns);
+                        	// 7.24 Grenzgefahr ohne Feind in der Naehe sperrt fehlende Ressourcen nicht mehr fuer immer
+                        	bool bBorderOnly = false;
+                        	if (!bPath && bDoImprove && PAEBonusBorderDangerOnly(this, pLoopPlot, eNonObsoleteBonus))
+                        	{
+                        		bPath = generatePath(pLoopPlot, MOVE_IGNORE_DANGER, true, &iPathTurns);
+                        		bBorderOnly = bPath;
+                        	}
+                        	if (bPath)
 							{
 								iValue = GET_PLAYER(getOwnerINLINE()).AI_bonusVal(eNonObsoleteBonus);
 											
@@ -18107,6 +18418,7 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 											eBestBuild = eBestTempBuild;
 											pBestPlot = pLoopPlot;
 											bBestBuildIsRoute = false;
+											bBestBorderOnly = bBorderOnly;
 											iBestResourceValue = iValue;
 										}
 									}
@@ -18125,6 +18437,7 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 												eBestBuild = NO_BUILD;
 												pBestPlot = pLoopPlot;
 												bBestBuildIsRoute = true;
+												bBestBorderOnly = false;
 											}
 										}
 									}
@@ -18178,7 +18491,19 @@ bool CvUnitAI::AI_improveBonus(int iMinValue, CvPlot** ppBestPlot, BuildTypes* p
 			}
 
 			eBestBuild = AI_betterPlotBuild(pBestPlot, eBestBuild);
-			getGroup()->pushMission(eBestMission, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), (getDomainType() == DOMAIN_SEA) ? MOVE_SAFE_TERRITORY : 0, false, false, MISSIONAI_BUILD, pBestPlot);
+			int iMoveFlags = (getDomainType() == DOMAIN_SEA) ? MOVE_SAFE_TERRITORY : 0;
+			// 7.24 Ressource nur durch Grenzgefahr gesperrt
+			if (bBestBorderOnly)
+			{
+				iMoveFlags = MOVE_IGNORE_DANGER;
+				eBestMission = MISSION_MOVE_TO;
+				if (PAE_AI_LOG_ON(1) && PAEAILogOncePerTurn(getOwnerINLINE(), pBestPlot, 14))
+				{
+					BonusTypes eLogBonus = pBestPlot->getNonObsoleteBonusType(getTeam());
+					PAEAILog("%s BAUTRUPP %s: baut %s auf %d/%d (%s) trotz Grenzgefahr, Grund: Ressource fehlt, kein Feind im Umkreis 3", PAEAILogPlayer(getOwnerINLINE()).c_str(), PAEAILogName(pBestPlot->getWorkingCity()->getName().GetCString()).c_str(), GC.getBuildInfo(eBestBuild).getType(), pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), (eLogBonus != NO_BONUS) ? GC.getBonusInfo(eLogBonus).getType() : "?");
+				}
+			}
+			getGroup()->pushMission(eBestMission, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), iMoveFlags, false, false, MISSIONAI_BUILD, pBestPlot);
 			getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, (getGroup()->getLengthMissionQueue() > 0), false, MISSIONAI_BUILD, pBestPlot);
 
 			return true;
@@ -21196,7 +21521,7 @@ bool CvUnitAI::AI_poach()
 					
 					if (pPoachUnit != NULL)
 					{
-						if (iDefenderCount == 0)
+						if (iDefenderCount == 0 && getGroup()->maxMoves() >= 2 * GC.getMOVE_DENOMINATOR() && getGroup()->movesLeft() > pLoopPlot->movementCost(this, plot())) // 7.24 kein Koeder
 						{
 							int iValue = iPoachCount * 100;
 							iValue -= iNoPoachRoll * 25;
@@ -21522,6 +21847,137 @@ static bool PAECanGuardCity(const CvUnit* pUnit)
 	default:
 		return false;
 	}
+}
+
+// 7.24 Wachen einer Stadt ohne Einheiten in Siedler-Gruppen
+int PAECountCityGuards(const CvPlot* pPlot, PlayerTypes ePlayer, const CvUnit* pSkip)
+{
+	int iCount = 0;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit != pSkip && pLoopUnit->getOwnerINLINE() == ePlayer && PAECanGuardCity(pLoopUnit)
+			&& pLoopUnit->getGroup()->countNumUnitAIType(UNITAI_SETTLE) == 0)
+		{
+			iCount++;
+		}
+	}
+	return iCount;
+}
+
+// 7.24 neu gebaute Einheit geht gleich als Begleitschutz zu einem wartenden Siedler, wenn die Stadt eine andere Wache behaelt
+bool PAEEscortNewUnit(CvUnit* pUnit, CvString& szInfo)
+{
+	CvPlot* pPlot = pUnit->plot();
+	if (pUnit->isHuman() || pUnit->isBarbarian() || pPlot == NULL || !pPlot->isCity() || !PAECanGuardCity(pUnit))
+	{
+		return false;
+	}
+	CvUnit* pSettler = NULL;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == pUnit->getOwnerINLINE() && PAESettlerNeedsEscort(pLoopUnit))
+		{
+			pSettler = pLoopUnit;
+			break;
+		}
+	}
+	if (pSettler == NULL)
+	{
+		return false;
+	}
+	int iGuards = PAECountCityGuards(pPlot, pUnit->getOwnerINLINE(), pUnit);
+	if (iGuards < 1)
+	{
+		szInfo = "bleibt als Wache, Siedler wartet, Stadt hat sonst keine Wache";
+		return false;
+	}
+	CvSelectionGroup* pSettlerGroup = pSettler->getGroup();
+	if (pSettlerGroup->getActivityType() != ACTIVITY_AWAKE)
+	{
+		pSettlerGroup->setActivityType(ACTIVITY_AWAKE);
+	}
+	if (pUnit->AI_getUnitAIType() != UNITAI_CITY_DEFENSE)
+	{
+		pUnit->AI_setUnitAIType(UNITAI_CITY_DEFENSE);
+	}
+	pUnit->joinGroup(pSettlerGroup);
+	szInfo.Format("geht als Begleitschutz zum wartenden Siedler, Stadt behaelt %d Wachen", iGuards);
+	if (PAE_AI_LOG_ON(1))
+	{
+		PAEAILog("%s SIEDLER in %s bekommt Begleitschutz: neu gebaute %s, Grund: Siedler wartet auf Begleitschutz, Stadt behaelt %d Wachen", PAEAILogPlayer(pUnit->getOwnerINLINE()).c_str(),
+			PAEAILogName(pPlot->getPlotCity()->getName().GetCString()).c_str(), pUnit->getUnitInfo().getType(), iGuards);
+	}
+	return true;
+}
+
+static const char* PAEMissionAIName(MissionAITypes eMissionAI)
+{
+	switch (eMissionAI)
+	{
+	case MISSIONAI_SHADOW: return "folgt Gruppe";
+	case MISSIONAI_GROUP: return "schliesst sich Gruppe an";
+	case MISSIONAI_LOAD_ASSAULT: return "Schiff fuer Angriff";
+	case MISSIONAI_LOAD_SETTLER: return "Schiff fuer Siedler";
+	case MISSIONAI_LOAD_SPECIAL: return "Schiff, Sonderauftrag";
+	case MISSIONAI_GUARD_CITY: return "bewacht Stadt";
+	case MISSIONAI_GUARD_BONUS: return "bewacht Ressource";
+	case MISSIONAI_GUARD_TRADE_NET: return "bewacht Handelsnetz";
+	case MISSIONAI_EXPLORE: return "erkundet";
+	case MISSIONAI_PILLAGE: return "pluendert";
+	case MISSIONAI_FOUND: return "Siedlerzug";
+	case MISSIONAI_BUILD: return "baut";
+	case MISSIONAI_ASSAULT: return "Angriff";
+	case MISSIONAI_PICKUP: return "wird abgeholt";
+	case NO_MISSIONAI: return "kein Auftrag";
+	default: return "anderer Auftrag";
+	}
+}
+
+// 7.24 Stadtwache einer KI zieht aus einer eigenen Stadt ab: wohin, Auftrag, verbleibende Wachen, einmal je Einheit und Runde
+void PAELogGuardLeaves(const CvUnit* pUnit, const CvPlot* pOldPlot, const CvPlot* pNewPlot)
+{
+	if (!PAE_AI_LOG_ON(2) || pUnit == NULL || pOldPlot == NULL || pNewPlot == NULL || pOldPlot == pNewPlot || pUnit->isHuman() || pUnit->isBarbarian()
+		|| pUnit->getDomainType() != DOMAIN_LAND || pUnit->AI_getUnitAIType() != UNITAI_CITY_DEFENSE)
+	{
+		return;
+	}
+	CvCity* pCity = pOldPlot->getPlotCity();
+	if (pCity == NULL || pCity->getOwnerINLINE() != pUnit->getOwnerINLINE() || pNewPlot->getPlotCity() == pCity)
+	{
+		return;
+	}
+	static std::map<int, int> s_mapLogged; // Einheit -> Runde
+	int iKey = pUnit->getOwnerINLINE() * 1000000 + pUnit->getID();
+	int iTurn = GC.getGameINLINE().getGameTurn();
+	std::map<int, int>::iterator it = s_mapLogged.find(iKey);
+	if (it != s_mapLogged.end() && it->second == iTurn)
+	{
+		return;
+	}
+	s_mapLogged[iKey] = iTurn;
+
+	CvSelectionGroup* pGroup = pUnit->getGroup();
+	MissionAITypes eMissionAI = (pGroup != NULL) ? pGroup->AI_getMissionAIType() : NO_MISSIONAI;
+	CvPlot* pMissionPlot = (pGroup != NULL) ? pGroup->AI_getMissionAIPlot() : NULL;
+	CvUnit* pHead = (pGroup != NULL) ? pGroup->getHeadUnit() : NULL;
+	CvString szTarget;
+	if (pMissionPlot != NULL)
+	{
+		szTarget.Format(" bei %d,%d%s%s", pMissionPlot->getX_INLINE(), pMissionPlot->getY_INLINE(), pMissionPlot->isCity() ? " " : "",
+			pMissionPlot->isCity() ? PAEAILogName(pMissionPlot->getPlotCity()->getName().GetCString()).c_str() : "");
+	}
+	PAEAILog("%s STADTWACHE %s verlaesst %s nach %d,%d, Grund: %s%s | Gruppe %d Einheiten, Kopf %s als %s, gebaut vor %d Runden, bleiben %d Wachen, Mindestverteidigung %d",
+		PAEAILogPlayer(pUnit->getOwnerINLINE()).c_str(), pUnit->getUnitInfo().getType(), PAEAILogName(pCity->getName().GetCString()).c_str(),
+		pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), PAEMissionAIName(eMissionAI), szTarget.c_str(),
+		(pGroup != NULL) ? pGroup->getNumUnits() : 1, (pHead != NULL) ? pHead->getUnitInfo().getType() : "-",
+		(pHead != NULL && pHead->AI_getUnitAIType() != NO_UNITAI) ? GC.getUnitAIInfo(pHead->AI_getUnitAIType()).getType() : "NO_UNITAI",
+		iTurn - pUnit->getGameTurnCreated(), PAECountCityGuards(pOldPlot, pUnit->getOwnerINLINE(), pUnit), static_cast<CvCityAI*>(pCity)->AI_minDefenders());
 }
 
 // 7.23 Begleitschutz fuer einen Siedler, der ohne Verteidiger in einer eigenen Stadt steht und im Gebiet siedeln kann
@@ -21991,6 +22447,55 @@ void CvUnitAI::AI_treasureMove()
 	getGroup()->pushMission(MISSION_SKIP);
 }
 
+// 7.24 Koeder: Feld ausserhalb von Staedten nur mit wehrlosen Einheiten, zB Sklave oder Ramme
+// Die KI holt sie nur mit mindestens 2 Bewegungspunkten, noch in dieser Runde und mit Restbewegung zum Verlassen des Feldes
+// Barbaren ausgenommen
+bool CvUnitAI::AI_isBaitPlot(const CvPlot* pPlot) const
+{
+	if (isHuman() || isBarbarian() || getDomainType() != DOMAIN_LAND || pPlot->isWater() || pPlot->isCity())
+	{
+		return false;
+	}
+
+	const CvUnit* pBait = NULL;
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+		if (pLoopUnit == NULL || !isEnemy(pLoopUnit->getTeam(), pPlot) || pLoopUnit->isInvisible(getTeam(), false))
+		{
+			continue;
+		}
+		// Rammen und Haendler haben Kampfstaerke, koennen aber nicht angreifen und sind Beute
+		if (pLoopUnit->canDefend() && !(pLoopUnit->isOnlyDefensive() && pLoopUnit->getUnitInfo().getUnitCaptureClassType() != NO_UNITCLASS))
+		{
+			return false;
+		}
+		pBait = pLoopUnit;
+	}
+	if (pBait == NULL)
+	{
+		return false;
+	}
+
+	int iPathTurns = 0;
+	if (getGroup()->maxMoves() >= 2 * GC.getMOVE_DENOMINATOR() && generatePath(pPlot, 0, true, &iPathTurns) && iPathTurns <= 1)
+	{
+		FAStarNode* pNode = getPathLastNode();
+		if (pNode != NULL && pNode->m_iData1 > 0)
+		{
+			return false;
+		}
+	}
+
+	if (PAE_AI_LOG_ON(2) && PAEAILogOncePerTurn(getOwnerINLINE(), pPlot, 15))
+	{
+		PAEAILog("%s KOEDER %s bei %d,%d laesst %s bei %d,%d stehen, Grund: danach keine Bewegung zum Verlassen des Feldes", PAEAILogPlayer(getOwnerINLINE()).c_str(), GC.getUnitInfo(getUnitType()).getType(), getX_INLINE(), getY_INLINE(), GC.getUnitInfo(pBait->getUnitType()).getType(), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	}
+	return true;
+}
+
 // PAE 7.23 Beute einsammeln: Feld ohne Verteidiger mit feindlicher Einheit, die man erbeuten kann
 // zB Strandgut wird zum Goldkarren und sperrt sonst das Feld. Nur wenn diese Runde erreichbar
 bool CvUnitAI::AI_grabLoot(int iRange)
@@ -22064,7 +22569,7 @@ bool CvUnitAI::AI_grabLoot(int iRange)
 			}
 
 			int iPathTurns;
-			if (!generatePath(pLoopPlot, 0, true, &iPathTurns) || iPathTurns > 1)
+			if (!generatePath(pLoopPlot, 0, true, &iPathTurns) || iPathTurns > 1 || AI_isBaitPlot(pLoopPlot)) // 7.24 kein Koeder
 			{
 				continue;
 			}
@@ -22360,7 +22865,7 @@ bool CvUnitAI::AI_huntNearCity(int iRange, int iMinOdds)
 			}
 
 			int iPathTurns;
-			if (!generatePath(pLoopPlot, 0, true, &iPathTurns) || iPathTurns > 1)
+			if (!generatePath(pLoopPlot, 0, true, &iPathTurns) || iPathTurns > 1 || AI_isBaitPlot(pLoopPlot)) // 7.24 kein Koeder
 			{
 				continue;
 			}

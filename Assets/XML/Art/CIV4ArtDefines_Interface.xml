@@ -1349,6 +1349,10 @@
 			<Path>Art/Interface/Buttons/Actions/button_action_slave2library.dds</Path>
 		</InterfaceArtInfo>
 		<InterfaceArtInfo>
+			<Type>INTERFACE_SLAVE2PALACELIBRARY</Type>
+			<Path>Art/Interface/Buttons/Actions/button_action_slave2palacelibrary.dds</Path>
+		</InterfaceArtInfo>
+		<InterfaceArtInfo>
 			<Type>INTERFACE_SLAVE2BROTMANUFAKTUR</Type>
 			<Path>Art/Interface/Buttons/Actions/button_action_slave2brotmanu.dds</Path>
 		</InterfaceArtInfo>

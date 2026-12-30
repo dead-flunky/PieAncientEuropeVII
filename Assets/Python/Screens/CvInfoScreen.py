@@ -34,6 +34,8 @@ gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 LEGENDLABEL_ID = 47291
+# PAE 7.24: Alle und Keine unter der Legende, Data2 1 = alle, 0 = keine
+LEGENDALL_ID = 47292
 
 
 def iff(b, x, y):
@@ -172,6 +174,9 @@ class CvInfoScreen:
 				self.X_LEGEND_TEXT = self.X_LEGEND_LINE + self.W_LEGEND_LINE + 10
 				self.Y_LEGEND_TEXT = self.Y_LEGEND_MARGIN
 				self.H_LEGEND_TEXT = 16
+				# PAE 7.24: Alle, Keine und Hinweis unter der Legende
+				self.Y_LEGEND_ALL = self.Y_GRAPH + self.H_GRAPH + 4
+				self.Y_LEGEND_HINT = self.Y_LEGEND_ALL + 18
 
 				self.TOTAL_SCORE = 0
 				self.ECONOMY_SCORE = 1
@@ -386,6 +391,12 @@ class CvInfoScreen:
 				self.TEXT_SHOW_ALL_PLAYERS_GRAY = localText.getColorText("TXT_KEY_SHOW_ALL_PLAYERS", (), gc.getInfoTypeForString("COLOR_PLAYER_GRAY")).upper()
 
 				self.TEXT_ENTIRE_HISTORY = localText.getText("TXT_KEY_INFO_ENTIRE_HISTORY", ())
+
+				# PAE 7.24
+				szAll = localText.getObjectText("TXT_KEY_SYSTEM_ALL", 0)
+				self.TEXT_LEGEND_ALL = szAll[:1].upper() + szAll[1:]
+				self.TEXT_LEGEND_NONE = localText.getText("TXT_KEY_NO_BONUS_STORED", ())
+				self.TEXT_LEGEND_HINT = localText.getText("TXT_KEY_INFO_GRAPH_LEGEND_HINT", ())
 
 				self.TEXT_SCORE = localText.getText("TXT_KEY_GAME_SCORE", ())
 				self.TEXT_POWER = localText.getText("TXT_KEY_POWER", ())
@@ -899,6 +910,12 @@ class CvInfoScreen:
 													 )
 						yLine += self.H_LEGEND_TEXT
 						yText += self.H_LEGEND_TEXT
+
+				# PAE 7.24: alle oder keine Linien anzeigen, darunter Hinweis zum Anklicken der Namen
+				iX = self.X_LEGEND + self.X_LEGEND_MARGIN
+				screen.setText(self.getNextWidgetName(), "", u"<font=2>" + self.TEXT_LEGEND_ALL + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iX, self.Y_LEGEND_ALL, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, LEGENDALL_ID, 1)
+				screen.setText(self.getNextWidgetName(), "", u"<font=2>" + self.TEXT_LEGEND_NONE + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.X_LEGEND + self.W_LEGEND / 2, self.Y_LEGEND_ALL, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, LEGENDALL_ID, 0)
+				screen.setLabel(self.getNextWidgetName(), "", u"<font=2>" + self.TEXT_LEGEND_HINT + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iX, self.Y_LEGEND_HINT, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 #############################################################################################################
 ################################################# DEMOGRAPHICS ##############################################
@@ -2346,6 +2363,14 @@ class CvInfoScreen:
 								# Compute the scores
 								self.reset()
 								# self.buildScoreCache(self.iGraphTabID)
+								self.redrawContents()
+
+						# PAE 7.24: Alle oder Keine
+						elif inputClass.getData1() == LEGENDALL_ID:
+								for iLoopPlayer in self.aiPlayersMet:
+										self.scoreDisplayFlag[iLoopPlayer] = (inputClass.getData2() == 1)
+								self.deleteAllLines()
+								self.reset()
 								self.redrawContents()
 
 				return 0

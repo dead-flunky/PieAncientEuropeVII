@@ -2649,6 +2649,14 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 						}
 					}
 
+					// 7.24 nur ein Kastell je Stadt
+					if (pMissionPlot->isPAEKastellLimit(eImprovement, pHeadSelectedUnit->getOwnerINLINE()))
+					{
+						szBuffer.append(NEWLINE);
+						szBuffer.append(gDLL->getText("TXT_KEY_CORPORATION_SCREEN_MAX_YIELD"));
+						szBuffer.append(L" 1");
+					}
+
 					// PAE
 					if (GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).getGold() < GC.getBuildInfo(eBuild).getCost())
 					{

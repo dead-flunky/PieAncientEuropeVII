@@ -21,6 +21,11 @@ gc = CyGlobalContext()
 # Globals
 iMaxCitiesSpecialBonus = 4 # Max Cities with Special Trade Bonus
 iCitiesSpecialBonus = 0  # Cities with Special Trade Bonus
+# PAE 7.24 Belohnung fuer einen Sonderauftrag
+iSpecialOrderPriceFactor = 2 # Verkaufspreis mal
+iSpecialOrderTroops = 2 # Anzahl Spezialeinheiten
+iSpecialOrderAttitude = 2 # Haltung je Auftrag
+iSpecialOrderAttitudeMax = 6 # ab dieser Sonderhaltung kein Zuwachs mehr
 
 # Update (Ramk): CvUtil-Functions unpack an dict. You could directly use int, etc.
 
@@ -131,6 +136,8 @@ def doBuyBonus(pUnit, eBonus, iCityOwner):
 				CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
 				# PAE 7.23 Kreise neu zeichnen
 				CyInterface().setDirty(InterfaceDirtyBits.ColoredPlots_DIRTY_BIT, True)
+				# PAE 7.24 Punkt in der Einheitenliste neu
+				CyInterface().setDirty(InterfaceDirtyBits.PlotListButtons_DIRTY_BIT, True)
 
 				return
 
@@ -170,7 +177,10 @@ def doSellBonus(pUnit, pCity):
 
 						# Special Order Check
 						if eBonus in L.LBonusLuxury + L.LBonusRarity:
-								_doCheckCitySpecialBonus(pUnit, pCity, eBonus)
+								# PAE 7.24 erfuellter Auftrag: doppelter Verkaufspreis, der Forschungsbonus des Kaeufers rechnet mit dem einfachen
+								if _doCheckCitySpecialBonus(pUnit, pCity, eBonus):
+										pSeller.changeGold(iPrice * (iSpecialOrderPriceFactor - 1))
+										iPrice *= iSpecialOrderPriceFactor
 
 						# Buyer bekommt +1 zum Seller: 5%
 						if not pBuyer.isHuman() and eBonus in L.LBonus4Units and not pBuyer.hasBonus(eBonus):
@@ -440,17 +450,21 @@ def getPlotTradingRoad(pSource, pDest):
 								iBest = 0
 								for i in range(3):
 										for j in range(3):
-												if i != 1 and j != 1:
+												# PAE 7.24 or statt and, sonst wurden nur die schraegen Felder geprueft
+												if i != 1 or j != 1:
 														loopPlot = gc.getMap().plot(iSourceX + i - 1, iSourceY + j - 1)
 														if not loopPlot.isNone():
 																if loopPlot.getRouteType() in LTradeRoads:
 																		iTmp = gc.getMap().calculatePathDistance(loopPlot, pDest)
+																		if iTmp == -1:
+																				continue
 																		if iBest == 0:
 																				iBest = iTmp
 
 																		if iTmp == iBest and (i == 1 or j == 1):
 																				bSourceGerade = True
 																		elif iTmp < iBest:
+																				iBest = iTmp
 																				bSourceGerade = (i == 1 or j == 1)
 
 						# Den naechsten Plot fuer die Handelsstrasse herausfinden
@@ -468,6 +482,8 @@ def getPlotTradingRoad(pSource, pDest):
 								i = 0
 								j = 0
 								iBest = 0
+								# PAE 7.24 gleich nahe Felder mit Handelsstrasse
+								lRoadPlots = []
 								for i in range(3):
 										for j in range(3):
 												iX = iBestX + i - 1
@@ -496,6 +512,11 @@ def getPlotTradingRoad(pSource, pDest):
 																		return loopPlot
 
 																if iBest == 0 or iTmp < iBest:
+																		lRoadPlots = []
+																if (iBest == 0 or iTmp <= iBest) and loopPlot.getRouteType() in LTradeRoads:
+																		lRoadPlots.append(loopPlot)
+
+																if iBest == 0 or iTmp < iBest:
 																		iBest = iTmp
 																		pBest = loopPlot
 																		p = [loopPlot, None, None]
@@ -521,6 +542,9 @@ def getPlotTradingRoad(pSource, pDest):
 										pBest = p[1]
 								elif p[2] != None and p[2].isCity():
 										pBest = p[2]
+								# PAE 7.24 vorhandene Handelsstrasse weiterbenutzen statt eine zweite daneben zu bauen
+								elif lRoadPlots:
+										pBest = lRoadPlots[0]
 								else:
 										# Plots mit Hills ausnehmen
 										if not ((p[0] == None or h[0]) and (p[1] == None or h[1]) and (p[2] == None or h[2])) or not (not h[0] and not h[1] and not h[2]):
@@ -945,8 +969,6 @@ def calculateBonusSellingPrice(pUnit, pCity, bCalcOnly, iBonus2=-1):
 		#iSeller = CvUtil.getScriptData(pUnit, ["originCiv"], pUnit.getOwner())
 		iSeller = pUnit.getOwner() # PAE 7.14
 		iBuyer = pCity.getOwner()
-		iBasis = getBonusValue(eBonus)  # Grundwert
-		iModifier = 125
 
 		# if CvUtil.hasBonusIgnoreFreeBonuses(pCity, eBonus): # allows "cancellation" of buying / Bonus direkt nach Einkauf wieder verkaufen (ohne Gewinn)
 		#    return _calculateBonusBuyingPrice(eBonus, iSeller, iBuyer, pUnit.plot()) # Switch positions of seller and buyer
@@ -955,101 +977,89 @@ def calculateBonusSellingPrice(pUnit, pCity, bCalcOnly, iBonus2=-1):
 		if not bCalcOnly and pUnit.getX() == iX and pUnit.getY() == iY:
 				return _calculateBonusBuyingPrice(eBonus, iSeller, iBuyer, pUnit.plot())  # Switch positions of seller and buyer
 
-		# Basiswert + Population + Distanz + Wunderbonus + Haltung + Verfügbarkeit - Korruption
-
-		# iDistance = CyMap().calculatePathDistance(gc.getMap().plot(iX, iY), pCity.plot()) # nimmt Landweg bei einer Bucht
 		iDistance = plotDistance(iX, iY, pCity.getX(), pCity.getY()) - 1
-		iPop = pCity.getPopulation()
+		return _calcSellingValue(pCity, eBonus, iDistance, iSeller, pUnit.getUnitType(), not pCity.hasBonus(eBonus))
 
-		# Stadt hat dieses Bonusgut nicht im Handelsnetz
-		if not pCity.hasBonus(eBonus): iModifier += 50
-		# PAE 7.11e
-		else: iModifier -= 25
 
+# PAE 7.24: Verkaufswert, gemeinsam fuer Verkauf und Profitanzeige
+# Basiswert + Population + Distanz + Wunderbonus + Haltung + Verfuegbarkeit - Korruption
+# bMissing: Stadt hat dieses Bonusgut nicht im Handelsnetz
+def _calcSellingValue(pCity, eBonus, iDistance, iMerchant, iUnitType, bMissing):
+		iBuyer = pCity.getOwner()
+		iModifier = 125
+		if bMissing:
+				iModifier += 50
+		else:
+				iModifier -= 25
 		# Wunderbonus
 		iModifier += pCity.getNumWorldWonders() * 10
 		# Furious = 0, Annoyed = 1, Cautious = 2, Pleased = 3, Friendly = 4
-		if iSeller != iBuyer: iModifier += 5 * gc.getPlayer(iSeller).AI_getAttitude(iBuyer)
+		if iMerchant != iBuyer:
+				iModifier += 5 * gc.getPlayer(iMerchant).AI_getAttitude(iBuyer)
 
-		# Zwischensumme
 		# Distanz: pro 5 Felder +1 Gold
-		iSum = iBasis * (iPop + iModifier) // 100 + iDistance // 5
+		iSum = getBonusValue(eBonus) * (pCity.getPopulation() + iModifier) // 100 + iDistance // 5
+		iSum -= pCity.calculateDistanceMaintenance()
 
-		iKorruption = pCity.calculateDistanceMaintenance()
-
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("iBasis",iBasis)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("iBasis + iPop + Modi",(iBasis * (iPop + iModifier)/100))), None, 2, None, ColorTypes(10), 0, 0, False, False)
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Distanzbonus",(iBasis*iDistance // (70 - iBasis)))), None, 2, None, ColorTypes(10), 0, 0, False, False)
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("iKorruption",iKorruption)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("iSum",int(iSum - iKorruption))), None, 2, None, ColorTypes(10), 0, 0, False, False)
-
-		iSum -= iKorruption
-		
 		# Karren oder Karawane bringen mehr Gewinn
-		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_TRADE_MERCHANT") or pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_CARAVAN"):
-				iSum = int(iSum * 1.25)
-		
-		#return max(2,iSum) # 2 Gold solls zur Not immer geben, falls es mal beziehungstechnisch ins Minus geht
-		return iSum
+		if iUnitType == gc.getInfoTypeForString("UNIT_TRADE_MERCHANT") or iUnitType == gc.getInfoTypeForString("UNIT_CARAVAN"):
+				iSum *= 1.25
+		return int(iSum)
+
 
 def calcBonusProfit(pCityFrom, pCityTo, iBonus, pUnit):
 		return _calcBonusProfit(pCityFrom, pCityTo, iBonus, pUnit.getOwner(), pUnit.getUnitType())
 
 # PAE 7.21: ohne Einheit nutzbar (KI-Routenwahl vor dem Bau eines Haendlers)
 def _calcBonusProfit(pCityFrom, pCityTo, iBonus, iMerchant, iUnitType):
+		(iBase, iPremium, bMissing) = calcBonusProfitParts(pCityFrom, pCityTo, iBonus, iMerchant, iUnitType)
+		if bMissing:
+				return iBase + iPremium
+		return iBase
+
+# PAE 7.24: Profit aufgeteilt in Basisprofit und Praemie, mit echtem Einkaufspreis
+# Praemie gibt es nur, wenn die Zielstadt die Ware bei der Lieferung nicht hat
+# bMissing: Ware fehlt der Zielstadt derzeit
+def calcBonusProfitParts(pCityFrom, pCityTo, iBonus, iMerchant, iUnitType):
 		if iBonus == -1:
-			return 0
-		iBasis = getBonusValue(iBonus) # Grundwert
-		iBuyValue = checkBonusImport(pCityFrom, iBonus, iBasis) # PAE 7.11e
-
-		iBuyer = pCityTo.getOwner()
-		iSeller = pCityFrom.getOwner() # not pUnit.getOwner
+				return (0, 0, False)
 		# Kauf und Verkauf in der gleichen Stadt
-		if iBuyer == iSeller and pCityTo.getID() == pCityFrom.getID(): return iBuyValue
-
-
-		iModifier = 125
-
+		if pCityTo.getOwner() == pCityFrom.getOwner() and pCityTo.getID() == pCityFrom.getID():
+				return (0, 0, False)
+		iPrice = _calculateBonusBuyingPrice(iBonus, iMerchant, pCityFrom.getOwner(), pCityFrom.plot())
 		iDistance = plotDistance(pCityFrom.getX(), pCityFrom.getY(), pCityTo.getX(), pCityTo.getY()) - 1
-		iPop = pCityTo.getPopulation()
+		iBase = _calcSellingValue(pCityTo, iBonus, iDistance, iMerchant, iUnitType, False)
+		iPremium = _calcSellingValue(pCityTo, iBonus, iDistance, iMerchant, iUnitType, True) - iBase
+		return (iBase - iPrice, iPremium, not pCityTo.hasBonus(iBonus))
 
-		# Stadt hat dieses Bonusgut nicht im Handelsnetz
-		if not pCityTo.hasBonus(iBonus): iModifier += 50
-		else: iModifier -= 25
-		# Wunderbonus
-		iModifier += pCityTo.getNumWorldWonders() * 10
-		# Furious = 0, Annoyed = 1, Cautious = 2, Pleased = 3, Friendly = 4
-		# PAE 7.14: Haendler-Besitzer statt iSeller
-		if iMerchant != iBuyer: iModifier += 5 * gc.getPlayer(iMerchant).AI_getAttitude(iBuyer)
+# PAE 7.24: Basisprofit und Praemie einer Route, iBonus1 von Stadt 1 nach 2, iBonus2 zurueck
+# iState: 0 = keine Praemie derzeit, 1 = nur fuer eine Ware, 2 = fuer alle Waren
+def calcRouteProfit(pCity1, pCity2, iBonus1, iBonus2, pUnit):
+		iBase = 0
+		iPremium = 0
+		iGoods = 0
+		iMissing = 0
+		for (pFrom, pTo, iBonus) in ((pCity1, pCity2, iBonus1), (pCity2, pCity1, iBonus2)):
+				if iBonus == -1:
+						continue
+				(iLoopBase, iLoopPremium, bMissing) = calcBonusProfitParts(pFrom, pTo, iBonus, pUnit.getOwner(), pUnit.getUnitType())
+				iBase += iLoopBase
+				iPremium += iLoopPremium
+				iGoods += 1
+				if bMissing:
+						iMissing += 1
+		iState = 0
+		if iMissing > 0:
+				iState = 1
+				if iMissing == iGoods:
+						iState = 2
+		return (iBase, iPremium, iState)
 
-		# Zwischensumme
-		# Distanz: pro 5 Felder +1 Gold
-		iSellValue = iBasis * (iPop + iModifier) // 100 + iDistance // 5
-
-		iKorruption = pCityTo.calculateDistanceMaintenance()
-
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",(pCityFrom.getName(),iBuyValue)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",(pCityTo.getName(),iSellValue)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Korruption",iKorruption)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-
-		iSellValue -= iKorruption
-
-		# Karren oder Karawane bringen mehr Gewinn
-		if iUnitType == gc.getInfoTypeForString("UNIT_TRADE_MERCHANT") or iUnitType == gc.getInfoTypeForString("UNIT_CARAVAN"):
-			iSellValue = int(iSellValue * 1.25)
-
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Karren/Caravan",iSellValue)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-
-
-		iSellValue -= iBuyValue
-
-		# PAE 7.14 Korrektur bei auto routes
-		iSellValue -= 1
-
-		#CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, CyTranslator().getText("TXT_KEY_MESSAGE_TEST",("Profit",iSellValue)), None, 2, None, ColorTypes(10), 0, 0, False, False)
-
-		#return max(2,iSellValue) # als man noch nicht alle Waren aus dem Handelsnetz kaufen durfte (sollen ja dann keinen Gewinn bringen)
-		return iSellValue
+# PAE 7.24: Text der Praemie, leer ohne Ware
+def getPremiumText(iPremium):
+		if iPremium <= 0:
+				return u""
+		return CyTranslator().getText("TXT_KEY_TRADE_ADVISOR_PREMIUM", (iPremium,))
 
 # PAE 7.11e: Importierte Ware
 def checkBonusImport(pCity, iBonus, iBasisValue):
@@ -1068,6 +1078,25 @@ def checkBonusImport(pCity, iBonus, iBasisValue):
 # Civ waehlen => Stadt waehlen => Bonus waehlen => Civ waehlen => Stadt waehlen => Bonus waehlen
 # iType = 1, 2, ...., 6 gibt an, an welcher Stelle im Prozess man gerade ist (1: erste Civ waehlen, ..., 6: zweiten Bonus waehlen)
 # iData1/2: Ggf. noetige, zusaetzliche Informationen
+# PAE 7.24: Option 2 am Popup = Karte bleibt bedienbar, siehe CvDLLButtonPopup::launchPythonPopup
+# Deshalb kann sich die Liste bis zum Klick aendern, Flags speichert ihre Pruefsumme
+def getRouteListCheck(pUnit, iType, lIDs):
+		lValues = [iType] + lIDs
+		# erster Button ist die Stadt, in der die Einheit steht
+		if iType == 1:
+				lValues += [pUnit.getX(), pUnit.getY()]
+		iCheck = 1
+		for iValue in lValues:
+				iCheck = (iCheck * 31 + int(iValue) + 7) % 1000003
+		return iCheck
+
+
+# PAE 7.24: Waren in der Reihenfolge der Buttons
+def getRouteGoods(pCity):
+		lGoods1 = getCitySaleableGoods(pCity, -1)
+		return lGoods1 + list(set(getCitySaleableGoodsAll(pCity)) - set(lGoods1))
+
+
 def doPopupAutomatedTradeRoute(pUnit, iType, iData1, iData2):
 		iUnitOwner = pUnit.getOwner()
 
@@ -1129,7 +1158,8 @@ def doPopupAutomatedTradeRoute(pUnit, iType, iData1, iData2):
 						popupInfo.addPythonButton(sText, sButton)
 
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_ACTION_CANCEL", ()), "Art/Interface/Buttons/Actions/Cancel.dds")
-				popupInfo.setFlags(popupInfo.getNumPythonButtons()-1)
+				popupInfo.setFlags(getRouteListCheck(pUnit, iType, lCivs))
+				popupInfo.setOption2(True)
 				popupInfo.addPopup(iUnitOwner)
 
 		# Stadt auswählen: 2 = erste Stadt, 5 = zweite Stadt
@@ -1162,20 +1192,25 @@ def doPopupAutomatedTradeRoute(pUnit, iType, iData1, iData2):
 								iY = int(CvUtil.getScriptData(pUnit, ["autY1"], -1))
 								if gc.getMap().plot(iX, iY).isCity():
 										iBonus = int(CvUtil.getScriptData(pUnit, ["autB1"], -1))
-										iPrice = calcBonusProfit(gc.getMap().plot(iX, iY).getPlotCity(), pCity, iBonus, pUnit)
+										(iPrice, iPremium, iState) = calcRouteProfit(gc.getMap().plot(iX, iY).getPlotCity(), pCity, iBonus, -1, pUnit)
 								else:
 										iPrice = calculateBonusSellingPrice(pUnit, pCity, 1)
-								if iPrice == -1:
-										iPrice = 0
+										iPremium = 0
+										if iPrice == -1:
+												iPrice = 0
 								sText += u"  "
 								if iPrice > 0:
 									sText += u"+"
 								sText += str(iPrice) + CyTranslator().getText("[ICON_GOLD]", ())
+								# PAE 7.24: Praemie getrennt anzeigen
+								if iPremium > 0:
+									sText += u", " + getPremiumText(iPremium)
 								iDistance = max(1, int((plotDistance(iX, iY, pCity.getX(), pCity.getY()) - 1) / pUnit.baseMoves()))
 								sText += u", %d%c" % (iDistance, CyGame().getSymbolID(FontSymbols.MOVES_CHAR))
 						popupInfo.addPythonButton(sText, sButton)
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_ACTION_CANCEL", ()), "Art/Interface/Buttons/Actions/Cancel.dds")
-				popupInfo.setFlags(popupInfo.getNumPythonButtons()-1)
+				popupInfo.setFlags(getRouteListCheck(pUnit, iType, [pCity.getID() for pCity in lCities]))
+				popupInfo.setOption2(True)
 				popupInfo.addPopup(iUnitOwner)
 
 		# Bonus auswählen: 3 = erste Stadt, 6 = zweite Stadt
@@ -1238,17 +1273,17 @@ def doPopupAutomatedTradeRoute(pUnit, iType, iData1, iData2):
 										if iType == 6:
 
 												# Profite auswerten
-												iProfit1 = calcBonusProfit(pCityPlot1.getPlotCity(), pCity, iBonus, pUnit) # Bonus 1
-												iProfit2 = calcBonusProfit(pCity, pCityPlot1.getPlotCity(), eBonus, pUnit) # möglicher Bonus hier
-												iProfit = iProfit1 + iProfit2
+												(iProfit, iPremium, iState) = calcRouteProfit(pCityPlot1.getPlotCity(), pCity, iBonus, eBonus, pUnit)
 												# Test
-												#sText += u"%d %d %d " % (iProfit1, iProfit2, iProfit)
+												#sText += u"%d %d " % (iProfit, iPremium)
 
 												# Anzeige mit Profit des Handels (Bonus1<->Bonus2)
 												if iData1 != iUnitOwner:
 														sText += CyTranslator().getText("TXT_KEY_BUY_BONUS_SELL", (sBonusDesc, iPrice, iBonusOwned, iProfit))
 												else:
 														sText += CyTranslator().getText("TXT_KEY_BUY_BONUS2_SELL", (sBonusDesc, iPrice, iBonusOwned, iProfit))
+												if iPremium > 0:
+														sText += u" " + getPremiumText(iPremium)
 
 										else:
 												if iData1 != iUnitOwner:
@@ -1265,20 +1300,21 @@ def doPopupAutomatedTradeRoute(pUnit, iType, iData1, iData2):
 								sText = CyTranslator().getText("TXT_KEY_NO_BONUS", ())
 								if iType == 6:
 										# Profit auswerten
-										iProfit = calcBonusProfit(pCityPlot1.getPlotCity(), pCity, iBonus, pUnit) # Bonus 1
-										sText += u" (" + CyTranslator().getText("TXT_KEY_TRADE_ADVISOR_INFO4", (iProfit,)) + u")"
+										(iProfit, iPremium, iState) = calcRouteProfit(pCityPlot1.getPlotCity(), pCity, iBonus, -1, pUnit)
+										sText += u" (" + CyTranslator().getText("TXT_KEY_TRADE_ADVISOR_INFO4", (iProfit,)) + u") " + getPremiumText(iPremium)
 								sButton = "Art/Interface/Buttons/Techs/button_x.dds"
 								popupInfo.addPythonButton(sText, sButton)
 
 				# 7.22: keine Ware und am Ziel aufwachen, Liste in CvScreensInterface.popupTradeRouteChooseBonus
 				if iType == 6:
 						sText = CyTranslator().getText("TXT_KEY_NO_BONUS_WAKE", ())
-						iProfit = calcBonusProfit(pCityPlot1.getPlotCity(), pCity, iBonus, pUnit)
-						sText += u" (" + CyTranslator().getText("TXT_KEY_TRADE_ADVISOR_INFO4", (iProfit,)) + u")"
+						(iProfit, iPremium, iState) = calcRouteProfit(pCityPlot1.getPlotCity(), pCity, iBonus, -1, pUnit)
+						sText += u" (" + CyTranslator().getText("TXT_KEY_TRADE_ADVISOR_INFO4", (iProfit,)) + u") " + getPremiumText(iPremium)
 						popupInfo.addPythonButton(sText, "Art/Interface/Buttons/Actions/Wake.dds")
 
 				popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_ACTION_CANCEL", ()), "Art/Interface/Buttons/Actions/Cancel.dds")
-				popupInfo.setFlags(popupInfo.getNumPythonButtons()-1)
+				popupInfo.setFlags(getRouteListCheck(pUnit, iType, getRouteGoods(pCity)))
+				popupInfo.setOption2(True)
 				popupInfo.addPopup(iUnitOwner)
 # --- End of automated trade routes for HI ---
 
@@ -1366,14 +1402,16 @@ def getPossibleTradeCitiesForCiv(pUnit, iCityOwner, iStep):
 				
 		# PAE VII: bei Schiffen, Wasserfeld AREA checken, weil das Schiff in einer Hafenstadt steht (Land)
 		# und sonst jede Hafenstadt in der area angefahren werden kann, auch Binnenhafenstädte
-		iWaterArea = 0
+		# PAE 7.24 Furt auslassen, sie zaehlt fuer Gebiete als Land
+		iFord = gc.getInfoTypeForString("TERRAIN_RIVER_FORD")
+		iWaterArea = -1
 		if bWater:
 				iTmpX = pUnit.getX()
 				iTmpY = pUnit.getY()
 				for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
 						loopPlot = plotDirection(iTmpX, iTmpY, DirectionTypes(iI))
 						if loopPlot and not loopPlot.isNone():
-										if loopPlot.isWater():
+										if loopPlot.isWater() and loopPlot.getTerrainType() != iFord:
 												iWaterArea = loopPlot.getArea()
 												break
 
@@ -1387,7 +1425,7 @@ def getPossibleTradeCitiesForCiv(pUnit, iCityOwner, iStep):
 										if not bWater and loopCity.plot().getArea() == iArea:
 												lCityList.append(loopCity)
 
-										elif bWater and loopCity.isCoastal(4):
+										elif bWater and isShipPlot(loopCity.plot()):
 												# PAE VII
 												bSameArea = False
 												iTmpX = loopCity.getX()
@@ -1395,7 +1433,7 @@ def getPossibleTradeCitiesForCiv(pUnit, iCityOwner, iStep):
 												for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
 														loopPlot = plotDirection(iTmpX, iTmpY, DirectionTypes(iI))
 														if loopPlot and not loopPlot.isNone():
-																if loopPlot.isWater():
+																if loopPlot.isWater() and loopPlot.getTerrainType() != iFord:
 																		if loopPlot.getArea() == iWaterArea:
 																				bSameArea = True
 																				break
@@ -1495,7 +1533,7 @@ def doAutomateMerchant(pUnit):
 				# PAE: Schiff mit Inlandsstadt in der Route oder 3 Runden ohne Bewegung (Ziel unerreichbar) -> Route ungueltig
 				bUnreachable = False
 				if pUnit.getDomainType() == DomainTypes.DOMAIN_SEA:
-						if (not pCity1.isNone() and not pCity1.isCoastal(4)) or (not pCity2.isNone() and not pCity2.isCoastal(4)):
+						if (not pCity1.isNone() and not isShipPlot(pCityPlot1)) or (not pCity2.isNone() and not isShipPlot(pCityPlot2)):
 								bUnreachable = True
 				if CvUtil.getScriptData(pUnit, ["autS"], 0) >= 3:
 						bUnreachable = True
@@ -1697,9 +1735,27 @@ def doWakeMerchant(pUnit, pCity):
 		popupInfo.setData2(pUnit.getID())
 		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_TRADE_ROUTE_CONTINUE", ()), "Art/Interface/Buttons/Trade/button_trade_auto_start.dds")
 		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_CREATE_TRADE_ROUTE", ()), "Art/Interface/Buttons/Trade/button_trade_auto_start.dds")
-		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_SCREEN_CONTINUE", ()), "Art/Interface/Buttons/Actions/Wake.dds")
+		# PAE 7.24: Route loeschen statt Fortfahren
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_CANCEL_TRADE_ROUTE", ()), "Art/Interface/Buttons/Trade/button_trade_auto_stop.dds")
 		popupInfo.setFlags(popupInfo.getNumPythonButtons()-1)
+		popupInfo.setOption2(True)
 		popupInfo.addPopup(iPlayer)
+
+
+# PAE 7.24: Handelsroute ganz loeschen, Haendler meldet sich wieder im Einheitendurchlauf
+def doDeleteTradeRoute(pUnit):
+		for sKey in ("autA", "autLTC", "autX1", "autY1", "autX2", "autY2", "autB1", "autB2", "autS", "autW", "autH"):
+				CvUtil.removeScriptData(pUnit, sKey)
+		# Einkaufsort nur behalten, wenn noch Ware geladen ist
+		if CvUtil.getScriptData(pUnit, ["b"], -1) == -1:
+				for sKey in ("x", "y", "originCiv"):
+						CvUtil.removeScriptData(pUnit, sKey)
+		pGroup = pUnit.getGroup()
+		pGroup.clearMissionQueue()
+		pGroup.setActivityType(ActivityTypes.ACTIVITY_AWAKE)
+		if pUnit.getOwner() == gc.getGame().getActivePlayer():
+				CyInterface().setDirty(InterfaceDirtyBits.SelectionButtons_DIRTY_BIT, True)
+				CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, True)
 
 
 # Weist der Einheit eine moeglichst kurze Handelsroute zu, die moeglichst so verlaeuft, dass an beiden Stationen ein Luxusgut eingeladen wird
@@ -1745,7 +1801,102 @@ def doAssignTradeRoute_AI(pUnit):
 		return True
 
 
+# PAE 7.24 Hafenstadt fuer Handelsschiffe, gleiche Regel wie CvPlot::canTrain in der DLL
+# Fluss und Furt immer, See und Meer ab 4 Wasserfeldern
+def isShipPlot(pPlot):
+		lRiver = [gc.getInfoTypeForString("TERRAIN_RIVER"), gc.getInfoTypeForString("TERRAIN_RIVER_FORD")]
+		for iI in range(DirectionTypes.NUM_DIRECTION_TYPES):
+				loopPlot = plotDirection(pPlot.getX(), pPlot.getY(), DirectionTypes(iI))
+				if loopPlot and not loopPlot.isNone() and loopPlot.isWater():
+						if loopPlot.getTerrainType() in lRiver or loopPlot.area().getNumTiles() >= 4:
+								return True
+		return False
+
+
+# PAE 7.24 Alle Felder, die ein Schiff dieses Typs von pStartPlot aus erreicht, als dict mit Schluessel x, y
+# Regeln wie CvUnit::canMoveInto: Durchfahrt durch eigene und offene Staedte und Forts, kein Eis, Hochsee nur mit Tech oder in eigenen Grenzen
+# Feindliche Einheiten zaehlen nicht, die ziehen wieder ab
+def getShipReach_AI(iPlayer, pStartPlot, iUnitType):
+		pMap = CyMap()
+		iW = pMap.getGridWidth()
+		iH = pMap.getGridHeight()
+		bWrapX = pMap.isWrapX()
+		bWrapY = pMap.isWrapY()
+		iTeam = gc.getPlayer(iPlayer).getTeam()
+		pTeam = gc.getTeam(iTeam)
+		pUnitInfo = gc.getUnitInfo(iUnitType)
+		eIce = gc.getInfoTypeForString("FEATURE_ICE")
+
+		# gesperrte Gelaende
+		lBlocked = []
+		for iTerrain in range(gc.getNumTerrainInfos()):
+				if pUnitInfo.getTerrainImpassable(iTerrain):
+						iTech = pUnitInfo.getTerrainPassableTech(iTerrain)
+						if iTech == -1 or not pTeam.isHasTech(iTech):
+								lBlocked.append(iTerrain)
+
+		# Spieler, durch deren Staedte und Forts das Schiff fahren darf
+		lFriends = []
+		for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+				pLoopPlayer = gc.getPlayer(iLoopPlayer)
+				if pLoopPlayer.isAlive():
+						iLoopTeam = pLoopPlayer.getTeam()
+						if iLoopTeam == iTeam:
+								lFriends.append(iLoopPlayer)
+						elif not pTeam.isAtWar(iLoopTeam) and (pTeam.isOpenBorders(iLoopTeam) or gc.getTeam(iLoopTeam).isVassal(iTeam)):
+								lFriends.append(iLoopPlayer)
+
+		tStart = (pStartPlot.getX(), pStartPlot.getY())
+		dReach = {tStart: 1}
+		dWater = {tStart: pStartPlot.isWater()}
+		dPass = {}
+		lOpen = [tStart]
+		while lOpen:
+				(iX, iY) = lOpen.pop()
+				for iDX in (-1, 0, 1):
+						for iDY in (-1, 0, 1):
+								iX2 = iX + iDX
+								iY2 = iY + iDY
+								if bWrapX:
+										iX2 = iX2 % iW
+								if bWrapY:
+										iY2 = iY2 % iH
+								if iX2 < 0 or iY2 < 0 or iX2 >= iW or iY2 >= iH:
+										continue
+								tPlot = (iX2, iY2)
+								if tPlot in dReach:
+										continue
+
+								if tPlot not in dPass:
+										loopPlot = pMap.plot(iX2, iY2)
+										bWater = loopPlot.isWater()
+										iOwner = loopPlot.getOwner()
+										if loopPlot.isImpassable() or loopPlot.getFeatureType() == eIce:
+												bPass = False
+										elif bWater:
+												bPass = loopPlot.getTerrainType() not in lBlocked or iOwner != -1 and gc.getPlayer(iOwner).getTeam() == iTeam
+										else:
+												bPass = False
+												if iOwner in lFriends:
+														iImp = loopPlot.getImprovementType()
+														bPass = loopPlot.isCity() or iImp != -1 and gc.getImprovementInfo(iImp).isActsAsCity()
+										dWater[tPlot] = bWater
+										dPass[tPlot] = bPass
+								if not dPass[tPlot]:
+										continue
+
+								# Schiffe fahren nicht schraeg zwischen zwei Landfeldern durch
+								if iDX and iDY and dWater[(iX, iY)] and dWater[tPlot]:
+										if not pMap.plot(iX, iY2).isWater() and not pMap.plot(iX2, iY).isWater():
+												continue
+
+								dReach[tPlot] = 1
+								lOpen.append(tPlot)
+		return dReach
+
+
 # Sucht die beste Route zwischen einer eigenen und einer Nachbarstadt mit Durchreiserecht
+# PAE 7.24 Schiffe nur zwischen Staedten, die von pStartPlot aus uebers Wasser erreichbar sind
 # Wertung: Gewinn je Feld, fertige Handelsstrasse +50 %
 # Ohne fertige Handelsstrasse nur wenige Haendler (Strassenbau), keine Gefahr am Weg
 # Rueckgabe [pEigeneStadt, pNachbarstadt, eBonus1, eBonus2] oder None
@@ -1773,17 +1924,23 @@ def findTradeRoute_AI(iPlayer, pStartPlot, bWater, iUnitType, pIgnoreUnit=None):
 
 		dRoutes, iRoadBuilders = _getMerchantRoutes_AI(iPlayer, pIgnoreUnit)
 
+		dReach = {}
+		if bWater:
+				dReach = getShipReach_AI(iPlayer, pStartPlot, iUnitType)
+
 		lOwnCities = []
 		for loopCity in CvUtil.getCities(pPlayer):
-				if bWater and not loopCity.isCoastal(4):
+				if bWater and ((loopCity.getX(), loopCity.getY()) not in dReach or not isShipPlot(loopCity.plot())):
 						continue
 				lOwnCities.append([loopCity, getCitySaleableGoods(loopCity, -1)])
+		if not lOwnCities:
+				return None
 
 		lBest = None
 		iBestScore = 0
 		for [iDummy, iNeighbor] in lNeighbors:
 				for pNeighborCity in CvUtil.getCities(gc.getPlayer(iNeighbor)):
-						if bWater and not pNeighborCity.isCoastal(4):
+						if bWater and ((pNeighborCity.getX(), pNeighborCity.getY()) not in dReach or not isShipPlot(pNeighborCity.plot())):
 								continue
 						pNeighborPlot = pNeighborCity.plot()
 						lNeighborGoods = None
@@ -1848,8 +2005,6 @@ def _getBestBonus_AI(pCityFrom, pCityTo, lGoods, iPlayer, iUnitType):
 		iBest = 0
 		for eBonus in lGoods:
 				iProfit = _calcBonusProfit(pCityFrom, pCityTo, eBonus, iPlayer, iUnitType)
-				iBasic = checkBonusImport(pCityFrom, eBonus, getBonusValue(eBonus))
-				iProfit -= _calculateBonusBuyingPrice(eBonus, iPlayer, pCityFrom.getOwner(), pCityFrom.plot()) - iBasic
 				if bOwnImport and eBonus in L.LBonusStrategic and not pPlayer.hasBonus(eBonus):
 						iProfit += iAITradeStrategicBonus
 				if iProfit > iBest:
@@ -2077,6 +2232,21 @@ def removeSpecialOrderVisibility(pCity):
 		CvUtil.removeScriptData(pCity, "tsv")
 
 
+# PAE 7.24: Laender, in deren Staedten es die Ware zu kaufen gibt, als dict Ware = Liste der Spieler
+def getSpecialOrderSuppliers(lBonuses):
+		dSuppliers = {}
+		for i in range(gc.getMAX_PLAYERS()):
+				loopPlayer = gc.getPlayer(i)
+				if loopPlayer.isAlive() and not loopPlayer.isBarbarian():
+						lCities = CvUtil.getCities(loopPlayer)
+						for iBonus in lBonuses:
+								for loopCity in lCities:
+										if loopCity.hasBonus(iBonus):
+												dSuppliers.setdefault(iBonus, []).append(i)
+												break
+		return dSuppliers
+
+
 def addCityWithSpecialBonus(iGameTurn):
 		global iCitiesSpecialBonus
 		global iMaxCitiesSpecialBonus
@@ -2087,6 +2257,8 @@ def addCityWithSpecialBonus(iGameTurn):
 
 		LSpecialBonuses = L.LBonusLuxury + L.LBonusRarity
 
+		# PAE 7.24: Waren laufender Auftraege je Land, keine Ware doppelt im selben Land
+		dOrders = {}
 		lNewCities = []
 		for i in range(gc.getMAX_PLAYERS()):
 				loopPlayer = gc.getPlayer(i)
@@ -2099,7 +2271,12 @@ def addCityWithSpecialBonus(iGameTurn):
 												iTurn = CvUtil.getScriptData(loopCity, ["tst"], -1)
 												if iTurn == -1:
 														lNewCities.append(loopCity)
+												else:
+														dOrders.setdefault(i, []).append(CvUtil.getScriptData(loopCity, ["tsb"], -1))
 										(loopCity, pIter) = loopPlayer.nextCity(pIter, False)
+
+		# PAE 7.24: nur Waren, die ein anderes Land liefern kann, sonst ist der Auftrag unerfuellbar
+		dSuppliers = getSpecialOrderSuppliers(LSpecialBonuses)
 
 		iTry = 0
 		while lNewCities and iTry < 3:
@@ -2112,7 +2289,10 @@ def addCityWithSpecialBonus(iGameTurn):
 				# Bonusgut herausfinden
 				lNewBonus = []
 				for iBonus in LSpecialBonuses:
-						if not pCity.hasBonus(iBonus):
+						if not pCity.hasBonus(iBonus) and iBonus not in dOrders.get(pCity.getOwner(), []):
+								# Ware aus dem eigenen Land zaehlt beim Verkauf nicht
+								if not [i for i in dSuppliers.get(iBonus, []) if i != pCity.getOwner()]:
+										continue
 								iBonusTech = gc.getBonusInfo(iBonus).getTechReveal()
 								if pTeamCity.isHasTech(iBonusTech):
 										lNewBonus.append(iBonus)
@@ -2145,109 +2325,129 @@ def addCityWithSpecialBonus(iGameTurn):
 
 # ---------------
 
+# PAE 7.24: Truppen, die die Stadt als Dank fuer einen Sonderauftrag schenken kann, staerkste zuerst
+# eigene Einheiten des Volkes zaehlen wie 2 Staerke mehr, volle Einheitenlimits des Haendlers werden beachtet
+def getSpecialOrderTroops(pCity, pPlayer):
+		eCiv = gc.getCivilizationInfo(gc.getPlayer(pCity.getOwner()).getCivilizationType())
+		lUnits = []
+		lOwnUnits = []
+		for sClass in ["SPECIAL1", "SPECIAL2", "SPECIAL3", "SPECIAL4", "ELITE1", "ELITE2", "ELITE3"]:
+				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_" + sClass))
+				if iUnit != -1:
+						lUnits.append(iUnit)
+						lOwnUnits.append(iUnit)
+		for sUnit in ["AXEMAN2", "REFLEX_ARCHER", "KAMPFHUND", "SKIRMISHER", "AUXILIAR"]:
+				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_" + sUnit))
+				if iUnit == -1:
+						iUnit = gc.getInfoTypeForString("UNIT_" + sUnit)
+				lUnits.append(iUnit)
+		lNames = ["UNIT_WAR_ELEPHANT", "UNIT_ARABIA_CAMELARCHER", "UNIT_CAMEL_CATAPHRACT", "UNIT_SCHILDTRAEGER",
+				"UNIT_SWORDSMAN_LATENE", "UNIT_WARBAND", "UNIT_COMPOSITE_ARCHER"]
+		if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STABLE")):
+				lNames += ["UNIT_HEAVY_HORSEMAN", "UNIT_CHARIOT", "UNIT_HORSE_ARCHER"]
+		for sUnit in lNames:
+				lUnits.append(gc.getInfoTypeForString(sUnit))
+
+		lSort = []
+		lDone = []
+		for iUnit in lUnits:
+				if iUnit == -1 or iUnit in lDone:
+						continue
+				lDone.append(iUnit)
+				pUnitInfo = gc.getUnitInfo(iUnit)
+				if pCity.canTrain(iUnit, 0, 0) and not pPlayer.isUnitClassMaxedOut(pUnitInfo.getUnitClassType(), 0):
+						iValue = pUnitInfo.getCombat()
+						if iUnit in lOwnUnits:
+								iValue += 2
+						lSort.append((-iValue, len(lSort), iUnit))
+		lSort.sort()
+		return [tItem[2] for tItem in lSort]
+
+
 # In doSellBonus
+# PAE 7.24: Rueckgabe True, wenn der Auftrag erfuellt wurde, den doppelten Verkaufspreis zahlt doSellBonus
 
 
 def _doCheckCitySpecialBonus(pUnit, pCity, eBonus):
 		global iCitiesSpecialBonus
 		eCityBonus = CvUtil.getScriptData(pCity, ["tsb"], -1)
-		if eCityBonus != -1 and eCityBonus == eBonus:
-				iCitiesSpecialBonus -= 1
-				removeSpecialOrderVisibility(pCity)
-				CvUtil.removeScriptData(pCity, "tsb")
-				CvUtil.removeScriptData(pCity, "tst")
-				iPlayer = pUnit.getOwner()
-				pPlayer = gc.getPlayer(iPlayer)
-				if iPlayer != gc.getGame().getActivePlayer():
-						# %s1 konnte einen Sonderauftrag einer Stadt abschließen.
-						sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_3", (pPlayer.getName(),))
-						CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, sMessage, None, 2, None, ColorTypes(13), 0, 0, False, False)
-						#CvUtil.pyPrint(sMessage)
-				else:
-						# Ihr konntet einen Spezialauftrag abschließen!
-						sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_4", ("",))
-						CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, sMessage, "AS2D_WELOVEKING", 2, None, ColorTypes(13), 0, 0, False, False)
-						#CvUtil.pyPrint(sMessage)
+		if eCityBonus == -1 or eCityBonus != eBonus:
+				return False
 
-				# Belohnungen
-				lGift = []
+		iCitiesSpecialBonus -= 1
+		removeSpecialOrderVisibility(pCity)
+		CvUtil.removeScriptData(pCity, "tsb")
+		CvUtil.removeScriptData(pCity, "tst")
+		iPlayer = pUnit.getOwner()
+		pPlayer = gc.getPlayer(iPlayer)
+		iCityOwner = pCity.getOwner()
+		pCityOwner = gc.getPlayer(iCityOwner)
+		iActivePlayer = gc.getGame().getActivePlayer()
+		if iPlayer == iActivePlayer:
+				# Ihr konntet einen Spezialauftrag abschließen!
+				sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_4", ("",))
+				CyInterface().addMessage(iActivePlayer, True, 10, sMessage, "AS2D_WELOVEKING", 2, None, ColorTypes(13), 0, 0, False, False)
+		elif iActivePlayer != -1:
+				# %s1 konnte einen Sonderauftrag einer Stadt abschließen.
+				sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_3", (pPlayer.getName(),))
+				CyInterface().addMessage(iActivePlayer, True, 10, sMessage, None, 2, None, ColorTypes(13), 0, 0, False, False)
 
-				# Military unit as gift:
-				eCiv = gc.getCivilizationInfo(gc.getPlayer(pCity.getOwner()).getCivilizationType())
-				#eOrigCiv = gc.getCivilizationInfo(gc.getPlayer(pCity.getOriginalOwner()).getCivilizationType())
-				lUnits = [
-						gc.getInfoTypeForString("UNIT_WAR_ELEPHANT"),
-						gc.getInfoTypeForString("UNIT_ARABIA_CAMELARCHER"),
-						gc.getInfoTypeForString("UNIT_CAMEL_CATAPHRACT"),
-						gc.getInfoTypeForString("UNIT_SCHILDTRAEGER"),
-						gc.getInfoTypeForString("UNIT_SWORDSMAN_LATENE"),
-						gc.getInfoTypeForString("UNIT_WARBAND"),
-						gc.getInfoTypeForString("UNIT_COMPOSITE_ARCHER")
-				]
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SPECIAL1"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SPECIAL2"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SPECIAL3"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SPECIAL4"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_ELITE1"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_ELITE2"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_ELITE3"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_AXEMAN2"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				else:
-						lUnits.append(gc.getInfoTypeForString("UNIT_AXEMAN2"))
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_REFLEX_ARCHER"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				else:
-						lUnits.append(gc.getInfoTypeForString("UNIT_REFLEX_ARCHER"))
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_KAMPFHUND"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				else:
-						lUnits.append(gc.getInfoTypeForString("UNIT_KAMPFHUND"))
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_SKIRMISHER"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				else:
-						lUnits.append(gc.getInfoTypeForString("UNIT_SKIRMISHER"))
-				iUnit = eCiv.getCivilizationUnits(gc.getInfoTypeForString("UNITCLASS_AUXILIAR"))
-				if iUnit != -1:
-						lUnits.append(iUnit)
-				else:
-						lUnits.append(gc.getInfoTypeForString("UNIT_AUXILIAR"))
+		# Belohnungen
+		iGoldkarren = gc.getInfoTypeForString("UNIT_GOLDKARREN")
+		szGifts = ""
 
-				# Mounted
+		# Beziehung +2, hoechstens bis Sonderhaltung +6
+		iAttitude = 0
+		if not pCityOwner.isHuman():
+				iAttitude = max(0, min(iSpecialOrderAttitude, iSpecialOrderAttitudeMax - pCityOwner.AI_getAttitudeExtra(iPlayer)))
+				if iAttitude > 0:
+						pCityOwner.AI_changeAttitudeExtra(iPlayer, iAttitude)
+						if pPlayer.isHuman():
+								sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_7", (pCityOwner.getName(), pCityOwner.getCivilizationShortDescriptionKey(), iAttitude))
+								CyInterface().addMessage(iPlayer, True, 10, sMessage, None, 2, None, ColorTypes(13), 0, 0, False, False)
+
+		# immer 2 Spezialeinheiten, ohne passende Truppe Goldkarren
+		lTroops = getSpecialOrderTroops(pCity, pPlayer)
+		lNewUnits = lTroops[:iSpecialOrderTroops]
+		while len(lNewUnits) < iSpecialOrderTroops:
+				if lTroops:
+						lNewUnits.append(lTroops[0])
+				else:
+						lNewUnits.append(iGoldkarren)
+
+		# Tech: die teuerste, die der Haendler gerade selbst erforschen koennte
+		pTeamMerchant = gc.getTeam(pPlayer.getTeam())
+		pTeamCity = gc.getTeam(pCityOwner.getTeam())
+		iTech = -1
+		iTechCost = -1
+		for i in range(gc.getNumTechInfos()):
+				if pTeamCity.isHasTech(i) and not pTeamMerchant.isHasTech(i):
+						if gc.getTechInfo(i) is not None and gc.getTechInfo(i).isTrade() and pPlayer.canResearch(i, False):
+								iCost = pTeamMerchant.getResearchCost(i)
+								if iCost > iTechCost:
+										iTech = i
+										iTechCost = iCost
+
+		if iTech != -1:
+				if pPlayer.getCurrentResearch() == iTech:
+						pTeamMerchant.setResearchProgress(iTech, gc.getTechInfo(iTech).getResearchCost()-1, iPlayer)
+				pTeamMerchant.setHasTech(iTech, 1, iPlayer, 0, 1)
+				szGifts = gc.getTechInfo(iTech).getType()
+				if pPlayer.isHuman():
+						# Gratulation! Voller Dankbarkeit wurdet Ihr mit dem Wissen "[COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]" belohnt!
+						sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_POPUP_GETTING_TECH_2", (gc.getTechInfo(iTech).getDescription(), ))
+						popupInfo = CyPopupInfo()
+						popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
+						popupInfo.setText(sMessage)
+						popupInfo.addPopup(iPlayer)
+				else:
+						pPlayer.clearResearchQueue()
+
+		# ohne Tech zusaetzlich zufaellige Geschenke
+		else:
+				lGift = lTroops + [iGoldkarren] * 4
 				if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_STABLE")):
 						lGift.append(gc.getInfoTypeForString("UNIT_HORSE"))
-						lUnits.append(gc.getInfoTypeForString("UNIT_HEAVY_HORSEMAN"))
-						lUnits.append(gc.getInfoTypeForString("UNIT_CHARIOT"))
-						lUnits.append(gc.getInfoTypeForString("UNIT_HORSE_ARCHER"))
-
-				for iUnit in lUnits:
-						if pCity.canTrain(iUnit, 0, 0):
-								lGift.append(iUnit)
-
-				# Standard gifts
-				lGift.append(gc.getInfoTypeForString("UNIT_GOLDKARREN"))
-				lGift.append(gc.getInfoTypeForString("UNIT_GOLDKARREN"))
-				lGift.append(gc.getInfoTypeForString("UNIT_GOLDKARREN"))
-				lGift.append(gc.getInfoTypeForString("UNIT_GOLDKARREN"))
-
 				# Slave
 				if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_SKLAVENQUARTIERE")) and not pCity.isHasReligion(gc.getInfoTypeForString("RELIGION_CHRISTIANITY")):
 						lGift.append(gc.getInfoTypeForString("UNIT_SLAVE"))
@@ -2258,66 +2458,45 @@ def _doCheckCitySpecialBonus(pUnit, pCity, eBonus):
 				if pCity.isHasBuilding(gc.getInfoTypeForString("BUILDING_CAMEL_STABLE")):
 						lGift.append(gc.getInfoTypeForString("UNIT_CAMEL"))
 
-				# Schenke Tech oder Units
-				pTeamMerchant = gc.getTeam(pPlayer.getTeam())
-				pTeamCity = gc.getTeam(gc.getPlayer(pCity.getOwner()).getTeam())
-				TechArray = []
-				for i in range(gc.getNumTechInfos()):
-						if pTeamCity.isHasTech(i) and not pTeamMerchant.isHasTech(i):
-								if gc.getTechInfo(i) is not None and gc.getTechInfo(i).isTrade():
-										TechArray.append(i)
-				# Tech schenken
-				if TechArray and len(TechArray) > 0:
-						iTechRand = CvUtil.myRandom(len(TechArray), "getTechOnSpecialTrade")
-						iTech = TechArray[iTechRand]
-						if pPlayer.getCurrentResearch() == iTech:
-								pTeamMerchant.setResearchProgress(iTech, gc.getTechInfo(iTech).getResearchCost()-1, iPlayer)
-						pTeamMerchant.setHasTech(iTech, 1, iPlayer, 0, 1)
-						if pPlayer.isHuman():
-								# Gratulation! Voller Dankbarkeit wurdet Ihr mit dem Wissen "[COLOR_HIGHLIGHT_TEXT]%s1[COLOR_REVERT]" belohnt!
-								sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_POPUP_GETTING_TECH_2", (gc.getTechInfo(iTech).getDescription(), ))
-								#CvUtil.pyPrint(sMessage)
-								popupInfo = CyPopupInfo()
-								popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_TEXT)
-								popupInfo.setText(sMessage)
-								popupInfo.addPopup(iPlayer)
-						else:
-								pPlayer.clearResearchQueue()
+				#  0 = WORLDSIZE_DUEL
+				#  1 = WORLDSIZE_TINY
+				#  2 = WORLDSIZE_SMALL
+				#  3 = WORLDSIZE_STANDARD
+				#  4 = WORLDSIZE_LARGE
+				#  5 = WORLDSIZE_HUGE
+				iRange = gc.getMap().getWorldSize() + 3
+				for _ in range(iRange):
+						lNewUnits.append(lGift[CvUtil.myRandom(len(lGift), "Choose gift units")])
 
-				# Units schenken
+		# Einheiten erstellen
+		bTroops = False
+		bTreasure = False
+		for iNewUnit in lNewUnits:
+				# das Limit kann durch die Geschenke selbst voll werden
+				if iNewUnit in lTroops and pPlayer.isUnitClassMaxedOut(gc.getUnitInfo(iNewUnit).getUnitClassType(), 0):
+						iNewUnit = iGoldkarren
+				if iNewUnit in lTroops:
+						iNewUnitAIType = UnitAITypes.UNITAI_ATTACK
+						bTroops = True
 				else:
+						iNewUnitAIType = UnitAITypes.NO_UNITAI
+						bTreasure = True
+				pPlayer.initUnit(iNewUnit, pCity.getX(), pCity.getY(), iNewUnitAIType, DirectionTypes.DIRECTION_SOUTH)
+				szGifts += " " + gc.getUnitInfo(iNewUnit).getType()
 
-						#  0 = WORLDSIZE_DUEL
-						#  1 = WORLDSIZE_TINY
-						#  2 = WORLDSIZE_SMALL
-						#  3 = WORLDSIZE_STANDARD
-						#  4 = WORLDSIZE_LARGE
-						#  5 = WORLDSIZE_HUGE
-						iRange = gc.getMap().getWorldSize() + 3
+		# Meldungen nur einmal
+		if pPlayer.isHuman():
+				if bTroops:
+						# Hoch erfreut schließen sich einige abenteuerlustige Einwohner Eurem großzügigen Reich an.
+						sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_5", ("",))
+						CyInterface().addMessage(iPlayer, True, 10, sMessage, "AS2D_WELOVEKING", 2, None, ColorTypes(13), 0, 0, False, False)
+				if bTreasure:
+						# Voller Dankbarkeit übergibt Euch die Stadt % einige ihrer Kostbarkeiten.
+						sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_6", (pCity.getName(),))
+						CyInterface().addMessage(iPlayer, True, 10, sMessage, "AS2D_WELOVEKING", 2, None, ColorTypes(13), 0, 0, False, False)
 
-						for _ in range(iRange):
-								# Choose gift
-								iRand = CvUtil.myRandom(len(lGift), "Choose gift units")
-								iNewUnit = lGift[iRand]
-
-								if lGift[iRand] in lUnits:
-										iNewUnitAIType = UnitAITypes.UNITAI_ATTACK
-										# Message : Stadt schenkt Truppen
-										if pPlayer.isHuman():
-												# Hoch erfreut schließen sich einige abenteuerlustige Einwohner Eurem großzügigen Reich an.
-												sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_5", ("",))
-												#CvUtil.pyPrint(sMessage)
-												CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, sMessage, "AS2D_WELOVEKING", 2, None, ColorTypes(13), 0, 0, False, False)
-								else:
-										iNewUnitAIType = UnitAITypes.NO_UNITAI
-										# Message : Stadt schenkt Kostbarkeiten
-										if pPlayer.isHuman():
-												# Voller Dankbarkeit übergibt Euch die Stadt % einige ihrer Kostbarkeiten.
-												sMessage = CyTranslator().getText("TXT_KEY_MESSAGE_TRADE_SPECIAL_6", (pCity.getName(),))
-												#CvUtil.pyPrint(sMessage)
-												CyInterface().addMessage(gc.getGame().getActivePlayer(), True, 10, sMessage, "AS2D_WELOVEKING", 2, None, ColorTypes(13), 0, 0, False, False)
-								# Create unit
-								pPlayer.initUnit(iNewUnit, pCity.getX(), pCity.getY(), iNewUnitAIType, DirectionTypes.DIRECTION_SOUTH)
+		gc.getGame().logAIDecision(1, "P%d SONDERAUFTRAG erfuellt fuer P%d mit %s: Haltung +%d, %s" % (iPlayer, iCityOwner, gc.getBonusInfo(eBonus).getType(), iAttitude, szGifts.strip()))
+		return True
 
 
 # Merchant units robbery / Handelskarren ausrauben

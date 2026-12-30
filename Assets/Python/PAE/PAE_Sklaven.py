@@ -22,6 +22,9 @@ iSchoolResearch = 2
 iMaxSchoolResearch = 10
 iLibraryResearch = 2
 iMaxLibraryResearch = 10
+# PAE 7.24 Palastbibliothek
+iPalaceLibraryResearch = 1
+iMaxPalaceLibraryResearch = 5
 iBordellCulture = 2
 iMaxBordellCulture = 10
 iTheatreCulture = 2
@@ -108,6 +111,21 @@ def doSlave2Library(pCity, pUnit):
 						iResearch += iLibraryResearch
 						pCity.setBuildingCommerceChange(eBuildingClass, CommerceTypes.COMMERCE_RESEARCH, iResearch)
 						# pUnit.doCommand(CommandTypes.COMMAND_DELETE, -1, -1)
+						pUnit.kill(True, -1)  # RAMK_CTD
+						return True
+		return False
+
+
+# PAE 7.24
+def doSlave2PalaceLibrary(pCity, pUnit):
+		'Slave -> Palace Library / Palastbibliothek'
+		iBuilding = gc.getInfoTypeForString("BUILDING_LIBRARY3")
+		if pCity.isHasBuilding(iBuilding):
+				eBuildingClass = gc.getBuildingInfo(iBuilding).getBuildingClassType()
+				iResearch = pCity.getBuildingCommerceChange(eBuildingClass, CommerceTypes.COMMERCE_RESEARCH)
+				if iResearch < iMaxPalaceLibraryResearch:
+						iResearch += iPalaceLibraryResearch
+						pCity.setBuildingCommerceChange(eBuildingClass, CommerceTypes.COMMERCE_RESEARCH, iResearch)
 						pUnit.kill(True, -1)  # RAMK_CTD
 						return True
 		return False

@@ -1637,7 +1637,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_STATTHALTER</UnitClassType>
-					<UnitType>UNIT_STATTHALTER_NORTH</UnitType>
+					<UnitType>UNIT_STATTHALTER_CELT</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
@@ -2254,7 +2254,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_STATTHALTER</UnitClassType>
-					<UnitType>UNIT_STATTHALTER_NORTH</UnitType>
+					<UnitType>UNIT_STATTHALTER_CELT</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN2</UnitClassType>
@@ -3463,7 +3463,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_STATTHALTER</UnitClassType>
-					<UnitType>UNIT_STATTHALTER_NORTH</UnitType>
+					<UnitType>UNIT_STATTHALTER_CELT</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN2</UnitClassType>
@@ -9218,10 +9218,6 @@
 				<Unit>
 					<UnitClassType>UNITCLASS_HORSE_ARCHER</UnitClassType>
 					<UnitType>UNIT_HORSE_ARCHER_SCYTHS</UnitType>
-				</Unit>
-				<Unit>
-					<UnitClassType>UNITCLASS_HEAVY_HORSEMAN</UnitClassType>
-					<UnitType>UNIT_HEAVY_HORSEMAN_HUN</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_BIREME</UnitClassType>

@@ -3559,6 +3559,16 @@ def canTriggerBalearenDone(argsList):
 		return True
 
 
+# PAE 7.24: Belohnung Kartengroesse plus 1, hoechstens bis zum Limit der UnitClass, mindestens 1
+def getMercQuestNumUnits(player, iUnitType):
+		iNumUnits = gc.getMap().getWorldSize() + 1
+		iClass = gc.getUnitInfo(iUnitType).getUnitClassType()
+		iMax = gc.getUnitClassInfo(iClass).getMaxPlayerInstances()
+		if iMax > 0:
+				iNumUnits = min(iNumUnits, iMax - player.getUnitClassCount(iClass))
+		return max(1, iNumUnits)
+
+
 def applyKretaDone(argsList):
 		# iEvent = argsList[0]
 		kTriggeredData = argsList[1]
@@ -3566,9 +3576,9 @@ def applyKretaDone(argsList):
 		player = gc.getPlayer(kTriggeredData.ePlayer)
 		plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 
-		iNumUnits = gc.getMap().getWorldSize() + 1
-
 		iUnitType = gc.getInfoTypeForString('UNIT_ARCHER_KRETA')
+
+		iNumUnits = getMercQuestNumUnits(player, iUnitType)
 
 		for i in range(iNumUnits):
 				player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)
@@ -3581,9 +3591,9 @@ def applyBalearenDone(argsList):
 		player = gc.getPlayer(kTriggeredData.ePlayer)
 		plot = gc.getMap().plot(kTriggeredData.iPlotX, kTriggeredData.iPlotY)
 
-		iNumUnits = gc.getMap().getWorldSize() + 1
-
 		iUnitType = gc.getInfoTypeForString('UNIT_BALEAREN')
+
+		iNumUnits = getMercQuestNumUnits(player, iUnitType)
 
 		for i in range(iNumUnits):
 				player.initUnit(iUnitType, plot.getX(), plot.getY(), UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH)

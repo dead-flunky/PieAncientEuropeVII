@@ -2131,13 +2131,20 @@ void CvInitCore::read(FDataStreamBase* pStream)
 	}
 
 
-	if (uiSaveFlag > 0)
+	// PAE 7.24 Stufe 2: Option GAMEOPTION_PAE_NO_WONDER_RAZING neu, aeltere Spielstaende haben eine bzw. zwei Optionen weniger
+	if (uiSaveFlag > 1)
 	{
 		pStream->Read(NUM_GAMEOPTION_TYPES, m_abOptions);
 	}
-	else
+	else if (uiSaveFlag == 1)
 	{
 		pStream->Read(NUM_GAMEOPTION_TYPES-1, m_abOptions);
+		m_abOptions[NUM_GAMEOPTION_TYPES-1] = false;
+	}
+	else
+	{
+		pStream->Read(NUM_GAMEOPTION_TYPES-2, m_abOptions);
+		m_abOptions[NUM_GAMEOPTION_TYPES-2] = false;
 		m_abOptions[NUM_GAMEOPTION_TYPES-1] = false;
 	}
 	pStream->Read(NUM_MPOPTION_TYPES, m_abMPOptions);
@@ -2216,7 +2223,7 @@ void CvInitCore::read(FDataStreamBase* pStream)
 
 void CvInitCore::write(FDataStreamBase* pStream)
 {
-	uint uiSaveFlag=1;
+	uint uiSaveFlag=2;
 	pStream->Write(uiSaveFlag);		// flag for expansion, see SaveBits)
 
 	// GAME DATA
